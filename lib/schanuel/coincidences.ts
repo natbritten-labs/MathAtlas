@@ -2,7 +2,7 @@
  * Every value that can be written with a few copies of e, π and small whole numbers, sorted by how close it comes
  * to a whole number, beside what luck alone would give.
  */
-export interface Coincidence {
+interface Coincidence {
   source: string;
   value: number;
   /** Distance to the nearest whole number. */

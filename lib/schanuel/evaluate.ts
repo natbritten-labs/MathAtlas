@@ -26,6 +26,7 @@ export interface Arithmetic<T> {
 
 /** A typed decimal is meant exactly: 0.1 is one tenth. */
 function decimal(v: number): Rat {
+  if (!Number.isFinite(v)) throw new Error('That number is too large');
   const [body, e = '0'] = String(v).split('e');
   const [whole, part = ''] = body.split('.');
   const k = Number(e) - part.length;

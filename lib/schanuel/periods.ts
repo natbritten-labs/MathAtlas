@@ -1,5 +1,5 @@
 /** Eisenstein series, integrals along paths, and exponentials of p-adic numbers. */
-import { abs, add, cx, div, exp, mul, scale, sub, type Complex } from '@/lib/complex/arithmetic';
+import { abs, add, cx, div, exp, scale, sub, type Complex } from '@/lib/complex/arithmetic';
 
 const B0 = BigInt(0);
 const B1 = BigInt(1);
@@ -50,7 +50,6 @@ export function bent(path: (s: number) => Complex, bend: number): (s: number) =>
   };
 }
 export const gap = (a: Complex, b: Complex): number => abs(sub(a, b));
-export { mul };
 
 /* ------------------------------------------------------------ p-adic exponentials */
 

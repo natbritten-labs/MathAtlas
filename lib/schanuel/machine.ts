@@ -10,9 +10,9 @@
  * The conjecture says that at least `rank` of the 2n numbers are algebraically independent. When that equals the
  * number of atoms, all the atoms are.
  */
-import { algKey, A1, isRational, isReal, primesOf } from './algebraic';
+import { A1, isRational, isReal, primesOf } from './algebraic';
 import { Reals } from './ball';
-import { kernel, lcmBig, R0, radd, rat, ratKey, rmul, rsub, type Rat } from './rational';
+import { kernel, lcmBig, R0, radd, rat, ratKey, rmul, type Rat } from './rational';
 import { add, exp, fromRat, isAlgebraic, isZero, make, monoKey, monoMul, monoPow, mul, numText, atomText, IPI, value, type Atom, type Mono, type Num } from './tower';
 
 const B0 = BigInt(0);
@@ -63,7 +63,7 @@ function gelfondSchneider(a: Atom): boolean {
 }
 
 /** What was known about a set of atoms before December 2026: the theorem that makes them algebraically independent, or null. */
-export function classicalFact(atoms: readonly Atom[]): string | null {
+function classicalFact(atoms: readonly Atom[]): string | null {
   if (!atoms.length) return 'nothing to prove';
   if (atoms.every((a) => a.kind === 'exp' && ofAlgebraic(a))) return atoms.length === 1 ? 'Hermite and Lindemann, 1873 and 1882' : 'Lindemann and Weierstrass, 1885';
   if (atoms.length === 1) {
@@ -85,7 +85,7 @@ function independent(atoms: readonly Atom[], known: readonly Fact[]): { ground: 
 
 /* ------------------------------------------------------------ rank */
 
-export interface Cut {
+interface Cut {
   /** What was used, in words. */
   text: string;
   ground: Ground;
@@ -319,7 +319,7 @@ export function freeAtMost(nums: readonly Num[]): number {
 
 /* ------------------------------------------------------------ the whole machine */
 
-export interface Entry {
+interface Entry {
   z: Num;
   /** e^z, or the reason there is no exact form. */
   e: Num | null;
@@ -370,7 +370,7 @@ export function learn(known: readonly Fact[], f: Fact | null): Fact[] {
 }
 
 /** A list of the conjecture that decides whether x is transcendental: iπ, and whatever stands under an exp or a log in x. */
-export function listFor(x: Num): Num[] {
+function listFor(x: Num): Num[] {
   const out: Num[] = [];
   const seen = new Set<string>();
   const put = (z: Num) => {
@@ -431,7 +431,6 @@ export function askAbout(x: Num): Verdict {
     : { kind: 'unknown', why: 'The conjecture, applied to the obvious list, does not settle it.', runs };
 }
 
-export { atomsIn, names, numText, algKey, rsub };
 
 export interface Family {
   list: Num[];

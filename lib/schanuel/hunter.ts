@@ -73,7 +73,6 @@ export function hunt(items: readonly Item[], at: { R: Reals; values: CBall[] }, 
   const log = (b: { m: bigint }) => (b.m ? String(absBig(b.m)).length - at.R.bits * Math.log10(2) - 1 : -Infinity);
   return { relation, atLeast, digits, verdict: 'false', power: Math.floor(Math.max(log(sum.re), log(sum.im)) + 1e-9) };
 }
-export { NeedMoreDigits };
 
 /** The sum as text: 1 − 10·x^2 + x^4. */
 export function relationText(relation: readonly bigint[], items: readonly Item[], show: (n: bigint) => string): string {
@@ -109,7 +108,7 @@ export function spikes(from: number, to: number): Spike[] {
   return out;
 }
 
-export type Pair = readonly [q: number, y: number];
+type Pair = readonly [q: number, y: number];
 export interface Lean {
   basis: readonly [Pair, Pair];
   what: 'start' | 'subtract' | 'swap' | 'done';

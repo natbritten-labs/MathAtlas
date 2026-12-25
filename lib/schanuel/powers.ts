@@ -1,5 +1,5 @@
 /** Powers of algebraic numbers, rational points on curves, and sums of exponentials with chosen zeros. */
-import { algKey, algText, isRational, isReal } from './algebraic';
+import { algKey, isRational, isReal } from './algebraic';
 import { asAlg, type Num } from './tower';
 import { ratNumber } from './rational';
 
@@ -21,7 +21,6 @@ export const describeAlgebraic = (a: Num): string | null => {
   const x = asAlg(a);
   return x && algKey(x) ? `${isRational(x) ? 'rational' : 'algebraic, irrational'}${isReal(x) ? '' : ' and not real'}` : null;
 };
-export { algText };
 
 /* ------------------------------------------------------------ rational points */
 

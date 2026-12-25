@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { ratioOfLogs, togetherWhole } from '@/lib/schanuel/exponentials';
-import { Board, DemoCallout, DemoControls, DemoFrame, DemoNote, Key, LabeledSlider, OptionGroup, Plot, powerTick, small, Stat, ToggleButton, Verdict, whole, withMath } from '../shared/Kit';
+import { Board, DemoCallout, DemoControls, DemoFrame, DemoNote, Dots, Key, LabeledSlider, OptionGroup, Plot, powerTick, small, Stat, ToggleButton, Verdict, whole, withMath } from '../shared/Kit';
 import { INK } from '../shared/palette';
 
 const PAIRS = [[2, 3], [2, 10], [4, 9], [4, 8], [2, 4], [6, 35]] as const;
@@ -32,7 +32,8 @@ export function WholeTogether() {
         <Plot height={310} label="Each whole value of the first power against the distance of the others from a whole number" x={[0, size]} y={[FLOOR - 0.6, 0]} xTicks={Array.from({ length: Math.floor(size) + 1 }, (_, k) => k)} yTicks={[-6, -4, -2, 0]} formatX={powerTick} formatY={(v) => (v === FLOOR ? 'exact' : powerTick(v))} xLabel={`value of the first power`} yLabel="distance from a whole number">
           {(s) => (
             <g>
-              {dots.map((x) => <circle key={x.n} cx={s.x(Math.log10(x.n))} cy={s.y(Math.max(FLOOR + 0.3, Math.log10(x.off)))} r={x === best ? 6 : 1.8} fill={x === best ? INK.bad : INK.slate} opacity={x === best ? 1 : 0.65} />)}
+              <Dots at={dots.map((x) => [s.x(Math.log10(x.n)), s.y(Math.max(FLOOR + 0.3, Math.log10(x.off)))])} r={1.8} color={INK.slate} opacity={0.65} />
+              {best && <circle cx={s.x(Math.log10(best.n))} cy={s.y(Math.max(FLOOR + 0.3, Math.log10(best.off)))} r={6} fill={INK.bad} />}
               {hits.filter((_, i) => i < 60 || i % Math.ceil(hits.length / 300) === 0).map((x) => <circle key={x.n} cx={s.x(Math.log10(x.n))} cy={s.y(FLOOR)} r={4.5} fill={INK.good} />)}
             </g>
           )}

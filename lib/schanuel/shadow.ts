@@ -27,6 +27,7 @@ export function readShape(source: string): Expr {
     if ('b' in t && typeof t.b === 'object' && t.k !== 'pow') check(t.b);
   };
   check(e);
+  if (!defined(e)) throw new Error('This divides by 0');
   return e;
 }
 const power = (e: Expr): number | null => (e.k === 'num' && Number.isInteger(e.v) ? e.v : e.k === 'neg' && e.a.k === 'num' ? -e.a.v : null);
@@ -91,6 +92,21 @@ function* spots(): Generator<number[]> {
   for (;;) yield [next(), next(), next()];
 }
 
+/** Whether the expression has a value at some general point. */
+function defined(e: Expr): boolean {
+  let tried = 0;
+  for (const at of spots()) {
+    if (tried++ > 12) return false;
+    try {
+      jet(e, at);
+      return true;
+    } catch (x) {
+      if (!(x instanceof Bad)) throw x;
+    }
+  }
+  return false;
+}
+
 /** The largest number of the expressions linked by no polynomial: the rank of their derivatives at a general point. */
 export function freeCount(shapes: readonly Expr[]): number {
   let [best, tried] = [0, 0];
@@ -122,8 +138,9 @@ export function findLink(shapes: readonly Expr[], maxDegree = 4): Link | null {
     // Simple terms last, so that they are the free columns.
     monos.sort((a, b) => b.reduce((s, v) => s + v, 0) - a.reduce((s, v) => s + v, 0));
     const rows: number[][] = [];
+    let tried = 0;
     for (const at of spots()) {
-      if (rows.length >= monos.length + 12) break;
+      if (rows.length >= monos.length + 12 || tried++ > 400) break;
       try {
         const v = shapes.map((e) => jet(e, at)[0]);
         rows.push(monos.map((p) => p.reduce((s, k, i) => {

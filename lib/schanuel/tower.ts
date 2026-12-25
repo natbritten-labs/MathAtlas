@@ -27,7 +27,6 @@ const B64 = BigInt(64);
 const B400 = BigInt(400);
 const B5000 = BigInt(5000);
 
-export { Beyond };
 
 export interface Atom {
   id: string;
@@ -65,19 +64,19 @@ export function make(terms: readonly Term[]): Num {
   return { terms: sorted.map(([, t]) => t), key: `[${sorted.map(([k, t]) => `(${algKey(t.c)})${k}`).join('+')}]` };
 }
 
-export const fromAlg = (c: Alg): Num => make([{ c, m: [] }]);
+const fromAlg = (c: Alg): Num => make([{ c, m: [] }]);
 export const fromRat = (r: Rat): Num => fromAlg(algRat(r));
-export const ZERO = fromAlg(A0);
+const ZERO = fromAlg(A0);
 export const ONE = fromAlg(A1);
 const single = (a: Atom, p: Rat = R1): Num => make([{ c: A1, m: [[a, p]] }]);
 const PI_ATOM: Atom = { id: 'pi', kind: 'pi', of: null, real: true, positive: true };
-export const PI = single(PI_ATOM);
+const PI = single(PI_ATOM);
 export const IPI = make([{ c: AI, m: [[PI_ATOM, R1]] }]);
 
 export const isZero = (a: Num): boolean => a.terms.length === 0;
 export const add = (a: Num, b: Num): Num => make([...a.terms, ...b.terms]);
-export const neg = (a: Num): Num => make(a.terms.map((t) => ({ c: algNeg(t.c), m: t.m })));
-export const sub = (a: Num, b: Num): Num => add(a, neg(b));
+const neg = (a: Num): Num => make(a.terms.map((t) => ({ c: algNeg(t.c), m: t.m })));
+const sub = (a: Num, b: Num): Num => add(a, neg(b));
 export function monoMul(a: Mono, b: Mono): Mono {
   const out = new Map<string, readonly [Atom, Rat]>(a.map((f) => [f[0].id, f]));
   for (const [x, p] of b) {
@@ -92,13 +91,13 @@ export function mul(a: Num, b: Num): Num {
   if (a.terms.length * b.terms.length > 40 * MAX_TERMS) throw new Beyond('Multiplied out, that has too many terms for this page');
   return make(a.terms.flatMap((s) => b.terms.map((t) => ({ c: algMul(s.c, t.c), m: monoMul(s.m, t.m) }))));
 }
-export function inverse(a: Num): Num {
+function inverse(a: Num): Num {
   if (isZero(a)) throw new Error('Division by zero');
   if (a.terms.length > 1) throw new Beyond(`This page can divide by one term at a time, not by ${numText(a)}`);
   const [{ c, m }] = a.terms;
   return make([{ c: algInv(c), m: monoPow(m, rat(-1)) }]);
 }
-export function powInt(a: Num, n: bigint): Num {
+function powInt(a: Num, n: bigint): Num {
   if (n < B0) return powInt(inverse(a), -n);
   if (n > B400 && a.terms.length > 1) throw new Beyond('That power is too large for this page');
   if (n > B5000) throw new Beyond('That power is too large for this page');
@@ -131,7 +130,7 @@ export function isComplete(a: Num): boolean {
 
 /* ------------------------------------------------------------ values */
 
-export function atomBall(R: Reals, a: Atom, memo: Map<string, CBall>): CBall {
+function atomBall(R: Reals, a: Atom, memo: Map<string, CBall>): CBall {
   const known = memo.get(a.id);
   if (known) return known;
   const v = a.kind === 'pi' ? R.complex(R.pi()) : a.kind === 'exp' ? R.cexp(value(R, a.of!, memo)) : R.clog(value(R, a.of!, memo));
@@ -162,7 +161,7 @@ export function value(R: Reals, a: Num, memo: Map<string, CBall> = new Map()): C
 }
 const LADDER = [80, 200, 600];
 /** The sign of a real number, certified; null if it could not be told from zero. */
-export function signOf(a: Num): 1 | -1 | null {
+function signOf(a: Num): 1 | -1 | null {
   if (isZero(a)) return null;
   for (const bits of LADDER) {
     const R = new Reals(bits);
@@ -206,7 +205,7 @@ function logAtom(of: Num): Atom {
 }
 
 /** w^q for a fraction q, where it is a single positive term. */
-export function power(w: Num, q: Rat): Num {
+function power(w: Num, q: Rat): Num {
   if (q.d === B1) return powInt(w, q.n);
   const alg = asAlg(w);
   const r = alg && isRational(alg);
@@ -288,7 +287,7 @@ export function log(w: Num): Num {
   return k ? sub(out, make([{ c: algMul(AI, algRat(rat(2 * k))), m: IPI.terms[0].m }])) : out;
 }
 
-export function pow(a: Num, b: Num): Num {
+function pow(a: Num, b: Num): Num {
   const e = asAlg(b);
   const q = e && isRational(e);
   if (q && q.d === B1) return powInt(a, q.n);
@@ -322,7 +321,7 @@ export function atomText(a: Atom, p: Rat = R1): string {
   const top = ratText(p);
   return `${a.kind === 'pi' ? inside : `(${inside})`}^${top.length === 1 ? top : `(${top})`}`;
 }
-export function monoText(m: Mono): string {
+function monoText(m: Mono): string {
   const order = [...m].sort(([a], [b]) => Number(a.kind === 'log') - Number(b.kind === 'log'));
   return order.map(([a, p]) => atomText(a, p)).join('·');
 }

@@ -49,7 +49,7 @@ export default function DecidingRealExponentialsPage() {
           If Schanuel’s conjecture is true for real numbers, then there is a computer program that decides every statement about the real numbers with +, ×, &lt; and <i>e</i><sup>x</sup>.
         </Fact>
         <Prose>
-          The OpenAI paper of December 2026 combines this theorem with its proof of the conjecture to answer Tarski’s question with yes. The Lean check covers the conjecture but not this last step, so the answer rests on both. <Link href="/schanuels-conjecture/where-it-stands" className={LINK}>Where It Stands</Link> has the details.
+          The OpenAI paper of December 2026, which is not yet refereed, combines this theorem with its proof of the conjecture to answer Tarski’s question with yes. The Lean check covers the conjecture but not this last step, so the answer rests on both. <Link href="/schanuels-conjecture/where-it-stands" className={LINK}>Where It Stands</Link> has the details.
         </Prose>
         <Drawer title="Why only the real numbers">
           <p>Over the complex numbers the exponential repeats, because <i>e</i><sup>2πi</sup> = 1. That is the wildness of sine again. The numbers z with <i>e</i><sup>z</sup> = 1 are the multiples of 2πi, and with their help you can pick out the whole numbers. By the theorems of Gödel, Church and Turing no program can decide every statement about whole numbers. So for the complex exponential the answer to Tarski’s question is no, whatever becomes of Schanuel’s conjecture.</p>

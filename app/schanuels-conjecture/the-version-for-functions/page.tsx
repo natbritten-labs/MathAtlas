@@ -48,7 +48,7 @@ export default function TheVersionForFunctionsPage() {
         </Fact>
         <Drawer title="Why functions are easier">
           <p>An exponential obeys a differential equation: if y = <i>e</i><sup>f</sup>, then y′ = f′y. Given an algebraic link between such functions, you can differentiate it and get another. Play the two off against each other, and either the link collapses or a sum of the f with fractions as weights turns out to be constant.</p>
-          <p>A number has no derivative, so nothing like this works for <i>e</i> and π. Even so, the idea of letting things move is useful for numbers too. The paper that OpenAI released in December 2026 lets the numbers vary along an algebraic family, and proves a statement about derivatives that is related to Ax’s theorem.</p>
+          <p>A number has no derivative, so nothing like this works for <i>e</i> and π. Even so, the idea of letting things move is useful for numbers too. The paper that OpenAI released in December 2026, which is not yet refereed, lets the numbers vary along an algebraic family, and proves a statement about derivatives that is related to Ax’s theorem.</p>
         </Drawer>
       </Part>
 

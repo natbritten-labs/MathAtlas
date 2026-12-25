@@ -13,7 +13,7 @@ import { isComplete, isZero, normalise, type Num } from './tower';
 
 const B0 = BigInt(0);
 
-export interface Look {
+interface Look {
   digits: number;
   /** log₁₀ of the size of the middle of the ball, and of its radius. Null when no ball was reached. */
   middle: number | null;

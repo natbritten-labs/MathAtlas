@@ -99,5 +99,5 @@ export function zerosWithin(p: Two, r: number): number | null {
   const path = Array.from({ length: steps }, (_, k) => cx(r * Math.cos((TAU * (k + 0.5)) / steps), r * Math.sin((TAU * (k + 0.5)) / steps)));
   if (path.some((z) => !isFinite2(f(z.re, z.im)))) return null;
   const n = turnsAlong(f, path);
-  return n === null || n < 0 ? null : n;
+  return n === null || n < 0 ? null : Math.abs(n);
 }

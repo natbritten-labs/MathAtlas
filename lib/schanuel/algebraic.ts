@@ -3,7 +3,7 @@
  * without i. That is the field Q(i, √2, √3, √5, …). A number is a map from the key 2d + (0 or 1) to a fraction,
  * where d is square-free and the last bit says whether there is a factor i.
  */
-import { absBig, gcdBig, radd, R0, R1, rat, ratNumber, ratText, rmul, rneg, type Rat } from './rational';
+import { absBig, radd, R0, R1, rat, ratText, rmul, rneg, type Rat } from './rational';
 import type { CBall, Reals } from './ball';
 
 const B0 = BigInt(0);
@@ -62,7 +62,7 @@ export function algAdd(a: Alg, b: Alg): Alg {
   }
   return out;
 }
-export const algScale = (a: Alg, r: Rat): Alg => (r.n ? new Map([...a].map(([k, v]) => [k, rmul(v, r)])) : A0);
+const algScale = (a: Alg, r: Rat): Alg => (r.n ? new Map([...a].map(([k, v]) => [k, rmul(v, r)])) : A0);
 export const algNeg = (a: Alg): Alg => algScale(a, rat(-1));
 export function algMul(a: Alg, b: Alg): Alg {
   let out: Alg = A0;
@@ -99,7 +99,6 @@ export function algInv(a: Alg): Alg {
 }
 
 export const algKey = (a: Alg): string => [...a].sort(([j], [k]) => j - k).map(([k, v]) => `${v.n}/${v.d}r${k}`).join('+');
-export const algEqual = (a: Alg, b: Alg): boolean => algKey(a) === algKey(b);
 export const isRational = (a: Alg): Rat | null => (a.size === 0 ? R0 : a.size === 1 && a.has(2) ? a.get(2)! : null);
 export const isReal = (a: Alg): boolean => [...a.keys()].every((k) => !(k & 1));
 
@@ -111,7 +110,6 @@ export function algBall(R: Reals, a: Alg): CBall {
   }
   return out;
 }
-export const algNumber = (a: Alg): number => [...a].reduce((s, [k, v]) => s + (k & 1 ? NaN : ratNumber(v) * Math.sqrt(k >> 1)), 0);
 
 /** One term, without its sign: "√2", "3i", "√3/2", "1". */
 export function rootText(k: number, v: Rat): string {
@@ -126,4 +124,3 @@ export function algText(a: Alg): string {
   if (isRational(a)) return ratText(isRational(a)!);
   return [...a].sort(([j], [k]) => j - k).map(([k, v], i) => `${v.n < B0 ? (i ? ' − ' : '−') : i ? ' + ' : ''}${rootText(k, v)}`).join('');
 }
-export { gcdBig };

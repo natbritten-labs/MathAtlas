@@ -7,12 +7,12 @@ const B100 = BigInt(100);
 
 export type Poly = bigint[];
 
-export function polyMul(a: readonly bigint[], b: readonly bigint[]): Poly {
+function polyMul(a: readonly bigint[], b: readonly bigint[]): Poly {
   const out = Array<bigint>(a.length + b.length - 1).fill(B0);
   for (let i = 0; i < a.length; i++) if (a[i]) for (let j = 0; j < b.length; j++) out[i + j] += a[i] * b[j];
   return out;
 }
-export function polyPow(a: readonly bigint[], n: number): Poly {
+function polyPow(a: readonly bigint[], n: number): Poly {
   let [out, base]: [Poly, Poly] = [[B1], [...a]];
   for (let k = n; k; k >>= 1) {
     if (k & 1) out = polyMul(out, base);
@@ -21,13 +21,13 @@ export function polyPow(a: readonly bigint[], n: number): Poly {
   return out;
 }
 /** p(x + k) */
-export function shift(p: readonly bigint[], k: bigint): Poly {
+function shift(p: readonly bigint[], k: bigint): Poly {
   const out = [...p];
   for (let i = 0; i < out.length; i++) for (let j = out.length - 2; j >= i; j--) out[j] += k * out[j + 1];
   return out;
 }
 /** ∫₀^∞ p(x) e^(−x) dx, a whole number, because x^k contributes k!. */
-export function againstDecay(p: readonly bigint[]): bigint {
+function againstDecay(p: readonly bigint[]): bigint {
   let [sum, f] = [B0, B1];
   p.forEach((c, k) => {
     if (k) f *= BigInt(k);
@@ -69,7 +69,7 @@ const toNumberSafe = (R: Reals, b: Ball): number => {
 };
 
 /** Largest size of x(x − 1)…(x − n) between 0 and n, rounded up. */
-export function hump(n: number): number {
+function hump(n: number): number {
   let best = 0;
   for (let i = 0; i <= 2000; i++) {
     let v = 1;
@@ -121,8 +121,8 @@ export function pade(n: number): Poly {
   const g = c.reduce(gcd);
   return c.map((v) => v / g);
 }
-/** P(x)/P(−x) − eˣ and Taylor's sum of the same degree 2n − eˣ, as sizes (log10), at a fraction x = t/100. */
-export function padeErrors(n: number, t: number): { pade: number; taylor: number } {
+/** P(x)/P(−x) − eˣ and Taylor's sum of the same degree 2n − eˣ, as sizes (log10), at a fraction x = t/100. Null where the bottom is 0. */
+export function padeErrors(n: number, t: number): { pade: number | null; taylor: number } {
   const R = new Reals(700);
   const x = R.ratio(BigInt(t), B100);
   const e = R.exp(x);
@@ -134,7 +134,8 @@ export function padeErrors(n: number, t: number): { pade: number; taylor: number
     term = R.div(R.mul(term, x), R.int(BigInt(k)));
     sum = R.add(sum, term);
   }
-  return { pade: size(R.sub(R.div(at(x), at(R.neg(x))), e)), taylor: size(R.sub(sum, e)) };
+  const bottom = P.reduceRight((s, c, k) => s * BigInt(-t) + c * B100 ** BigInt(P.length - 1 - k), B0);
+  return { pade: bottom === B0 ? null : size(R.sub(R.div(at(x), at(R.neg(x))), e)), taylor: size(R.sub(sum, e)) };
 }
 
 /** q!·e = whole + leftover, with the leftover between 1/(q + 1) and 1/q. */

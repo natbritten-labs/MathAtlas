@@ -5,7 +5,7 @@ const B0 = BigInt(0);
 const B1 = BigInt(1);
 
 /** Coefficients of det(xI − M), constant term first (Faddeev and LeVerrier's method, exact for whole numbers). */
-export function characteristic(m: readonly (readonly bigint[])[]): bigint[] {
+function characteristic(m: readonly (readonly bigint[])[]): bigint[] {
   const n = m.length;
   const c = Array<bigint>(n + 1).fill(B0);
   c[n] = B1;

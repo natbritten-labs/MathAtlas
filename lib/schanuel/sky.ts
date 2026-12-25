@@ -116,7 +116,6 @@ export function* polynomials(degree: number, size: number): Generator<number[]> 
     c[k]++;
   }
 }
-export const polynomialCount = (degree: number, size: number): number => size * (2 * size + 1) ** degree;
 
 export function buildSky(degree: number, size: number, limit = 400_000): Stars {
   const at: number[] = [];
@@ -161,16 +160,16 @@ export const trim = (c: readonly bigint[]): bigint[] => {
   const s = c[n - 1] < B0 ? -g : g;
   return c.slice(0, n).map((v) => v / s);
 };
-export const heightOf = (c: readonly bigint[]): bigint => c.reduce((a, v) => (absBig(v) > a ? absBig(v) : a), B0);
+const heightOf = (c: readonly bigint[]): bigint => c.reduce((a, v) => (absBig(v) > a ? absBig(v) : a), B0);
 
-export function evalPoly(R: Reals, c: readonly bigint[], x: CBall): CBall {
+function evalPoly(R: Reals, c: readonly bigint[], x: CBall): CBall {
   let v = R.complex(R.int(0));
   for (let k = c.length - 1; k >= 0; k--) v = R.cadd(R.cmul(v, x), R.complex(R.int(c[k])));
   return v;
 }
 
 /** The root of c that Newton's method reaches from x, or null. Coordinates are midpoints, good to nearly all digits held. */
-export function rootNear(R: Reals, c: readonly bigint[], x: CBall, steps = 60): CBall | null {
+function rootNear(R: Reals, c: readonly bigint[], x: CBall, steps = 60): CBall | null {
   const d = c.slice(1).map((v, k) => v * BigInt(k + 1));
   const bare = (b: Ball): Ball => ({ m: b.m, r: B0 });
   let z: CBall = { re: bare(x.re), im: bare(x.im) };

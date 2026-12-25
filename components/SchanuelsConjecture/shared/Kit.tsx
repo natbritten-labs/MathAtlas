@@ -9,7 +9,7 @@ import { Plot as PlainPlot, whole } from '@/components/Goldbach/shared/Plot';
 import { tickText } from '@/components/CollatzConjecture/shared/chart';
 import { readNumber } from '@/lib/schanuel/evaluate';
 import { NeedMoreDigits, Reals, TooLarge } from '@/lib/schanuel/ball';
-import { normalise, type Num, numText, value } from '@/lib/schanuel/tower';
+import { normalise, type Num, value } from '@/lib/schanuel/tower';
 
 const B0 = BigInt(0);
 
@@ -36,7 +36,7 @@ export function readExact(source: string): Reading {
   try {
     return { num: normalise(readNumber(source)), source, error: null };
   } catch (e) {
-    return { num: null, source, error: e instanceof Error && e.message ? e.message : 'This page cannot read that' };
+    return { num: null, source, error: e instanceof Error && e.message && !(e instanceof RangeError || e instanceof SyntaxError || e instanceof TypeError) ? e.message : 'This page cannot read that' };
   }
 }
 
@@ -129,10 +129,6 @@ export function useList(start: readonly string[]): [string[], (i: number, v: str
   return [list, (i, v) => setList((l) => l.map((x, k) => (k === i ? v : x))), (all) => setList([...all])];
 }
 
-export function Exact({ num }: { num: Num }) {
-  return <>{withMath(numText(num))}</>;
-}
-
 export const signed = (v: number, digits = 3): string => v.toFixed(digits).replace('-', '−').replace(/^−(0\.?0*)$/, '$1');
 
 /** 1.23 × 10^−7, for text that MathText or withMath renders. */
@@ -141,6 +137,10 @@ export function small(v: number, digits = 2): string {
   const e = Math.floor(Math.log10(Math.abs(v)));
   if (e >= -3 && e < 5) return signed(v, Math.max(0, digits + (e < 0 ? -e : 0)));
   return `${signed(v / 10 ** e, digits)} × 10^${e < 0 ? '−' : ''}${Math.abs(e)}`;
+}
+/** Many equal dots as one path, which stays quick with thousands of them. */
+export function Dots({ at, r, color, opacity = 0.7 }: { at: readonly (readonly [number, number])[]; r: number; color: string; opacity?: number }) {
+  return <path d={at.map(([x, y]) => `M${x.toFixed(1)} ${y.toFixed(1)}h0`).join('')} fill="none" stroke={color} strokeWidth={2 * r} strokeLinecap="round" opacity={opacity} />;
 }
 /** Red for a warning, and so on, on the page rather than on a dark board. */
 export function Verdict({ good, children }: { good: boolean | null; children: React.ReactNode }) {

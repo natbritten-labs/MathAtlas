@@ -20,7 +20,7 @@ export function PadeTower() {
   const here = useMemo(() => padeErrors(n, t), [n, t]);
   const [top, bottom] = [at(P, B1), at(P, -B1)];
   const low = -Math.ceil(-Math.min(errorAtOne(n) * 1.5, -8) / 5) * 5;
-  const clampY = (v: number) => Math.max(low, Math.min(4, v));
+  const clampY = (v: number | null) => (v === null ? 4 : Math.max(low, Math.min(4, v)));
   return (
     <DemoFrame>
       <Board>
@@ -57,7 +57,7 @@ export function PadeTower() {
           <LabeledSlider label="x" value={t} displayValue={(t / 100).toFixed(2)} min={5} max={600} step={5} onValueChange={setT} />
         </div>
         <div className="grid grid-cols-2 gap-3">
-          <Stat value={`10^${Math.round(here.pade)}`.replace('-', '−')} label="error of the fraction at your x, roughly" />
+          <Stat value={here.pade === null ? 'none: the bottom is 0' : `10^${Math.round(here.pade)}`.replace('-', '−')} label="error of the fraction at your x, roughly" />
           <Stat value={`10^${Math.round(here.taylor)}`.replace('-', '−')} label="error of the usual series" />
         </div>
         <DemoCallout>
@@ -70,6 +70,6 @@ export function PadeTower() {
 }
 const one = new Map<number, number>();
 function errorAtOne(n: number): number {
-  if (!one.has(n)) one.set(n, padeErrors(n, 100).pade);
+  if (!one.has(n)) one.set(n, padeErrors(n, 100).pade!);
   return one.get(n)!;
 }

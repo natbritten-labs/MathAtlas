@@ -1,6 +1,6 @@
 /** The version of the conjecture for functions, which James Ax proved in 1971. */
 import { type Expr, parse } from '@/lib/calculus/expr';
-import { kernel, R0, radd, rankOf, rat, ratKey, ratNumber, ratText, rmul, rneg, type Rat } from './rational';
+import { kernel, R0, radd, rankOf, rat, ratNumber, ratText, rmul, rneg, type Rat } from './rational';
 
 const B0 = BigInt(0);
 
@@ -70,7 +70,7 @@ export function zeroSet(f: (x: number, y: number) => number, [x0, x1]: readonly 
 
 /** A polynomial without constant term: its coefficients of x, x², x³, … */
 export type Poly = Rat[];
-export const TOP = 5;
+const TOP = 5;
 export function readPolynomial(source: string): Poly {
   const times = (a: Poly, b: Poly): Poly => {
     const out = Array<Rat>(a.length + b.length - 1).fill(R0);
@@ -159,4 +159,4 @@ export function sidesOf(fs: readonly Poly[], m: readonly bigint[], terms: number
   };
   return { left: side(1), right: side(-1) };
 }
-export { ratKey, ratNumber };
+export { ratNumber };

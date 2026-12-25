@@ -28,7 +28,7 @@ export const R1 = rat(B1);
 export const radd = (a: Rat, b: Rat): Rat => rat(a.n * b.d + b.n * a.d, a.d * b.d);
 export const rsub = (a: Rat, b: Rat): Rat => rat(a.n * b.d - b.n * a.d, a.d * b.d);
 export const rmul = (a: Rat, b: Rat): Rat => rat(a.n * b.n, a.d * b.d);
-export const rdiv = (a: Rat, b: Rat): Rat => rat(a.n * b.d, a.d * b.n);
+const rdiv = (a: Rat, b: Rat): Rat => rat(a.n * b.d, a.d * b.n);
 export const rneg = (a: Rat): Rat => ({ n: -a.n, d: a.d });
 export const ratKey = (a: Rat): string => (a.d === B1 ? `${a.n}` : `${a.n}/${a.d}`);
 export const ratText = (a: Rat): string => ratKey(a).replace('-', '−');
@@ -73,7 +73,7 @@ export function kernel(rows: readonly (readonly Rat[])[], width: number): bigint
 }
 
 /** Scale to whole numbers with no common factor, the first nonzero one positive. */
-export function primitive(v: readonly Rat[]): bigint[] {
+function primitive(v: readonly Rat[]): bigint[] {
   const l = v.reduce((a, x) => lcmBig(a, x.d), B1);
   const w = v.map((x) => (x.n * l) / x.d);
   const g = w.reduce((a, x) => gcdBig(a, x), B0) || B1;

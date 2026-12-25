@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { closestRays, logPoints } from '@/lib/schanuel/exponentials';
-import { ActionButton, Board, DemoCallout, DemoControls, DemoFrame, DemoNote, Key, LabeledSlider, Plot, small, Stat, Verdict, withMath } from '../shared/Kit';
+import { ActionButton, Board, DemoCallout, DemoControls, DemoFrame, DemoNote, Dots, Key, LabeledSlider, Plot, small, Stat, Verdict, withMath } from '../shared/Kit';
 import { INK } from '../shared/palette';
 
 /** The points (log m, log n), and a ray through the origin that turns among them. */
@@ -29,7 +29,7 @@ export function TurnTheRay() {
         <Plot height={360} left={34} label={`The points (log m, log n) for m less than n up to ${size}, with a ray from the origin`} x={[0, top]} y={[0, top]} xLabel="log m" yLabel="log n">
           {(s) => (
             <g>
-              {points.map((p) => <circle key={`${p.m},${p.n}`} cx={s.x(Math.log(p.m))} cy={s.y(Math.log(p.n))} r={size > 50 ? 1.6 : 2.4} fill={INK.slate} opacity={0.7} />)}
+              <Dots at={points.map((p) => [s.x(Math.log(p.m)), s.y(Math.log(p.n))])} r={size > 50 ? 1.6 : 2.4} color={INK.slate} />
               <line x1={s.x(0)} y1={s.y(0)} x2={s.x(x2)} y2={s.y(y2)} stroke={INK.input} strokeWidth={2} />
               {on.map((p) => <circle key={`o${p.m},${p.n}`} cx={s.x(Math.log(p.m))} cy={s.y(Math.log(p.n))} r={6.5} fill={INK.good} stroke={INK.background} strokeWidth={1.5} />)}
               {other.map((p) => <circle key={`q${p.m},${p.n}`} cx={s.x(Math.log(p.m))} cy={s.y(Math.log(p.n))} r={6.5} fill={INK.bad} stroke={INK.background} strokeWidth={1.5} />)}
