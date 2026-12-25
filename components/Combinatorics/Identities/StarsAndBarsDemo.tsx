@@ -3,7 +3,9 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider, ToggleButton } from '@/components/shared/DemoControls';
 import { binomial, full } from '@/lib/combinatorics/exact';
-import { DemoCallout, INK, Stage, Words, clamp, several, tint } from '../shared/kit';
+import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
+import { DemoCallout, INK, Stage, WRAP_STAT, Words, clamp, count, label, several, tint, useCanvas } from '../shared/kit';
+import { useTween } from '../shared/useTween';
 
 const NAMES = ['Ada', 'Ben', 'Cleo', 'Dev', 'Eve', 'Finn'];
 
@@ -34,6 +36,36 @@ export function StarsAndBarsDemo() {
   const width = useRef(640);
   const [drag, setDrag] = useState<number | null>(null);
 
+  // Every way at once: one upright stripe each, in order, cut up in the colours of the children.
+  const map = useCanvas((ctx, w, h) => {
+    const [top, tall] = [24, h - 34];
+    const stripe = Math.max(1, w / all.length);
+    for (let i = 0; i < Math.min(all.length, w); i++) {
+      const way = all[Math.floor((i * all.length) / Math.min(all.length, w))];
+      let from = 0;
+      for (let c = 0; c < k; c++) {
+        const to = c === k - 1 ? n : way[c];
+        ctx.fillStyle = tint(c);
+        ctx.globalAlpha = 0.85;
+        ctx.fillRect(i * stripe, top + (from * tall) / n, stripe + (stripe > 5 ? -1 : 0.3), ((to - from) * tall) / n);
+        from = to;
+      }
+    }
+    ctx.globalAlpha = 1;
+    label(ctx, `all ${count(all.length)} ways at once, a stripe for each: drag across`, 10, 12, INK.dim);
+    const [x, width] = [(index * w) / all.length, Math.max(3, stripe)];
+    ctx.strokeStyle = INK.background;
+    ctx.lineWidth = 6;
+    ctx.strokeRect(clamp(x, 2, w - width - 2), top - 3, width, tall + 6);
+    ctx.strokeStyle = INK.exact;
+    ctx.lineWidth = 2.5;
+    ctx.strokeRect(clamp(x, 2, w - width - 2), top - 3, width, tall + 6);
+  }, [all, k, n, index]);
+  const scrub = (e: React.PointerEvent) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    setBars(all[clamp(Math.floor(((e.clientX - r.left) / (r.width || 1)) * all.length), 0, all.length - 1)]);
+  };
+  const across = useSinglePointerDrag({ onStart: (e) => (scrub(e), true), onMove: scrub });
   const place = (nn: number, kk: number, ev: boolean, old: number[]) => {
     const next = Array.from({ length: kk - 1 }, (_, i) => clamp(old[i] ?? nn, ev ? i + 1 : 0, ev ? nn - (kk - 1 - i) : nn));
     for (let i = 1; i < next.length; i++) next[i] = Math.max(next[i], next[i - 1] + (ev ? 1 : 0));
@@ -53,6 +85,7 @@ export function StarsAndBarsDemo() {
     const cell = Math.min(46, (w - 20) / cells);
     return { cell, left: (w - cell * cells) / 2 };
   };
+  const glide = useTween([...Array.from({ length: n }, (_, s) => s + bars.filter((b) => b <= s).length), ...bars.map((b, i) => b + i)], 0.18);
   const colourAt = (star: number) => bars.filter((b) => b <= star).length;
   return (
     <DemoFrame>
@@ -87,7 +120,7 @@ export function StarsAndBarsDemo() {
             <>
               {Array.from({ length: n }, (_, s) => {
                 const who = colourAt(s);
-                const cx = at(s + who);
+                const cx = at(glide[s]);
                 const star = Array.from({ length: 10 }, (_, j) => {
                   const a = -Math.PI / 2 + (Math.PI * j) / 5;
                   const q = j % 2 ? r * 0.5 : r;
@@ -103,7 +136,7 @@ export function StarsAndBarsDemo() {
                   move(i, bars[i] + by);
                 }}>
                   <rect x={at(cellOf(i)) - cell / 2} y={22} width={cell} height={76} fill="transparent" />
-                  <rect x={at(cellOf(i)) - 3} y={26} width={6} height={64} rx={3} fill={drag === i ? INK.point : INK.exact} />
+                  <rect x={at(glide[n + i]) - 3} y={26} width={6} height={64} rx={3} fill={drag === i ? INK.point : INK.exact} />
                 </g>
               ))}
               {Array.from({ length: k }, (_, i) => {
@@ -125,6 +158,7 @@ export function StarsAndBarsDemo() {
           );
         }}
       </Stage>
+      <canvas ref={map} {...across} className="block h-40 w-full cursor-ew-resize" style={{ background: INK.background, touchAction: 'pan-y pinch-zoom' }} role="img" aria-label={`All ${count(all.length)} ways as stripes; number ${count(index + 1)} is chosen. The slider below moves through them.`} />
       <DemoControls>
         <div className="grid gap-4 sm:grid-cols-2">
           <LabeledSlider label="Sweets" value={n} min={1} max={14} onValueChange={(v) => { const ev = everyone && v >= k; setN(v); setEveryone(ev); place(v, k, ev, bars); }} />
@@ -137,7 +171,7 @@ export function StarsAndBarsDemo() {
         </div>
         <div className="grid grid-cols-2 gap-3">
           <DemoStat value={full(all.length)} label={everyone ? `ways, with nobody left out: C(${n - 1}, ${k - 1})` : `ways: C(${n + k - 1}, ${k - 1})`} />
-          <DemoStat value={full(BigInt(k) ** BigInt(n))} label={`ways if every sweet were different: ${k}^{${n}}`} tone="cyan" />
+          <DemoStat className={WRAP_STAT} value={full(BigInt(k) ** BigInt(n))} label={`ways if every sweet were different: ${k}^{${n}}`} tone="cyan" />
         </div>
         <DemoCallout>
           {everyone
