@@ -105,6 +105,7 @@ import { FAST_MULTIPLICATION_PAGES } from './fast-multiplication-config';
 import { HOW_COMPUTERS_WORK_PAGES } from './how-computers-work-config';
 import { WAVES_AND_OPTICS_PAGES } from './waves-and-optics-config';
 import { BLACK_HOLES_PAGES } from './black-holes-config';
+import { COSMOLOGY_PAGES } from './cosmology-config';
 import { QUANTUM_MECHANICS_PAGES } from './quantum-mechanics-config';
 
 /**
@@ -466,6 +467,22 @@ export const MATH_MODULES = [
       'Universes fitted to real supernovae and galaxy maps',
     ],
     pages: RELATIVITY_PAGES,
+  },
+  {
+    id: 'cosmology',
+    title: 'Cosmology',
+    description: 'How we know the history of the whole universe from one spot in it',
+    longDescription:
+      'Fly from the Moon to the oldest light there is, then work out how anyone can know what happened in between. Grow the cosmic web from faint ripples, cook the first nuclei, turn the microwave sky in your hands and change its ingredients, weigh galaxies, and set a random walk loose on real supernovae to find out what everything is made of. Where the experts disagree, you get both sides and their numbers.',
+    accentColor: 'cyan',
+    features: [
+      'A gravity simulation that grows filaments and voids live, in two dimensions and three',
+      'A microwave sky computed from its ingredients, beside Planck’s measurements',
+      'The nuclear reactions of the first minutes, checked against measured abundances',
+      'Universes that bang, bounce, crunch, rip or stand nearly still',
+      'Rotation curves from SPARC, distances from DESI and 2,087 supernovae from Union3',
+    ],
+    pages: COSMOLOGY_PAGES,
   },
   {
     id: 'string-theory',

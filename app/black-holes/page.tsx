@@ -93,6 +93,7 @@ export default function BlackHolesOverview() {
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also: <ModuleLink href="/relativity">Relativity</ModuleLink> for curved spacetime and Einstein’s equations,{' '}
+        <ModuleLink href="/cosmology">Cosmology</ModuleLink> for the universe they grew up in,{' '}
         <ModuleLink href="/classical-mechanics">Classical Mechanics</ModuleLink> for Kepler’s laws and Newtonian orbits,{' '}
         <ModuleLink href="/diff-equations">Differential Equations</ModuleLink> for the Runge–Kutta integrators behind every orbit and ray,{' '}
         <ModuleLink href="/fourier">Fourier</ModuleLink> for the transform the Event Horizon Telescope samples,{' '}

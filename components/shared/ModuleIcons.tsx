@@ -560,6 +560,25 @@ export function RelativityIcon({ className = '', size = 32 }: IconProps) {
 }
 
 /**
+ * Cosmology - The universe growing from a point, with galaxies drifting apart
+ */
+export function CosmologyIcon({ className = '', size = 32 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <path d="M4,16 C6,9.5 11,9 16,8.5 C21,8 24,6.5 26,3.5 V28.5 C24,25.5 21,24 16,23.5 C11,23 6,22.5 4,16 Z" className="fill-cyan-500" opacity="0.2" />
+      <path d="M26,3.5 C24,6.5 21,8 16,8.5 C11,9 6,9.5 4,16 C6,22.5 11,23 16,23.5 C21,24 24,25.5 26,28.5" className="stroke-cyan-500" strokeWidth="2" strokeLinecap="round" />
+      <ellipse cx="26" cy="16" rx="3" ry="12.5" className="stroke-cyan-500" strokeWidth="1.6" />
+      <g fill="currentColor">
+        <circle cx="10.5" cy="14.5" r="1.1" />
+        <circle cx="11" cy="18.5" r="1.1" />
+        <circle cx="18" cy="12.5" r="1.6" />
+        <circle cx="18.5" cy="19.5" r="1.6" />
+      </g>
+    </svg>
+  );
+}
+
+/**
  * Hyperbolic Geometry - Poincare disk with geodesic arcs
  */
 export function HyperbolicGeometryIcon({ className = '', size = 32 }: IconProps) {
@@ -3247,6 +3266,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'thermodynamics': ThermoIcon,
   'waves-and-optics': WavesAndOpticsIcon,
   'black-holes': BlackHolesIcon,
+  cosmology: CosmologyIcon,
   'quantum-mechanics': QuantumMechanicsIcon,
   'geometry': GeometryIcon,
   'yang-mills': YangMillsIcon,

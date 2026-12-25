@@ -1,0 +1,9 @@
+There's a number in astronomy that people have argued about for a hundred years. It says how fast the universe is growing.
+
+The first demo shows its whole history. Look at the red points near nineteen thirty. They're at five hundred and more. If that were right, the universe would be younger than the rocks under your feet! Those distances were badly wrong. Bit by bit the mistakes were found, and the value came down. For twenty years one camp said fifty and another said a hundred. Then the Hubble telescope settled on seventy-two, and everybody was happy. For a while.
+
+Because now there's a new quarrel. Measure nearby stars and supernovae, in red, and you get about seventy-three. Start from the oldest light, in yellow, and you get about sixty-seven. And this time the errors are tiny.
+
+In the second demo you can try to fix it. We see the spots in the oldest light at a certain angle. The green triangle is the standard story. Now put some extra energy into the young universe. The ruler gets shorter, in cyan, and to cover the same angle it has to be closer. The Hubble constant goes up. That almost works. If you change dark energy instead, the cyan curve misses the yellow points, which are real galaxies. So the trouble, if it's real, probably sits in the first few hundred thousand years. But the newest maps of the sky show no clear sign of extra energy there.
+
+Maybe we need a judge from outside. In the third demo, neutron stars collide, and we hear the ripples in space. Each one gives a rough answer. Together they get better and better, and at some point one of the two camps has to give up. So far, though, we've had just one good collision. So this one's still open.

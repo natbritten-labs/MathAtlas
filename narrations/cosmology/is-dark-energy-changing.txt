@@ -1,0 +1,11 @@
+Most of what's on these pages is well established. This is different. Here you can watch science at the moment when nobody knows.
+
+Since nineteen ninety-eight, the simplest idea has been that dark energy never changes. A fixed amount in every bit of space, for all time. Then a survey called DESI measured the distances of millions of galaxies, with the ruler that sound left behind. And together with other data, it leaned a little towards something else.
+
+In the first demo, the green point stands for a dark energy that never changes. The white dot wanders among universes, and paints a pink region where they fit the real data. The green point lies outside most of it. Not very far, about three standard errors. That's the hint.
+
+Should you believe it? Try the second demo. Some of the evidence comes from exploding stars, and the nearby ones were measured with other telescopes than the far ones. Shift the nearby ones by a few percent, just the cyan points, and watch the evidence fall. Mistakes that small are hard to rule out. Though it doesn't vanish altogether.
+
+And there's luck. In the third demo, you make up skies in which dark energy is truly constant, thousands of them, each with random errors like the real ones. The red line marks how far the real sky goes. See how few get there by chance. Few, but perhaps not none.
+
+So what is it? A mistake, a fluke, or the first sign of something new? Physicists have a rule. At three they get interested. At five they say they've found something. New telescopes are collecting the data right now. When the answer comes, this page will have to change.

@@ -83,6 +83,7 @@ export function atlasTitle(id: AtlasId): string {
 const SISTER_MODULES: Partial<Record<ModuleId, Exclude<AtlasId, 'math'>>> = {
   'black-holes': 'physics',
   'classical-mechanics': 'physics',
+  cosmology: 'physics',
   electromagnetism: 'physics',
   fluids: 'physics',
   'loop-quantum-gravity': 'physics',

@@ -67,7 +67,8 @@ export default function RelativityOverview() {
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also: <ModuleLink href="/black-holes">Black Holes</ModuleLink> for horizons, shadows and
-        the first images, <ModuleLink href="/differential-geometry">Differential Geometry</ModuleLink>{' '}
+        the first images, <ModuleLink href="/cosmology">Cosmology</ModuleLink> for the history of the
+        whole universe, <ModuleLink href="/differential-geometry">Differential Geometry</ModuleLink>{' '}
         for the mathematics of curved surfaces,{' '}
         <ModuleLink href="/electromagnetism">Electromagnetism</ModuleLink> for the theory of light that
         started it all, <ModuleLink href="/classical-mechanics">Classical Mechanics</ModuleLink> for
