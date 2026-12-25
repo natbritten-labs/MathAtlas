@@ -1,11 +1,13 @@
-Welcome to the Cantor Set — one of the most surprising objects in all of mathematics.
+Draw a line. Rub out the middle third. Two pieces are left. Rub out the middle third of each, and then of each of the four, and never stop. What survives is called the Cantor set.
 
-Here is how you build it. Start with the closed interval from zero to one. Remove the open middle third — the interval from one-third to two-thirds. You are left with two intervals. Now remove the open middle third of each of those. You get four intervals. Keep going, removing middle thirds at every stage, forever. The Cantor set is what remains after infinitely many steps.
+How long is it? Each round leaves two thirds of what was there, so the length goes to zero. How many points are in it? As many as in the whole line. Both statements are true, and the first demonstration lets you look for yourself. Press dive. The rose pieces split and split again, and it always looks the same, because each piece is a small copy of the whole. The demonstration goes down fifty levels, far deeper than ordinary computer arithmetic can reach.
 
-Let's figure out its measure. At stage one, you remove an interval of length one-third. At stage two, you remove two intervals each of length one-ninth, for a total of two-ninths. At stage n, you remove two to the n minus one intervals each of length one over three to the n. When you sum all the removed lengths, you get a geometric series that adds up to exactly one. Since you started with an interval of length one, the Cantor set has Lebesgue measure zero.
+You can also type a fraction and ask when it is removed. Try one quarter. It never is, and it is not even at the end of a piece.
 
-But here is the twist: the Cantor set is uncountable. Every point in the Cantor set can be written in base three using only the digits zero and two. Halving those digits and reading the result in base two maps the Cantor set onto the entire interval from zero to one — which means the Cantor set has the same cardinality as the full real line. A set can be enormous in terms of cardinality yet invisible to Lebesgue measure.
+The second demonstration is the devil's staircase. It climbs from zero to one with no jumps. The steps, shown in teal, are perfectly level, and they take up the whole length of the line. So where does it climb? Only on the Cantor set, which has no length at all. Its slope is zero almost everywhere, and still it gets to the top.
 
-This leads to the famous devil's staircase, also called the Cantor function. It is a continuous function that climbs from zero to one, yet its derivative is zero almost everywhere — it does all its climbing on the measure-zero Cantor set. It is continuous, non-decreasing, and surjective onto the unit interval, yet constant on every removed interval.
+Next, add the dust to itself. Pick any number from zero to two. It is the sum of two points of the Cantor set. The amber line in the picture stands for your number, and wherever you drag it, it hits the dust.
 
-Use the interactive demo to watch the Cantor set construction unfold stage by stage, and see the devil's staircase emerge. It is one of those objects you have to see to truly appreciate.
+In the last demonstration, remove less. Now the gaps do not use up the whole line, and the dust that remains has length. You choose how much. There is no interval in it anywhere, so you could never draw it with a pen. But throw darts at the line, and they hit it as often as its length says they should.
+
+So a set can be full of holes and still have size, and it can have no size and still be crowded with points.
