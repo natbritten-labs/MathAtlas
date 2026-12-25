@@ -1,0 +1,91 @@
+/** Riemann's integral as Darboux had it: boxes certainly below the graph and boxes certainly above. */
+import { rangeOf, type IntervalFn } from './interval';
+import { fractionsBetween, q, toNumber } from './rational';
+
+export interface Cell {
+  a: number;
+  b: number;
+  /** Certain bounds: the least value is in [infLo, infHi], the greatest in [supLo, supHi]. */
+  infLo: number;
+  infHi: number;
+  supLo: number;
+  supHi: number;
+}
+export function cellOf(f: IntervalFn, a: number, b: number): Cell | null {
+  const r = rangeOf(f, a, b, 1e-5, 60);
+  return r && { a, b, infLo: r.minLo, infHi: r.minHi, supLo: r.maxLo, supHi: r.maxHi };
+}
+
+export interface Squeeze {
+  cells: Cell[];
+  /** Σ inf·width and Σ sup·width, rounded so that the integral is certainly between them. */
+  lower: number;
+  upper: number;
+  /** A piece where the formula has no value at all. */
+  hole: boolean;
+}
+export function squeeze(f: IntervalFn, cuts: readonly number[], known?: Map<string, Cell | null>): Squeeze {
+  const cells: Cell[] = [];
+  let [lower, upper, hole] = [0, 0, false];
+  for (let k = 1; k < cuts.length; k++) {
+    const [a, b] = [cuts[k - 1], cuts[k]];
+    const key = `${a}|${b}`;
+    let c = known?.get(key);
+    if (c === undefined) {
+      c = cellOf(f, a, b);
+      if (known && known.size < 4000) known.set(key, c);
+    }
+    if (!c) {
+      hole = true;
+      continue;
+    }
+    cells.push(c);
+    lower += c.infLo * (b - a);
+    upper += c.supHi * (b - a);
+  }
+  return { cells, lower, upper, hole };
+}
+
+/** Where one more cut helps most: the middle of the piece with the largest gap between its two boxes. */
+export function bestCut(s: Squeeze): number | null {
+  let [best, at] = [0, null as number | null];
+  for (const c of s.cells) {
+    const waste = (c.supHi - c.infLo) * (c.b - c.a);
+    if ((waste > best || (waste === Infinity && best !== Infinity)) && c.b - c.a > 1e-9) [best, at] = [waste, (c.a + c.b) / 2];
+  }
+  return at;
+}
+
+/** Fractions in [0, 1] whose popcorn is taller than ε: finitely many, so they can be boxed in as tightly as we like. */
+export function tallKernels(epsilon: number): { x: number; q: number }[] {
+  const most = Math.max(1, Math.ceil(1 / epsilon - 1e-9) - 1);
+  return fractionsBetween(q(0), q(1), BigInt(most), 20000).list.map((f) => ({ x: toNumber(f), q: Number(f.d) }));
+}
+/** An upper sum for Thomae's function below 2ε: half of the allowance goes to the tall kernels, the rest of [0, 1] has height ε. */
+export function popcornUpper(epsilon: number): { boxes: { a: number; b: number; h: number }[]; total: number; kernels: number } {
+  const tall = tallKernels(epsilon);
+  const w = epsilon / Math.max(1, tall.length);
+  const spans: { a: number; b: number; h: number }[] = [];
+  for (const k of tall) {
+    const [a, b] = [Math.max(0, k.x - w / 2), Math.min(1, k.x + w / 2)];
+    const last = spans[spans.length - 1];
+    if (last && last.b >= a) [last.b, last.h] = [b, Math.max(last.h, 1 / k.q)];
+    else spans.push({ a, b, h: 1 / k.q });
+  }
+  const boxes: { a: number; b: number; h: number }[] = [];
+  let at = 0;
+  for (const s of spans) {
+    if (s.a > at) boxes.push({ a: at, b: s.a, h: epsilon });
+    boxes.push(s);
+    at = s.b;
+  }
+  if (at < 1) boxes.push({ a: at, b: 1, h: epsilon });
+  return { boxes, total: boxes.reduce((t, b) => t + (b.b - b.a) * b.h, 0), kernels: tall.length };
+}
+
+/** The running area under straight pieces (which may jump): exact, since each piece is a trapezium. */
+export function runningArea(x: readonly number[], y: readonly number[]): number[] {
+  const out = [0];
+  for (let k = 1; k < x.length; k++) out.push(out[k - 1] + ((x[k] - x[k - 1]) * (y[k] + y[k - 1])) / 2);
+  return out;
+}
