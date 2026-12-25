@@ -77,7 +77,7 @@ export function DensityLens() {
   return (
     <DemoFrame>
       <div className="grid sm:grid-cols-2">
-        <Board view={[-0.02, 1.02, -0.02, 1.02]} height={330} even draw={draw} label="The set, with the place of the lens" handles={[{ id: 'spot', label: 'middle of the lens', x: at[0], y: at[1], colour: INK.inner, step: 0.01, onMove: (x, y) => setAt([Math.max(0.01, Math.min(0.99, x)), Math.max(0.01, Math.min(0.99, y))]) }]} />
+        <Board view={[-0.02, 1.02, -0.02, 1.08]} height={330} even draw={draw} label="The set, with the place of the lens" handles={[{ id: 'spot', label: 'middle of the lens', x: at[0], y: at[1], colour: INK.inner, step: 0.01, onMove: (x, y) => setAt([Math.max(0.01, Math.min(0.99, x)), Math.max(0.01, Math.min(0.99, y))]) }]} />
         <Board view={[-0.03, 1.03, -0.03, 1.03]} height={330} even draw={drawLens} label="What the lens shows" />
       </div>
       <Board view={[0, DEEP, 0, 1.02]} height={210} margin={{ left: 34, right: 16, top: 28, bottom: 36 }} draw={chart} label="Share of the lens filled, for smaller and smaller lenses" />

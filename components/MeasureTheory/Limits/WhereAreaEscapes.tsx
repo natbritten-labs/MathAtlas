@@ -5,19 +5,16 @@ import { area, areaLimit, ceiling, ceilingArea, pointLimit, type Escape } from '
 import { Board, axes, box, curve, inside, type Pen } from '../shared/Board';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoStat, INK, Key, Legend, LabeledSlider, clamp, fmt, label, pixels, rgb } from '../shared/kit';
 
-type Fate = 'safe' | 'loose' | 'escape' | 'blowup';
+type Fate = 'safe' | 'escape' | 'rise';
 const FATES: Record<Fate, { name: string; colour: string }> = {
   safe: { name: 'under a ceiling', colour: '#14857a' },
-  loose: { name: 'agrees, with no ceiling', colour: '#7c5cc4' },
   escape: { name: 'area escapes', colour: '#c2374e' },
-  blowup: { name: 'the functions blow up', colour: '#33415c' },
+  rise: { name: 'the blocks only grow', colour: '#5b46a0' },
 };
-/** What happens to blocks of height n^a on [0, n^−b): whether the limit of the areas is the area of the limit. */
+/** What happens to blocks of height n^a on [0, n^−b): held by a ceiling, growing for ever, or losing their area. */
 function fate(e: Escape): Fate {
   if (Number.isFinite(ceilingArea(e))) return 'safe';
-  if (pointLimit(e) === 'infinite') return 'blowup';
-  const limitArea = pointLimit(e) === 'one' ? 1 : 0;
-  return (areaLimit(e) === 'zero' ? 0 : areaLimit(e) === 'one' ? 1 : Infinity) === limitArea ? 'loose' : 'escape';
+  return pointLimit(e) === 'zero' ? 'escape' : 'rise';
 }
 const SIZE = 2;
 const HUE = Object.fromEntries(Object.entries(FATES).map(([k, v]) => [k, rgb(v.colour)])) as Record<Fate, [number, number, number]>;
@@ -65,11 +62,11 @@ export function WhereAreaEscapes() {
         <Board view={[-SIZE, SIZE, -SIZE, SIZE]} height={350} even margin={{ left: 34, right: 14, top: 28, bottom: 36 }} draw={map} label="Map of all the families of blocks, by how height and width change" onTap={(b, a) => setE({ a: snap(a), b: snap(b) })} cursorStep={1 / 40} handles={[{ id: 'family', label: 'the family', x: e.b, y: e.a, colour: INK.inner, step: 0.05, says: `height exponent ${fmt(e.a, 2)}, width exponent ${fmt(-e.b, 2)}`, onMove: (b, a) => setE({ a: snap(a), b: snap(b) }) }]} />
         <Board view={[0, wide, 0, tall]} height={350} margin={{ left: 34, right: 14, top: 28, bottom: 36 }} draw={plot} label="Some blocks of the family and the least ceiling over all of them" />
       </div>
-      <Legend>
-        {Object.values(FATES).map((f) => <Key key={f.name} colour={f.colour}>{f.name}</Key>)}
-        <Key colour={INK.outer}>least ceiling</Key>
-      </Legend>
       <DemoControls>
+        <Legend>
+          {Object.values(FATES).map((f) => <Key key={f.name} colour={f.colour}>{f.name}</Key>)}
+          <Key colour={INK.outer}>least ceiling</Key>
+        </Legend>
         <div className="flex flex-wrap gap-2">
           <ActionButton onClick={() => setE({ a: 1, b: 1 })}>Spike</ActionButton>
           <ActionButton onClick={() => setE({ a: -1, b: -1 })}>Pancake</ActionButton>
@@ -87,9 +84,7 @@ export function WhereAreaEscapes() {
             ? `One ceiling of area ${fmt(top, 2)} holds the whole family. ${pointLimit(e) === 'one' ? 'The blocks do not change, and neither do their areas.' : 'The blocks vanish at every point but one at most, and their areas have no choice but to go to 0.'}`
             : now === 'escape'
               ? `The blocks go to 0 at ${e.b > 0 ? 'every point except 0' : 'every point'}, but their areas ${areaLimit(e) === 'one' ? 'stay at 1' : 'grow without limit'}. The area escapes ${e.b > 0 ? 'upwards, over a point' : 'sideways, along the axis'}. No ceiling of finite area could hold it.`
-              : now === 'loose'
-                ? 'Limit and integral agree here, even though the least ceiling has infinite area. The dominated convergence theorem gives a safe condition, not a necessary one.'
-                : 'The heights grow and the blocks do not shrink away, so there is no finite limit to speak of.'}
+              : 'Each block contains the one before, so monotone convergence applies. The areas go to infinity, and so does the area of the limit.'}
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

@@ -35,7 +35,7 @@ export default function ConvergenceTheoremsPage() {
           Block number n has height n<sup>a</sup> and stands on the interval from 0 to n<sup>−b</sup>, so its area is n<sup>a−b</sup>. The map shows what becomes of every such family. Area can leave upwards, over a single point, or sideways, along an endless axis.
         </Prose>
         <Prose>
-          The dashed curve is the least ceiling over the whole family. Where its area is finite, dominated convergence applies. On and beyond the white line it is always infinite, except at the corner where the blocks do not change at all.
+          The dashed curve is the least ceiling over the whole family. Where its area is finite, dominated convergence applies. On and beyond the white line it is infinite, except in the middle of the map, where the blocks do not change at all. In this family a ceiling is just what decides whether area escapes. In general it is a safe condition and not a necessary one: blocks of height 1 and width 1/n, set side by side along the axis, have areas that go to 0, but all together they need a ceiling of infinite area.
         </Prose>
       </DemoSection>
 

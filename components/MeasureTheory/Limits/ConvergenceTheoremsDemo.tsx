@@ -60,12 +60,12 @@ export function ConvergenceTheoremsDemo() {
     <DemoFrame>
       <Board view={[0, f.width, lo, hi]} height={300} margin={{ left: 36, right: 14, top: 28, bottom: 24 }} draw={draw} label="The nth function, the limit and the ceiling" />
       <Board view={[0.4, 32.6, 0, 1]} height={110} margin={{ left: 36, right: 14, top: 24, bottom: 8 }} draw={bars} label="The integrals one after another" />
-      <Legend>
-        <Key colour={INK.set}>the nth function</Key>
-        <Key colour={INK.exact}>{which === 'fatou' ? 'the lower limit' : 'the limit'}, and its integral</Key>
-        {f.ceiling && <Key colour={INK.outer}>the ceiling</Key>}
-      </Legend>
       <DemoControls>
+        <Legend>
+          <Key colour={INK.set}>the nth function</Key>
+          <Key colour={INK.exact}>{which === 'fatou' ? 'the lower limit' : 'the limit'}, and its integral</Key>
+          {f.ceiling && <Key colour={INK.outer}>the ceiling</Key>}
+        </Legend>
         <OptionGroup aria-label="Theorem" value={which} onValueChange={setWhich} options={THEOREMS.map((value) => ({ value, label: NAMES[value].name }))} />
         <ToggleButton pressed={holds} onPressedChange={setHolds} aria-label="Keep the condition" className="h-auto whitespace-normal py-2 text-left">
           {holds ? 'Condition kept' : 'Condition broken'}: {NAMES[which].rule}

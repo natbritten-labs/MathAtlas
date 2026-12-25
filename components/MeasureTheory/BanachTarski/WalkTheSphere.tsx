@@ -69,12 +69,12 @@ export function WalkTheSphere() {
         <SpaceScene build={build} contentKey={steps.join('')} height={380} distance={6} label="A point on a ball, moved by a chain of turns about two axes" />
         <Board view={[-2.05, 2.05, -2.05, 2.05]} height={380} even draw={tree} label="The same walk on a map of all words, which is a tree without loops" />
       </div>
-      <Legend>
-        <Key colour={INK.exact}>start</Key>
-        <Key colour={INK.inner}>now</Key>
-        {LETTERS.filter((l) => l % 2 === 0).map((l) => <Key key={l} colour={LETTER_INK[l]}>turn {LETTER[l]}, {l ? 'about the level axis' : 'about the upright axis'}</Key>)}
-      </Legend>
       <DemoControls>
+        <Legend>
+          <Key colour={INK.exact}>start</Key>
+          <Key colour={INK.inner}>now</Key>
+          {LETTERS.filter((l) => l % 2 === 0).map((l) => <Key key={l} colour={LETTER_INK[l]}>turn {LETTER[l]}, {l ? 'about the level axis' : 'about the upright axis'}</Key>)}
+        </Legend>
         <div className="flex flex-wrap gap-2">
           {LETTERS.map((l) => (
             <ActionButton key={l} primary onClick={() => add(l)} disabled={steps.length >= LONGEST && steps[steps.length - 1] !== inverse(l)} aria-label={`turn ${LETTER[l]}`}>

@@ -64,7 +64,7 @@ export function StretchTheSet() {
   return (
     <DemoFrame>
       <Board
-        view={[-1.35, 1.35, -1.12, 1.12]}
+        view={[-1.35, 1.35, -1.12, 1.18]}
         height={440}
         even
         draw={draw}

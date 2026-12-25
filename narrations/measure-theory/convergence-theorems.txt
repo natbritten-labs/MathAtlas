@@ -6,6 +6,6 @@ The first is about functions that climb. If each lies above the one before, and 
 
 In the first demonstration, choose a theorem and break its condition. The pale dashed line is the limit, and the bars below are the integrals. Watch them part company.
 
-The second demonstration is a map. Each point of it stands for a whole family of blocks. One direction says how fast they grow in height, the other how fast they shrink in width. On the white line the area stays at one for ever. In the red region the area escapes. It either shoots up over a single point, or it runs off along the axis. In the teal region a ceiling holds everything in place. And in the violet region things go well without any ceiling, so the theorem is careful, but not perfect.
+The second demonstration is a map. Each point of it stands for a whole family of blocks. One direction says how fast they grow in height, the other how fast they shrink in width. On the white line the area stays at one for ever. In the red region the area escapes. It either shoots up over a single point, or it runs off along the axis. In the teal region a ceiling holds everything in place. And in the violet region the blocks only grow, so the first theorem takes care of them.
 
 In the last demonstration, try to beat Fatou. A few functions take turns for ever, and the teal bars pick out the lowest value in each cell. Tap to change the heights. The lowest values come from different functions, so all together they lie under each of them. You can make the two numbers equal. You cannot turn them round.

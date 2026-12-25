@@ -41,11 +41,11 @@ export function GapRace() {
   return (
     <DemoFrame>
       <Board view={[0, STEPS, FLOOR, CEILING]} height={330} margin={{ left: 50, right: 16, top: 28, bottom: 40 }} draw={draw} label="How the gap between the two sums shrinks, by strips and by layers" />
-      <Legend>
-        <Key colour={INK.outer}>by strips</Key>
-        <Key colour={INK.mass}>by layers</Key>
-      </Legend>
       <DemoControls>
+        <Legend>
+          <Key colour={INK.outer}>by strips</Key>
+          <Key colour={INK.mass}>by layers</Key>
+        </Legend>
         <OptionGroup aria-label="Function" value={id} onValueChange={setId} options={FUNCTIONS} />
         {id === 'typed' && <TextBox label="f(x), for x from 0 to 1" value={text} onChange={setText} error={error} />}
         <LabeledSlider label="Pieces" displayValue={count(2 ** k)} value={k} min={0} max={STEPS} onValueChange={setK} />
