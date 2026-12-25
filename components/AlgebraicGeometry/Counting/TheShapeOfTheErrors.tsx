@@ -14,6 +14,8 @@ const CURVES = [
   { id: 'own', name: 'Your own', a: 2, b: 3 },
 ] as const;
 type Id = (typeof CURVES)[number]['id'];
+/** The thirteen fractions, all of them whole numbers, that are the j of a curve with complex multiplication. */
+const CM = [0, 1728, -3375, 8000, -32768, 54000, 287496, -12288000, 16581375, -884736, -884736000, -147197952000, -262537412640768000];
 const PRIMES = primesTo(6000).filter((p) => p > 3);
 const BATCH = 60;
 const FONT = '11px ui-sans-serif, system-ui, sans-serif';
@@ -55,7 +57,7 @@ export function TheShapeOfTheErrors() {
   const shown = useMemo(() => v.filter((e) => e.p <= limit), [v, limit]);
   const zero = shown.filter((e) => e.t === 0).length;
   const j = jInvariant(a, b);
-  const cm = j !== null && (j === 0 || j === 1728 || zero > 0.4 * shown.length);
+  const cm = j !== null && CM.some((k) => Math.abs(j - k) <= 1e-9 * Math.max(1, Math.abs(k)));
   const last = shown[shown.length - 1];
   const canvas = useCanvas((ctx, w, h) => {
     ctx.fillStyle = INK.background;

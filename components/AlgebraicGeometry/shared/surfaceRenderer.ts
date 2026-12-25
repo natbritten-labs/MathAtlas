@@ -46,8 +46,8 @@ function cameraFrame({ yaw, pitch, zoom }: Camera, radius: number) {
 }
 
 export interface Painter {
-  /** Draw at a share of full resolution; `fine` asks for smoothing as well. */
-  paint: (scene: SurfaceScene, camera: Camera, scale: number, fine: boolean) => void;
+  /** Draw at a share of full resolution; `fine` asks for smoothing as well. False when this painter cannot draw this surface. */
+  paint: (scene: SurfaceScene, camera: Camera, scale: number, fine: boolean) => boolean;
   /** Milliseconds one frame takes at full resolution, measured. */
   cost: (scene: SurfaceScene, camera: Camera) => number;
   dispose: () => void;
@@ -98,8 +98,10 @@ export function webglPainter(canvas: HTMLCanvasElement, first: SurfaceShape): Pa
   g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0);
 
   const paint: Painter['paint'] = (scene, camera, scale, fine) => {
+    // a lost context comes back on its own; a refused shader does not
+    if (g.isContextLost()) return true;
     const p = build(scene.shape);
-    if (!p || g.isContextLost()) return;
+    if (!p) return g.isContextLost();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const [w, h] = [canvas.clientWidth, canvas.clientHeight].map((v) => Math.max(1, Math.round(v * dpr * scale)));
     if (canvas.width !== w || canvas.height !== h) {
@@ -138,6 +140,7 @@ export function webglPainter(canvas: HTMLCanvasElement, first: SurfaceShape): Pa
       g.uniform3fv(at('ballInk'), balls.flatMap((b) => b.ink));
     }
     g.drawArrays(g.TRIANGLES, 0, 3);
+    return true;
   };
   return {
     paint,
@@ -245,6 +248,7 @@ export function processorPainter(canvas: HTMLCanvasElement): Painter | null {
         timer = setTimeout(work, 0);
       };
       work();
+      return true;
     },
     cost: () => 1e4,
     dispose: () => clearTimeout(timer),

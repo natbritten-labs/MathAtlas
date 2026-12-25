@@ -86,13 +86,13 @@ export function SliceASurface() {
         <DemoCallout>
           {c ? (
             <p>
-              The slice is a plane curve of degree {degree(section)}, the same degree as the surface{degree(section) < degree(p) ? ' at most' : ''}. In the whole plane it has {pieceText(c)}.{' '}
+              The slice is a plane curve of degree {degree(section)}, {degree(section) < degree(p) ? `lower than the surface’s ${degree(p)} because the rest of the slice is at infinity` : 'the same degree as the surface'}. In the whole plane it has {pieceText(c)}.{' '}
               {c.singular.length ? `It has ${words(c.singular.length, 'singular point')}, ringed in red: the plane passes through a singular point of the surface, or just touches it there.` : 'The curve is smooth.'}
             </p>
           ) : (
             <p>{curve.message}</p>
           )}
-          <p className="mt-2 overflow-x-auto whitespace-nowrap font-mono text-xs text-muted-foreground"><MathText>{text(section, 'uv', { max: 6 })}</MathText></p>
+          <p className="mt-2 break-words font-mono text-xs text-muted-foreground"><MathText>{text(section, 'uv', { max: 6 })}</MathText></p>
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

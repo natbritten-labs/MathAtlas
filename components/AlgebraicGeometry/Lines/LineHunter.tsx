@@ -53,7 +53,7 @@ export function LineHunter() {
         <PolyInput state={eq} label="Equation of a cubic surface in x, y and z" />
         <Examples items={TRY} onPick={eq.setText} />
         <div className="grid grid-cols-3 gap-3">
-          <DemoStat value={hunt.lines.length} label="different lines found, complex ones included" />
+          <DemoStat value={hunt.smooth || hunt.counted ? hunt.lines.length : '—'} label="different lines found, complex ones included" />
           <DemoStat value={real.length} label={atInfinity > 0 ? `real, ${atInfinity} of them at infinity` : 'real'} />
           <DemoStat value={hunt.smooth ? eckardt : '—'} label="places where three lines meet, complex ones included" />
         </div>
@@ -62,6 +62,10 @@ export function LineHunter() {
             <p>
               <strong>27 again.</strong> The search starts from a surface whose lines are known and changes its equation into yours, keeping hold of every line on the way. {real.length === 27 ? 'All of them ended up real.' : `${real.length} ended up real and ${27 - real.length} complex.`} On a smooth real cubic, 3, 7, 15 and 27 are the only possible numbers of real lines.
             </p>
+          ) : hunt.lines.length === 27 ? (
+            <p><strong>Not a smooth cubic.</strong> The search ended on 27 lines, but they do not cross as they should: on a smooth cubic each line meets exactly ten others. A surface like this one, perhaps a plane and something else together, holds infinitely many lines.</p>
+          ) : !hunt.counted ? (
+            <p><strong>Not a smooth cubic.</strong> Many of the 27 lines are running together, too slowly to be counted. That happens when a surface has a bad singular point, perhaps at infinity, or holds infinitely many lines.</p>
           ) : hunt.lost > 6 ? (
             <p><strong>Not a smooth cubic.</strong> {hunt.lost} of the 27 lines never settled, which happens when a surface holds infinitely many lines, as a cone does, or has a bad singular point.</p>
           ) : (

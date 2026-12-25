@@ -1,4 +1,4 @@
-import { bernsteinMatrix, glslSurface, nodeAt, type SurfaceShape } from '@/lib/algebraic-geometry/surface';
+import { bernsteinMatrix, glslSurface, nodeAt, SHADER_NOISE, type SurfaceShape } from '@/lib/algebraic-geometry/surface';
 import { LIGHTS } from '@/lib/algebraic-geometry/shade';
 
 export const MAX_LINES = 27;
@@ -32,7 +32,7 @@ float evalB(float b[${N}],float t){float c=1.,p=1.,v=b[0]*(1.-t);for(int i=1;i<$
 float firstRoot(float b[${N}]){
   float big=0.;for(int i=0;i<${N};i++)big=max(big,abs(b[i]));
   if(!(big>0.))return -1.;
-  float noise=1.5e-6*big,a=0.,h=1.;
+  float noise=${SHADER_NOISE}*big,a=0.,h=1.;
   for(int k=0;k<64&&a<1.;k++){
     float e=min(1.,a+h);float c[${N}];for(int i=0;i<${N};i++)c[i]=b[i];
     for(int q=1;q<=${d};q++)for(int i=${d};i>=q;i--)c[i]=mix(c[i-1],c[i],e);
@@ -40,13 +40,14 @@ float firstRoot(float b[${N}]){
     for(int q=1;q<=${d};q++)for(int i=0;i<=${d}-q;i++)c[i]=mix(c[i],c[i+1],s);
     int v=0;float last=0.;
     for(int i=0;i<${N};i++){float g=c[i]>noise?1.:c[i]<-noise?-1.:0.;if(g!=0.){if(last!=0.&&g!=last)v++;last=g;}}
+    if(last==0.)return .5*(a+e);
     if(v==0){a=e;h*=2.;}
     else if(v==1){float lo=a,hi=e;bool neg=evalB(b,lo)<0.;if((evalB(b,hi)<0.)==neg)return hi;
       for(int m=0;m<22;m++){float t=.5*(lo+hi);if((evalB(b,t)<0.)==neg)lo=t;else hi=t;}return .5*(lo+hi);}
-    else if(h<=1./2048.)return a+.5*h;
+    else if(h<=1./4096.)return .5*(a+e);
     else h*=.5;
   }
-  return -1.;
+  return a<1.?a:-1.;
 }
 vec3 light(vec3 base,vec3 nrm,vec3 rd){
   vec3 k=normalize(rt*${n(unit(LIGHTS[0])[0])}+up*${n(unit(LIGHTS[0])[1])}-fw*${n(unit(LIGHTS[0])[2])});
@@ -63,7 +64,7 @@ vec3 shoot(vec2 px){
   if(disc>0.){
     float r=sqrt(disc),near=max(0.,-bb-r),far=-bb+r;
     float dn=dot(rd,CN),on=dot(o,CN);
-    if(cut<1e3){float t=(cut-on)/dn;if(dn>0.)far=min(far,t);else near=max(near,t);}
+    if(cut<1e3){if(abs(dn)<1e-6){if(on>cut)far=-1.;}else{float t=(cut-on)/dn;if(dn>0.)far=min(far,t);else near=max(near,t);}}
     if(far>near){
       float w=far-near;float s[${N}],b[${N}];
       ${nodes}

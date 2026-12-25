@@ -4,6 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { DemoControls, DemoFrame, OptionGroup } from '@/components/shared/DemoControls';
 import { MathText } from '@/components/shared/MathText';
 import { intersection, picture, productOf, quotient, sumOf, tidy, type Picture } from '@/lib/algebraic-geometry/ideals';
+import { isOne } from '@/lib/algebraic-geometry/groebner';
 import { equal, poly, text, type Poly } from '@/lib/algebraic-geometry/poly';
 import { capital, DemoCallout, INK, listing, words } from '../shared/kit';
 import { frameFor, inkCurve, mark } from '../shared/Plane';
@@ -101,9 +102,11 @@ export function DictionaryExplorer() {
               ? same(prod, over)
                 ? 'For this pair the product and the overlap are the same ideal.'
                 : 'For this pair the product and the overlap are different ideals with the same picture. The product counts the shared part twice.'
-              : op === 'colon' && a === 'double' && b === 'double'
-                ? 'The ideal (x²) divided by itself is everything, so nothing remains.'
-                : op === 'sum' && !pr.curve && !pr.points.length ? 'If the ideal is (1) the shapes do not meet even over the complex numbers; otherwise they meet only at complex points.' : ''}
+              : op === 'colon' && a === 'double' && (b === 'cross' || b === 'lineAndPoint')
+                ? 'The second shape covers the whole line, but the equation x² = 0 counts the line twice. Dividing once removes one copy, so the line is still there.'
+                : op === 'colon' && a === b
+                ? 'An ideal divided by itself is everything, so nothing remains.'
+                : op === 'sum' && !pr.curve && !pr.points.length ? isOne(R) ? 'The ideal is (1), so the shapes do not meet even over the complex numbers.' : 'They meet, but only at complex points.' : ''}
           </p>
         </DemoCallout>
       </DemoControls>

@@ -109,7 +109,7 @@ export function PencilOfCubics() {
             <p><strong>Every member is singular.</strong> F and G share a piece or a singular point, so the whole family has it too.</p>
           ) : hit ? (
             <p>
-              <strong>A singular member{hit.times > 1 ? `, counted ${words(hit.times, 'time')}` : ''}.</strong> {bad.length ? `It has ${listing(kinds)}${bad.length > 1 ? ` (${words(bad.length, 'singular point')})` : ''} in the plane.` : 'Its singular points are complex or at infinity, or lie outside the area searched.'} Just before and just after, the real curve has a different shape. That is the only way the shape can change.
+              <strong>A singular member{hit.times > 1 ? `, counted ${words(hit.times, 'time')}` : ''}.</strong> {bad.length ? `It has ${listing(kinds)}${bad.length > 1 ? ` (${words(bad.length, 'singular point')})` : ''} in the plane.` : 'Its singular points are complex or at infinity, or lie outside the area searched.'} The shape of the real curve can change only at a singular member.
             </p>
           ) : (
             <p>

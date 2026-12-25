@@ -42,7 +42,7 @@ export function SingularityExplorer() {
   );
   const next = values.find((v) => v > shown + 0.55 * step);
   const before = [...values].reverse().find((v) => v < shown - 0.55 * step);
-  const kinds = ['a new closed piece appears', 'two parts join through a neck', 'a neck pinches off', 'a closed piece shrinks away'];
+  const kinds = ['a new closed piece appears', 'a neck opens and joins the surface on its two sides', 'a neck pinches off', 'a closed piece shrinks away'];
   return (
     <DemoFrame>
       <SurfaceView scene={scene} label={`The points where the polynomial equals ${shown.toFixed(3)}.`} spin={false} />
@@ -73,10 +73,10 @@ export function SingularityExplorer() {
           ) : points.length ? (
             <p>
               <strong>Smooth here.</strong> In this ball the search found {plural(points.length, 'point')} where all three partial derivatives vanish, at {plural(values.length, 'level')}: {values.slice(0, 6).map((v) => v.toFixed(3).replace('-', '−')).join(', ')}
-              {values.length > 6 ? ', …' : ''}. Between those levels the surface only bends. At each of them its shape changes.
+              {values.length > 6 ? ', …' : ''}. At each of them the shape changes near that point.
             </p>
           ) : (
-            <p>The search found no isolated point in this ball where all three partial derivatives vanish, so it expects no simple cone points at any level here.</p>
+            <p>The search found no simple cone point at any level in this ball. It does not report worse singular points, such as cusps and pinch points.</p>
           )}
         </DemoCallout>
       </DemoControls>

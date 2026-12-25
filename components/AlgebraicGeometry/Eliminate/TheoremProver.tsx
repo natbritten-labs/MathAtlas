@@ -114,6 +114,15 @@ const COORDS: Record<Id, string> = {
   false: 'A = (0, 0), B = (1, 0), C = (a, b), F = (x, 0)',
 };
 
+/** What a proof in these coordinates covers. A statement about figures is only as wide as its coordinates. */
+const COVERS: Record<Id, string> = {
+  altitudes: 'The coordinates ask only that A and B are different. No other condition was needed: C may even be on the line AB.',
+  diagonals: 'The condition that A, B and C are not in a row is part of the theorem. Turn it off to see why.',
+  nine: 'The coordinates ask that C is off the line AB, or the claim would not describe a circle. The other two feet follow by renaming the corners.',
+  pappus: 'The coordinates ask that the rows cross, and that A and D are not at the crossing. No other condition was needed.',
+  false: '',
+};
+
 export function TheoremProver() {
   const [id, setId] = useState<Id>('pappus');
   const [spots, setSpots] = useState<Record<string, P>>(() => Object.fromEntries(FREE.pappus.map((v) => [v.id, v.at])));
@@ -168,10 +177,10 @@ export function TheoremProver() {
         <DemoCallout>
           {v.proved ? (
             <p>
-              <strong>A proof, not a measurement.</strong> The computer assumed a figure that breaks the claim, by adding the equation 1 = t · (claim){th.condition && condition ? ' · (condition)' : ''}. After {words(v.steps.length, 'pair')} it reached 1 = 0. So no such figure exists{id === 'altitudes' || id === 'nine' || id === 'pappus' ? ', and even badly collapsed ones obey the claim' : ''}.
+              <strong>A proof, not a measurement.</strong> The computer assumed a figure that breaks the claim, by adding the equation 1 = t · (claim){th.condition && condition ? ' · (condition)' : ''}. After {words(v.steps.length, 'pair')} it reached 1 = 0. So no such figure exists. {COVERS[id]}
             </p>
           ) : id === 'false' ? (
-            <p><strong>No contradiction, so no theorem.</strong> The machine finished without reaching 1 = 0, which means there are complex figures that break the claim. The one on screen breaks it with real numbers. The claim holds only when CA = CB.</p>
+            <p><strong>No contradiction, so no theorem.</strong> The machine finished without reaching 1 = 0, which means there are complex figures that break the claim. The claim holds only when CA = CB, and any triangle you can drag to with CA ≠ CB breaks it.</p>
           ) : (
             <p><strong>Strictly speaking, false.</strong> If A, B and C are in a row, the two diagonals lie along one line. Then N can be any point of it, and the claim fails. Drag C onto the line AB to see the collapse. School proofs assume it away without saying so; the machine will not.</p>
           )}

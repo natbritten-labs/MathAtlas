@@ -7,7 +7,7 @@ import type { CurveTopology } from '@/lib/algebraic-geometry/curve';
 import { degree } from '@/lib/algebraic-geometry/poly';
 import { DemoCallout, Examples, INK, Key, Legend, listing, PolyInput, usePoly, words } from '../shared/kit';
 import { inkCurve, mark, Plane, type Window } from '../shared/Plane';
-import { singularText, useCurve } from '../shared/curves';
+import { hasRepeats, REPEATED, singularText, useCurve } from '../shared/curves';
 
 const CURVES = [
   { name: 'Smooth cubic', value: 'y^2 - x^3 + 2x - 1', span: 3 },
@@ -84,6 +84,7 @@ export function GenusBudget() {
               <strong>Genus {genus}: no parametrisation exists.</strong> No pair of rational functions of t, even with complex coefficients, traces this curve.{spentWhere(c, spent)}
             </p>
           )}
+          {hasRepeats(state.poly, c) && <p className="mt-2">{REPEATED}</p>}
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

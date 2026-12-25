@@ -34,8 +34,10 @@ export function CertificateOfNothing() {
   const least = Math.max(1, ...fs.map((p) => degree(p)));
   const D = Math.max(reach, 1);
   const r = useMemo(() => certificate(all, D), [all, D]);
-  const none = useMemo(() => isOne(groebner(fs, 'grevlex', { pairs: 300 }).basis), [fs]);
-  const common = useMemo(() => picture(fs).points, [fs]);
+  const basis = useMemo(() => (fs.length ? groebner(fs, 'grevlex', { pairs: 300 }) : null), [fs]);
+  const none = !!basis && isOne(basis.basis);
+  const shared = useMemo(() => picture(fs), [fs]);
+  const common = shared.points;
   const ok = r.multipliers ? checks(all, r.multipliers) : false;
   const find = () => {
     for (let d = 1; d <= MOST; d++) if (certificate(all, d).multipliers) {
@@ -50,10 +52,10 @@ export function CertificateOfNothing() {
         window={win}
         onWindow={setWin}
         label={none ? 'Three curves with no common point' : 'Three curves with a common solution'}
-        deps={[...curves, common]}
+        deps={[...curves, shared]}
         draw={(ctx, f) => {
           curves.forEach((k, i) => inkCurve(ctx, f, k, COLOURS[i], { width: 2.4, dash: i === 2 ? [9, 5] : [] }));
-          for (const [x, y] of common) mark(ctx, f.x(x), f.y(y), 'disc', INK.found, 8);
+          for (const [x, y] of [...common, ...(shared.curve?.singular ?? []).filter((s) => s.kind === 'isolated').map((s): [number, number] => [s.x, s.y])]) mark(ctx, f.x(x), f.y(y), 'disc', INK.found, 8);
         }}
       />
       <DemoControls>
@@ -82,9 +84,11 @@ export function CertificateOfNothing() {
             </>
           ) : none ? (
             <p><strong>Nothing yet with products up to degree {D}.</strong> {D < least ? 'That is below the degree of one of the equations, so it cannot even be used.' : 'That is a fact about this size only. There is no common solution here, so a larger certificate must exist. Allow a higher degree.'}</p>
+          ) : basis && !basis.complete ? (
+            <p><strong>Nothing with products up to degree {D}.</strong> This system is too large to settle here whether the three curves have a common point.</p>
           ) : (
             <p>
-              <strong>There will never be one.</strong> The three equations have a common solution{common.length ? ', marked in green' : ', but only a complex one, so the picture does not show it'}. A certificate of any degree would say 0 = 1 there.
+              <strong>There will never be one.</strong> {shared.everything ? 'Every point solves 0 = 0.' : `The three equations have ${shared.curve?.closed || shared.curve?.unbounded || common.length > 1 ? 'common solutions' : 'a common solution'}${shared.curve?.closed || shared.curve?.unbounded ? `: a whole curve${common.length ? ', and the points marked in green' : ''}` : common.length || shared.curve?.isolated ? ', marked in green' : ', but only a complex one, so the picture does not show it'}.`} A certificate of any degree would say 0 = 1 there.
             </p>
           )}
         </DemoCallout>

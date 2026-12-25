@@ -80,9 +80,9 @@ export function FourPoints() {
           {lost ? (
             <p><strong>Two points have met.</strong> Then the cross-ratio is 0, 1 or infinite, and j is infinite. That is the edge of the space of all fours.</p>
           ) : kinds === 2 ? (
-            <p><strong>As symmetric as four points can be.</strong> Only two different values, and j = 0. On a sphere these four are the corners of a regular tetrahedron.</p>
+            <p><strong>As symmetric as four points can be.</strong> Only two different values, and j = 0. On a sphere, the right map (az + b)/(cz + d) puts these four at the corners of a regular tetrahedron.</p>
           ) : kinds === 3 ? (
-            <p><strong>A square.</strong> Three different values, −1, 2 and ½, and j = 1728. A quarter turn is an extra symmetry that a general four does not have.</p>
+            <p><strong>As symmetric as a square.</strong> Three different values, −1, 2 and ½, and j = 1728. Some map (az + b)/(cz + d) carries these points to the corners of a square, whose quarter turn is a symmetry that a general four does not have.</p>
           ) : (
             <p>
               <strong>{real ? 'On one line or circle.' : 'Six values, one four.'}</strong> {real && 'That is exactly when λ is a real number. '}The map z → (az + b)/(cz + d) can carry any three points to any other three, but the fourth cannot follow freely. What is left over is λ. Renaming the points gives six values, and the formula for j is built so that all six agree.

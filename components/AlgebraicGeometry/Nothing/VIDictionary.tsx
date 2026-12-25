@@ -50,7 +50,7 @@ export function VIDictionary() {
           <PolyInput state={h} label="Test polynomial, h" colour={INK.other} suffix="= h" />
         </div>
         {m && (
-          <div className="flex flex-wrap items-center gap-2" role="img" aria-label={power >= 0 ? `The first power of h in the ideal is number ${power + 1}` : 'No power of h is in the ideal'}>
+          <div className="flex flex-wrap items-center gap-2" role="img" aria-label={power >= 0 ? `The first power of h in the ideal is number ${power + 1}` : m.vanishes ? 'None of the powers tried is in the ideal' : 'No power of h is in the ideal'}>
             <span className="text-xs text-muted-foreground">Is it in the ideal of f and g?</span>
             {m.powers.map((yes, i) => (
               <span key={i} className={`rounded border-2 px-2.5 py-1 font-mono text-sm ${yes ? 'border-emerald-500 bg-emerald-500/20 font-bold' : 'border-border text-muted-foreground'}`}>
@@ -62,7 +62,7 @@ export function VIDictionary() {
         )}
         <div className="grid grid-cols-2 gap-3">
           <DemoStat value={m ? (m.vanishes ? 'yes' : 'no') : '—'} label="h is zero at every common zero, complex ones included" />
-          <DemoStat value={m ? (power >= 0 ? `power ${power + 1}` : 'none') : '—'} label="first power of h that f and g generate" />
+          <DemoStat value={m ? (power >= 0 ? `power ${power + 1}` : m.vanishes ? 'higher' : 'none') : '—'} label="first power of h that f and g generate" />
         </div>
         <Legend>
           <Key colour={INK.curve}>common zeros of f and g</Key>
@@ -73,8 +73,8 @@ export function VIDictionary() {
             <p>This system is too large to settle here. Try lower degrees.</p>
           ) : m.vanishes ? (
             <p>
-              <strong>{power === 0 ? 'Zero there, and in the ideal.' : `Zero there, but only h to the power ${power + 1} is in the ideal.`}</strong>{' '}
-              {power > 0 ? 'The equations remember more than the picture does: they know how thick the point or curve is. Taking the square, the cube and so on is what it costs to forget.' : 'Here h itself is a combination of f and g, so it has to be zero wherever they are.'}
+              <strong>{power === 0 ? 'Zero there, and in the ideal.' : power < 0 ? 'Zero there, but every power tried is outside the ideal.' : `Zero there, but only h to the power ${power + 1} is in the ideal.`}</strong>{' '}
+              {power < 0 ? 'Hilbert’s theorem says that some higher power is in it.' : power > 0 ? 'The equations remember more than the picture does: they know how thick the point or curve is. Taking the square, the cube and so on is what it costs to forget.' : 'Here h itself is a combination of f and g, so it has to be zero wherever they are.'}
               {!pic.curve && !pic.points.length ? ' All the common zeros are complex or there are none, so the picture is empty.' : ''}
             </p>
           ) : (

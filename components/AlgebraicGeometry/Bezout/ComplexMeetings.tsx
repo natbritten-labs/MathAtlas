@@ -98,7 +98,7 @@ export function ComplexMeetings() {
         </Legend>
         <DemoCallout>
           <p>
-            {close ? <><strong>About to collide.</strong> Two meetings come together where the line is tangent to the curve, then leave at right angles: along the green line on one side, off it on the other.</>
+            {close ? <><strong>About to collide.</strong> Two meetings come together where the line is tangent to the curve, then usually leave at right angles: along the green line on one side, off it on the other.</>
               : <><strong>{capital(words(roots.length, 'meeting'))}, always.</strong> {real === roots.length ? 'At this moment they are all real.' : `The first picture shows ${words(real, 'meeting')}, and the others have not vanished: they are at complex values of x, in mirror-image pairs.`} Slide the line past a tangent to see them change over.</>}
           </p>
         </DemoCallout>

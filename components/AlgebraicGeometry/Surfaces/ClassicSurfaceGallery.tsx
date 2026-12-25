@@ -29,6 +29,7 @@ export function ClassicSurfaceGallery() {
   const scene = useMemo(() => ({ shape: data, coefficients: data.coefficients, radius, look: VIOLET_LOOK, cut: open ? cut * radius : undefined }), [data, radius, open, cut]);
   const d = degree(eq.poly);
   const m = mirrors(eq.poly);
+  const left = data.degree;
   return (
     <DemoFrame>
       <SurfaceView scene={scene} label={`The surface ${same ? preset.name : 'typed below'}, of degree ${d}.`} />
@@ -58,7 +59,7 @@ export function ClassicSurfaceGallery() {
             <MathText>{`Its degree is ${d}, so a straight line that does not lie on it crosses it ${d === 1 ? 'at most once' : `at most ${d} times`}.`}</MathText>
             {m.length > 0 && ` Every power of ${m.join(' and of ')} is even, so ${m.length === 1 ? `swapping ${m[0]} for −${m[0]} changes nothing: a mirror.` : 'each of those letters gives a mirror.'}`}
           </p>
-          <p className="mt-2 text-xs text-muted-foreground">Violet is one side of the surface and orange the other: the sides where the polynomial is positive and negative.</p>
+          <p className="mt-2 text-xs text-muted-foreground">{left < d ? `This equation has a repeated factor. A repeat adds no points, so the surface is drawn from the equation of degree ${left} that is left when each factor is taken once. Violet and orange are its two sides.` : 'Violet is one side of the surface and orange the other: the sides where the polynomial is positive and negative.'}</p>
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

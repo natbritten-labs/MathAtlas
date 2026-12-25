@@ -23,7 +23,7 @@ const kindSay = (d: DoublePoint, inside: boolean): string =>
   : d.kind === 'cusp' ? 'Here the crossing has tightened into a cusp.'
   : d.kind === 'isolated' ? 'It is an isolated real point, off the visible curve. The curve passes through it at two complex times.'
   : d.kind === 'at infinity' ? 'It has gone off to infinity.'
-  : 'The four points are in a row, or trace the same path twice, so this is not a genuine cubic.';
+  : 'With the control points here the curve is only a parabola or a line, or runs along one line or parabola twice. Those have no double point.';
 
 export function HiddenDoublePoint() {
   const [pts, setPts] = useState<P>(SETS.arch);
@@ -71,7 +71,7 @@ export function HiddenDoublePoint() {
         </Legend>
         <DemoCallout>
           <p>
-            <strong>{m.d.kind === 'none' ? 'Too flat for a cubic.' : 'There is always a double point.'}</strong> {kindSay(m.d, inside)} {at ? `Its place is (${fmt(at[0])}, ${fmt(at[1])}).` : ''}
+            <strong>{m.d.kind === 'none' ? 'Not a cubic.' : 'There is always a double point.'}</strong> {kindSay(m.d, inside)} {at ? `Its place is (${fmt(at[0])}, ${fmt(at[1])}).` : ''}
           </p>
           {degree(m.f) > 0 && <p className="mt-2 max-h-24 overflow-auto font-mono text-xs text-muted-foreground"><MathText>{`${text(primitive(m.f), 'xy')} = 0`}</MathText></p>}
         </DemoCallout>

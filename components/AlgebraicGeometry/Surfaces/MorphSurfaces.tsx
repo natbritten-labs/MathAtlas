@@ -82,7 +82,7 @@ export function MorphSurfaces() {
             Every coefficient slides from one equation to the other, and at every moment what you see is the exact surface of degree {Math.max(degree(pair.p), degree(pair.r))} or less for that blend.{' '}
             {times.length ? (
               <>
-                The search found {plural(times.length, 'moment')} on this road at which the surface gets a cone point: {times.slice(0, 5).map((v) => `${(100 * v).toFixed(1)}%`).join(', ')}{times.length > 5 ? ', …' : ''}. You have passed {passed}. Only there can necks open or pieces split.
+                The search found {plural(times.length, 'moment')} on this road at which the surface gets a cone point: {times.slice(0, 5).map((v) => `${(100 * v).toFixed(1)}%`).join(', ')}{times.length > 5 ? ', …' : ''}. You have passed {passed}. At a cone point a neck can open, a piece can split off, or a closed piece can appear or vanish.
               </>
             ) : (
               <>The search found no moment on this road at which the surface gets a simple cone point inside the ball.</>

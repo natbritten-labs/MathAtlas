@@ -8,7 +8,7 @@ import { follow, genusReport, lasso, permutation, type GenusReport } from '@/lib
 import { degree } from '@/lib/algebraic-geometry/poly';
 import { capital, DemoCallout, Examples, INK, Key, Legend, listing, PIECES, PolyInput, polyline, usePoly, words } from '../shared/kit';
 import { mark, Plane } from '../shared/Plane';
-import { useCurve } from '../shared/curves';
+import { hasRepeats, REPEATED, useCurve } from '../shared/curves';
 
 const LIST = [
   { name: 'Circle and cubic', value: '(x^2 + y^2 - 1)*(y^2 - x^3 + 2x)' },
@@ -96,13 +96,13 @@ export function IntoPieces() {
             <p>The special points of this curve are too close together to walk round safely.</p>
           ) : (
             <p>
-              <strong>{r.pieces.length + r.vertical === 1 ? 'One piece.' : `${capital(words(r.pieces.length + r.vertical, 'piece'))}.`}</strong>{' '}
+              <strong>{hasRepeats(f.poly, c) ? `${REPEATED} ` : ''}{r.pieces.length + r.vertical === 1 ? 'One piece.' : `${capital(words(r.pieces.length + r.vertical, 'piece'))}.`}</strong>{' '}
               {n > 0 ? `On this walk ${moved ? `${words(moved, 'value')} of y change${moved === 1 ? 's' : ''} places` : 'every value of y comes home to its own place'}. ` : ''}
               {!r.pieces.length
                 ? 'This equation has no y in it, so its curve is made of vertical lines only, and there is no value of y to follow.'
                 : r.pieces.length > 1
                 ? 'Values that can be swapped by some walk belong to one piece, and no walk ever mixes two pieces. So the equation is a product, even if you cannot see the factors.'
-                : `Some combination of walks takes any value of y to any other, so ${r.vertical ? 'the part with y in it' : 'the equation'} has no factors, even with complex coefficients.`}
+                : `Some combination of walks takes any value of y to any other, so ${r.vertical ? 'the part with y in it' : 'the equation'} ${hasRepeats(f.poly, c) ? 'is one factor repeated, which does not split further' : 'has no factors'}, even with complex coefficients.`}
               {r.pieces.length > 0 && r.vertical ? ` There ${r.vertical === 1 ? 'is also a vertical line' : `are also ${words(r.vertical, 'vertical line')}`}, which this method finds separately.` : ''}{!r.pieces.length ? '' : r.pieces.length === 1 ? ` The piece${r.vertical ? ' with y in it' : ''} has genus ${r.pieces[0].genus}.` : ` The pieces have genus ${listing(r.pieces.map((p) => String(p.genus)))}.`}
             </p>
           )}

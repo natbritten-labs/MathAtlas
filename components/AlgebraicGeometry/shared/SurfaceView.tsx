@@ -22,6 +22,8 @@ export function SurfaceView({ scene, label, className = 'aspect-square sm:aspect
   latest.current = scene;
   const state = useRef<{ painter: Painter | null; cost: number; key: string; frame: number; rest: ReturnType<typeof setTimeout> | undefined; visible: boolean; turning: boolean }>({ painter: null, cost: 0, key: '', frame: 0, rest: undefined, visible: true, turning: false });
   const [slow, setSlow] = useState(false);
+  // which painter to use, and how often the graphics card has come back after dropping the picture
+  const [setup, setSetup] = useState({ processor: false, turn: 0 });
   const still = useStill();
 
   const settle = useCallback(() => {
@@ -43,8 +45,9 @@ export function SurfaceView({ scene, label, className = 'aspect-square sm:aspect
         s.key = key;
         s.cost = s.painter.cost(latest.current, camera.current);
       }
-      s.painter.paint(latest.current, camera.current, clamp(Math.sqrt(SMOOTH / Math.max(1, s.cost)), 0.3, 1), false);
-      settle();
+      const drawn = s.painter.paint(latest.current, camera.current, clamp(Math.sqrt(SMOOTH / Math.max(1, s.cost)), 0.3, 1), false);
+      if (drawn) settle();
+      else setSetup((v) => ({ ...v, processor: true }));
     });
   }, [settle]);
 
@@ -57,17 +60,19 @@ export function SurfaceView({ scene, label, className = 'aspect-square sm:aspect
     canvas.setAttribute('aria-hidden', 'true');
     el.prepend(canvas);
     s.key = '';
-    s.painter = webglPainter(canvas, latest.current.shape);
+    s.painter = setup.processor ? null : webglPainter(canvas, latest.current.shape);
     let used = canvas;
     if (!s.painter) {
       // a canvas that was asked for WebGL cannot be used for 2D
       used = canvas.cloneNode() as HTMLCanvasElement;
       canvas.replaceWith(used);
       s.painter = processorPainter(used);
-      setSlow(!!s.painter);
     }
+    setSlow(used !== canvas && !!s.painter);
     const onLost = (e: Event) => e.preventDefault();
+    const onBack = () => setSetup((v) => ({ ...v, turn: v.turn + 1 }));
     used.addEventListener('webglcontextlost', onLost);
+    used.addEventListener('webglcontextrestored', onBack);
     const io = typeof IntersectionObserver === 'undefined' ? null : new IntersectionObserver(([e]) => {
       s.visible = e.isIntersecting;
       if (s.visible) redraw();
@@ -83,11 +88,12 @@ export function SurfaceView({ scene, label, className = 'aspect-square sm:aspect
       io?.disconnect();
       ro.disconnect();
       used.removeEventListener('webglcontextlost', onLost);
+      used.removeEventListener('webglcontextrestored', onBack);
       s.painter?.dispose();
       s.painter = null;
       used.remove();
     };
-  }, [redraw]);
+  }, [redraw, setup]);
   useEffect(redraw, [scene, redraw]);
 
   // A slow turn until the reader takes over, on machines that can afford it.
