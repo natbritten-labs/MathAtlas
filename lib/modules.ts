@@ -100,6 +100,7 @@ import { COLLATZ_CONJECTURE_PAGES } from './collatz-conjecture-config';
 import { FUNCTIONS_PAGES } from './functions-config';
 import { THEORY_OF_COMPUTATION_PAGES } from './theory-of-computation-config';
 import { ERROR_CORRECTING_CODES_PAGES } from './error-correcting-codes-config';
+import { FAST_MULTIPLICATION_PAGES } from './fast-multiplication-config';
 import { HOW_COMPUTERS_WORK_PAGES } from './how-computers-work-config';
 import { WAVES_AND_OPTICS_PAGES } from './waves-and-optics-config';
 import { BLACK_HOLES_PAGES } from './black-holes-config';
@@ -1508,6 +1509,24 @@ export const MATH_MODULES = [
       'A surface code with an exact matching decoder, and its threshold measured on the page',
     ],
     pages: ERROR_CORRECTING_CODES_PAGES,
+  },
+  {
+    id: 'fast-multiplication',
+    title: 'Fast Multiplication',
+    description: 'How little work multiplying can take, with matrix multiplication at its heart — Karatsuba, transforms, Strassen’s seven products, searching for schemes, the multiplication tensor, approximate schemes, the exponent ω and the laser method, the 2026 results that put ω at 9/4, caches and what fast products buy',
+    longDescription:
+      'Count digit products and save one in four, multiply numbers through their values, drag two maps of the plane and turn the cube of products in 3D, check Strassen’s seven products on your own numbers and race them against the ordinary method in your browser, '
+      + 'test any scheme exactly and walk from eight products to seven by hand, watch a random search rediscover Strassen, turn the multiplication tensor, come as close as you like to impossible schemes, feed real schemes into an exponent machine, tune the laser method, '
+      + 'pack products with a vanishing ε towards 9/4, simulate a cache, and zoom through every record for ω from 1969 to 2026.',
+    accentColor: 'rose',
+    features: [
+      'Every scheme checked exactly against the multiplication tensor, including published ones for sizes up to 5 × 5 × 5',
+      'A flip-graph search that runs in your browser and finds seven products for 2 × 2 and 23 for 3 × 3',
+      'A complete check that six products can never do a 2 × 2 product modulo 2',
+      'Real timings of Strassen against the ordinary method, measured on your machine in a worker',
+      'From Strassen (1969) to the 2026 claims that ω = 9/4, each record with its source and standing',
+    ],
+    pages: FAST_MULTIPLICATION_PAGES,
   },
   {
     id: 'theory-of-computation',

@@ -1,0 +1,9 @@
+How much work does it take to multiply two numbers? At school you learn one answer. Every digit of the first number meets every digit of the second, so two numbers with ten digits each need a hundred small products. Double the length and the work goes up four times. In the first demo you can type two numbers and see that work as a grid, with each square one product of two digits, in violet.
+
+For a long time people assumed there was no way round this. In 1960, Andrey Kolmogorov said as much at a seminar in Moscow. Within a week, a student called Anatoly Karatsuba had found a way round it.
+
+His trick is simple. Cut each number into a high half and a low half. Multiplying them out seems to need four products: high times high, high times low, low times high, and low times low. But the two middle products are only ever needed as a sum. And that sum is what you get if you multiply the two sums of halves together, and then take away high times high and low times low, which you needed anyway. So three products do the work of four.
+
+The second demo applies the trick again inside each of those three products, and again, all the way down to single digits. Every level multiplies the number of products by three instead of four. For eight-digit numbers that is twenty-seven products instead of sixty-four, and the green curve pulls further and further below the red one as the numbers grow.
+
+The last demo goes further. Cut each number into three pieces, or four, or five, and think of the pieces as the coefficients of a polynomial. Work out the polynomials' values at a few points, multiply those values, and rebuild the answer from them. With k pieces you need only two k minus one products. This idea, that a product can be rebuilt from a few well-chosen products of sums, is the thread that runs through this whole module, all the way to matrices.
