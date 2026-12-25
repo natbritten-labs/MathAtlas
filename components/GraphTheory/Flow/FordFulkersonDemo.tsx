@@ -179,7 +179,7 @@ export function FordFulkersonDemo() {
               ? 'Tap a pipe to widen it. After eight units it closes.'
               : way.length
                 ? options.size ? 'Go on to a place with an amber ring, until you reach T.' : 'No way on from here. Tap an earlier place to go back.'
-                : `Tap the places along a route from S to T, starting with an amber ring. ${kind === 'undo' && value === 4 ? 'Here somebody has sent 4 units the wrong way, across the middle. Water can also be pushed back against a flow, which reroutes it.' : 'More can still get through.'}`}
+                : `Tap the places along a route from S to T, starting with an amber ring. ${kind === 'undo' && flow[2] === 4 ? 'Here somebody has sent 4 units the wrong way, across the middle. Water can also be pushed back against a flow, which reroutes it.' : 'More can still get through.'}`}
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

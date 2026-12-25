@@ -58,7 +58,16 @@ export function MakeAMinor() {
   const { graph, from } = state;
   const want = GOAL[goal][1];
   const inside = useMemo(() => findInside(graph, want), [graph, want]);
-  const put = (next: State) => (setPast((p) => [...p, { ...state, at }]), setState(next), set(next.at), setClosing(null));
+  const put = (next: State) => {
+    setPast((p) => [...p, { ...state, at }]);
+    setState(next);
+    set(next.at);
+    setClosing(null);
+    // The plan still holds after two vertices of one colour ran together. What cannot be done stays impossible whatever is shrunk or deleted.
+    const joined = next.from.find((s) => !from.some((t) => t.join() === s.join()));
+    const follows = !!joined && !!hint && hint !== 'none' && hint.some((p) => joined.every((v) => p.includes(v)));
+    if (hint !== 'none' && !follows) setHint(null);
+  };
   const load = (k: Start) => (setStart(k), setState(fresh(k)), set(fresh(k).at), setPast([]), setHint(null), setClosing(null));
   useSimLoop((dt) => {
     if (!closing) return;

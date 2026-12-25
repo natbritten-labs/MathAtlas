@@ -197,7 +197,7 @@ export function FewestCrossings() {
             : now <= record
               ? record === 0 ? 'No crossings at all.' : `You are down to ${record}. ${Math.min(houses, wells) > 8 && kind === 'wells' ? 'No drawing with fewer is known.' : 'For so few vertices it is certain that no drawing has fewer.'}`
               : kind === 'hand'
-                ? `Drag the vertices to get rid of crossings. ${n < 8 ? 'Hill’s number can be reached here with straight edges.' : n === 9 ? 'With nine vertices, straight edges can also reach Hill’s number.' : 'With straight edges Hill’s number is out of reach from here on, except for nine vertices.'}`
+                ? `Drag the vertices to get rid of crossings. ${n < 8 ? 'Hill’s number can be reached here with straight edges.' : n === 9 ? 'With nine vertices, straight edges can also reach Hill’s number.' : `With straight edges nobody can get below ${n === 8 ? 19 : 62} here. Hill’s number needs curved ones.`}`
                 : 'Every house has a path to every well. Drag them to lose crossings, or see the best arrangement known.'}
         </DemoCallout>
       </DemoControls>

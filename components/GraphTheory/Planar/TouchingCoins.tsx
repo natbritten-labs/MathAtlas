@@ -194,7 +194,7 @@ export function TouchingCoins() {
         </div>
         <DemoCallout>
           {held
-            ? 'That coin has to stay: without it another would hang by a single touch.'
+            ? 'That coin has to stay. Without it the others would come apart or hang by a single touch.'
             : full < 60
               ? 'With the coins small you see the graph itself. Its edges are straight and none cross.'
               : kind === 'sheet'

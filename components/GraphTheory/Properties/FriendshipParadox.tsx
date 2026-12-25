@@ -104,10 +104,12 @@ export function FriendshipParadox() {
           {theirs[who] === null
             ? 'The person you chose has no friends here, so there is nothing to compare.'
             : `The person ringed in white has ${d[who]} ${d[who] === 1 ? 'friend' : 'friends'}, and those have ${theirs[who]!.toFixed(1)} each on average.`}{' '}
-          {fewer === 0 && more === 0
+          {!graph.edges.length
+            ? 'Nobody has a friend yet. Draw some friendships, or choose another network.'
+            : fewer === 0 && more === 0
             ? 'Everyone here is level with their friends. That is the only way to avoid the effect: within each piece of the network, everyone must have the same number.'
             : fewer > more
-              ? `${fewer} people are outdone by their friends and only ${more} outdo them, though it is all one set of friendships.`
+              ? `${fewer} people are outdone by their friends and only ${more} ${more === 1 ? 'outdoes' : 'outdo'} them, though it is all one set of friendships.`
               : `Here ${more} people outdo their friends and ${fewer} are outdone. The rule about the averages holds even so: the last number is never less than the one before it.`}
         </DemoCallout>
       </DemoControls>

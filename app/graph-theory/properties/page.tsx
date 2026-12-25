@@ -19,7 +19,7 @@ export default function PropertiesPage() {
 
       <DemoSection title="Can These Be the Degrees?" try="Drag the bars. Can you find a list that adds up to an even number and still belongs to no graph?" demo={<DegreeCalculator />} minHeight={820}>
         <Prose>
-          The degrees of a graph always have an even sum. That is not enough. If somebody wants six friends in a group of eight, and two others want as many, the quiet ones have to be willing to know all three. Paul Erdős and Tibor Gallai found the exact rule in 1960: the only way to fail, besides an odd
+          The degrees of a graph always have an even sum. That is not enough. If somebody wants six friends in a group of eight, and two others want as many, most of the quiet ones have to be willing to know all three. Paul Erdős and Tibor Gallai found the exact rule in 1960: the only way to fail, besides an odd
           sum, is for the greediest few to want more than they and the rest can give.
         </Prose>
         <TheoremProof

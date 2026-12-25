@@ -118,7 +118,9 @@ export function TheGiant() {
         <DemoCallout>
           {c < 0.9
             ? 'There are links everywhere, and yet every piece is tiny. The picture shows the vertices sorted by the piece they belong to. The links are not drawn.'
-            : c < 1.05
+            : c > 1.05 && sizes[0] < 3 * (sizes[1] ?? 0)
+              ? `Just past the critical region. The largest piece has ${count(sizes[0])} vertices and the next ${count(sizes[1])}, so none is clearly ahead yet.`
+              : c < 1.05
               ? 'This is the critical region. Each vertex has one link on average, and large pieces come and go as they swallow one another. No size is typical here.'
               : `One piece has run away from all the others: ${count(sizes[0])} vertices against ${count(sizes[1] ?? 0)} in the next. When two pieces meet, a large one is much likelier to be hit, so the largest wins.`}
         </DemoCallout>

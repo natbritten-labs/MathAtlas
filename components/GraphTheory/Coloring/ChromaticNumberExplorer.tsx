@@ -131,7 +131,7 @@ export function ChromaticNumberExplorer() {
               ? 'The thick rose edges join two vertices of one colour. Change one of the two.'
               : bare
                 ? 'Choose a colour and tap vertices. No edge may join two of the same colour. Use as few colours as you can.'
-                : used <= best.low ? `Done with ${several(used, 'colour', 'colours')}, and fewer is impossible.` : `Every edge joins two different colours. You used ${used}, and ${best.high} would do.`}
+                : used <= best.low ? `Done with ${several(used, 'colour', 'colours')}, and fewer is impossible.` : used > best.high ? `Every edge joins two different colours. You used ${used}, and ${best.high} would do.` : `Done with ${several(used, 'colour', 'colours')}. The computer knows no way with fewer, but its search ended before it was certain.`}
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

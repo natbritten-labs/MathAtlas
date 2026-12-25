@@ -136,7 +136,7 @@ export function ForgetfulWalk() {
           {far < 0.01
             ? 'The walker could be anywhere, each vertex with a chance in proportion to its links. Where it began can hardly be told any more.'
             : {
-              chance: 'Sixty-four vertices with four links each, drawn at random. The large amber dots are where the walker is likeliest to be now, and the dark ones are out of reach.',
+              chance: `Sixty-four vertices with four links each, drawn at random. ${p.some((q, v) => q <= 0.02 * goal[v]) ? 'The large amber dots are where the walker is likeliest to be now, and the dark ones are hardly ever reached so soon.' : 'There is no vertex left that the walker could not have reached, and the differences fade quickly.'}`,
               cube: 'Sixty-four corners with six links each, and never more than six steps apart. The walker forgets quickly.',
               net: 'In a net the walker spreads like a drop of ink. Twice as far takes about four times as long.',
               ring: 'On a ring there are only two directions, and the walker undoes much of what it has done. It forgets very slowly.',

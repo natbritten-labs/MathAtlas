@@ -231,6 +231,7 @@ export function DrawOnTorus() {
       const el = e.currentTarget as HTMLCanvasElement;
       const p = seat(el.clientWidth || 1, el.clientHeight || 1).back(x, y);
       const { v, shift } = s.from;
+      setWord('');
       setAt((now) => now.map((q, i): Pt => (i === v ? [p[0] - shift[0], p[1] - shift[1]] : q)));
     },
     onEnd: (s) => {
@@ -252,8 +253,10 @@ export function DrawOnTorus() {
     const now = all.find((c) => cursor && c.v === cursor.v && c.shift[0] === cursor.shift[0] && c.shift[1] === cursor.shift[1]) ?? find(el, el.clientWidth / 2, el.clientHeight / 2) ?? all[0];
     const dir = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
     if (!now) return;
-    if (dir && e.shiftKey) setAt(at.map((q, i): Pt => (i === now.v ? [q[0] + 0.02 * dir[0], q[1] + 0.02 * dir[1]] : q)));
-    else if (dir) {
+    if (dir && e.shiftKey) {
+      setWord('');
+      setAt(at.map((q, i): Pt => (i === now.v ? [q[0] + 0.02 * dir[0], q[1] + 0.02 * dir[1]] : q)));
+    } else if (dir) {
       let [best, least] = [now, Infinity];
       for (const c of all) {
         const [dx, dy] = [c.x - now.x, c.y - now.y];

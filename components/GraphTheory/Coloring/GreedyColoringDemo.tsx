@@ -103,7 +103,7 @@ function Crown() {
               : used === 2
                 ? 'Two colours. With this order the simple method does as well as possible.'
                 : used === k
-                  ? `${used} colours where two would do. Each pair of opposite vertices was taken together, and both got a new colour.`
+                  ? `${used} colours where two would do. That is the worst this method can do here, since no vertex has more than ${k - 1} neighbours.`
                   : `${used} colours in this order. Two would have been enough.`}
         </DemoCallout>
       </DemoControls>
