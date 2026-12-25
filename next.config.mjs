@@ -68,6 +68,22 @@ const nextConfig = {
       { source: '/embed/game-theory--auctions--auction-simulator', destination: '/embed/auctions-and-market-design--four-classic-auctions--format-tally', permanent: true },
       { source: '/embed/game-theory--matching--gale-shapley-demo', destination: '/embed/auctions-and-market-design--stable-matching--proposal-stepper', permanent: true },
       { source: '/embed/game-theory--nash-equilibrium--payoff-matrix-builder', destination: '/embed/game-theory--payoff-matrices--payoff-matrix-builder', permanent: true },
+      // Combinatorics demos that were replaced when the module was rebuilt.
+      { source: '/embed/combinatorics--catalan-numbers--dyck-path-demo', destination: '/embed/combinatorics--catalan-numbers--bijection-stage', permanent: true },
+      { source: '/embed/combinatorics--catalan-numbers--polygon-triangulation-demo', destination: '/embed/combinatorics--catalan-numbers--bijection-stage', permanent: true },
+      { source: '/embed/combinatorics--catalan-numbers--balanced-parentheses-demo', destination: '/embed/combinatorics--catalan-numbers--bijection-stage', permanent: true },
+      { source: '/embed/combinatorics--combinations--subset-selector-demo', destination: '/embed/combinatorics--combinations--city-routes', permanent: true },
+      { source: '/embed/combinatorics--counting-principles--product-sum-rule-demo', destination: '/embed/combinatorics--counting-principles--choice-tree', permanent: true },
+      { source: '/embed/combinatorics--counting-principles--pigeonhole-demo', destination: '/embed/combinatorics--pigeonhole-and-extremes--distinct-sums', permanent: true },
+      { source: '/embed/combinatorics--generating-functions--polynomial-multiplier-demo', destination: '/embed/combinatorics--generating-functions--dice-polynomials', permanent: true },
+      { source: '/embed/combinatorics--generating-functions--fibonacci-gf-demo', destination: '/embed/combinatorics--recurrences-and-growth--recurrence-roots', permanent: true },
+      { source: '/embed/combinatorics--identities--vandermonde-demo', destination: '/embed/combinatorics--identities--cut-the-grid', permanent: true },
+      { source: '/embed/combinatorics--identities--hockey-stick-demo', destination: '/embed/combinatorics--identities--cut-the-grid', permanent: true },
+      { source: '/embed/combinatorics--inclusion-exclusion--derangements-ie-demo', destination: '/embed/combinatorics--inclusion-exclusion--forbidden-squares', permanent: true },
+      { source: '/embed/combinatorics--partitions--conjugate-partition-demo', destination: '/embed/combinatorics--partitions--ferrers-diagram-demo', permanent: true },
+      { source: '/embed/combinatorics--partitions--young-tableaux-demo', destination: '/embed/combinatorics--young-tableaux-and-growing-shapes--hook-lengths', permanent: true },
+      { source: '/embed/combinatorics--permutations--permutation-animator-demo', destination: '/embed/combinatorics--permutations--cycle-decomposition-demo', permanent: true },
+      { source: '/embed/combinatorics--permutations--derangement-explorer-demo', destination: '/embed/combinatorics--inclusion-exclusion--forbidden-squares', permanent: true },
       // Machine Learning's Bayesian inference lesson was folded into its generalisation lesson.
       { source: '/machine-learning/bayesian-inference', destination: '/machine-learning/overfitting-and-generalisation', permanent: true },
     ];

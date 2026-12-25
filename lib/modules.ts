@@ -1043,17 +1043,18 @@ export const MATH_MODULES = [
   {
     id: 'combinatorics',
     title: 'Combinatorics',
-    description: 'Partitions, Catalan numbers, and combinatorial identities',
+    description: 'The art of counting without listing \u2014 trees of choices, pigeonholes, shuffles and bells, Pascal\u2019s triangle, identities, Catalan numbers, partitions, inclusion and exclusion, generating functions, recurrences, random tilings, paths and determinants, Young tableaux, juggling, P\u00f3lya counting, designs and Latin squares',
     longDescription:
-      'Master the art of counting through interactive visualizations. Explore Pascal\'s triangle patterns, build Dyck paths and polygon triangulations, '
-      + 'visualize integer partitions as Ferrers diagrams, and prove identities with stars and bars. From basic counting principles to generating functions.',
+      'Watch one object change through seven costumes and see why Catalan numbers count them all, shuffle a deck until it is mixed, drag the edge of a partition, and give a machine the parts of an object to get back its counts, its equation and its growth. '
+      + 'Shuffle an Aztec diamond until its corners freeze, turn crossing paths into a determinant, grow a random Young diagram to its limiting curve, juggle any pattern you can type, gather the disguises of a painted cube, draw a geometry with seven points, and arrange Euler\u2019s thirty-six officers as well as anyone can.',
     accentColor: 'orange',
     features: [
-      'Pascal\'s triangle with Sierpinski and modular patterns',
-      'Catalan number bijections: Dyck paths, triangulations, trees',
-      'Ferrers diagram builder with conjugate flipper',
-      'Inclusion-exclusion Venn diagram calculator',
-      'Stars and bars distribution enumerator',
+      'Seven families of Catalan objects that change together, with every bijection worked both ways',
+      'Aztec diamonds, stacked boxes and Kasteleyn\u2019s determinant for counting domino tilings exactly',
+      'A generating function machine that finds the counts, equation, closed form and growth of what you build',
+      'A juggler for any siteswap pattern, juggling cards and the map of all juggling states',
+      'Bracelets, cubes and carbon skeletons counted up to symmetry, checked against full listings',
+      'Finite planes, Kirkman\u2019s schoolgirls, Latin squares and a counter for unfinished sudokus',
     ],
     pages: COMBINATORICS_PAGES,
   },
