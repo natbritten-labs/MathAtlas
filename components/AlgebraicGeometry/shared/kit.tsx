@@ -4,11 +4,18 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { parsePoly, type Poly } from '@/lib/algebraic-geometry/poly';
 import { label } from '@/components/Mechanics/shared/canvas';
+import { polyline as inkPath } from '@/components/WavesAndOptics/shared/kit';
+import { clipPath } from '@/lib/algebraic-geometry/clip';
 
 export { DemoCallout } from '@/components/QuantumMechanics/shared/kit';
-export { Key, Legend, clamp, disc, fmt, line, polyline, useSimLoop } from '@/components/WavesAndOptics/shared/kit';
+export { Key, Legend, clamp, disc, fmt, line, useSimLoop } from '@/components/WavesAndOptics/shared/kit';
 export { label };
 export { count, useStill } from '@/components/Fractals/shared/kit';
+
+/** Inks a path of pixels, cut to a little more than any canvas could show. */
+export function polyline(ctx: CanvasRenderingContext2D, pts: readonly [number, number][], colour: string, width = 2, dash: number[] = []) {
+  for (const part of clipPath(pts, -400, 4000)) inkPath(ctx, part, colour, width, dash);
+}
 
 /**
  * Colour code for the Algebraic Geometry demos, the same in every lesson:

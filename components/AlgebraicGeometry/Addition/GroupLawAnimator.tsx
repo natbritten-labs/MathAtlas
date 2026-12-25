@@ -4,6 +4,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { addPoints, discriminant, nearest, negate, qAddPoints, slope, third, type Point, type QPoint } from '@/lib/algebraic-geometry/cubicGroup';
 import { q, qnum, qtext } from '@/lib/algebraic-geometry/rational';
+import { clipPath } from '@/lib/algebraic-geometry/clip';
 import { poly } from '@/lib/algebraic-geometry/poly';
 import { DemoCallout, INK, Key, label, Legend, useSimLoop, useStill } from '../shared/kit';
 import { inkCurve, mark, Plane, throughLine, type Frame } from '../shared/Plane';
@@ -27,10 +28,12 @@ const segment = (ctx: CanvasRenderingContext2D, f: Frame, a: Point, b: Point, co
   ctx.strokeStyle = colour;
   ctx.lineWidth = 1.6;
   ctx.setLineDash(dash);
-  ctx.beginPath();
-  ctx.moveTo(f.x(a[0]), f.y(a[1]));
-  ctx.lineTo(f.x(b[0]), f.y(b[1]));
-  ctx.stroke();
+  for (const [s, e] of clipPath([[f.x(a[0]), f.y(a[1])], [f.x(b[0]), f.y(b[1])]], -400, 4000)) {
+    ctx.beginPath();
+    ctx.moveTo(...s);
+    ctx.lineTo(...e);
+    ctx.stroke();
+  }
   ctx.restore();
 };
 

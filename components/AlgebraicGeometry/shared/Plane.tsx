@@ -7,6 +7,7 @@ import { useWheelZoom } from '@/hooks/useWheelZoom';
 import { cn } from '@/lib/utils';
 import type { CurveTopology, View } from '@/lib/algebraic-geometry/curve';
 import { strands } from '@/lib/algebraic-geometry/curve';
+import { clipPath } from '@/lib/algebraic-geometry/clip';
 import { clamp, INK, useSize } from './kit';
 
 export interface Window {
@@ -214,10 +215,19 @@ export function drawGrid(ctx: CanvasRenderingContext2D, f: Frame) {
   ctx.restore();
 }
 
+/** The last strands worked out for each curve, for demos that move something else over a curve that stays put. */
+const lastStrands = new WeakMap<CurveTopology, { key: string; pieces: ReturnType<typeof strands> }>();
+function strandsIn(c: CurveTopology, f: Frame) {
+  const key = [f.view.x0, f.view.x1, f.view.y0, f.view.y1, f.unit].join();
+  let kept = lastStrands.get(c);
+  if (kept?.key !== key) lastStrands.set(c, (kept = { key, pieces: strands(c, f.view, 1 / f.unit) }));
+  return kept!.pieces;
+}
+
 /** Ink a traced curve, with a soft glow under a crisp line. */
 export function inkCurve(ctx: CanvasRenderingContext2D, f: Frame, c: CurveTopology | null, colour: string, { width = 2.5, glow = true, dash = [] as number[] } = {}) {
   if (!c) return;
-  const pieces = strands(c, f.view, 1 / f.unit);
+  const pieces = strandsIn(c, f);
   ctx.save();
   ctx.lineJoin = 'round';
   ctx.lineCap = 'round';
@@ -252,10 +262,13 @@ export function throughLine(ctx: CanvasRenderingContext2D, f: Frame, a: readonly
   ctx.strokeStyle = colour;
   ctx.lineWidth = width;
   ctx.setLineDash(dash);
-  ctx.beginPath();
-  ctx.moveTo(f.x(a[0] - (dx / l) * far), f.y(a[1] - (dy / l) * far));
-  ctx.lineTo(f.x(a[0] + (dx / l) * far), f.y(a[1] + (dy / l) * far));
-  ctx.stroke();
+  const ends: [number, number][] = [-far, far].map((t) => [f.x(a[0] + (dx / l) * t), f.y(a[1] + (dy / l) * t)]);
+  for (const [s, e] of clipPath(ends, -400, 4000)) {
+    ctx.beginPath();
+    ctx.moveTo(...s);
+    ctx.lineTo(...e);
+    ctx.stroke();
+  }
   ctx.restore();
 }
 
