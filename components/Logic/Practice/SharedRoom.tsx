@@ -7,7 +7,7 @@ import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
 import { Board, Caption, INK, Key, PixelSvg, Presets, plural, reduced } from '../shared/kit';
 
 const ROW = 40;
-const TEXT = (o: Op): string => (o.op === 'raise' ? 'raise my flag' : o.op === 'lower' ? 'lower my flag' : o.op === 'giveTurn' ? 'say “after you”' : o.op === 'enter' ? 'be in the room' : o.turn ? 'wait if their flag is up and it is their turn' : 'wait if their flag is up');
+const TEXT = (o: Op): string => (o.op === 'wait' ? (o.turn ? 'wait if their flag is up and it is their turn' : 'wait if their flag is up') : o.op === 'raise' ? 'raise my flag' : o.op === 'lower' ? 'lower my flag' : o.op === 'giveTurn' ? 'say “after you”' : 'be in the room');
 const PROGRAMS: Record<string, Op[]> = {
   'look, then raise': [{ op: 'wait', turn: false }, { op: 'raise' }, { op: 'enter' }, { op: 'lower' }],
   'raise, then look': [{ op: 'raise' }, { op: 'wait', turn: false }, { op: 'enter' }, { op: 'lower' }],

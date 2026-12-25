@@ -28,7 +28,7 @@ export default function NaturalDeductionPage() {
         <Fact kind="Rule" name="Modus ponens, and its partner">
           From “if A then B” and A, you may conclude B. To prove “if A then B”, suppose A and prove B.
         </Fact>
-        <Prose>Every sign has rules like these: one kind for proving it, one kind for using it. Gerhard Gentzen set them out in 1935 and called the system natural deduction, because it follows how people reason. Stanisław Jaśkowski had published a similar idea a year earlier.</Prose>
+        <Prose>Every sign has rules like these: one kind for proving it, one kind for using it. Gerhard Gentzen set them out in 1934 and called the system natural deduction, because it follows how people reason. Stanisław Jaśkowski published a similar system in the same year, found independently.</Prose>
         <Drawer title="The rules, sign by sign">
           <p><strong>And.</strong> To prove “A and B”, prove both. From it, take either part.</p>
           <p><strong>Or.</strong> To prove “A or B”, prove one of them. To use it, show that your goal follows in both cases.</p>

@@ -57,7 +57,7 @@ interface Snapshot {
   plan: ReadonlyMap<number, Proof>;
   said: string;
 }
-type Pick = { on: 'goal' } | { on: 'fact'; h: string } | null;
+type Chosen = { on: 'goal' } | { on: 'fact'; h: string } | null;
 
 export function ProofTreeBuilderDemo() {
   const [facts, setFacts] = useState(THEOREMS['from all and some'].facts);
@@ -68,7 +68,7 @@ export function ProofTreeBuilderDemo() {
   const fresh: Snapshot[] = [{ tree: START, plan: new Map(), said: '' }];
   const [past, setPast] = useState<Snapshot[]>(fresh);
   const [want, setWant] = useState<number | null>(null);
-  const [pick, setPick] = useState<Pick>({ on: 'goal' });
+  const [pick, setPick] = useState<Chosen>({ on: 'goal' });
   const [ask, setAsk] = useState<Ask | null>(null);
   const [typed, setTyped] = useState('');
   const [drag, setDrag] = useState<{ h: string; dx: number; dy: number; over: string | null } | null>(null);
@@ -119,7 +119,7 @@ export function ProofTreeBuilderDemo() {
       setTyped('');
     } else apply(m.proof, m.label);
   };
-  const choose = (p: Pick) => {
+  const choose = (p: Chosen) => {
     setPick(p);
     setAsk(null);
   };
