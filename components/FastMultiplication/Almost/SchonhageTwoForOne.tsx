@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { schonhageAt, schonhageExact, schonhageProducts } from '@/lib/fast-multiplication/border';
@@ -70,7 +71,7 @@ export function SchonhageTwoForOne() {
           {schonhageProducts(k, n)} products instead of {schonhageExact(k, n)}: the dot product comes almost free, hidden in the part of each product proportional to ε<sup>2</sup>. The table is off by at most {worst.toPrecision(2)}, and the error shrinks with ε.
         </DemoCallout>
         <DemoNote>
-          Arnold Schönhage used this in 1981 to show that even two products with no exact saving between them can lower ω, once used many times over. The next lesson turns his example into the bound ω &lt; 2.55. Reading the dot product from the ε<sup>2</sup> parts
+          Arnold Schönhage used this in 1981 to show that even two products with no exact saving between them can lower ω, once used many times over. <Link href="/fast-multiplication/the-exponent" className="underline">The Exponent ω</Link> turns his example into the bound ω &lt; 2.55. Reading the dot product from the ε<sup>2</sup> parts
           amplifies rounding, so with ε very small the computer’s value of it drifts.
         </DemoNote>
       </DemoControls>

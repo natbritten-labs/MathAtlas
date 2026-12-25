@@ -42,6 +42,25 @@ export function randomGraph(n: number, p: number, rand: () => number): Matrix {
   return adj;
 }
 
+/** The same graph with the link between two points added, or removed if it was there. */
+export const toggleLink = (adj: Matrix, a: number, b: number): Matrix => adj.map((row, i) => row.map((x, j) => ((i === a && j === b) || (i === b && j === a) ? 1 - x : x)));
+
+/** Walks of k steps from one point to another, as lists of points, up to `limit` of them. */
+export function listWalks(adj: Matrix, from: number, to: number, k: number, limit: number): number[][] {
+  const out: number[][] = [];
+  const go = (path: number[]) => {
+    if (out.length >= limit) return;
+    const here = path[path.length - 1];
+    if (path.length === k + 1) {
+      if (here === to) out.push(path);
+      return;
+    }
+    adj[here].forEach((on, next) => on && go([...path, next]));
+  };
+  go([from]);
+  return out;
+}
+
 const times = (m: Matrix, x: readonly number[]) => m.map((row) => row.reduce((s, v, j) => s + v * x[j], 0));
 
 /**

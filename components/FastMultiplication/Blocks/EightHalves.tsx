@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import React, { useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { Bar, Board, Caption, Key, PixelSvg, count } from '../shared/Kit';
@@ -54,7 +55,7 @@ export function EightHalves() {
             ? <>Cutting each matrix into four blocks needs 8 block products, each an eighth of the work, so every level costs the same: {count(n ** 3)} products for n = {count(n)}, exactly n<sup>3</sup>. Halving alone saves nothing.</>
             : <>With 7 products a level the work shrinks by 7/8 each time. After {k} level{k === 1 ? '' : 's'} that is {count(total)} products instead of {count(n ** 3)}: n to the power log<sub>2</sub> 7 ≈ 2.807 rather than 3, a saving of {(100 * (1 - total / n ** 3)).toFixed(1)}%.</>}
         </DemoCallout>
-        <DemoNote>Counts are of multiplications of single numbers. Additions of blocks cost n<sup>2</sup> at the top level and less below, which matters at small sizes and is counted in a later lesson.</DemoNote>
+        <DemoNote>Counts are of multiplications of single numbers. Additions of blocks cost n<sup>2</sup> at the top level and less below, which matters at small sizes and is counted in <Link href="/fast-multiplication/strassens-seven" className="underline">Strassen’s Seven</Link>.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );
