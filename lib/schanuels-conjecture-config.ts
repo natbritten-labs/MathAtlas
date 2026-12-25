@@ -50,4 +50,11 @@ export const SCHANUEL_PAGES: LessonInfo[] = [
     description: 'Find out which logarithms are new, look at the web of every link that could exist between them, and let three dials draw a shape',
     demoCount: 3,
   },
+  {
+    slug: 'counting-free-numbers',
+    title: 'Counting Free Numbers',
+    shortTitle: 'Free Numbers',
+    description: 'See the number of free quantities as the dimension of a shape, race two ways of counting, and catch e + π and eπ in a pincer',
+    demoCount: 3,
+  },
 ];
