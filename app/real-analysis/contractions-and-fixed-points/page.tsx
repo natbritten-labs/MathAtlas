@@ -33,7 +33,7 @@ export default function ContractionsPage() {
         demo={<CobwebContraction />}
         minHeight={1000}
       >
-        <Prose>By the mean value theorem, the largest slope on the interval is a valid k. The proof also gives a bill in advance: after n steps you are within k<sup>n</sup>D/(1 − k) of the goal, where D is the length of the first step. The recipe x/2 + 1/x for √2 was known in Babylon in one form or another; its slope at √2 is 0, which is why it is so quick.</Prose>
+        <Prose>By the mean value theorem, the largest slope on the interval is a valid k. The proof also gives a bill in advance: after n steps you are within k<sup>n</sup>D/(1 − k) of the goal, where D is the length of the first step. The recipe x/2 + 1/x for √2 is ancient: Heron of Alexandria described it in the first century. Its slope at √2 is 0, which is why it is so quick.</Prose>
         <Drawer title="Why “closer” is not enough">
           <p>Take T(x) = x + 1/x for x ≥ 1. For any two different points, T(x) and T(y) are closer together than x and y. But T has no fixed point, since 1/x is never 0.</p>
           <p>The trouble is that the factor creeps up to 1 far out. Banach’s theorem needs one k below 1 that serves for all pairs.</p>

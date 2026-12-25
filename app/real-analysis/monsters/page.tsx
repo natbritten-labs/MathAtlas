@@ -42,7 +42,7 @@ export default function MonstersPage() {
         minHeight={1000}
       >
         <Drawer title="Most continuous functions are monsters">
-          <p>Around 1930 Stefan Banach and Stefan Mazurkiewicz proved much more than that monsters are everywhere. Consider all continuous functions on an interval, and call two of them close if their graphs are close all the way along.</p>
+          <p>In 1931 Stefan Banach and Stefan Mazurkiewicz proved much more than that monsters are everywhere. Consider all continuous functions on an interval, and call two of them close if their graphs are close all the way along.</p>
           <p>For a number M, take the functions that at some point x are tame in this sense: |f(x + h) − f(x)| ≤ M|h| for all h. Any function can be nudged out of this set by adding a tiny steep zigzag, and after that small changes don’t bring it back. So the set is thin: it has no solid part anywhere. Every function that has a derivative at even one point belongs to such a set for some M = 1, 2, 3, …</p>
           <p>René-Louis Baire had shown in 1899 that a complete space can’t be made up of a sequence of such thin sets. What is left over after removing them all is the bulk of the space, and it consists of monsters. The functions we know from school are the rare exceptions.</p>
         </Drawer>
