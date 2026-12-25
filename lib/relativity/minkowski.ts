@@ -161,3 +161,14 @@ export function judgeFrame({ tick, mark }: FrameGuess) {
     symmetryError: Math.abs(det - 1),
   };
 }
+
+/**
+ * Something moving steadily through this frame (at x0 when t = 0, velocity u), as measured in a frame
+ * moving at `beta` when that frame's clocks read `now`: where it is there, and the event itself here.
+ */
+export function measuredIn(beta: number, now: number, x0: number, u: number): { x: number; here: Event2 } {
+  const g = gamma(beta);
+  const t = (now / g + beta * x0) / (1 - beta * u);
+  const here = { x: x0 + u * t, t };
+  return { x: g * (here.x - beta * t), here };
+}
