@@ -12,7 +12,7 @@ export type MatrixMethod = 'ordinary' | 'strassen' | 'winograd';
 
 export type Job =
   | { kind: 'numbers'; method: NumberMethod; digits: number; seed: number; budget: number }
-  | { kind: 'matrices'; method: MatrixMethod; n: number; stop: number; seed: number; budget: number };
+  | { kind: 'matrices'; method: MatrixMethod; n: number; stop: number; seed: number; budget: number; check?: boolean };
 
 export interface Timing {
   /** Milliseconds for one run, the best of the repeats. */
@@ -58,6 +58,7 @@ export function runJob(job: Job): Timing {
   const scheme = job.method === 'ordinary' ? null : job.method === 'strassen' ? STRASSEN : WINOGRAD;
   let c = new Float64Array(0);
   const timing = repeat(() => void (c = runScheme(scheme, job.n, a, b, job.stop).c), job.budget);
+  if (!job.check) return timing;
   const plain = runScheme(null, job.n, a, b).c;
   let error = 0;
   for (let i = 0; i < c.length; i++) error = Math.max(error, Math.abs(c[i] - plain[i]));

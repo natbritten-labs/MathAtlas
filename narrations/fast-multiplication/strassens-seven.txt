@@ -1,0 +1,9 @@
+In 1969 the German mathematician Volker Strassen published a paper of barely three pages, called Gaussian Elimination is not Optimal. In it, he showed how to multiply two by two matrices with seven multiplications instead of eight.
+
+The first demo shows his seven products, working on numbers you choose. Each one multiplies a sum of entries of A, in blue, by a sum of entries of B, in amber. Then each entry of the answer, in green, is made by adding and subtracting some of the seven products, in violet. Expand those products and they are full of unwanted pieces, but the signs are chosen so that every unwanted piece cancels, whatever the numbers. And because no step ever swaps the order of a product, the same seven formulas work when the entries are themselves blocks of a bigger matrix.
+
+That is the key. Cut big matrices into four blocks, and the seven formulas multiply them with seven half-size products. Cut those blocks again, and again. Each level does seven eighths of the work of the ordinary method, and for large matrices the savings compound to n to the power two point eight oh seven instead of n cubed.
+
+The second demo draws that recursion as a pattern of blue and rose stripes, one column for each product, and then races the methods for real, on your own device, in the background. The red line is the ordinary method, violet is Strassen, and blue is a variant by Shmuel Winograd that shares some of the sums.
+
+There is a catch, and the last demo counts it. Seven products need eighteen additions, where the ordinary method needs only four. On small blocks those additions cost more than the multiplication saved. So real programs use the seven products only while the blocks are large, and then switch to the ordinary method. Count everything and the saving still wins in the end. Where it starts depends on the machine, as the race shows.
