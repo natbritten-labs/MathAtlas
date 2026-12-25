@@ -398,10 +398,16 @@ export interface Verdict {
   runs: { list: Num[]; report: Report }[];
 }
 const bakerSum = (x: Num): boolean => x.terms.every((t) => !t.m.length || (t.m.length === 1 && ratKey(t.m[0][1]) === '1' && (isPi(t.m[0][0]) || primeLog(t.m[0][0]))));
+/** An algebraic multiple of a quotient of two different logarithms, such as log 2 / log 3 or π / log 2. */
+const quotientOfLogs = (x: Num): boolean => {
+  if (x.terms.length !== 1 || x.terms[0].m.length !== 2) return false;
+  const { m } = x.terms[0];
+  return m.every(([a]) => isPi(a) || primeLog(a)) && m.map(([, p]) => ratKey(p)).sort().join() === '-1,1';
+};
 /** On what ground is x known to be transcendental, given these facts? Null if it is algebraic or not known. */
 export function knownFree(x: Num, facts: readonly Fact[] = []): Ground | null {
   if (isAlgebraic(x)) return null;
-  return bakerSum(x) ? 'classical' : independent(atomsIn([x]), facts)?.ground ?? null;
+  return bakerSum(x) || quotientOfLogs(x) ? 'classical' : independent(atomsIn([x]), facts)?.ground ?? null;
 }
 /** Is x transcendental? Classically known, forced by the conjecture, or beyond this page. */
 export function askAbout(x: Num): Verdict {
@@ -409,6 +415,7 @@ export function askAbout(x: Num): Verdict {
   const atoms = atomsIn([x]);
   const known = classicalFact(atoms);
   if (known) return { kind: 'classical', why: known, runs: [] };
+  if (quotientOfLogs(x)) return { kind: 'classical', why: 'Gelfond and Schneider, 1934: a quotient of two logarithms of algebraic numbers is a fraction or transcendental', runs: [] };
   if (bakerSum(x))
     return { kind: 'classical', why: 'Baker, 1966: a combination of logarithms of algebraic numbers with algebraic coefficients', runs: [] };
   const list = listFor(x);
@@ -420,8 +427,39 @@ export function askAbout(x: Num): Verdict {
     facts = learn(facts, factFrom(report));
   }
   return independent(atoms, facts)
-    ? { kind: 'schanuel', why: `Its atoms ${names(atoms)} come out algebraically independent, and a polynomial in independent numbers is transcendental unless it is constant.`, runs }
+    ? { kind: 'schanuel', why: atoms.length === 1 ? `${names(atoms)} comes out transcendental, and so does everything built from it that is not constant.` : `${names(atoms)} come out algebraically independent, so everything built from them that is not constant is transcendental.`, runs }
     : { kind: 'unknown', why: 'The conjecture, applied to the obvious list, does not settle it.', runs };
 }
 
 export { atomsIn, names, numText, algKey, rsub };
+
+export interface Family {
+  list: Num[];
+  facts: Fact[];
+  /** The free numbers found so far. */
+  atoms: Atom[];
+}
+export const NO_FAMILY: Family = { list: [], facts: [], atoms: [] };
+/** The most of these numbers that one of the older theorems on this page already made independent. */
+export function knownBefore(atoms: readonly Atom[]): number {
+  const powers = atoms.filter((a) => a.kind === 'exp' && ofAlgebraic(a)).length;
+  const pair = atoms.some(isPi) && atoms.some(nesterenkoExp) ? 2 : 0;
+  return Math.max(powers, pair, atoms.some((a) => classicalFact([a])) ? 1 : 0);
+}
+/** Is x built from the numbers of this family alone? */
+export const alreadyIn = (f: Family, x: Num): boolean => atomsIn([x]).every((a) => f.atoms.some((b) => b.id === a.id));
+/** Let x join a family of free numbers, or say why it cannot. */
+export function join(f: Family, x: Num): Family | string {
+  let { list, facts } = f;
+  if (alreadyIn(f, x)) return `${numText(x)} is built from numbers that are already here`;
+  for (const z of listFor(x)) {
+    if (list.some((y) => y.key === z.key)) continue;
+    const longer = [...list, z];
+    const r = runMachine(longer, facts);
+    if (r.rank.rank < longer.length || !r.settled) return `The machine cannot settle ${numText(x)} from this family`;
+    list = longer;
+    facts = learn(facts, factFrom(r));
+  }
+  const atoms = atomsIn(list.flatMap((z) => [z, exp(z)]));
+  return atoms.length > f.atoms.length ? { list, facts, atoms } : `The machine cannot settle ${numText(x)} from this family`;
+}

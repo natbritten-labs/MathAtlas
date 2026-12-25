@@ -313,13 +313,14 @@ function expText(of: Num, p: Rat): string {
   const base = at < 0 ? 'e' : wrap(numText(m[at][0].of!));
   const rest = make([{ c: algMul(c, algRat(p)), m: at < 0 ? m : m.filter((_, i) => i !== at) }]);
   const top = numText(rest);
-  return top === '1' ? base : `${base}^(${top})`;
+  return top === '1' ? base : `${base}^${[...top].length === 1 ? top : `(${top})`}`;
 }
 export function atomText(a: Atom, p: Rat = R1): string {
   if (a.kind === 'exp') return expText(a.of!, p);
   const inside = a.kind === 'pi' ? 'π' : `log ${wrap(numText(a.of!))}`;
   if (p.n === B1 && p.d === B1) return inside;
-  return `${a.kind === 'pi' ? inside : `(${inside})`}^(${ratText(p)})`;
+  const top = ratText(p);
+  return `${a.kind === 'pi' ? inside : `(${inside})`}^${top.length === 1 ? top : `(${top})`}`;
 }
 export function monoText(m: Mono): string {
   const order = [...m].sort(([a], [b]) => Number(a.kind === 'log') - Number(b.kind === 'log'));

@@ -27,7 +27,7 @@ describe('the Schanuel machine', () => {
     expect(known).toHaveLength(1);
     const third = run(['1', 'i*pi', 'pi', 'log(pi)', 'e*log(pi)'], known);
     expect([third.rank.rank, third.most, third.settled]).toEqual([5, 5, true]);
-    expect(atoms(third)).toEqual(['e', 'e^(π)', 'log π', 'π', 'π^(e)'].sort());
+    expect(atoms(third)).toEqual(['e', 'e^π', 'log π', 'π', 'π^e'].sort());
   });
   it('keeps the old theorems apart from the conjecture', () => {
     expect(run(['1', 'sqrt(2)']).classical).toMatch(/Weierstrass/);

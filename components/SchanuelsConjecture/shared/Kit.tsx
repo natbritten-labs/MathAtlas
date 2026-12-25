@@ -92,7 +92,7 @@ export function Chips<T extends string | number>({ label, options, value: chosen
 
 /** "e^(pi*sqrt(163))" as a person would write it. */
 export const pretty = (source: string): string =>
-  source.replace(/sqrt\(([a-z0-9]+)\)/g, '√$1').replace(/sqrt/g, '√').replace(/\bpi\b/g, 'π').replace(/\*/g, '·').replace(/-/g, '−');
+  source.replace(/sqrt\(([a-z0-9]+)\)/g, '√$1').replace(/\^√(\w+)/g, '^(√$1)').replace(/sqrt/g, '√').replace(/\bpi\b/g, 'π').replace(/\*/g, '·').replace(/-/g, '−');
 
 /** Digits of an exact number, or null when it is too large to write or its digits cannot be settled. */
 export function digitsOf(num: Num, digits = 20): string | null {

@@ -64,4 +64,11 @@ export const SCHANUEL_PAGES: LessonInfo[] = [
     description: 'Feed numbers to a machine that says what the conjecture forces and why, sort numbers into four boxes, and look for grid points on a plane of relations',
     demoCount: 3,
   },
+  {
+    slug: 'what-would-follow',
+    title: 'What Would Follow',
+    shortTitle: 'What Follows',
+    description: 'Grow a family of numbers that are all free of each other, ask about any number you can type, and see how large the denominator of e + π would have to be',
+    demoCount: 3,
+  },
 ];

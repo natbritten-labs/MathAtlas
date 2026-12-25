@@ -26,9 +26,9 @@ describe('normal forms', () => {
   });
   it('writes numbers the way people do', () => {
     expect(text('2^sqrt(2)')).toBe('2^(√2)');
-    expect(text('pi^e')).toBe('π^(e)');
-    expect(text('exp(2)')).toBe('e^(2)');
-    expect(text('exp(exp(1))')).toBe('e^(e)');
+    expect(text('pi^e')).toBe('π^e');
+    expect(text('exp(2)')).toBe('e^2');
+    expect(text('exp(exp(1))')).toBe('e^e');
     expect(text('i*pi')).toBe('iπ');
     expect(text('log(log(2))')).toBe('log (log 2)');
     expect(text('log(log(log(2)))')).toBe('iπ + log (−log (log 2))');
