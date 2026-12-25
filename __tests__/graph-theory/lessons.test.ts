@@ -7,6 +7,8 @@ import { scatter } from '@/components/GraphTheory/Tours/TourRace';
 import { solidGraph } from '@/components/GraphTheory/Tours/HamiltonianPathExplorer';
 import { near, venice } from '@/components/GraphTheory/shared/venice';
 import { degrees, distances, isConnected, makeGraph, neighbours } from '@/lib/graph-theory/graph';
+import { growDiamond, inDiamond, type Domino } from '@/lib/graph-theory/aztec';
+import { countTilings, randomTiling } from '@/lib/graph-theory/matching';
 import { crossings } from '@/lib/graph-theory/planarity';
 import { newcomers } from '@/lib/graph-theory/random';
 import { cheapest, roadMap, routeTo } from '@/lib/graph-theory/routes';
@@ -110,5 +112,51 @@ describe('Venice', () => {
     }
     // The Grand Canal lies between them, so no route does without a bridge.
     expect(bridges).toBeGreaterThan(0);
+  });
+});
+
+describe('dominoes', () => {
+  it('grows proper coverings of the diamond, each equally often', () => {
+    const rand = makeRandom(1);
+    let d: Domino[] = [];
+    for (let n = 1; n <= 30; n++) {
+      d = growDiamond(n - 1, d, rand);
+      expect(d).toHaveLength(n * (n + 1));
+      const cells = new Set(d.flatMap(({ x, y, way }) => [`${x},${y}`, way % 2 ? `${x},${y + 1}` : `${x + 1},${y}`]));
+      expect(cells.size).toBe(2 * n * (n + 1));
+      expect([...cells].every((c) => inDiamond(n, ...(c.split(',').map(Number) as [number, number])))).toBe(true);
+    }
+    const seen = new Map<string, number>();
+    for (let k = 0; k < 8000; k++) {
+      const two = growDiamond(1, growDiamond(0, [], rand), rand);
+      const key = two.map(({ x, y, way }) => `${x},${y},${way % 2}`).sort().join(' ');
+      seen.set(key, (seen.get(key) ?? 0) + 1);
+    }
+    expect(seen.size).toBe(8);
+    for (const c of seen.values()) expect(Math.abs(c - 1000)).toBeLessThan(150);
+  });
+  it('agrees with the row by row count of the diamond', () => {
+    for (let n = 1; n <= 4; n++) {
+      const open = Array.from({ length: 4 * n * n }, (_, i) => inDiamond(n, (i % (2 * n)) - n, Math.floor(i / (2 * n)) - n));
+      expect(countTilings(2 * n, open)).toBe(BigInt(2) ** BigInt((n * (n + 1)) / 2));
+    }
+  });
+  it('picks coverings of a small board fairly, and says when there are none', () => {
+    const open = Array(12).fill(true);
+    open[5] = open[6] = false;
+    const ways = Number(countTilings(4, open));
+    const rand = makeRandom(4);
+    const seen = new Map<string, number>();
+    for (let k = 0; k < 3000; k++) {
+      const t = randomTiling(4, open, rand)!;
+      expect(new Set(t.flat()).size).toBe(10);
+      expect(t.flat().every((v) => open[v])).toBe(true);
+      expect(t.every(([a, b]) => b - a === 4 || (b - a === 1 && a % 4 < 3))).toBe(true);
+      seen.set(String(t), (seen.get(String(t)) ?? 0) + 1);
+    }
+    expect(seen.size).toBe(ways);
+    for (const c of seen.values()) expect(Math.abs(c - 3000 / ways)).toBeLessThan(250);
+    expect(randomTiling(3, Array(9).fill(true), rand)).toBeNull();
+    expect(randomTiling(3, Array(12).fill(true), rand)).toHaveLength(6);
   });
 });

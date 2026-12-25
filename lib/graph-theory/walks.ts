@@ -1,4 +1,4 @@
-import { bits, degrees, masks, neighbours, type Graph } from './graph';
+import { bits, degrees, masks, type Graph } from './graph';
 import { eigen } from './spectral';
 
 /** Random walks and bottlenecks. */

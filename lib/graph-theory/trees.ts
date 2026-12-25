@@ -114,7 +114,13 @@ export function wayThrough(adj: readonly (readonly number[])[], from: number, to
   const back = new Int32Array(adj.length).fill(-1);
   back[to] = to;
   const queue = [to];
-  for (let i = 0; i < queue.length && back[from] < 0; i++) for (const w of adj[queue[i]]) if (back[w] < 0) (back[w] = queue[i]), queue.push(w);
+  for (let i = 0; i < queue.length && back[from] < 0; i++) {
+    for (const w of adj[queue[i]]) {
+      if (back[w] >= 0) continue;
+      back[w] = queue[i];
+      queue.push(w);
+    }
+  }
   if (back[from] < 0) return [];
   const way = [from];
   while (way[way.length - 1] !== to) way.push(back[way[way.length - 1]]);

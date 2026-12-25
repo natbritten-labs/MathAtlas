@@ -26,7 +26,11 @@ export function outbreak(n: number, first: readonly number[], shielded: Iterable
   const state = new Uint8Array(n);
   for (const v of shielded) state[v] = PROTECTED;
   let ill = 0;
-  for (const v of first) if (state[v] === HEALTHY) (state[v] = ILL), ill++;
+  for (const v of first) {
+    if (state[v] !== HEALTHY) continue;
+    state[v] = ILL;
+    ill++;
+  }
   return { state, time: 0, passed: new Int32Array(n), from: new Int32Array(n).fill(-1), ill, everIll: ill };
 }
 

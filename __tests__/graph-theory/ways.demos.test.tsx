@@ -4,6 +4,9 @@ import { DijkstraShortestPath } from '@/components/GraphTheory/Paths/DijkstraSho
 import { TourRace } from '@/components/GraphTheory/Tours/TourRace';
 import { KnightsTour } from '@/components/GraphTheory/Tours/KnightsTour';
 import { HamiltonianPathExplorer } from '@/components/GraphTheory/Tours/HamiltonianPathExplorer';
+import { HallsCondition } from '@/components/GraphTheory/Matchings/HallsCondition';
+import { Blossoms } from '@/components/GraphTheory/Matchings/Blossoms';
+import { DominoBoard } from '@/components/GraphTheory/Matchings/DominoBoard';
 import { testDemos } from '../quantum-mechanics/demoHarness';
 
 testDemos('Graph Theory demos: paths, tours and matchings', {
@@ -13,4 +16,7 @@ testDemos('Graph Theory demos: paths, tours and matchings', {
   TourRace,
   KnightsTour,
   HamiltonianPathExplorer,
+  HallsCondition,
+  Blossoms,
+  DominoBoard,
 });

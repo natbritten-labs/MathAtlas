@@ -196,12 +196,41 @@ export function countTilings(w: number, open: readonly boolean[]): bigint {
   return ways.get(0) ?? BigInt(0);
 }
 
+/** A covering of a board by dominoes with every one equally likely, as pairs of squares; null when there is none. */
+export function randomTiling(w: number, open: readonly boolean[], rand: () => number): [number, number][] | null {
+  const left = [...open];
+  let total = countTilings(w, left);
+  if (!total) return null;
+  const out: [number, number][] = [];
+  for (let i = 0; i < left.length; i++) {
+    if (!left[i]) continue;
+    left[i] = false;
+    let j = i + 1;
+    let ways = BigInt(0);
+    const beside = i % w < w - 1 && left[j];
+    if (beside) {
+      left[j] = false;
+      ways = countTilings(w, left);
+    }
+    // Lying flat gets its share of all the coverings, and standing up the rest.
+    if (!(rand() * Number(total) < Number(ways))) {
+      if (beside) left[j] = true;
+      j = i + w;
+      left[j] = false;
+      ways = total - ways;
+    }
+    out.push([i, j]);
+    total = ways;
+  }
+  return out;
+}
+
 /** Kasteleyn's determinant (1961) for a full board: dark squares against light, across +1, down with a sign that alternates by column. */
 export function kasteleyn(w: number, h: number): bigint {
   if ((w * h) % 2) return BigInt(0);
   const dark: number[] = [];
   const light: number[] = [];
-  for (let i = 0; i < w * h; i++) ((i % w) + Math.floor(i / w)) % 2 ? light.push(i) : dark.push(i);
+  for (let i = 0; i < w * h; i++) (((i % w) + Math.floor(i / w)) % 2 ? light : dark).push(i);
   const m = dark.map((a) =>
     light.map((b) => {
       const same = Math.floor(a / w) === Math.floor(b / w);
