@@ -100,7 +100,11 @@ export function digitsOf(num: Num, digits = 20): string | null {
     const R = Reals.forDigits(digits + extra);
     try {
       const v = value(R, num);
-      const show = (b: typeof v.re) => tidy(R.text(b, digits));
+      // A number too small for the digits shown is written with a power of ten, never as 0.
+      const show = (b: typeof v.re) => {
+        const s = tidy(R.text(b, digits));
+        return /^−?0(\.0*)?$/.test(s) && (b.m !== B0 || b.r !== B0) ? small(R.toNumber(b)) : s;
+      };
       if (v.im.m === B0 && v.im.r === B0) return show(v.re);
       const im = show(v.im);
       if (v.re.m === B0 && v.re.r === B0) return `${im} i`;

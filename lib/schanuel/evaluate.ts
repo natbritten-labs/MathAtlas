@@ -57,10 +57,14 @@ export function evaluateWith<T>(e: Expr, K: Arithmetic<T>): T {
 }
 
 const LONGEST = 120;
+/** The parser keeps numbers as doubles, so one with more than 15 digits is first split into exact pieces. */
+const long = (digits: string): string => (digits.length <= 15 ? String(Number(digits)) : `(${long(digits.slice(0, -15))}*10^15+${Number(digits.slice(-15))})`);
+export const exactDigits = (source: string): string =>
+  source.replace(/(\d+)(?:\.(\d+))?/g, (all, whole: string, part = '') => ((whole + part).replace(/^0+/, '').length <= 15 ? all : part ? `(${long(whole + part)}/10^${part.length})` : long(whole)));
 /** Read a formula for a number. √2 may be typed with the root sign. */
 export function readNumber(source: string): Expr {
   if (source.length > LONGEST) throw new Error(`Keep it under ${LONGEST} characters`);
-  return parse(source.replace(/√/g, 'sqrt'), [], { complex: true });
+  return parse(exactDigits(source).replace(/√/g, 'sqrt'), [], { complex: true });
 }
 
 const wholeNumber = (x: Expr): number | null => (x.k === 'num' && Number.isInteger(x.v) ? x.v : x.k === 'neg' && x.a.k === 'num' && Number.isInteger(x.a.v) ? -x.a.v : null);

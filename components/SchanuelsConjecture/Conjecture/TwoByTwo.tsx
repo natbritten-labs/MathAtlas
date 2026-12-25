@@ -63,7 +63,7 @@ export function TwoByTwo() {
         )}
       </Board>
       <DemoControls>
-        <NumberField label="z =" value={source} onChange={setSource} error={read.error} examples={['i*pi', 'log(3)', 'sqrt(3)', 'pi*sqrt(2)', 'log(pi)', 'e', '2*i*pi']} echo={now ? <>{withMath('e^z')} = {now.e ? withMath(numText(now.e)) : 'no exact form here'}{now.e && !isAlgebraic(now.e) && digitsOf(now.e, 12) ? <> ≈ {digitsOf(now.e, 12)}</> : null}</> : null} />
+        <NumberField label="z =" value={source} onChange={setSource} error={read.error} examples={['i*pi', 'log(3)', 'sqrt(3)', 'pi*sqrt(2)', 'log(pi)', 'e', '2*i*pi']} echo={now ? <>{withMath('e^z')} = {now.e ? withMath(numText(now.e)) : 'no exact form here'}{now.e && !isAlgebraic(now.e) && digitsOf(now.e, 12) ? <> ≈ {withMath(digitsOf(now.e, 12)!)}</> : null}</> : null} />
         <ActionButton onClick={() => now && setPlaced([...new Set([...placed, source])])} disabled={!now || placed.includes(source)}>Leave it on the board</ActionButton>
         <DemoCallout>
           {!now ? (

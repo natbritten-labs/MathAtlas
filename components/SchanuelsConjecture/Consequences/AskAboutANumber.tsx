@@ -31,7 +31,7 @@ export function AskAboutANumber() {
       </Board>
       <DemoControls>
         <NumberField label="Your number" value={source} onChange={setSource} error={read.error} />
-        {digits && <Stat value={`${digits}${/\.\d{15,}/.test(digits) ? '…' : ''}`} label="its value" />}
+        {digits && <Stat value={withMath(`${digits}${/\.\d{15,}/.test(digits) ? '…' : ''}`)} label="its value" />}
         {answer && answer.runs.length > 0 && (
           <ol className="list-decimal space-y-1.5 pl-5 text-sm">
             {answer.runs.map(({ list, report }, i) => (

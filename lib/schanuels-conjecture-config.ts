@@ -99,4 +99,11 @@ export const SCHANUEL_PAGES: LessonInfo[] = [
     description: 'Find every complex number with e to the z equal to z, count where a curve meets the exponential, and build a field that never breaks the rule',
     demoCount: 3,
   },
+  {
+    slug: 'deciding-real-exponentials',
+    title: 'Deciding Real Exponentials',
+    shortTitle: 'Can It Be Decided?',
+    description: 'Test whether a number is exactly zero, prove how many solutions an equation has, and compare the tame exponential with the wild sine',
+    demoCount: 3,
+  },
 ];
