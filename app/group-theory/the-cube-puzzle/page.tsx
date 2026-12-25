@@ -15,13 +15,14 @@ export default function TheCubePuzzlePage() {
         The puzzle that Ernő Rubik devised in 1974 is a group you can hold. Its elements are the ways to rearrange the coloured stickers by turning faces, and there are more than forty-three quintillion of them. Everything that makes it hard, and everything that makes it solvable, is group theory.
       </Opening>
 
-      <Part title="Turn It" intro="Drag a sticker and its layer follows. Scramble the cube as badly as you like, then have it solved." demo={<CubePuzzle />} minHeight={1000}>
+      <Part title="Turn It" intro="Drag a sticker near an edge of the cube and its layer follows. Drag a middle one, or the space outside, to look round it. Scramble the cube as badly as you like, then have it solved." demo={<CubePuzzle />} minHeight={1000}>
         <Fact kind="Convention">
           U, D, L, R, F and B turn the top, bottom, left, right, front and back a quarter clockwise, as seen from outside that face. A dash means the other way, and a 2 means twice. Sequences are read from left to right.
         </Fact>
         <Prose>
           The solver uses Herbert Kociemba’s two-phase method of 1992. It looks for a short answer quickly and does not prove that nothing shorter exists. In 2010 Tomas Rokicki, Kociemba, Morley Davidson and John Dethridge showed that every position can be solved in 20 turns or fewer, counting a half-turn as one, and that some need all 20.
         </Prose>
+        <Prose>Rubik’s Cube is a trademark of its owner, who has no connection with this page.</Prose>
       </Part>
 
       <Part title="Moves That Hardly Do Anything" intro="Do x, do y, undo x, undo y. If x and y nearly commute, almost everything goes back where it was. The arrows show what did not." demo={<CommutatorLab />} minHeight={1000}>

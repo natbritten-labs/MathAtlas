@@ -1,5 +1,5 @@
 /**
- * Max Dehn's algorithm (1911) for the group of the two-holed surface, with the single rule
+ * Max Dehn's algorithm (1912) for the group of the two-holed surface, with the single rule
  * a b a⁻¹ b⁻¹ c d c⁻¹ d⁻¹ = e. A word that equals the identity must contain more than half of the
  * rule, read forwards or backwards from any starting point. Replace that piece by the inverse of the
  * rest, which is shorter, and go on. If the word shrinks to nothing it was the identity; if it gets

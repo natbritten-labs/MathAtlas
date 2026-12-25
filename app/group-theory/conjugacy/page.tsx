@@ -25,7 +25,7 @@ export default function ConjugacyPage() {
 
       <Part title="Change the Names" intro="In a group of permutations, conjugating by g rewrites every number i as the number that g sends it to. Type your own, or tap one of the shapes below the rings." demo={<RelabelledCycles />} minHeight={1000}>
         <Prose>
-          This is how people solve puzzles. If you know a sequence that swaps two pieces in one corner and you need two others swapped, bring them to that corner, run the sequence, and undo the first step. You have conjugated. <LessonLink slug="the-cube-puzzle">The Cube Puzzle</LessonLink> runs on it.
+          This is how people solve puzzles. If you know a sequence that moves three pieces round and you need three others moved round, bring them to the same places, run the sequence, and undo the first step. You have conjugated. <LessonLink slug="the-cube-puzzle">The Cube Puzzle</LessonLink> runs on it.
         </Prose>
       </Part>
 

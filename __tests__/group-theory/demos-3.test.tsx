@@ -22,7 +22,7 @@ describe('Cayley diagrams', () => {
     for (const G of INFINITE) {
       const b = ball(G, G.id === 'surface' ? 2 : 5);
       expect(b.places).not.toBeNull();
-      if (G.id === 'doubling') continue; // Its picture lets distant elements lie close.
+      if (G.id === 'halving') continue; // Its picture lets distant elements lie close.
       const seen = new Set(b.places!.map((p) => p.map((v) => v.toFixed(6)).join()));
       expect(seen.size, G.id).toBe(b.distance.length);
     }

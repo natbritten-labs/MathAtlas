@@ -99,13 +99,23 @@ suite('growing groups', () => {
     const walk = [0, 0, 0, 2, 2, 1, 1, 1, 3, 3].reduce((e: unknown, s) => h.step(e, s), h.identity);
     expect(h.key(walk)).toBe('0,0,6');
   });
-  it('doubles', () => {
-    const g = INFINITE.find((x) => x.id === 'doubling')!;
+  it('shifts and halves, and says so truly', () => {
+    const g = INFINITE.find((x) => x.id === 'halving')!;
     const run = (w: number[]) => g.key(w.reduce((e: unknown, s) => g.step(e, s), g.identity));
     // b a b⁻¹ = a²
     expect(run([2, 0, 3])).toBe(run([0, 0]));
     expect(run([3, 0, 0, 2])).toBe(run([0]));
     expect(run([3, 0, 2])).not.toBe(run([0]));
+    // The same words carried out on numbers from left to right, as the text describes them.
+    const act = [(x: number) => x + 1, (x: number) => x - 1, (x: number) => x / 2, (x: number) => x * 2];
+    const on = (w: number[], x: number) => w.reduce((v, s) => act[s](v), x);
+    for (const x of [0, 1, 5]) {
+      expect(on([2, 0, 3], x)).toBe(x + 2);
+      expect(on([3, 0, 2], x)).toBe(x + 0.5);
+    }
+    for (const u of [[2, 0, 3], [0, 0], [3, 3, 0, 2, 2], [2, 2, 1, 3, 0], [0, 3, 0, 2]]) for (const v of [[0, 0], [2, 0, 3], [0, 2], [1, 3, 0]]) {
+      expect(run(u) === run(v)).toBe([0, 1, 5].every((x) => on(u, x) === on(v, x)));
+    }
   });
   it('says when the cap cuts the search short', () => expect(ball(INFINITE[0], 9, 500).full).toBe(false));
 });

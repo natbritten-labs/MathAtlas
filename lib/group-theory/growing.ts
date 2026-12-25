@@ -145,9 +145,12 @@ const modular: InfiniteGroup<string> = {
   },
   about: 'Rules s^2 = e and u^3 = e and no others: triangles strung together like a tree. Number theorists meet it as whole-number matrices of determinant one, up to sign.',
 };
-/** x ↦ 2^n x + m/2^k. Elements are kept as (n, numerator, k) with the fraction in lowest terms. */
+/**
+ * a shifts a number by one and b halves it. A word read from left to right undoes to x ↦ 2^n x + m/2^k, and
+ * elements are kept as (n, numerator, k) with the fraction in lowest terms.
+ */
 const solvable: InfiniteGroup<Z3> = {
-  id: 'doubling', name: 'Shift and double', letters: ['a', 'A', 'b', 'B'], inverse: [1, 0, 3, 2], identity: [0, 0, 0],
+  id: 'halving', name: 'Shift and halve', letters: ['a', 'A', 'b', 'B'], inverse: [1, 0, 3, 2], identity: [0, 0, 0],
   // g followed by a: the shift happens at the scale that g has reached.
   step: ([n, m, k], s) => {
     if (s >= 2) return [n + (s === 2 ? 1 : -1), m, k];
@@ -165,7 +168,7 @@ const solvable: InfiniteGroup<Z3> = {
     const x = m / 2 ** k;
     return [Math.sign(x) * Math.log2(1 + Math.abs(x)) * 1.6, ((((m % 7) + 7) % 7) - 3) * 0.35, n * 1.2];
   },
-  about: 'Shift by one, and double. Doubling, then shifting, then halving comes to a shift by two, so bab^{−1} = a^2. The other way round it is a shift by a half, and by a quarter, and so on for ever.',
+  about: 'Here a shifts a number by one, and b halves it. Halving, then shifting, then doubling comes to a shift by two, so bab^{−1} = a^2. The other way round, b^{−1}ab is a shift by a half, then there is one by a quarter, and so on for ever.',
 };
 
 type Complex = readonly [number, number];
