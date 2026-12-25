@@ -175,45 +175,37 @@ export function preference(e: Evidence, mu?: ArrayLike<number>, rulers?: readonl
   const drop = Math.max(0, flatBest.f - best.f);
   return { at: best.x as Point, drop, sigmas: sigmasForTwo(drop), constant: flatBest.x[0] };
 }
-/** Minimise by Gauss–Newton-like steps with numerical second derivatives, halving any step that goes uphill. */
+/**
+ * Minimise by Newton steps with numerical second derivatives. A step that goes uphill is tried again
+ * shorter and turned towards the steepest slope (Levenberg and Marquardt), which follows the long,
+ * bent valleys of these misfits to their bottom.
+ */
 function descend(f: (p: readonly number[]) => number, from: readonly number[], h: readonly number[]): { x: number[]; f: number } {
   let x = [...from];
   let fx = f(x);
   const n = x.length;
   const shift = (i: number, a: number, j = -1, b = 0) => x.map((v, k) => v + (k === i ? a * h[i] : 0) + (k === j ? b * h[j] : 0));
-  for (let it = 0; it < 12; it++) {
+  let damp = 1e-3;
+  for (let it = 0; it < 30; it++) {
     const up = x.map((_, i) => f(shift(i, 1)));
     const down = x.map((_, i) => f(shift(i, -1)));
     const grad = up.map((u, i) => (u - down[i]) / 2);
     const H = x.map((_, i) => x.map((__, j) => (i === j ? Math.max(1e-3, up[i] + down[i] - 2 * fx) : 0)));
-    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) H[i][j] = H[j][i] = f(shift(i, 1, j, 1)) - up[i] - up[j] + fx;
-    const d = solve(H, grad.map((g) => -g));
-    let k = 1;
-    let moved = false;
-    for (let q = 0; q < 9; q++, k /= 2) {
-      const y = x.map((v, i) => v + k * d[i] * h[i]);
+    // Second-order both ways, so that the skew of the valley does not tilt it.
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) H[i][j] = H[j][i] = (f(shift(i, 1, j, 1)) + f(shift(i, -1, j, -1)) - up[i] - up[j] - down[i] - down[j]) / 2 + fx;
+    let gain = 0;
+    for (let q = 0; q < 14 && !gain; q++) {
+      const d = solve(H.map((r, i) => r.map((v, j) => (i === j ? v * (1 + damp) : v))), grad.map((g) => -g));
+      const y = x.map((v, i) => v + d[i] * h[i]);
       const fy = f(y);
       if (fy < fx) {
-        moved = fx - fy > 1e-7;
+        gain = fx - fy;
         x = y;
         fx = fy;
-        break;
-      }
+        damp = Math.max(1e-6, damp / 8);
+      } else damp *= 6;
     }
-    if (!moved) {
-      // The quadratic picture can fail far from the bottom: feel along each axis instead.
-      for (let i = 0; i < n; i++)
-        for (const s of [1, -1]) {
-          const y = shift(i, s);
-          const fy = f(y);
-          if (fy < fx - 1e-6) {
-            x = y;
-            fx = fy;
-            moved = true;
-          }
-        }
-      if (!moved) break;
-    }
+    if (gain < 1e-5) break;
   }
   return { x, f: fx };
 }

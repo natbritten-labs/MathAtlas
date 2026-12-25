@@ -28,6 +28,26 @@ describe('fits', () => {
     // The effect weakens when the nearby supernovae are closer than thought.
     expect(preference(all, shifted(-0.05, 0.12)).sigmas).toBeLessThan(p.sigmas);
   });
+  it('goes all the way down the bent valley, whatever evidence is used', () => {
+    const g = gaussians(5);
+    for (const e of [all, { supernovae: false, rulers: true, cmb: true }]) {
+      const p = preference(e);
+      const f = (q: readonly number[]) => misfit(universeOf('evolving', q), e);
+      const least = f(p.at);
+      // A crude search that only ever goes down must not find anything lower.
+      let [at, low, size] = [[...p.at], least, 1];
+      for (let i = 0; i < 4000; i++) {
+        const q = at.map((v, k) => v + g() * size * [0.15, 0.6, 0.01][k]);
+        const c = f(q);
+        if (c < low) [at, low] = [q, c];
+        if (i % 400 === 399) size /= 2;
+      }
+      expect(least - low).toBeLessThan(0.01);
+    }
+    // So the strength of the evidence is a smooth function of a shift, without jumps from failed searches.
+    const s = Array.from({ length: 25 }, (_, i) => preference(all, shifted(-0.12 + 0.01 * i, 0.12)).drop);
+    for (let i = 1; i < 24; i++) expect(Math.abs(s[i - 1] - 2 * s[i] + s[i + 1])).toBeLessThan(0.6);
+  }, 20000);
   it('walks to the right place and spreads as it should', () => {
     const w = startWalk('curved', all, 4);
     stepWalk(w, 6000);
