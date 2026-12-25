@@ -124,7 +124,8 @@ export function SuddenStopDemo() {
       }
       if (t > 0 && kind !== 'start') {
         const ghost = P([before.vx * t, before.vy * t]);
-        disc(ctx, ghost[0], ghost[1], 8, 'rgba(251, 113, 133, 0.22)', INK.pos);
+        disc(ctx, ghost[0], ghost[1], 9, INK.pos);
+        disc(ctx, ghost[0], ghost[1], 7.2, '#2a1626');
         if (ghost[0] < w - 10) label(ctx, 'where it was going', Math.min(ghost[0], w - 62), ghost[1] + 22, INK.text, 'center');
       }
       const c = P(here);
