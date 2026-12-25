@@ -1,0 +1,9 @@
+Suppose that minus one had a square root. Call it i, and allow every number of the form a plus b times i, where a and b are whole. These are the Gaussian integers. They do not sit on a line. They fill a plane, like the corners of squared paper.
+
+They have primes of their own, and the first demo is a map of them. Drag it and zoom out. The pattern repeats eight times round the centre, and it goes on for ever. Some ordinary primes are no longer prime here. Five breaks up into two plus i, times two minus i. Thirteen breaks up as well. But three, seven and eleven hold firm. The rule is simple. An ordinary odd prime breaks up exactly when it leaves one on division by four.
+
+Why do these numbers behave so well? The second demo shows division. The multiples of b, in blue, make a tilted grid. To divide a by b, go to the nearest corner of that grid. The arrow in violet is the remainder, and it is always shorter than b. That is all that Euclid's algorithm needs, and so every Gaussian integer factors into primes in only one way.
+
+The third demo is a journey. Start near the centre, and step from prime to prime. You choose the length of your stride. With steps of at most two, you get about forty-five units away before you are trapped. Beyond lies a moat with no primes in it. Longer strides take you further, and then there is another moat.
+
+Could some longer stride take you all the way to infinity? Basil Gordon asked this in 1962. In October 2026 OpenAI published a computer-checked proof that the answer is no: every stride meets its moat. An outside group has re-checked it. At the end of 2026 it had not yet been through peer review.

@@ -1,0 +1,9 @@
+Write the whole numbers round a wheel with ten spokes, so that the last digit tells you the spoke. After two and five, the primes keep to four spokes: one, three, seven and nine. Do they use them equally?
+
+In the first demo you can choose the number of spokes. The spokes that share a factor with it fall silent almost at once. The others all fill up, and at the same rate as far as you can tell. In 1837 Peter Gustav Lejeune Dirichlet proved that every one of them holds infinitely many primes. To do it, he brought calculus into number theory, and nobody had seen anything like it before. That the shares become equal was proved at the end of the century.
+
+Equal in the long run does not mean equal on the way. The second demo is a race between two teams: the primes that leave three on division by four, and those that leave one. Team three gets ahead and stays ahead for a very long time. The lead first changes hands at twenty-six thousand eight hundred and sixty-one, and it lasts for just one prime. Chebyshev remarked on this bias in 1853. The reason is that squares leave one on division by four, and so do the squares of primes. Team one is charged for them.
+
+The third demo looks for primes in even steps. Three, five, seven has steps of two. Five, eleven, seventeen, twenty-three, twenty-nine has steps of six. How long can such a chain be? The longest that anybody has found has twenty-seven primes. In 2004 Ben Green and Terence Tao proved that there are chains of every length. Their proof tells you that the chains exist, and gives you no practical way to find one.
+
+Look at the length of the steps. Except for the shortest chains, it has to be a multiple of two, and of three, and soon of five and seven as well.
