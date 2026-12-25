@@ -8,7 +8,7 @@ import { arrow, Callout, clamp, disc, drawAxes, fmt, Grip, INK, Key, label, Lege
 
 /** Two-dimensional spacetimes, with time upwards. */
 const TIMES: readonly SurfacePreset[] = [
-  { id: 'fall', name: 'Near a star', coords: ['x', 'y'], g: ['1/(1 - 1/x)', '0', '-(1 - 1/x)'], window: [1.1, 7.1, 0, 5], note: 'Height x above a black hole and time y. The cones narrow towards x = 1, where clocks stop.' },
+  { id: 'fall', name: 'Black hole', coords: ['x', 'y'], g: ['1/(1 - 1/x)', '0', '-(1 - 1/x)'], window: [1.1, 7.1, 0, 5], note: 'Height x above a black hole and time y. The cones narrow towards x = 1, where clocks stop.' },
   { id: 'grow', name: 'Growing space', coords: ['x', 'y'], g: ['y^(4/3)', '0', '-1'], window: [-3, 3, 0.15, 4.15], note: 'A universe full of matter: distances across the map grow with time y.' },
 ];
 const PRESETS = [...SURFACES, ...TIMES];

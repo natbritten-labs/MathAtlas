@@ -134,3 +134,37 @@ export function geodeticTurn(M: number, r: number): number {
   const q = (3 * M) / r;
   return q >= 1 ? 2 * Math.PI : (2 * Math.PI * q) / (1 + Math.sqrt(1 - q));
 }
+
+/** Turning points (nearest, farthest) of a bound orbit of angular momentum L and energy E round M = 1; null if it is not bound outside the barrier. */
+export function turningPoints(E: number, L: number): [number, number] | null {
+  // E = −1/r + L²/2r² − L²/r³ as a cubic in u = 1/r: L²u³ − L²u²/2 + u + E = 0.
+  const f = (u: number) => L * L * u * u * u - (L * L * u * u) / 2 + u + E;
+  const disc = L * L - 12;
+  if (disc < 0 || E >= 0) return null;
+  // The bottom of the valley and the top of the barrier.
+  const low = (L - Math.sqrt(disc)) / (6 * L);
+  const high = (L + Math.sqrt(disc)) / (6 * L);
+  if (f(low) < -1e-12 || f(high) > 0) return null;
+  const root = (a: number, b: number) => {
+    let [p, q] = [a, b];
+    for (let i = 0; i < 60; i++) {
+      const m = (p + q) / 2;
+      if (f(m) > 0 === f(a) > 0) p = m;
+      else q = m;
+    }
+    return (p + q) / 2;
+  };
+  return [1 / root(low, high), 1 / root(0, low)];
+}
+/** Sideways speed at rest radius r0 (M = 1) for which a fall ends exactly on top of the barrier: the edge between orbit and capture. */
+export function edgeSpeed(r0: number): number {
+  const over = (L: number) => effectivePotential(r0, 1, L) - effectivePotential((L * L - L * Math.sqrt(L * L - 12)) / 2, 1, L);
+  let lo = Math.sqrt(12);
+  let hi = 6;
+  for (let i = 0; i < 60; i++) {
+    const m = (lo + hi) / 2;
+    if (over(m) > 0) lo = m;
+    else hi = m;
+  }
+  return (lo + hi) / 2 / r0;
+}

@@ -7,6 +7,9 @@ import { PoundRebkaExperiment } from '@/components/Relativity/Falling/PoundRebka
 import { TimeCurvatureDemo } from '@/components/Relativity/Curvature/TimeCurvatureDemo';
 import { ParallelTransportCurved } from '@/components/Relativity/Curvature/ParallelTransportCurved';
 import { MetricTensorVisualizer } from '@/components/Relativity/Curvature/MetricTensorVisualizer';
+import { GeodesicEquationStepper } from '@/components/Relativity/Orbits/GeodesicEquationStepper';
+import { SchwarzschildOrbitSim } from '@/components/Relativity/Orbits/SchwarzschildOrbitSim';
+import { MercuryDemo } from '@/components/Relativity/Orbits/MercuryDemo';
 import { testDemos } from '../quantum-mechanics/demoHarness';
 
 testDemos('Relativity demos: acceleration, falling and curvature', {
@@ -19,4 +22,7 @@ testDemos('Relativity demos: acceleration, falling and curvature', {
   TimeCurvatureDemo,
   ParallelTransportCurved,
   MetricTensorVisualizer,
+  GeodesicEquationStepper,
+  SchwarzschildOrbitSim,
+  MercuryDemo,
 });
