@@ -1,145 +1,119 @@
-'use client';
-
-import { RelativityPageLayout } from '@/components/Relativity/RelativityPageLayout';
+import React from 'react';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { PageHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Formula, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
+import { RelativityPageLayout } from '@/components/Relativity/RelativityPageLayout';
+import { DemoSection, LINK, Prose } from '@/components/Relativity/shared/DemoSection';
 import { FriedmannExplorer } from '@/components/Relativity/Cosmology/FriedmannExplorer';
-import { CosmicRedshift } from '@/components/Relativity/Cosmology/CosmicRedshift';
-import { UniverseGeometry } from '@/components/Relativity/Cosmology/UniverseGeometry';
 import { ObservableUniverse } from '@/components/Relativity/Cosmology/ObservableUniverse';
+import { DarkEnergyDemo } from '@/components/Relativity/Cosmology/DarkEnergyDemo';
+import { HubbleTensionDemo } from '@/components/Relativity/Cosmology/HubbleTensionDemo';
+
+export const metadata: Metadata = {
+  title: 'The Expanding Universe | Relativity | MathAtlas',
+  description:
+    'Fill a universe with matter and dark energy and test it on 2,087 real supernovae, follow the oldest light, weigh the evidence that dark energy is changing, and try to resolve the Hubble tension.',
+};
 
 export default function CosmologyPage() {
   return (
     <RelativityPageLayout slug="cosmology">
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          The Universe Itself
-        </h2>
-        <p className="text-foreground/80">
-          General relativity also describes the universe as a whole. It predicts a universe that
-          expands, and ours turns out to be speeding up.
+      <PageHeader title="The Expanding Universe" theme="amber">
+        <p>
+          Apply Einstein’s equations to everything at once and they give a surprising answer: the universe cannot stand still. Einstein did not believe it and changed the equations. In the 1920s the galaxies turned out to be receding.
         </p>
-      </section>
+      </PageHeader>
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Friedmann Equation Explorer
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Click Our Universe, then add Einstein-de Sitter and Big Crunch to overlay their
-          expansion histories. Notice which keep growing, which slow down, and which collapse.
-        </p>
-        <FriedmannExplorer />
-        <DeepDive title="The Universe Itself" accentColor="amber">
+      <DemoSection title="Build a Universe" try="A universe of matter alone misses the supernovae. Add dark energy and take away matter until your curve goes through them." demo={<FriedmannExplorer />} minHeight={1250}>
+        <TheoremProof
+          kind="Theorem"
+          name="Friedmann’s equation"
+          accent="amber"
+          statement={
+            <>
+              If the universe is the same everywhere and in all directions, its scale a changes as a″/a = −(4πG/3)(ρ + 3p), and (a′/a)² = (8πG/3)ρ − k/a², where k is a constant that gives the curvature of space (with c = 1).
+            </>
+          }
+        >
           <p>
-            General relativity doesn&apos;t just describe black holes and
-            orbits — it governs the evolution of the <strong>entire
-            universe</strong>. The Friedmann equations, derived directly from
-            Einstein&apos;s field equations, predict an expanding (or contracting)
-            universe. The discovery that our universe is not only expanding but
-            <strong> accelerating</strong> is one of the great mysteries of modern
-            physics.
+            Take the ball of dust from{' '}
+            <Link href="/relativity/einstein-equations" className={LINK}>
+              Einstein’s Equations
+            </Link>
+            . Its volume is proportional to a³, and seen from its centre the dust starts from rest or moves evenly outwards. The changing part of V″/V is 3a″/a, and by Einstein’s equations it is −4πG(ρ + 3p). This is the first equation.
+          </p>
+          <p>
+            As a ball expands its energy ρa³ falls by the work its pressure does: ρ′ = −3(a′/a)(ρ + p). Multiply the first equation by 2a′a and use this. The right side becomes the derivative of (8πG/3)ρa². So a′² − (8πG/3)ρa² never changes, and calling this constant −k gives the
+            second.
+          </p>
+        </TheoremProof>
+        <Prose>
+          Alexander Friedmann found these equations in 1922 and Georges Lemaître again in 1927. Lemaître also connected them with the redshifts of galaxies. In 1998 two teams looking at distant supernovae expected to measure how fast the expansion was slowing down. They found it speeding up. About 69% of
+          the energy in the universe today seems to be of a kind whose pressure is negative. We call it dark energy, and do not know what it is.
+        </Prose>
+      </DemoSection>
+
+      <DemoSection title="The Oldest Light" try="Drag the galaxy down the yellow line, all the way to the beginning." demo={<ObservableUniverse />} minHeight={1250}>
+        <Formula>
+          1 + z = (size of the universe now) / (size when the light set out)
+        </Formula>
+        <Prose>
+          Light is stretched along with space, so its colour tells you how much smaller the universe was when it set out. No galaxy moves through space faster than light. But distances of thousands of millions of light years can grow faster than that, and special relativity, which rules
+          each small region, does not forbid it. The limit of what we can see is not the age of the universe times c. It is more than three times as far, since the space behind the light kept expanding.
+        </Prose>
+        <Prose>
+          The dashed red line is a true horizon. Galaxies that cross it can never again send us a message, however long we wait. Most of the galaxies we can see today have already crossed.
+        </Prose>
+      </DemoSection>
+
+      <DemoSection title="Is Dark Energy Changing?" try="Start with supernovae alone, then add the galaxy rulers and the microwave background. Watch where the allowed region goes." demo={<DarkEnergyDemo />} minHeight={1150}>
+        <Prose>
+          The simplest dark energy is a cosmological constant, with pressure over density w = −1 at all times. A common way to allow for change is w = w<sub>0</sub> + w<sub>a</sub>(1 − a). In March 2025 the DESI collaboration, which had measured the distances of over 14 million galaxies and
+          quasars, reported that its data together with others prefer a changing dark energy over a constant one, by 2.8σ to 4.2σ depending on the supernovae used. A second analysis, of light absorbed by hydrogen, followed in July 2026 and put the preference at 2.7σ with the microwave background and 3.2σ with
+          supernovae as well.
+        </Prose>
+        <Prose>
+          This is as things stood in December 2026. Preferences of this size have come and gone before. What makes this one interesting is that three independent methods pull the same way; what makes it doubtful is that small errors in the distances of nearby supernovae could produce much of it.
+        </Prose>
+        <DeepDive title="A ruler half a billion light years long" accentColor="amber">
+          <p>
+            Before the universe became transparent, sound ran through its hot gas. When light and matter parted, the sound waves stopped where they were, about 490 million light years from where they had started, in today’s distances. Galaxies are still slightly more likely to be this far apart than somewhat nearer or farther.
+          </p>
+          <p>
+            So nature has left a ruler lying about at every distance. Seen from here it covers a smaller angle the farther away it is, and DESI measures that angle at seven different epochs. The spots in the microwave background are the same ruler, at a redshift of 1,090.
           </p>
         </DeepDive>
-        <DeepDive title="Friedmann Equation Explorer" accentColor="amber">
-          <p>
-            The scale factor a(t) describes how the universe expands over time.
-            Its behavior depends on the universe&apos;s composition: matter,
-            radiation, dark energy, and spatial curvature. Adjust the density
-            parameters to see expanding, decelerating, accelerating, and even
-            collapsing universes.
-          </p>
-          <p>
-            <strong>Try it:</strong> Our universe has Ω<sub>m</sub> &asymp; 0.3,
-            Ω<sub>Λ</sub> &asymp; 0.7. Set these values to see the expansion
-            history. Then try Ω<sub>m</sub> = 1 (Einstein-de Sitter) or Ω<sub>m</sub> &gt; 1
-            (Big Crunch) to see the dramatic alternatives.
-          </p>
-        </DeepDive>
-      </section>
+      </DemoSection>
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Cosmic Redshift
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Change the expansion rate and watch photon wavelengths stretch as space grows. A
-          higher redshift z means more expansion since the light set out.
-        </p>
-        <CosmicRedshift />
-        <DeepDive title="Cosmic Redshift" accentColor="amber">
-          <p>
-            As the universe expands, the wavelength of light stretches with it.
-            A photon emitted by a distant galaxy arrives at Earth with a longer
-            wavelength — shifted toward the red end of the spectrum. The redshift z
-            tells us how much the universe has expanded since the light was emitted:
-            1 + z = a(now)/a(then).
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="The Hubble Tension" try="Move one slider at a time and find out how large an error it would take to make the two sides agree." demo={<HubbleTensionDemo />} minHeight={950}>
+        <Prose>
+          The rate of expansion today can be got in two ways. Take the young universe, as the microwave background shows it, and run Friedmann’s equation forward: 67. Or measure distances to nearby galaxies step by step, with pulsating stars and then supernovae, and compare them with their redshifts: 73. The errors have
+          shrunk for years, and the gap has not.
+        </Prose>
+        <Prose>
+          Not everyone agrees that there is a problem. Wendy Freedman and colleagues, using the Webb telescope and three kinds of star, get about 70, which fits with either side. In 2026 a large joint effort combined all the steps of the distance ladder and arrived at 73.5 ± 0.8, some seven standard errors from the
+          microwave background.
+        </Prose>
+      </DemoSection>
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          The Shape of Space
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Switch between flat, spherical, and hyperbolic space and watch what happens to
-          parallel lines and the angles of a triangle.
-        </p>
-        <UniverseGeometry />
-        <DeepDive title="The Shape of Space" accentColor="amber">
-          <p>
-            General relativity allows three possible spatial geometries for the
-            universe: <strong>flat</strong> (k = 0, parallel lines stay parallel),
-            <strong> spherical</strong> (k = +1, parallel lines converge), and
-            <strong> hyperbolic</strong> (k = -1, parallel lines diverge).
-            Observations indicate our universe is very nearly flat.
-          </p>
-        </DeepDive>
-      </section>
-
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Observable Universe & Horizons
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Trace the particle horizon, the edge of what we can see, and the event horizon, the
-          edge of what we can ever reach.
-        </p>
-        <ObservableUniverse />
-        <DeepDive title="Observable Universe & Horizons" accentColor="amber">
-          <p>
-            The observable universe has a finite size — about 46 billion light-years
-            in radius — even though the universe may be infinite. The <strong>particle
-            horizon</strong> is the farthest distance from which light has had time
-            to reach us. The <strong>event horizon</strong> is the distance beyond
-            which light emitted <em>now</em> will never reach us.
-          </p>
-        </DeepDive>
-      </section>
-
-      <section className="bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>
-            <strong>Friedmann equations</strong> — Govern the expansion of the
-            universe; derived from Einstein&apos;s field equations
-          </li>
-          <li>
-            <strong>Cosmic redshift</strong> — Light stretches as the universe
-            expands; z encodes expansion history
-          </li>
-          <li>
-            <strong>Spatial geometry</strong> — The universe can be flat, spherical,
-            or hyperbolic; observations favor flat
-          </li>
-          <li>
-            <strong>Horizons</strong> — The observable universe is finite even if
-            the universe itself is infinite
-          </li>
+      <SummaryCard title="Key Takeaways" theme="amber">
+        <ul className="space-y-2 text-sm">
+          <li>What fills a universe determines its history: age, shape and end.</li>
+          <li>Real supernovae are too faint for a universe that slows down. Something with negative pressure is speeding ours up.</li>
+          <li>We see galaxies whose distance has always grown faster than light, because their light gained ground later.</li>
+          <li>Whether dark energy changes, and how fast space expands today, were open questions at the end of 2026.</li>
         </ul>
-      </section>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also:{' '}
+          <Link href="/relativity/einstein-equations" className={LINK}>
+            Einstein’s Equations
+          </Link>{' '}
+          for the ball of dust, <ModuleLink href="/black-holes">Black Holes</ModuleLink> for another kind of horizon, and <ModuleLink href="/hyperbolic-geometry">Hyperbolic Geometry</ModuleLink> for open space.
+        </p>
+      </SummaryCard>
     </RelativityPageLayout>
   );
 }

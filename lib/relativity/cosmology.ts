@@ -125,7 +125,8 @@ export function transverse(u: Universe, chi: number): number {
   const k = curvatureOf(u);
   if (Math.abs(k) < 1e-9) return chi;
   const s = Math.sqrt(Math.abs(k));
-  return k > 0 ? Math.sinh(s * chi) / s : Math.sin(s * chi) / s;
+  // A universe that never had this size gives an endless distance; keep it a number.
+  return k > 0 ? Math.sinh(Math.min(300, s * chi)) / s : Math.sin(s * chi) / s;
 }
 /** Distance modulus up to a constant: 5 log₁₀[(1+z) D]. */
 export function dimming(u: Universe, zs: readonly number[]): number[] {

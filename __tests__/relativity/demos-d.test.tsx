@@ -13,6 +13,10 @@ import { GravWaveVisualizer } from '@/components/Relativity/GravitationalWaves/G
 import { PolarizationModes } from '@/components/Relativity/GravitationalWaves/PolarizationModes';
 import { LIGODetectorSim } from '@/components/Relativity/GravitationalWaves/LIGODetectorSim';
 import { InspiralChirpSignal } from '@/components/Relativity/GravitationalWaves/InspiralChirpSignal';
+import { FriedmannExplorer } from '@/components/Relativity/Cosmology/FriedmannExplorer';
+import { ObservableUniverse } from '@/components/Relativity/Cosmology/ObservableUniverse';
+import { DarkEnergyDemo } from '@/components/Relativity/Cosmology/DarkEnergyDemo';
+import { HubbleTensionDemo } from '@/components/Relativity/Cosmology/HubbleTensionDemo';
 import { testDemos } from '../quantum-mechanics/demoHarness';
 
 testDemos('Relativity demos: lenses, tests, waves and the universe', {
@@ -31,4 +35,8 @@ testDemos('Relativity demos: lenses, tests, waves and the universe', {
   PolarizationModes,
   LIGODetectorSim,
   InspiralChirpSignal,
+  FriedmannExplorer,
+  ObservableUniverse,
+  DarkEnergyDemo,
+  HubbleTensionDemo,
 });

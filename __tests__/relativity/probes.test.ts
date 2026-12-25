@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ECHOES, echoGeometry, GPB_RADIUS, GRAVITY_PROBE_B, gyroYear } from '@/lib/relativity/experiments';
 import { arrivalGap, HANFORD_LIVINGSTON, photonNoise, quadrupole, quadrupoleWave, waveTowards, type Body, type Shake } from '@/lib/relativity/waves';
+import { corrected, HUBBLE_VALUES } from '@/lib/relativity/data/hubble';
 import { shapiroDelay } from '@/lib/relativity/gravity';
 
 describe('gyroscopes and echoes', () => {
@@ -40,5 +41,22 @@ describe('wave detectors', () => {
     const [a, b, c] = [at(0.7 - h), at(0.7), at(0.7 + h)].map(quadrupole);
     const shake = [0, 1, 2].map((i) => (c[i] - 2 * b[i] + a[i]) / (h * h)) as unknown as Shake;
     for (const phi of [0, 0.4, 2]) expect(waveTowards(shake, phi)).toBeCloseTo(quadrupoleWave(at(0.7 - h), at(0.7), at(0.7 + h), h, phi), 6);
+  });
+});
+describe('the Hubble tension', () => {
+  const value = (name: string) => HUBBLE_VALUES.find((v) => v.name === name)!;
+  it('stands at the size the papers give', () => {
+    const [a, b] = [value('SPT, ACT, Planck'), value('Distance Network')];
+    const sigma = (b.value - a.value) / Math.hypot(a.error, b.error);
+    expect(sigma).toBeGreaterThan(6.9);
+    expect(sigma).toBeLessThan(7.3);
+  });
+  it('would vanish with supernovae brighter by about a fifth of a magnitude, or a ruler shorter by nine per cent', () => {
+    const [a, b] = [value('SPT, ACT, Planck'), value('Distance Network')];
+    expect(corrected(b, 5 * Math.log10(b.value / a.value), 0).value).toBeCloseTo(a.value, 8);
+    expect(5 * Math.log10(b.value / a.value)).toBeCloseTo(0.195, 2);
+    expect(corrected(a, 0, 1 - a.value / b.value).value).toBeCloseTo(b.value, 8);
+    expect(1 - a.value / b.value).toBeCloseTo(0.086, 2);
+    expect(corrected(value('Lensed quasars'), 0.2, 0.05).value).toBe(71.1);
   });
 });
