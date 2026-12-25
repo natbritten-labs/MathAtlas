@@ -32,6 +32,7 @@ export function ConductorShieldingDemo() {
 
   const ref = useCanvas(
     (ctx) => {
+      if (!w) return;
       const { x, y, r: s } = pic;
       disc(ctx, x, y, s, 'rgba(148, 163, 184, 0.06)');
       ctx.strokeStyle = INK.metal;

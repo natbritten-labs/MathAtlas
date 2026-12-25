@@ -116,6 +116,7 @@ export function LightningDemo() {
   const cell = h / NY;
   const ref = useCanvas(
     (ctx, cw, ch) => {
+      if (!w) return;
       const b = bolt.current;
       if (!b || b.sheet.nx !== nx) return;
       const { V } = b.sheet;

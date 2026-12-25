@@ -40,6 +40,7 @@ export function DipoleFieldDemo() {
 
   const ref = useCanvas(
     (ctx, cw, ch) => {
+      if (!w) return;
       ctx.strokeStyle = INK.axis;
       ctx.lineWidth = 1;
       ctx.beginPath();

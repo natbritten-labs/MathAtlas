@@ -126,6 +126,7 @@ export function FieldPainterDemo() {
   const cell = h / NY;
   const ref = useCanvas(
     (ctx, cw, ch) => {
+      if (!w) return;
       if (!field) return;
       const { s, ex, ey } = field;
       const m = matter.current;

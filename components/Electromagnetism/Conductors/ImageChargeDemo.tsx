@@ -47,6 +47,7 @@ export function ImageChargeDemo() {
   const force = q === 0 ? 0 : plane ? planeForce(charge, d) : ballForce(charge, d, R, metal === 'earthed');
   const ref = useCanvas(
     (ctx, cw, ch) => {
+      if (!w) return;
       if (drawn) {
         paintGrid(ctx, drawn.nx, drawn.ny, { x: 0, y: 0, w: cw, h: ch }, (k, c) => signed(drawn.V[k] / (Math.abs(drawn.V[k]) + 500), c, 0.55));
         ctx.strokeStyle = 'rgba(226, 232, 240, 0.25)';

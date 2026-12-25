@@ -110,6 +110,7 @@ export function CircuitBenchDemo() {
 
   const ref = useCanvas(
     (ctx) => {
+      if (gap < 12) return;
       const s = state.current.s;
       ctx.fillStyle = '#10131f';
       ctx.fillRect(0, 0, w, board.h);

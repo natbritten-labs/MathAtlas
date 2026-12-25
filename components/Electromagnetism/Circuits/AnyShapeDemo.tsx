@@ -99,6 +99,7 @@ export function AnyShapeDemo() {
 
   const ref = useCanvas(
     (ctx) => {
+      if (!w) return;
       const V = good && (second ? good.v2 : good.v1);
       let [lo, hi] = [Infinity, -Infinity];
       if (V) for (let k = 0; k < V.length; k++) if (metal[k]) [lo, hi] = [Math.min(lo, V[k]), Math.max(hi, V[k])];

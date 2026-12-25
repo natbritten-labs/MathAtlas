@@ -90,6 +90,7 @@ export function ElectricFieldVectorDemo() {
 
   const ref = useCanvas(
     (ctx, cw, ch) => {
+      if (!w) return;
       const top = Math.max(1, ...grid.map((g) => Math.hypot(g.ex, g.ey)).filter((v) => v < 5e4));
       for (const g of grid) {
         const m = Math.hypot(g.ex, g.ey);

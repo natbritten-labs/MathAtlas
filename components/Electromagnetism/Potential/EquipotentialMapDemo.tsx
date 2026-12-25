@@ -82,7 +82,7 @@ export function EquipotentialMapDemo() {
       s.scene.add(mesh, rings, ball, trail.line);
       let last: unknown = null;
       let ended = 0;
-      return (dt) => {
+      return (dt: number) => {
         const now = surfaceRef.current;
         if (now !== last) {
           last = now;

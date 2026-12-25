@@ -90,6 +90,7 @@ export function GradientRelationDemo() {
 
   const ref = useCanvas(
     (ctx) => {
+      if (!w) return;
       ctx.save();
       ctx.beginPath();
       ctx.rect(0, 0, map.w, map.h);

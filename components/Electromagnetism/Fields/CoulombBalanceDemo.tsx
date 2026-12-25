@@ -40,6 +40,7 @@ export function CoulombBalanceDemo() {
 
   const ref = useCanvas(
     (ctx, cw, ch) => {
+      if (!w) return;
       const { x, y, r } = dial;
       const g = ctx.createRadialGradient(x, y - r * 0.3, r * 0.1, x, y, r * 1.12);
       g.addColorStop(0, 'rgba(148, 163, 184, 0.16)');

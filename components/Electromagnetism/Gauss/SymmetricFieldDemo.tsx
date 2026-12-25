@@ -44,6 +44,7 @@ export function SymmetricFieldDemo() {
 
   const ref = useCanvas(
     (ctx, cw, ch) => {
+      if (!w) return;
       ctx.save();
       ctx.beginPath();
       ctx.rect(pic.x, pic.y, pic.w, pic.h);

@@ -103,6 +103,7 @@ export function PinballElectronsDemo() {
   const slope = here.length ? here.reduce((a, p) => a + p.field * p.drift, 0) / here.reduce((a, p) => a + p.field ** 2, 0) : null;
   const ref = useCanvas(
     (ctx) => {
+      if (!w) return;
       const m = metal.current;
       ctx.fillStyle = '#10131f';
       ctx.fillRect(0, 0, w, pic.h);

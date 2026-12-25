@@ -86,7 +86,7 @@ export function ParallelPlateDemo() {
         const u = (t * 9) % row;
         return [560 * ((u % 1) - 0.5), 420 * (0.5 - (Math.floor(u) + 0.5) / row)];
       };
-      return (dt) => {
+      return (dt: number) => {
         const { accel: a, mode: m } = live.current;
         const cap = limit(a);
         const place = (v: readonly [number, number]): [number, number] | null => (Math.abs(v[0]) > cap || Math.abs(v[1]) > cap ? null : [v[0] * kx(a), v[1] * ky(a)]);
