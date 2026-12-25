@@ -62,7 +62,7 @@ export function ConjugacyAnimator() {
     <DemoFrame>
       <Space
         height={450}
-        scale={0.31}
+        scale={0.285}
         spin={0.12}
         label={`The ${name}, with the axes of its ${all.length} Sylow ${p}-subgroups in different colours. Number ${k + 1} is chosen. Tap the tip of an axis to carry it there.`}
         frame={(dt) => {
@@ -136,9 +136,9 @@ export function ConjugacyAnimator() {
           }} />
           <ActionButton primary disabled={all.length < 2} onClick={() => go((k + 1) % all.length)}>Carry it to the next</ActionButton>
         </div>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <DemoStat value={all.length} label={`Sylow ${p}-subgroups, each of order ${q}`} />
-          <DemoStat value={allowedCounts(G.n, p).join(' or ')} label="numbers the theorem allows" />
+          <DemoStat value={allowedCounts(G.n, p).join(', ')} label="numbers the theorem allows" />
           <DemoStat value={`${G.n} ÷ ${N}`} label="order over the size of the normaliser" />
         </div>
         <DemoCallout>

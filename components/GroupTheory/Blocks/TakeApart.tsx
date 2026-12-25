@@ -120,7 +120,11 @@ export function TakeApart() {
             orders.forEach((v, r) => {
               const here = R.nodes.flatMap((x, i) => (x.members.length === v ? [i] : []));
               const y = 26 + ((h - 52) * r) / Math.max(1, orders.length - 1);
-              here.forEach((i, k) => (places.current[i] = { x: 48 + (w - 66) * ((k + 0.5) / here.length), y }));
+              here.forEach((i, k) => {
+                // A subgroup alone in its row steps aside, so that lines past it can be told from lines through it.
+                const aside = here.length === 1 && r > 0 && r < orders.length - 1 ? (r % 2 ? 0.13 : -0.13) : 0;
+                places.current[i] = { x: 48 + (w - 66) * ((k + 0.5) / here.length + aside), y };
+              });
               label(ctx, String(v), 12, y, INK.dim, 'left', '12px ui-sans-serif, system-ui, sans-serif');
             });
             const at = places.current;
@@ -208,7 +212,7 @@ export function TakeApart() {
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={count(R.ways[0])} label={R.ways[0] === 1 ? 'route to the identity' : 'routes to the identity'} />
           <DemoStat value={factors.length} label="pieces on every route" />
-          <DemoStat value={factors.map((f) => (f === 'A_5' ? 60 : Number(f.slice(2)))).join(' × ')} label={`always ${n}`} />
+          <DemoStat value={n} label={`order: ${factors.map((f) => (f === 'A_5' ? 60 : Number(f.slice(2)))).join(' × ')}`} />
         </div>
         <DemoCallout>
           <span className="block">This route gives <MathText>{listed(tally)}</MathText>.</span>

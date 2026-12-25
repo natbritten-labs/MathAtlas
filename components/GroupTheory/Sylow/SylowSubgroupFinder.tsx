@@ -5,7 +5,7 @@ import { describe, group, semidirect, specialLinear } from '@/lib/group-theory/c
 import { asGroup, times, type FiniteGroup } from '@/lib/group-theory/finite';
 import { primePart, subsetOrbits } from '@/lib/group-theory/sylow';
 import { MathText } from '@/components/shared/MathText';
-import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoStat, INK, OptionGroup, alpha, count, label, listed, several, useStill } from '../shared/kit';
+import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoStat, INK, OptionGroup, alpha, count, listed, mark, several, useStill } from '../shared/kit';
 import { GraphView, arrowsOf } from '../shared/GraphView';
 import { Space } from '../shared/Space';
 import { drawGround, ring } from '../shared/perspective';
@@ -91,7 +91,7 @@ export function SylowSubgroupFinder() {
               ctx.beginPath();
               ctx.arc(x, y, Math.max(1.2, r), 0, 2 * Math.PI);
               ctx.fill();
-              if (size > 26) label(ctx, String(n), x, y, INK.home, 'center', `600 ${Math.min(16, size * 0.3).toFixed(0)}px ui-sans-serif, system-ui, sans-serif`);
+              if (size > 26) mark(ctx, String(n), x, y, Math.min(16, size * 0.3), INK.home);
               if (i === chosen) ring(ctx, x, y, r + 3, INK.home, 2.5);
             });
           }}

@@ -55,7 +55,7 @@ export default function GroupsInActionPage() {
             (sum over the moves) = (number of orbits) × (order of the group).
           </Formula>
           <p>
-            Burnside gave the lemma in his book of 1897 and credited it to Frobenius, who had published it ten years earlier. Cauchy knew a case of it in 1845.
+            The lemma is named after William Burnside, whose book of 1897 made it known, but it is not Burnside’s. Georg Frobenius had published it ten years earlier, and Augustin-Louis Cauchy knew a case of it in 1845.
           </p>
         </Drawer>
       </Part>

@@ -92,7 +92,7 @@ export function SylowCountingVerifier() {
         <LabeledSlider label="Order" value={chosen} min={1} max={most} onValueChange={setN} />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <DemoStat value={left.length} label={`orders left, of ${most}`} />
-          {f.slice(0, 3).map(([p, k]) => <DemoStat key={p} value={allowedCounts(chosen, p).join(' or ')} label={`Sylow subgroups of order ${p ** k} allowed`} />)}
+          {f.slice(0, 3).map(([p, k]) => <DemoStat key={p} value={allowedCounts(chosen, p).join(', ')} label={`Sylow subgroups of order ${p ** k} allowed`} />)}
         </div>
         <DemoCallout>
           <span className="block">

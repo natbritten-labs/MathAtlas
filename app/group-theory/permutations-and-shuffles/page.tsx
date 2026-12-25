@@ -35,7 +35,7 @@ export default function PermutationsAndShufflesPage() {
             2<sup><em>k</em></sup> leaves remainder 1. For 52 cards, 2<sup>8</sup> = 256 = 5 × 51 + 1.
           </p>
           <p>
-            An in-shuffle does the same to places numbered from 1, modulo <em>n</em> + 1. The trick with binary numbers is due to the magician Alex Elmsley, who also named the two shuffles in the 1950s. Which group the two of them generate was settled for every deck by Persi Diaconis, Ronald
+            An in-shuffle does the same to places numbered from 1, modulo <em>n</em> + 1. The trick with binary numbers is due to the magician Alex Elmsley, who also named the two shuffles. Which group the two of them generate was settled for every deck by Persi Diaconis, Ronald
             Graham and William Kantor in 1983.
           </p>
         </Drawer>

@@ -144,16 +144,16 @@ export const MATH_MODULES = [
   {
     id: 'group-theory',
     title: 'Group Theory',
-    description: 'Symmetry, Cayley diagrams, and the group zoo',
+    description: 'Turning solids, shuffled cards, cube puzzles and the zoo of finite groups',
     longDescription:
-      'Discover group theory through the symmetries of shapes. Build Cayley diagrams node-by-node, reveal hidden structure in color-coded multiplication tables, watch quotient groups collapse into existence, and explore every group up to order 8.',
+      'Take hold of a solid and find every way it fits its own outline, then see what is left when the solid is put away. Turn groups into diagrams you can pull about, drag cosets together until a quotient appears, solve a scrambled cube puzzle, write rules and see which group they force, and build every group of any order up to sixty-three.',
     accentColor: 'teal',
     features: [
-      'Polygon symmetry explorer with animations',
-      'Cayley diagram BFS builder (canvas)',
-      'Color-coded multiplication tables',
-      'Animated quotient group collapse',
-      'Interactive atlas of all groups up to order 8',
+      'Cayley diagrams in space, finite and infinite, with moves you choose',
+      'A cube puzzle to turn, with a solver and an exact count of its positions',
+      'Quotients made by dragging the cosets of a table together',
+      'Coset enumeration, step by step, from rules you type',
+      'Every group of each order up to sixty-three, built in the page',
     ],
     pages: GROUP_THEORY_PAGES,
   },

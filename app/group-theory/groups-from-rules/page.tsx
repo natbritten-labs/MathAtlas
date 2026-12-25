@@ -23,7 +23,7 @@ export default function GroupsFromRulesPage() {
       </Part>
 
       <Part title="A Loop on a Surface with Two Holes" intro="Each letter crosses the side of that colour into the next octagon. A word equals the identity exactly when its path comes home. Dehn found a way to tell by looking at the word alone." demo={<SurfaceLoops />} minHeight={1000}>
-        <Fact name="Dehn, 1911">
+        <Fact name="Dehn, 1912">
           In the group of the surface with two holes, a word that equals the identity, and has no letter beside its own inverse, must contain more than half of the rule <em>aba</em><sup>−1</sup><em>b</em><sup>−1</sup><em>cdc</em><sup>−1</sup><em>d</em><sup>−1</sup>, read round in either direction from any starting place.
         </Fact>
         <Drawer title="Where the octagons come from">

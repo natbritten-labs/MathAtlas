@@ -123,7 +123,7 @@ export function SymmetryExplorer() {
               {found.size === turns.length && <> You have now stood the {name} in all {turns.length} of its positions.</>}
             </>
           ) : (
-            <>Drag the {name} until it fills the dashed outline again, with different numbers showing, and let go. It will snap into place.</>
+            <>Drag the {name} until it fills the teal outline again, with different numbers showing, and let go. It will snap into place.</>
           )}
         </DemoCallout>
         <div className="grid gap-4 sm:grid-cols-[auto_1fr]">

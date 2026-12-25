@@ -27,7 +27,7 @@ export default function RemarkableTablesPage() {
             round twice can.
           </p>
           <p>
-            Here the paths are kept as unit quaternions, which are points on a sphere in four dimensions, and shaking pulls each path tight. The demonstration is known as the belt trick or the plate trick, and is usually credited to Paul Dirac.
+            Here the paths are kept as unit quaternions, which are points on a sphere in four dimensions, and shaking pulls each path tight. The demonstration is known as the belt trick or the plate trick, and is often credited to Paul Dirac.
           </p>
         </Drawer>
       </Part>

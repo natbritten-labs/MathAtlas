@@ -1,0 +1,9 @@
+You can make a group by writing down rules. Say that there are two moves, a and b. Doing a four times is nothing. Doing b twice is nothing. And doing a then b, three times over, is nothing. That is enough. The whole group is now decided, and it is the group of turns of a cube.
+
+The first demo works this out in front of you. It starts from a single white dot and draws the arrows that the rules demand, adding a new dot when it does not know where an arrow leads. When a rule shows that two dots must be the same, it joins them. The method was published by John Todd and Harold Coxeter in nineteen thirty-six. If the group is finite, it always finishes, but nobody can say in advance how long it will take. Try the rules called a trick. They look harmless, and they collapse everything to a single dot.
+
+The second demo is a loop on a surface with two holes. Unroll the surface, and it becomes a pattern of octagons filling the hyperbolic plane. A word in the letters is a path along their edges. Does the path come home? Max Dehn found a beautiful test. If it does, then somewhere it must run more than half way round a corner of the pattern. That stretch is shown in yellow. Go round the other side instead, and the path becomes shorter. Keep going, and either it shrinks to nothing, or it never was a closed loop.
+
+Not every group is so kind. In the nineteen fifties, Pyotr Novikov and William Boone showed that for some lists of rules, no method can ever decide which words mean nothing.
+
+In the last demo, three mirrors stand in a triangle, and you choose the angles. If the angles add up to more than a half circle, the reflections cover a sphere. If they make exactly a half circle, they tile a flat plane. And with less, they fill the hyperbolic plane, with triangles crowding towards the rim.

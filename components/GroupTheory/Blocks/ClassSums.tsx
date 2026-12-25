@@ -53,7 +53,7 @@ export function ClassSums() {
   const tallest = Math.max(...columns.map((c) => c.us.length));
   const lay = (w: number, h: number) => {
     const [x0, x1] = [16, w - 16];
-    const r = Math.max(2.4, Math.min(6, (h - 150) / tallest / 2, (x1 - x0) / 60));
+    const r = Math.max(2.4, Math.min(8, (h - 150) / tallest / 2, (x1 - x0) / 46));
     return { X: (v: number) => x0 + ((x1 - x0) * v) / G.n, r, base: h - 92 };
   };
   const chosen = cs.flatMap((c, i) => (now.mask & (1 << i) ? [{ i, size: c.length }] : []));

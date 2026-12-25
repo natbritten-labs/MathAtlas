@@ -1,0 +1,9 @@
+A quarter turn about the top of a cube and a quarter turn about its front are different moves. But they are plainly the same kind of move. Conjugacy says exactly what that means.
+
+In the first demo, a turn called x has a blue axis. Choose another turn, called g. Now do three things in order: undo g, do x, and then do g. The three moves come to a single turn, with the same angle as x, about the violet axis. And the violet axis is just where g sends the blue one. You have done the same move somewhere else. Elements related in this way are conjugate, and all the conjugates of x make up its conjugacy class.
+
+For permutations it is even simpler. The second demo draws a permutation as rings of numbers. Conjugate it by g, and the rings keep their shape. Only the numbers on them change, each one replaced by the number that g sends it to. So among all the permutations of a set, two are conjugate exactly when their rings have the same lengths. Puzzle solvers use this all the time. Bring the pieces you care about to a convenient place, do something you know, and undo the first step.
+
+In the last demo a whole group is sorted into its classes. Every element is a dot, and every class is a disc. Conjugate everything by an element of your choice, and the dots change places, but none ever leaves its disc. An element alone in its disc commutes with everything. Together those lonely elements are the centre of the group.
+
+The sizes of the classes add up to the order of the group, and each of them divides it. That simple sum has consequences. If the order of a group is a power of a prime, the class of the identity cannot be the only one of size one. So such a group always has a centre with more in it than the identity.
