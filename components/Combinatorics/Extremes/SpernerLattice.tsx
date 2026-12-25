@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { binomial } from '@/lib/combinatorics/exact';
 import { chainOf, chainShare, comparablePairs, contains, popcount } from '@/lib/combinatorics/pigeons';
-import { DemoCallout, INK, Stage, pressable, several, tint } from '../shared/kit';
+import { DemoCallout, INK, Stage, pressable, tint } from '../shared/kit';
 
 const NAMES = 'abcde';
 const word = (n: number, m: number) => (m ? Array.from({ length: n }, (_, i) => (m & (1 << i) ? NAMES[i] : '')).join('') : '∅');
@@ -94,7 +94,7 @@ export function SpernerLattice() {
               ? `${most} sets and none inside another: you cannot do better. ${show === 'chains' ? `The thick chains show why. There are ${most} of them, and any family like this can take at most one set from each.` : 'Switch to the chains to see why.'}`
               : list.length === 0
                 ? 'Pick sets with no one of them inside another. Teal edges mark the ones still allowed.'
-                : `${several(list.length, 'set')}, none inside another. Every ladder from the empty set to the full one meets your family at most once, so these shares can never add up to more than 1. ${through === ladders ? 'They have reached 1, so no set can be added.' : ''}`}
+                : `${list.length === 1 ? 'One set so far' : `${list.length} sets, none inside another`}. Every ladder from the empty set to the full one meets your family at most once, so these shares can never add up to more than 1. ${through === ladders ? 'They have reached 1, so no set can be added.' : ''}`}
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

@@ -142,7 +142,7 @@ export function StarsAndBarsDemo() {
         <DemoCallout>
           {everyone
             ? `Nobody may be left out, so each bar goes into its own gap between two sweets. There are ${several(n - 1, 'gap')} and ${several(k - 1, 'bar')}: C(${n - 1}, ${k - 1}) = ${full(binomial(n - 1, k - 1))}.`
-            : `The row has ${several(n + k - 1, 'place')}, and ${k - 1 === 1 ? 'one of them holds the bar' : `${k - 1} of them hold bars`}. Choosing the places for the bars settles everything: C(${n + k - 1}, ${k - 1}) = ${full(binomial(n + k - 1, k - 1))}.${shares.includes(0) ? ` Two bars side by side, or a bar at an end, mean that somebody gets nothing: here ${NAMES.slice(0, k).filter((_, i) => !shares[i]).join(' and ')}.` : ''}`}
+            : `The row has ${several(n + k - 1, 'place')}, and ${k - 1 === 1 ? 'one of them holds the bar' : `${k - 1} of them hold bars`}. Choosing the places for the bars settles everything: C(${n + k - 1}, ${k - 1}) = ${full(binomial(n + k - 1, k - 1))}.${shares.includes(0) ? ` Two bars side by side, or a bar at an end, mean that somebody gets nothing: here ${NAMES.slice(0, k).filter((_, i) => !shares[i]).join(', ').replace(/, (?=[^,]*$)/, ' and ')}.` : ''}`}
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

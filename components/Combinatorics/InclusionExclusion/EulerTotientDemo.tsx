@@ -107,7 +107,7 @@ export function EulerTotientDemo() {
         </div>
         <DemoCallout>
           {off.size
-            ? `The multiples of ${[...off].join(' and ')} are still standing, among them numbers that share a factor with ${n}. Strike them too.`
+            ? `The multiples of ${[...off].join(', ').replace(/, (?=[^,]*$)/, ' and ')} are still standing, among them numbers that share a factor with ${n}. Strike them too.`
             : primes.length === 1 && primes[0] === n
               ? `${n} is prime, so only ${n} itself is struck and φ(${n}) = ${remaining}.`
               : `φ(${n}) = ${remaining}. ${g === 1 ? `${k} has no factor in common with ${n}, so ${k}/${n} cannot be reduced.` : `${k} shares the factor ${g} with ${n}, so ${k}/${n} is really a fraction with ${n / g} below the line.`} Reducing all ${n} fractions sorts them by what is left below the line, and φ counts each group.`}

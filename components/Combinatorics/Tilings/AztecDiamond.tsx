@@ -148,7 +148,7 @@ export function AztecDiamond() {
             : touched
               ? 'You turned dominoes, and the result is still a tiling. The corners barely notice, because deep inside them no two dominoes lie side by side.'
               : n < 15
-                ? `Order ${n} is small, and the corners are only beginning to show. Let it grow. You can also tap two dominoes that lie side by side to turn them.`
+                ? `Order ${n} is small, and the frozen corners have hardly begun to show. Let it grow. You can also tap two dominoes that lie side by side to turn them.`
                 : fair
                   ? `Every tiling of this diamond had the same chance. Even so, the four corners are in perfect order and all the disorder stays inside a circle.`
                   : `With a biased coin the tilings are no longer equally likely, and the circle becomes an ellipse. The frozen corners are still there.`}

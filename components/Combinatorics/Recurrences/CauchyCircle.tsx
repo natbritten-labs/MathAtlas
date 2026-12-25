@@ -53,7 +53,7 @@ const CHANGE = changeTable([1, 2, 5], 30)[3];
 const CHOICES: Record<Name, Choice> = {
   fibonacci: { label: 'Strips of 1s and 2s', text: '1/(1 − z − z²)', f: ([x, y]) => inverse([1 - x - (x * x - y * y), -y - 2 * x * y]), exact: (n) => ({ value: FIB[n], text: String(FIB[n]) }), poles: [[(Math.sqrt(5) - 1) / 2, 0], [-(Math.sqrt(5) + 1) / 2, 0]], far: 2, about: 'the coverings of a strip' },
   change: { label: 'Coins 1, 2, 5', text: '1/((1 − z)(1 − z²)(1 − z⁵))', f: (z) => oneOver(z, [1, 2, 5]), exact: (n) => whole(CHANGE[n]), poles: onUnitCircle([1, 2, 5]), far: 1.6, about: 'the ways to pay' },
-  exp: { label: 'e to the z', text: 'e^{z}', f: ([x, y]) => [Math.exp(x) * Math.cos(y), Math.exp(x) * Math.sin(y)], exact: (n) => ({ value: 1 / Number(factorial(n)), text: `1/${full(factorial(n))}` }), poles: [], far: 14, about: 'one over n factorial' },
+  exp: { label: 'e to the z', text: 'e^{z}', f: ([x, y]) => [Math.exp(x) * Math.cos(y), Math.exp(x) * Math.sin(y)], exact: (n) => ({ value: 1 / Number(factorial(n)), text: n < 2 ? '1' : `1/${full(factorial(n))}` }), poles: [], far: 14, about: 'one over n factorial' },
   partitions: { label: 'Partitions', text: '1/((1 − z)(1 − z²)(1 − z³) …)', f: (z) => oneOver(z, Array.from({ length: 30 }, (_, i) => i + 1)), exact: (n) => whole(partitionCount(n)), poles: onUnitCircle([1, 2, 3, 4, 5]), far: 0.93, about: 'the partitions of n' },
 };
 const number = (v: number): string => (Math.abs(v) < 5e-4 ? (v === 0 || Math.abs(v) < 1e-12 ? '0' : v.toExponential(2).replace('e', ' × 10^{').replace('-', '−').concat('}').replace('+', '')) : (Math.abs(v) >= 1e6 ? Math.round(v).toLocaleString('en-US') : Number(v.toFixed(3)).toLocaleString('en-US')).replace('-', '−'));
@@ -174,7 +174,7 @@ export function CauchyCircle() {
             : lost
               ? `The circle is so small that dividing by z^{${n}} gives gigantic values. They should cancel to ${exact.text}, but a computer that keeps sixteen digits cannot do it. Widen the circle.`
             : inside.length === 0
-              ? `f(z) = ${c.text}. The values swing wildly, but they balance at ${exact.text}. Any circle will do that has no cross inside. ${name === 'exp' && n > 0 ? `With radius near ${n} the loop is as calm as it gets.` : 'Change the radius and the loop changes, while the average stays.'}`
+              ? `f(z) = ${c.text}. ${n === 0 ? 'At n = 0 nothing is divided out, and the values average' : 'The values swing round and round, but they balance at'} ${exact.text}. Any circle will do that has no cross inside. ${name === 'exp' && n > 0 ? `With radius near ${n} the loop is as calm as it gets.` : 'Change the radius and the loop changes, while the average stays.'}`
               : inside.length === c.poles.length
                 ? 'All the crosses are inside now, and nothing is left: the average is 0. The coefficient was the sum of what each cross contributes, with the sign turned round.'
                 : `One cross has been swallowed, and the average is no longer ${exact.text}. What went missing, ${number(exact.value - mean[0])}, is the share of the cross at ${number(inside[0][0])}. It is nearly everything, and that is why the nearest cross rules the growth.`}
