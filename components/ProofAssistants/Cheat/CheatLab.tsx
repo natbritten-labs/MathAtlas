@@ -53,7 +53,7 @@ export function CheatLab() {
           {report.syntax ? sentence(report.syntax.message)
             : !own ? (bad ? sentence(refusal(bad)) : through ? (off.length ? 'Your file went through, with a safeguard off. Switch everything on and see whether it still does.' : 'Your file went through with every safeguard on. If the last theorem is false and nothing is assumed, you have found a mistake in our kernel.') : 'Write something for the kernel to judge.')
               : bad ? `Caught. ${cheat.caught}`
-                : cheat.guard && rules[cheat.guard] ? 'It got through, because of another safeguard that is off.'
+                : cheat.guard && rules[cheat.guard as Guard] ? 'It got through, because of another safeguard that is off.'
                   : cheat.through}
         </DemoCallout>
         <DemoNote>The safeguards are switches in our own teaching kernel. Lean and Rocq have each of these rules. Rocq has options that turn some of them off, and it marks whatever was proved that way.</DemoNote>

@@ -177,3 +177,30 @@ export const RULES: readonly { text: string; note: string }[] = [
   { text: '∀ a b : Nat, a + b - b = a', note: 'This way round nothing is ever cut off.' },
   { text: '∀ a b c : Nat, a * (b - c) = a * b - a * c', note: 'This one survives. When b is smaller than c, both sides are 0.' },
 ];
+/** What happened in one case: the statement held, its condition was not met, or it failed. */
+export type Case = 'holds' | 'idle' | 'fails';
+/** The outermost “for all”, one or two variables of it, case by case. Null if there is no such thing to draw. */
+export function caseMap(e: Expr, w: World): { names: string[]; at: (x: number, y: number) => Case } | null {
+  if (e.k !== 'all') return null;
+  const names = e.bs.map((b) => b.x);
+  if (names.length > 2 || e.body.k === 'all') return null;
+  const { body } = e;
+  const budget = { left: 3_000_000 };
+  return {
+    names,
+    at: (x, y) => {
+      const env = { [names[0]]: x, ...(names[1] && { [names[1]]: y }) };
+      if (body.k === 'arrow' && !holds(body.a, env, w, budget, w.reach)) return 'idle';
+      return holds(body.k === 'arrow' ? body.b : body, env, w, budget, w.reach) ? 'holds' : 'fails';
+    },
+  };
+}
+/** Both sides of an equation at chosen values, and whether its condition is met. */
+export function sides(e: Expr, env: Record<string, number>): { met: boolean; left: number; right: number } | null {
+  let body = e;
+  while (body.k === 'all') body = body.body;
+  const w: World = { bound: 0, reach: 0, predicates: PREDICATES };
+  const met = body.k !== 'arrow' || holds(body.a, env, w);
+  const claim = body.k === 'arrow' ? body.b : body;
+  return claim.k === 'op' && claim.op === '=' ? { met, left: value(claim.a, env), right: value(claim.b, env) } : null;
+}

@@ -1,0 +1,11 @@
+Suppose a computer tells you: this proof is correct. You still have to ask: a proof of what?
+
+The first demo shows four formal versions of a famous theorem. Start with the one on screen. It's meant to say that there are infinitely many primes. For every number n there's a number p, and if p is bigger than n, then p is prime. It looks right. But it lets you choose p equal to zero. Zero isn't bigger than n, so nothing is promised, and the statement is true for a silly reason. It would be true if there were no primes at all. A checker would accept its proof without a word.
+
+In the picture, green squares are cases where the statement holds, gray ones are cases where its condition isn't met, and rose ones are failures. If everything is gray, the theorem is empty. Look through the other versions, and then write a statement of your own.
+
+The second demo changes the meaning of a word. The violet numbers are the ones this file calls prime. Right now that's every odd number. Six statements are listed underneath, and four of them are still true. They simply don't notice. This happens in real work. Somebody's definition is slightly off, and everything built on it is correct, and wrong.
+
+The last demo is about division by zero. In Lean, dividing by zero gives zero. Three minus five is also zero, if you're working with whole numbers. These answers are only there so that every calculation returns something. It's a sensible convention, and it means that some rules from school are false. Move the sliders and watch where they break.
+
+A machine can check ten thousand lines without getting tired. Reading the one line at the top is still a job for people.
