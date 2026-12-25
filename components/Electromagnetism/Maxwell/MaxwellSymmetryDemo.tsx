@@ -5,7 +5,7 @@ import { ActionButton, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlide
 import { C, EPS0, MU0 } from '@/lib/electromagnetism/constants';
 import { LIGHT_HISTORY, plateForce, wireForce } from '@/lib/electromagnetism/displacement';
 import { mulberry } from '@/lib/electromagnetism/random';
-import { DemoCallout, INK, Key, Legend, arrow, clamp, disc, fmt, label, line, sci, useCanvas, useOverlay } from '../shared/kit';
+import { DemoCallout, INK, Key, Legend, arrow, clamp, disc, fmt, label, line, sci, useCanvas, useOverlay, written } from '../shared/kit';
 
 /** Two weighings on a bench, one electric and one magnetic, and the speed of light comes out. */
 
@@ -85,7 +85,7 @@ export function MaxwellSymmetryDemo() {
         ctx.fillStyle = INK.measured;
         const s = 7 + 5 * clamp(Math.log10(kg * 1e6), 0, 4);
         ctx.fillRect(b.pan[0] - s / 2, b.pan[1] + 48 - s, s, s);
-        label(ctx, `${sci(kg * 1e6)} mg`, b.pan[0], b.pan[1] + 64, INK.measured, 'center');
+        label(ctx, `${written(kg * 1e6)} mg`, b.pan[0], b.pan[1] + 64, INK.measured, 'center');
         return b.load;
       };
       // Plates.
@@ -173,7 +173,7 @@ export function MaxwellSymmetryDemo() {
         </div>
         <DemoCallout>
           {pairs < 5 ? (
-            <>One rough weighing of each, and already the number is {fmt(c / 1e6, 0)} thousand kilometres a second. Nothing on this bench has anything to do with light. Take more readings.</>
+            <>{pairs === 1 ? 'With one rough weighing of at least one of them' : 'After only a few weighings'}, the number is already {fmt(c / 1e6, 0)} thousand kilometres a second. Nothing on this bench has anything to do with light. Take more readings.</>
           ) : (
             <>Your bench says {fmt(c / 1e6, 1)} thousand kilometres a second, {off < 0.0005 ? 'within a twentieth of a per cent' : `within ${fmt(100 * off, 1)}%`} of the speed of light. The plates know about ε₀ and the wires about μ₀. Neither has heard of light.</>
           )}{' '}

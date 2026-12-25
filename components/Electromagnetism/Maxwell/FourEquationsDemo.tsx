@@ -105,7 +105,7 @@ export function FourEquationsDemo() {
   const laws = useMemo(
     () => [
       { k: 'gauss' as const, name: 'Gauss’s law', law: <>div E = ρ/ε<sub>0</sub></>, left: 'electric flux out of the box', right: 'charge inside', full: 1.1 },
-      { k: 'magnetic' as const, name: 'No magnetic charge', law: <>div B = 0</>, left: 'magnetic flux out, top and bottom', right: 'always nothing', full: 1 },
+      { k: 'magnetic' as const, name: 'No magnetic charge', law: <>div B = 0</>, left: 'magnetic flux out through the lid', right: 'and in through the floor', full: 3 },
       { k: 'faraday' as const, name: 'Faraday’s law', law: <>curl E = −∂B/∂t</>, left: 'electric field added up round the box', right: 'rate at which its magnetic flux falls', full: 0.35 },
       { k: 'ampere' as const, name: 'Ampère’s law with Maxwell’s term', law: <>curl B = μ<sub>0</sub>(J + ε<sub>0</sub> ∂E/∂t)</>, left: 'magnetic field along the orange wall', right: 'current and changing electric flux through it', full: 0.35 },
     ],
@@ -179,7 +179,7 @@ export function FourEquationsDemo() {
           <Key colour={INK.current}>second bar</Key>
         </Legend>
         <DemoNote>
-          A flat world in which the light speed, ε<sub>0</sub> and μ<sub>0</sub> are all 1, stepped {fmt(1 / STAGE_DT, 1)} times in the time that light takes to cross a cell. The two sides are measured separately on the grid. The charge started on top of an equal and opposite one, which stays in the middle, and it cannot be dragged faster than 0.6 of the speed of light. Arrow lengths follow the
+          A flat world in which the light speed, ε<sub>0</sub> and μ<sub>0</sub> are all 1, stepped {fmt(1 / STAGE_DT, 1)} times in the time that light takes to cross a cell. The two sides are measured separately on the grid, except in the second law, which cannot fail in a flat world: whatever comes up through the floor of the box leaves by the lid. The charge started on top of an equal and opposite one, which stays in the middle, and it cannot be dragged faster than 0.6 of the speed of light. Arrow lengths follow the
           logarithm of the field.
         </DemoNote>
       </DemoControls>

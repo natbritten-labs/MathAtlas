@@ -182,7 +182,7 @@ export function TrappedParticleDemo() {
         <DemoCallout>
           {crowd === 'crowd' ? (
             <>
-              All {CROWD} set out from the same place. The faster ones get round first, and before long the cloud has spread into a ring: a radiation belt. {held < CROWD ? `${CROWD - held} have been lost so far.` : 'None has been lost so far.'}
+              All {CROWD} set out from nearly the same place. The faster ones get round first, and before long the cloud has spread into a ring: a radiation belt. {held < CROWD ? `${CROWD - held} have been lost so far.` : 'None has been lost so far.'}
             </>
           ) : lead?.fate === 'air' ? (
             <>It ran down the field line into the air. {pitch < cone + 3 ? `From here, anything within ${fmt(cone, 0)}° of the field line does.` : wide > 0.25 ? 'Its circles are too wide for the field to change little across them, and the usual rules fail.' : ''} Give it more sideways motion and it will turn back in time.</>

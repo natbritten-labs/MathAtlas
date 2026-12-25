@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { traceLine3, wireField } from '@/lib/electromagnetism/biot';
 import { add, cross, norm, scale, sub, type V3 } from '@/lib/electromagnetism/vec';
-import { DemoCallout, Grips, INK, Key, Legend, PlayButtons, sci, useLatest, useRedraw, useRunning, useSettled } from '../shared/kit';
+import { DemoCallout, Grips, INK, Key, Legend, PlayButtons, sci, useLatest, useRedraw, useRunning, useSettled, written } from '../shared/kit';
 import { Stage3, makeArrow3, makeThread, type Scene3 } from '../shared/Stage3';
 
 /** A wire that can be bent in space, with its magnetic field worked out from every piece of it. */
@@ -158,7 +158,7 @@ export function WireMagneticFieldDemo() {
     <DemoFrame>
       <Stage3 make={make} running={running && flowing} redraw={`${lines.map((l) => l.length).join()}|${lines[0]?.[9]?.join()}|${amps}|${probe.join()}|${wire.map((p) => p.join()).join('|')}`} view={{ turn: 0.45, tilt: 0.42 }} distance={8.2} label="A wire in space with the lines of its magnetic field. Drag the background to turn it." className="h-[420px] sm:h-[540px]" stage={stage} onView={redraw}>
         <Grips
-          grips={[...GRIPS.map((k, i) => ({ x: at(wire[k])[0], y: at(wire[k])[1], name: `Bend the wire at point ${i + 1}`, colour: '#fcd9b0', size: 34 })), { x: at(probe)[0], y: at(probe)[1], name: 'Compass', value: `${sci(size * 1e6)} microteslas`, colour: INK.measured, size: 40 }]}
+          grips={[...GRIPS.map((k, i) => ({ x: at(wire[k])[0], y: at(wire[k])[1], name: `Bend the wire at point ${i + 1}`, colour: '#fcd9b0', size: 34 })), { x: at(probe)[0], y: at(probe)[1], name: 'Compass', value: `${written(size * 1e6)} microteslas`, colour: INK.measured, size: 40 }]}
           onMove={(i, x, y) => {
             const s = stage.current;
             if (!s) return;
@@ -195,7 +195,7 @@ export function WireMagneticFieldDemo() {
         </div>
         <DemoCallout>
           {!flowing ? (
-            <>No current, no field. Oersted’s needle would go back to pointing north.</>
+            <>No current, no field. Ørsted’s needle would go back to pointing north.</>
           ) : preset === 'straight' ? (
             <>The lines are rings round the wire. Point your right thumb along the current and your fingers curl the way the field goes. Reverse the current and the rings turn round.</>
           ) : preset === 'coil' ? (

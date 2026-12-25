@@ -3,7 +3,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { PANS, inSheet, panHeat, skinDepth } from '@/lib/electromagnetism/skin';
-import { DemoCallout, INK, Key, Legend, PlayButtons, above, clamp, drawAxes, drawCurve, fmt, line, panel, sci, tick, ticks, useCanvas, useOverlay, useRedraw, useRunning, useSimLoop } from '../shared/kit';
+import { DemoCallout, INK, Key, Legend, PlayButtons, above, clamp, drawAxes, drawCurve, fmt, line, panel, sci, tick, ticks, useCanvas, useOverlay, useRedraw, useRunning, useSimLoop, written } from '../shared/kit';
 
 /** An induction hob: the field soaks into the base of the pan, and how deep it gets decides who can cook. */
 
@@ -132,7 +132,7 @@ export function InductionHobDemo() {
   return (
     <DemoFrame>
       <div ref={box} className="relative h-[720px] w-full overflow-hidden sm:h-[470px]" style={{ background: INK.background }}>
-        <canvas ref={ref} className="absolute inset-0 h-full w-full" role="img" aria-label={`A pan of ${m.name} on an induction hob. The current soaks in ${sci(depth * 1000)} millimetres and makes ${fmt(heat, 0)} watts.`} />
+        <canvas ref={ref} className="absolute inset-0 h-full w-full" role="img" aria-label={`A pan of ${m.name} on an induction hob. The current soaks in ${written(depth * 1000)} millimetres and makes ${fmt(heat, 0)} watts.`} />
       </div>
       <DemoControls>
         <OptionGroup aria-label="Pan" options={Object.entries(PANS).map(([k, p]) => ({ value: k, label: p.name[0].toUpperCase() + p.name.slice(1) }))} value={pan} onValueChange={setPan} />
@@ -151,9 +151,13 @@ export function InductionHobDemo() {
           {heat > 800 ? (
             thin && m.mu === 1 ? (
               <>A sheet this thin crowds the current into so little metal that even {m.name} gets hot. Foil left on a hob can melt.</>
+            ) : thin ? (
+              <>The current would soak {sci(depth * 1000)} mm into thicker metal, so here it fills the whole sheet. So little metal has a high resistance, and it gets very hot.</>
             ) : (
-              <>{m.name[0].toUpperCase() + m.name.slice(1)} is magnetic, so the current is squeezed into a layer {sci(depth * 1000)} mm deep. A thin layer has a high resistance, and that is what makes the heat.</>
+              <>{/steel/.test(m.name) ? 'This steel' : m.name[0].toUpperCase() + m.name.slice(1)} is magnetic, so the current is squeezed into a layer {sci(depth * 1000)} mm deep. A thin layer has a high resistance, and that is what makes the heat.</>
             )
+          ) : m.mu > 1 && hertz > 15000 ? (
+            <>The sheet is so thin that most of the field goes straight through it, and little is caught.</>
           ) : m.mu > 1 ? (
             <>At {hertz < 1000 ? `${fmt(hertz, 0)} Hz` : `${fmt(hertz / 1000, 1)} kHz`} the pan is only lukewarm. Real hobs run at 20 to 100 kHz, where the layer is thinner and the voltages are higher.</>
           ) : m.rho > 1e-7 ? (

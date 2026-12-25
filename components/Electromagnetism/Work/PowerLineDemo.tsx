@@ -3,7 +3,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { lineOhms, powerLine, runTransformer } from '@/lib/electromagnetism/transformer';
-import { DemoCallout, INK, Key, Legend, PlayButtons, above, clamp, disc, drawAxes, drawCurve, flow, fmt, label, line, panel, sci, useCanvas, useOverlay, useRedraw, useRunning, useSimLoop } from '../shared/kit';
+import { DemoCallout, INK, Key, Legend, PlayButtons, above, clamp, disc, drawAxes, drawCurve, flow, fmt, label, line, panel, sci, useCanvas, useOverlay, useRedraw, useRunning, useSimLoop, written } from '../shared/kit';
 
 /** A power station, a transformer, a long line and a town. */
 
@@ -140,9 +140,9 @@ export function PowerLineDemo() {
         for (let r = 0; r < Math.floor(bh / 11); r++) for (let c = 0; c < (tight ? 1 : 2); c++) ctx.fillRect(x + 4 + c * 9, ground - bh + 5 + r * 10, 4, 5);
       }
       const mid = (from + to) / 2;
-      label(ctx, `${sci(V / 1000, 2)} kV, ${sci(amps, 2)} A`, mid, top - 34 < 14 ? 14 : top - 34, INK.text, 'center', 'bold 14px ui-sans-serif, system-ui');
+      label(ctx, `${written(V / 1000, 2)} kV, ${written(amps, 2)} A`, mid, top - 34 < 14 ? 14 : top - 34, INK.text, 'center', 'bold 14px ui-sans-serif, system-ui');
       label(ctx, `${km} km`, mid, ph - 12, INK.dim, 'center');
-      label(ctx, `${sci((watts + lost) / 1e6, 2)} MW sent`, tight ? 8 : 24, ph - 12, INK.dim, 'left');
+      label(ctx, `${written((watts + lost) / 1e6, 2)} MW sent`, tight ? 8 : 24, ph - 12, INK.dim, 'left');
       label(ctx, `${megawatts} MW used`, w - (tight ? 8 : 24), ph - 12, INK.dim, 'right');
 
       drawAxes(ctx, chart, [3, 4, 5, 6], [0, 0.5, 1], { xLabel: 'voltage of the line', fmtX: (v) => ['1 kV', '10 kV', '100 kV', '1000 kV'][v - 3], fmtY: (v) => `${100 * v}%` });
@@ -156,7 +156,7 @@ export function PowerLineDemo() {
   return (
     <DemoFrame>
       <div ref={box} className="relative h-[460px] w-full overflow-hidden sm:h-[540px]" style={{ background: INK.background }}>
-        <canvas ref={ref} className="absolute inset-0 h-full w-full" role="img" aria-label={`Power sent ${km} kilometres at ${sci(V / 1000)} kilovolts. ${fmt(100 * share, 1)} per cent is lost in the wire.`} />
+        <canvas ref={ref} className="absolute inset-0 h-full w-full" role="img" aria-label={`Power sent ${km} kilometres at ${written(V / 1000)} kilovolts. ${fmt(100 * share, 1)} per cent is lost in the wire.`} />
       </div>
       <DemoControls>
         <LabeledSlider label="Turns on the second coil of the first transformer (the first coil has 200)" value={logN} displayValue={n2.toLocaleString('en')} min={1.3} max={4.3} step={0.05} onValueChange={setLogN} />

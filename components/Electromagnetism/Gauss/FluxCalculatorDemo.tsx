@@ -207,7 +207,7 @@ export function FluxCalculatorDemo() {
             <>Nothing is inside, so every line that goes in comes out again. {sum.outward < 0.05 ? 'With no charge about there is no flux at all.' : `${fmt(sum.outward, 1)} V·m leaves and the same amount enters.`}</>
           ) : (
             <>
-              {count === 1 ? 'One charge is' : `${count} charges are`} inside, adding up to {fmt(held, 1)} nC, and ε<sub>0</sub> times the net flux is {fmt((EPS0 * total) / nC, 2)} nC.{' '}
+              {count === 1 ? <>One charge is inside, of {fmt(held, 1)} nC,</> : <>{count} charges are inside, adding up to {fmt(held, 1)} nC,</>} and ε<sub>0</sub> times the net flux is {fmt((EPS0 * total) / nC, 2)} nC.{' '}
               {count < charges.length ? 'Whatever is outside changes where the flux goes through but not how much there is.' : 'Pull the surface about: the colours change and the total does not.'}
             </>
           )}

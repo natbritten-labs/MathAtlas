@@ -156,7 +156,7 @@ export function GeneratorDemo() {
             <>There is a voltage, up to {fmt(most, 1)} V, but no current, so the crank turns freely. Now connect a lamp.</>
           ) : ends === 'rings' ? (
             <>
-              Each half turn the coil faces the field the other way round, and the voltage changes sign. This is alternating current. {lamps === 3 ? 'Three lamps draw three times the current that one does, or nearly, and the crank is that much harder to turn.' : 'The light is paid for by the drag on the crank.'}
+              Each half turn the coil faces the field the other way round, and the voltage changes sign. This is alternating current. {lamps === 3 ? 'Three lamps side by side draw about two and a half times the current that one does, since the coil’s own resistance takes its share, and the crank is that much harder to turn.' : 'The light is paid for by the drag on the crank.'}
             </>
           ) : ends === 'one' ? (
             <>The commutator swaps the connections just as the voltage changes sign, so it always pushes the same way round the circuit, in bumps.</>

@@ -26,8 +26,9 @@ function skyline(nx: number, rodAt: number, rod: number): { heights: number[]; w
   put(nx * 0.82 - 6, 4, () => 7);
   put(nx * 0.4, 3, (d) => 8 - d);
   const r = Math.round(clamp(rodAt, 0.02, 0.98) * (nx - 1));
-  if (rod > 0) {
-    heights[r] = Math.max(heights[r], 2 + rod);
+  // A rod shorter than the roof it is on is only part of the building.
+  if (2 + rod > heights[r]) {
+    heights[r] = 2 + rod;
     what[r] = 'rod';
   }
   return { heights, what };
@@ -97,18 +98,29 @@ export function LightningDemo() {
     running && left === 0,
     box,
   );
-  // A batch runs a bolt at a time so that the page stays alive.
+  // A batch runs in slices of a few milliseconds, so that the page stays alive.
   useEffect(() => {
     if (left <= 0) return;
-    const id = setTimeout(() => {
-      const b = fresh();
-      grow(b, 3000);
+    const b = fresh();
+    bolt.current = b;
+    let id = 0;
+    const slice = () => {
+      const start = performance.now();
+      let before = 0;
+      while (b.struck === null && b.path.length > before && performance.now() - start < 10) {
+        before = b.path.length;
+        grow(b, 2);
+      }
+      redraw();
+      if (b.struck === null && b.path.length > before) {
+        id = window.setTimeout(slice, 0);
+        return;
+      }
       score(b);
-      bolt.current = b;
       flash.current = 1.2;
       setLeft(left - 1);
-      redraw();
-    }, 0);
+    };
+    id = window.setTimeout(slice, 0);
     return () => clearTimeout(id);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [left]);

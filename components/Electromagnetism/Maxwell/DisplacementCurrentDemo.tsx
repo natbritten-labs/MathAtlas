@@ -40,7 +40,7 @@ export function DisplacementCurrentDemo() {
       const [near, far, plate] = [CAP.near / U, CAP.far / U, CAP.plate / U];
       const end = 6.5;
       along(new THREE.CylinderGeometry(0.05, 0.05, near + end, 12), copper, (near - end) / 2);
-      along(new THREE.CylinderGeometry(0.05, 0.05, end + near + far - far, 12), copper, far + (end + near) / 2);
+      along(new THREE.CylinderGeometry(0.05, 0.05, end + near, 12), copper, far + (end + near) / 2);
       const glass = new THREE.MeshStandardMaterial({ color: '#94a3b8', metalness: 0.4, roughness: 0.35, transparent: true, opacity: 0.55, side: THREE.DoubleSide });
       along(new THREE.CylinderGeometry(plate, plate, 0.06, 64), glass, near);
       along(new THREE.CylinderGeometry(plate, plate, 0.06, 64), glass, far);

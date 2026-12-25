@@ -129,7 +129,7 @@ export function stepStage(s: Stage, tx: number, ty: number): void {
 export interface Budget {
   /** Flux of E out of the box, and the charge inside. */
   gauss: [number, number];
-  /** Flux of B out through all six faces: the top and the bottom cancel. */
+  /** Flux of B out through the lid, and in through the floor. Nothing varies up and down in a flat world, so they are one number. */
   magnetic: [number, number];
   /** E summed round the box, and minus the rate of change of the B inside. */
   faraday: [number, number];
@@ -162,5 +162,5 @@ export function budget(s: Stage, i0: number, i1: number, j0: number, j1: number)
     through += jx[k] + (ex[k] - oldE.ex[k]) / STAGE_DT;
   }
   const b = (j: number) => bx[j * n + i1] + by[j * n + i1];
-  return { gauss: [flux, charge], magnetic: [up - up, 0], faraday: [round, change], ampere: [b(j1) - b(j0 - 1), through] };
+  return { gauss: [flux, charge], magnetic: [up, up], faraday: [round, change], ampere: [b(j1) - b(j0 - 1), through] };
 }

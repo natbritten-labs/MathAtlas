@@ -6,7 +6,7 @@ import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
 import { contour, traceLine, type Vec } from '@/lib/electromagnetism/charges';
 import { EPS0 } from '@/lib/electromagnetism/constants';
 import { gradient, makeSheet, outflow, sample, solve, type Sheet } from '@/lib/electromagnetism/laplace';
-import { DemoCallout, Grips, INK, Key, Legend, clamp, cssPoint, drawFieldLine, fmt, paintGrid, sci, signed, useCanvas, useOverlay } from '../shared/kit';
+import { DemoCallout, Grips, INK, Key, Legend, clamp, cssPoint, drawFieldLine, fmt, paintGrid, sci, signed, useCanvas, useOverlay, written } from '../shared/kit';
 
 /** Paint metal and glass on a sheet of space and see the field settle around them. */
 
@@ -37,20 +37,21 @@ function build(nx: number, matter: Uint8Array, glass: number, old: Sheet | null)
   return s;
 }
 
-/** Lines leaving the positive metal, one for every equal share of its charge. */
+/** Lines leaving the metal at the highest voltage, one for every equal share of its charge. */
 function lines(s: Sheet, matter: Uint8Array, ex: Float64Array, ey: Float64Array, count: number): Vec[][] {
   const { nx, ny } = s;
   const faces: { x: number; y: number; q: number; a: number }[] = [];
+  const top = matter.includes(1) ? 1 : 3;
   let [cx, cy, n] = [0, 0, 0];
   for (let k = 0; k < matter.length; k++)
-    if (matter[k] === 1) {
+    if (matter[k] === top) {
       cx += k % nx;
       cy += Math.floor(k / nx);
       n++;
     }
   if (!n) return [];
   for (let k = 0; k < matter.length; k++) {
-    if (matter[k] !== 1) continue;
+    if (matter[k] !== top) continue;
     const [i, j] = [k % nx, Math.floor(k / nx)];
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const [a, b] = [i + dx, j + dy];
@@ -128,7 +129,7 @@ export function FieldPainterDemo() {
     (ctx, cw, ch) => {
       if (!w) return;
       if (!field) return;
-      const { s, ex, ey } = field;
+      const { s } = field;
       const m = matter.current;
       paintGrid(ctx, nx, NY, { x: 0, y: 0, w: cw, h: ch }, (k, c) => {
         signed(s.V[k] / VOLTS, c, 0.5);
@@ -180,8 +181,6 @@ export function FieldPainterDemo() {
         ctx.arc(((field.where % nx) + 0.5) * cell, (Math.floor(field.where / nx) + 0.5) * cell, 10, 0, 2 * Math.PI);
         ctx.stroke();
       }
-      void ex;
-      void ey;
     },
     [field, cell, nx],
   );
@@ -228,7 +227,7 @@ export function FieldPainterDemo() {
   return (
     <DemoFrame>
       <div ref={box} className="relative h-[400px] w-full overflow-hidden sm:h-[520px]" style={{ background: INK.background }}>
-        <canvas ref={ref} className="absolute inset-0 h-full w-full cursor-crosshair" style={{ touchAction: 'pinch-zoom' }} role="img" aria-label={`Painted metal and glass with the field around them. The strongest field is ${sci(field?.most ?? 0)} volts per metre.`} {...drag} />
+        <canvas ref={ref} className="absolute inset-0 h-full w-full cursor-crosshair" style={{ touchAction: 'pinch-zoom' }} role="img" aria-label={`Painted metal and glass with the field around them. The strongest field is ${written(field?.most ?? 0)} volts per metre.`} {...drag} />
         <Grips
           grips={[{ x: probe[0] * w, y: probe[1] * h, name: 'Probe; press Enter to paint here', value: `${fmt(V, 0)} volts`, colour: INK.measured }]}
           onMove={(_, x, y) => w && setProbe([clamp(x / w, 0.005, 0.995), clamp(y / h, 0.005, 0.995)])}
@@ -288,7 +287,7 @@ export function FieldPainterDemo() {
           <Key colour="#4b3f72">glass</Key>
         </Legend>
         <DemoNote>
-          A cross-section of things that run a long way into the page. The sheet is 16 cm high in cells of 2 mm, and the potential is solved for on every cell each time you paint. Pale contours are 20 V apart. Each field line leaves an equal share of the charge on the metal at +{VOLTS} V. No field crosses the edge of the picture. With a keyboard, move the probe and
+          A cross-section of things that run a long way into the page. The sheet is 16 cm high in cells of 2 mm, and the potential is solved for on every cell each time you paint. Pale contours are 20 V apart. Each field line stands for an equal share of the charge on the metal at the highest voltage. No field crosses the edge of the picture. With a keyboard, move the probe and
           press Enter to paint.
         </DemoNote>
       </DemoControls>

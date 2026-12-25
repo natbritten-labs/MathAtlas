@@ -122,7 +122,7 @@ export function FieldMixerDemo() {
         </div>
         <DemoCallout>
           {kind === 'light' ? (
-            speed < 0.03 ? <>Equal fields at right angles are what a light wave has. Try to outrun it: drag your velocity along the wave, from the first end of the dial towards the flight of the charge.</> : <>Chase the wave and both fields weaken, run at it and both grow, but they stay equal and at right angles. For nobody is light at rest, and nobody sees it with one field missing.</>
+            speed < 0.03 ? <>Equal fields at right angles are what a light wave has. It travels at right angles to both of them. Drag your velocity on the dial and try to catch it up.</> : <>Chase the wave and both fields weaken, run at it and both grow, but they stay equal and at right angles. For nobody is light at rest, and nobody sees it with one field missing.</>
           ) : same && speed > 0 ? (
             e1 < 0.01 ? <>For you there is no electric field at all, and the charge simply goes round in a circle. The looping drift across the laboratory was that circle, carried along.</> : <>For you the magnetic field is gone. The charge is driven along by an electric field alone.</>
           ) : kind === 'slant' ? (

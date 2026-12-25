@@ -117,7 +117,9 @@ export function RideTheWireDemo() {
         </div>
         <DemoCallout>
           {Math.abs(u * drift) < 0.004 ? (
-            <>With {Math.abs(u) < 0.006 ? 'the charge at rest beside the wire' : 'no current in the wire'}, there is no push at all in this view of things, and so there can be none in any other. Give both the charge and the electrons some speed.</>
+            <>
+              With {Math.abs(u) < 0.006 ? 'the charge at rest beside the wire' : 'no current in the wire'}, someone beside the wire finds no push at all, and so nobody else can find one either. {Math.abs(now.electric / unit) > 0.02 ? 'You see an electric push and a magnetic one, and they cancel.' : ''} Give both the charge and the electrons some speed.
+            </>
           ) : me === 0 ? (
             <>Beside the wire you count as many electrons as positive ions to the metre. There is no electric field. The {sign * drift * u < 0 ? 'pull' : 'push away'} on the moving charge is purely magnetic. Now ride with the charge.</>
           ) : riding ? (

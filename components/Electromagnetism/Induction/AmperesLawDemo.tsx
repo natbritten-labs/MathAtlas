@@ -187,7 +187,7 @@ export function AmperesLawDemo() {
   });
   const centre = loop.reduce<Vec>((a, p) => [a[0] + p[0] / loop.length, a[1] + p[1] / loop.length], [0, 0]);
   const times = (n: number) => `${n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`}`;
-  const names = wires.flatMap((k, i) => (around[i] ? [`${times(Math.abs(around[i]))} ${around[i] < 0 ? 'clockwise ' : ''}round the ${fmt(Math.abs(k.I), 0)} A ${k.I < 0 ? 'going away' : 'coming towards you'}`] : []));
+  const names = wires.flatMap((k, i) => (around[i] && k.I ? [`${times(Math.abs(around[i]))} ${around[i] < 0 ? 'clockwise ' : ''}round the ${fmt(Math.abs(k.I), 0)} A ${k.I < 0 ? 'going away' : 'coming towards you'}`] : []));
   return (
     <DemoFrame>
       <div ref={box} className="relative h-[480px] w-full overflow-hidden sm:h-[600px]" style={{ background: INK.background }}>
@@ -227,8 +227,10 @@ export function AmperesLawDemo() {
           <DemoStat value={`${fmt(inside, 0)} A`} label="current through the loop, counted counter-clockwise" />
         </div>
         <DemoCallout>
-          {names.length === 0 ? (
-            <>No wire is inside. The field is not zero anywhere on the loop, yet what helps you along one stretch hinders you on another, and the sum comes back to nothing.</>
+          {wires.every((k) => !k.I) ? (
+            <>No current in any wire, so there is no field to add up. Give one of them some.</>
+          ) : names.length === 0 ? (
+            <>No current is inside. The field is not zero anywhere on the loop, yet what helps you along one stretch hinders you on another, and the sum comes back to nothing.</>
           ) : (
             <>
               The loop goes {names.join(', and ')}. The sum is {fmt(inside, 0)} A, whatever path you take between the wires. Drag a wire across the line and the total jumps.

@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
 import { contour, fieldLines, potential, type Bounds, type Charge } from '@/lib/electromagnetism/charges';
 import { ballDensity, ballForce, ballImages, planeDensity, planeForce } from '@/lib/electromagnetism/images';
-import { DemoCallout, Grips, INK, Key, Legend, arrow, clamp, disc, drawCharge, drawFieldLine, fmt, label, paintGrid, sci, signed, useCanvas, useOverlay } from '../shared/kit';
+import { DemoCallout, Grips, INK, Key, Legend, arrow, clamp, disc, drawCharge, drawFieldLine, fmt, label, paintGrid, sci, signed, useCanvas, useOverlay, written } from '../shared/kit';
 
 /** A charge near metal feels a pull, as if a second charge stood behind the surface. */
 
@@ -133,7 +133,7 @@ export function ImageChargeDemo() {
   return (
     <DemoFrame>
       <div ref={box} className="relative h-[380px] w-full overflow-hidden sm:h-[480px]" style={{ background: INK.background }}>
-        <canvas ref={ref} className="absolute inset-0 h-full w-full" role="img" aria-label={`A charge ${fmt((plane ? d : d - R) * 100, 1)} centimetres from metal, pulled towards it with ${sci(force * 1e6)} micronewtons`} />
+        <canvas ref={ref} className="absolute inset-0 h-full w-full" role="img" aria-label={`A charge ${fmt((plane ? d : d - R) * 100, 1)} centimetres from metal, pulled towards it with ${written(force * 1e6)} micronewtons`} />
         <Grips
           grips={[{ x: X(at[0]), y: Y(at[1]), name: 'Charge', value: `${fmt((plane ? d : d - R) * 100, 1)} centimetres from the metal`, ring: false, size: 52 }]}
           onMove={(_, x, y) => {

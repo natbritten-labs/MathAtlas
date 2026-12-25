@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { Handles } from '@/components/QuantumMechanics/shared/Handles';
 import { fieldOfProfile, type Shape } from '@/lib/electromagnetism/profile';
-import { DemoCallout, Grips, INK, Key, Legend, above, arrow, clamp, disc, drawArea, drawAxes, drawCurve, fmt, label, line, panel, sci, tick, ticks, useCanvas, useOverlay } from '../shared/kit';
+import { DemoCallout, Grips, INK, Key, Legend, above, arrow, clamp, disc, drawArea, drawAxes, drawCurve, fmt, label, line, panel, sci, tick, ticks, useCanvas, useOverlay, written } from '../shared/kit';
 
 /** Shape a cloud of charge with your fingers; Gauss's law gives the field at every distance. */
 
@@ -112,7 +112,7 @@ export function SymmetricFieldDemo() {
   return (
     <DemoFrame>
       <div ref={box} className="relative h-[760px] w-full sm:h-[480px]" style={{ background: INK.background }}>
-        <canvas ref={ref} className="absolute inset-0 h-full w-full" role="img" aria-label={`Field of a ${NAMES[shape]} of charge: ${sci(E)} volts per metre at ${fmt(r * 100, 1)} centimetres`} />
+        <canvas ref={ref} className="absolute inset-0 h-full w-full" role="img" aria-label={`Field of a ${NAMES[shape]} of charge: ${written(E)} volts per metre at ${fmt(r * 100, 1)} centimetres`} />
         {w > 0 && (
           <>
             <Handles

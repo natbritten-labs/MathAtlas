@@ -222,7 +222,7 @@ export function EquipotentialMapDemo() {
           {m.state === 'caught' ? (
             <>It fell into the hollow and stuck to the charge at the bottom. Let it go again from somewhere else.</>
           ) : m.state === 'gone' ? (
-            <>It has left the table at {fmt(speed * 100, 0)} cm/s. All of that speed came from the volts it went {sign > 0 ? 'down' : 'up'}.</>
+            <>It has left the table at {fmt(speed * 100, 0)} cm/s. {pushes.current[0] || pushes.current[1] ? 'It set out with a push, and the volts did the rest.' : `All of that speed came from the volts it went ${sign > 0 ? 'down' : 'up'}.`}</>
           ) : sign > 0 ? (
             <>A positive marble speeds up going downhill. Its energy of motion rises by exactly the volts it has dropped times its charge, so the last figure keeps still.</>
           ) : (

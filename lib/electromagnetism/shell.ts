@@ -17,9 +17,9 @@ export function shellForce(r: number, n: number): number {
 
 /** Tests of the exponent: the force falls as 1/r^(2 + q). The figure is the largest |q| each allowed. */
 export const EXPONENT_TESTS = [
-  { who: 'Henry Cavendish', year: 1773, limit: 0.02, note: 'two globes and a pith-ball electrometer; unpublished until 1879' },
-  { who: 'Charles-Augustin de Coulomb', year: 1785, limit: null, note: 'torsion balance, direct measurement' },
-  { who: 'James Clerk Maxwell and Donald MacAlister', year: 1878, limit: 1 / 21600, note: 'Cavendish’s method with a better electrometer' },
-  { who: 'Samuel Plimpton and Willard Lawton', year: 1936, limit: 2e-9, note: 'an alternating voltage on concentric spheres' },
-  { who: 'Edwin Williams, James Faller and Henry Hill', year: 1971, limit: 5.8e-16, note: 'measured q = (2.7 ± 3.1) × 10^{−16}' },
+  { who: 'Henry Cavendish', year: 1773, limit: 0.02 },
+  { who: 'Charles-Augustin de Coulomb', year: 1785, limit: null },
+  { who: 'James Clerk Maxwell and Donald MacAlister', year: 1878, limit: 1 / 21600 },
+  { who: 'Samuel Plimpton and Willard Lawton', year: 1936, limit: 2e-9 },
+  { who: 'Edwin Williams, James Faller and Henry Hill', year: 1971, limit: 5.8e-16 },
 ] as const;

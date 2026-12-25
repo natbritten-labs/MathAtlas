@@ -54,11 +54,13 @@ export function CyclotronDemo() {
     return () => clearTimeout(id);
   }, [m, volts, hertz]);
 
+  /** Points of the path shown each second. */
+  const rate = Math.max(100, (run.path.length - 1) / 14);
   useSimLoop(
     (dt) => {
       const end = run.path.length - 1;
       if (head.current >= end) return;
-      head.current = Math.min(end, head.current + Math.min(dt, 0.05) * Math.max(100, end / 14));
+      head.current = Math.min(end, head.current + Math.min(dt, 0.05) * rate);
       redraw();
     },
     running,
@@ -193,7 +195,7 @@ export function CyclotronDemo() {
           <Key colour={INK.measured} dashed>where the magnet is set</Key>
         </Legend>
         <DemoNote>
-          Seen from above, with the magnetic field pointing into the page. The film is slowed about ten million times. The tuning curve is ragged because a proton out of step wanders off centre and may meet the rim early. In January 1932 Ernest Lawrence and Stanley Livingston brought protons to 1.22 MeV in a machine 11 inches across. Try 4,000 volts to see how many turns so gentle a push needs.
+          Seen from above, with the magnetic field pointing into the page. The film is slowed about {fmt(Math.max(1, Number(((cyclotronHertz(B) * PER_TURN) / rate / 1e6).toPrecision(1))), 0)} million times. The tuning curve is ragged because a proton out of step wanders off centre and may meet the rim early. In January 1932 Ernest Lawrence and Stanley Livingston brought protons to 1.22 MeV in a machine 11 inches across. Try 4,000 volts to see how many turns so gentle a push needs.
         </DemoNote>
       </DemoControls>
     </DemoFrame>
