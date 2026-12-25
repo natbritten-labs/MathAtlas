@@ -24,12 +24,12 @@ export interface Binder {
   type: Expr | null;
   implicit: boolean;
 }
-export interface Case extends Span {
+interface Case extends Span {
   ctor: string;
   xs: string[];
   body: Expr;
 }
-export type MoveName = 'intro' | 'exact' | 'apply' | 'cases' | 'induction' | 'rw' | 'rfl' | 'constructor' | 'left' | 'right' | 'exists' | 'assumption' | 'have' | 'sorry' | 'compute';
+type MoveName = 'intro' | 'exact' | 'apply' | 'cases' | 'induction' | 'rw' | 'rfl' | 'constructor' | 'left' | 'right' | 'exists' | 'assumption' | 'have' | 'sorry' | 'compute';
 export interface Move extends Span {
   m: MoveName;
   e?: Expr;
@@ -55,7 +55,7 @@ interface Token extends Span {
   /** First on its line. */
   nl: boolean;
 }
-export const MAX_SOURCE = 12_000;
+const MAX_SOURCE = 12_000;
 const COMMANDS = new Set(['def', 'theorem', 'axiom', 'inductive']);
 const WORDS = new Set([...COMMANDS, 'fun', 'match', 'with', 'by', 'Prop', 'Type', 'sorry']);
 const MOVES = new Set<string>(['intro', 'exact', 'apply', 'cases', 'induction', 'rw', 'rfl', 'constructor', 'left', 'right', 'exists', 'assumption', 'have', 'sorry', 'compute']);

@@ -3,7 +3,7 @@ import { assumptions } from './elaborate';
 import type { Kernel } from './kernel';
 import { constants } from './term';
 
-export interface Support {
+interface Support {
   name: string;
   axiom: boolean;
   uses: string[];

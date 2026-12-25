@@ -18,7 +18,7 @@ interface Gap {
   type: Term;
   value?: Term;
 }
-export const OPS: Record<string, string> = { '=': 'Eq', '∧': 'And', '∨': 'Or', '↔': 'Iff', '+': 'add', '*': 'mul', '≤': 'le' };
+const OPS: Record<string, string> = { '=': 'Eq', '∧': 'And', '∨': 'Or', '↔': 'Iff', '+': 'add', '*': 'mul', '≤': 'le' };
 const nat = (n: number): Term => Array.from({ length: n }).reduce<Term>((t) => app(cnst('Nat.succ'), t), cnst('Nat.zero'));
 type Ctx = readonly Free[];
 

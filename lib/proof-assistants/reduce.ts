@@ -4,7 +4,7 @@ import { print } from './print';
 import { type Term, app, close, cnst, fresh, open, spine } from './term';
 
 const HOLE = '\u25a1';
-export interface Frame {
+interface Frame {
   /** The whole term, split around the part that is about to change. */
   before: string;
   part: string;

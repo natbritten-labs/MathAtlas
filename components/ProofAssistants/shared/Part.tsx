@@ -4,8 +4,6 @@ import { ClientOnly } from '@/components/Riemann/shared/ClientOnly';
 import { DeepDive } from '@/components/shared/DeepDive';
 import { Theorem } from '@/components/ProofTechniques/shared/Proof';
 
-export const LINK = 'text-module hover:underline';
-
 export function Opening({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <Header title={title} theme="violet">

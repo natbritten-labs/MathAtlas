@@ -6,14 +6,14 @@ import { type OpenGoal, type Position, suggest } from './game';
 import { spine } from './term';
 
 /** What kind of goal this is: the first thing anyone would look at. */
-export function kindOf(g: OpenGoal): string {
+function kindOf(g: OpenGoal): string {
   if (g.type.k === 'pi') return g.text.startsWith('∀') ? 'for all' : 'if … then';
   const [h] = spine(g.type);
   const names: Record<string, string> = { Eq: 'equation', And: 'and', Or: 'or', Exists: 'there exists', False: 'false', Iff: 'if and only if', True: 'true', le: 'at most' };
   return h.k === 'const' ? names[h.name] ?? 'other' : 'other';
 }
 /** The move without the names it was given. Handing over a known fact counts as an assumption. A named lemma keeps its name, because which lemma matters. */
-export const moveKind = (move: string, g: OpenGoal): string => {
+const moveKind = (move: string, g: OpenGoal): string => {
   const [m, ...rest] = move.split(' ');
   const what = (m === 'cases' ? rest.slice(0, 1) : rest).join(' ').replace(/[[\]← ]/g, '');
   if (m === 'exists' || m === 'intro') return m;

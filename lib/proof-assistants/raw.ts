@@ -4,7 +4,7 @@
  *   P, T0, T1 …  universes      #2  the variable two binders out      .name  a name (.name~1 for a recursor's level)
  *   ( f a )  a function applied    λ A b  a function    ∀ A B  a type of functions
  */
-import { type Decl, type Term, app, bvar, cnst, lam, pi, sort } from './term';
+import { type Term, app, bvar, cnst, lam, pi, sort } from './term';
 
 export function writeTerm(t: Term, out: string[] = []): string[] {
   switch (t.k) {
@@ -46,7 +46,3 @@ export function readTokens(ts: readonly string[]): Term | null {
   const t = go();
   return i === ts.length ? t : null;
 }
-export const writeDecl = (d: Decl): string =>
-  d.k === 'inductive'
-    ? [`type ${d.name} ${d.params} : ${writeTerm(d.type).join(' ')}`, ...d.ctors.map((c) => `  | ${c.name} : ${writeTerm(c.type).join(' ')}`)].join('\n')
-    : `${d.k === 'axiom' ? 'axiom' : 'def'} ${d.name} : ${writeTerm(d.type).join(' ')}${d.k === 'def' ? ` := ${writeTerm(d.value).join(' ')}` : ''}`;

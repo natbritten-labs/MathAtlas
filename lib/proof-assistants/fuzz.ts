@@ -6,7 +6,7 @@ import { arithmeticKernel } from './session';
 import { type Decl, size } from './term';
 
 type Theorem = Extract<Decl, { k: 'def' }>;
-export type Verdict = 'accepted' | 'refused' | 'gave up';
+type Verdict = 'accepted' | 'refused' | 'gave up';
 export interface Report {
   tests: number;
   accepted: number;
@@ -15,7 +15,7 @@ export interface Report {
   found: { test: number; name: string; damage: Damage; proof: Theorem; first: Verdict; second: Verdict }[];
 }
 const none = () => ({ tests: 0, accepted: 0 });
-export const ask = (kernel: Kernel, d: Decl): Verdict => {
+const ask = (kernel: Kernel, d: Decl): Verdict => {
   try {
     kernel.fork().add(d);
     return 'accepted';

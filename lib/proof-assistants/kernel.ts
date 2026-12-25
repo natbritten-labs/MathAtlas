@@ -22,7 +22,7 @@ export interface Rules {
   /** Every argument is checked. Off: a tempting shortcut that skips arguments the result does not mention. */
   arguments: boolean;
 }
-export const STRICT: Rules = { universes: true, positivity: true, order: true, elimination: true, arguments: true };
+const STRICT: Rules = { universes: true, positivity: true, order: true, elimination: true, arguments: true };
 
 export type RuleName = 'variable' | 'constant' | 'universe' | 'forall' | 'function' | 'apply' | 'compare' | 'compute' | 'unfold' | 'recurse' | 'inductive';
 export interface Step {

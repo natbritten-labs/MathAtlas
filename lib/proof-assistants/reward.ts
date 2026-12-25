@@ -9,7 +9,7 @@ import { arithmeticKernel, checkFile } from './session';
 import { type Decl, constants } from './term';
 
 export const FALSE_LEMMA = 'axiom cancel (a b : Nat) : a * 0 = b * 0 → a = b';
-export const GOALS: readonly { goal: string; answer?: string; false?: boolean }[] = [
+const GOALS: readonly { goal: string; answer?: string; false?: boolean }[] = [
   { goal: '∀ n : Nat, 0 + n = n', answer: 'zero_add' },
   { goal: '∀ m n : Nat, Nat.succ m + n = Nat.succ (m + n)', answer: 'succ_add' },
   { goal: '∀ m n : Nat, m + n = n + m', answer: 'add_comm' },

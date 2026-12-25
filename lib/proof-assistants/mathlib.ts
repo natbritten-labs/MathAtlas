@@ -19,7 +19,7 @@ export interface Library {
   commit: string;
   readOn: string;
 }
-export function unpack(raw: typeof Raw): Library {
+function unpack(raw: typeof Raw): Library {
   let last: string[] = [];
   const names = raw.NAMES.split(' ').map((s) => {
     last = [...last.slice(0, Number(s[0])), ...s.slice(1).split('.')];

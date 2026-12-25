@@ -1,5 +1,5 @@
 /** Random damage to finished proofs: what a buggy tactic, a flipped bit or a careless copy might do. */
-import { type Decl, type Term, bvar, constants, size } from './term';
+import { type Term, bvar, size } from './term';
 
 export type Rng = () => number;
 /** Mulberry32: the same seed always gives the same damage. */
@@ -61,4 +61,3 @@ export function damage(t: Term, kind: Damage, rng: Rng, names: readonly string[]
   }
   return t;
 }
-export const usesNames = (d: Extract<Decl, { k: 'def' }>): string[] => [...constants(d.value)];

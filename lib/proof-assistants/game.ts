@@ -7,7 +7,7 @@ import { print } from './print';
 import { readStatement } from './session';
 import { type Decl, type Free, type Term, cnst, same, some, sort, spine } from './term';
 
-export interface Known {
+interface Known {
   name: string;
   type: Term;
   text: string;
@@ -48,13 +48,9 @@ export class Position {
   }
   /** Play several moves. Stops at the first that fails. */
   playAll(moves: readonly string[]): Position {
-    let p: Position = this;
-    for (const m of moves) {
-      const r = p.play(m);
-      if (!r.ok) return p;
-      p = r.position;
-    }
-    return p;
+    if (!moves.length) return this;
+    const r = this.play(moves[0]);
+    return r.ok ? r.position.playAll(moves.slice(1)) : this;
   }
   get done(): boolean {
     return this.goals.length === 0;

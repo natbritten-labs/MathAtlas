@@ -21,7 +21,7 @@ const equalDecl = (a: Decl | undefined, b: Decl | undefined): boolean => {
   return x.length === y.length && x.every((t, i) => same(t, y[i])) && (a.k !== 'inductive' || (a.params === (b as typeof a).params && a.ctors.every((c, i) => c.name === (b as typeof a).ctors[i].name)));
 };
 /** Every name a statement leans on, through all the definitions behind it. */
-export function meanings(kernel: Kernel, terms: Iterable<string>): string[] {
+function meanings(kernel: Kernel, terms: Iterable<string>): string[] {
   const seen = new Set<string>();
   const visit = (n: string) => {
     const owner = kernel.decls.find((d) => d.name === n || (d.k === 'inductive' && (d.ctors.some((c) => c.name === n) || `${d.name}.rec` === n)));

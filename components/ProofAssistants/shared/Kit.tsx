@@ -7,7 +7,7 @@ import type { OpenGoal } from '@/lib/proof-assistants/game';
 import { INK } from './palette';
 
 export { niceTicks, pathThrough } from '@/components/CollatzConjecture/shared/chart';
-export { Axes, Board, Caption, Ink, Key, Panels, PixelSvg, TextField, linear, percent, plural, useLoop, useWidth } from '@/components/Codes/shared/Kit';
+export { Axes, Board, Caption, Key, Panels, PixelSvg, TextField, linear, percent, plural, useLoop, useWidth } from '@/components/Codes/shared/Kit';
 
 const TOKENS = /(--.*$)|\b(theorem|def|inductive|axiom|match|with|fun|by|intro|exact|apply|cases|induction|rw|rfl|constructor|exists|assumption|have|compute)\b|\b(sorry)\b|\b(Prop|Type|Nat)\b|(⬚\d*)/gm;
 /** Coloured text of a proof. Colouring is a help to the eye and is not used by any checker. */

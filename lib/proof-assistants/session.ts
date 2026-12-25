@@ -6,7 +6,7 @@ import { type Command, type Span, SyntaxProblem, parseExpr, parseFile } from './
 import { HIDDEN } from './print';
 import { type Decl, type Term, PROP, bvar, pi } from './term';
 
-export type Stage = 'parser' | 'elaborator' | 'kernel' | 'limit';
+type Stage = 'parser' | 'elaborator' | 'kernel' | 'limit';
 export interface Line {
   name: string;
   command: Command;

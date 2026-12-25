@@ -30,7 +30,7 @@ export function perform(el: Elaborator, goals: readonly Goal[], m: Move): Goal[]
     throw new ElabError(s, at);
   };
   /** Use `t : type`, leaving a goal for each argument that the target does not settle. */
-  const use = (t: Term, found: Term, at: Span): Goal[] => {
+  const supply = (t: Term, found: Term, at: Span): Goal[] => {
     const made: Goal[] = [];
     for (let i = 0; i < 24; i++) {
       if (!(i === 0 && found.k === 'pi' && type.k !== 'pi') && el.unify(found, type)) {
@@ -49,7 +49,7 @@ export function perform(el: Elaborator, goals: readonly Goal[], m: Move): Goal[]
     }
     return fail(`that ends in ${show(el.tidy(found), 90)}, which does not match the goal ${show(type, 90)}`, at);
   };
-  const byName = (name: string): Goal[] => use(cnst(name), el.typeOf(cnst(name)), m);
+  const byName = (name: string): Goal[] => supply(cnst(name), el.typeOf(cnst(name)), m);
 
   switch (m.m) {
     case 'intro': {
@@ -76,7 +76,7 @@ export function perform(el: Elaborator, goals: readonly Goal[], m: Move): Goal[]
     }
     case 'apply': {
       const [t, found] = el.inferOpen(ctx, m.e!);
-      return [...use(t, el.tidy(found), m.e!), ...rest];
+      return [...supply(t, el.tidy(found), m.e!), ...rest];
     }
     case 'assumption': {
       for (const x of [...ctx].reverse())
@@ -198,7 +198,7 @@ const shape = (t: Term): string => {
 };
 
 /** Compute inside a goal, but only where a definition gets somewhere, and write the answer with the names it had. */
-export function simplify(el: Elaborator, t: Term): Term {
+function simplify(el: Elaborator, t: Term): Term {
   t = beta(t);
   if (t.k === 'pi' || t.k === 'lam') {
     const a = simplify(el, t.a);

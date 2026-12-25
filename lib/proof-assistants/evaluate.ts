@@ -47,13 +47,8 @@ export function value(e: Expr, env: Env): number {
   }
   throw new CannotTest('a number is expected in one of these places');
 }
-export interface Counter {
-  tested: number;
-  /** For statements of the form “for all …, if … then …”: how often the “if” part held. */
-  applied: number;
-}
 /** True or false in this world. Stops with CannotTest when it would take too long. */
-export function holds(e: Expr, env: Env, w: World, budget = { left: 3_000_000 }, limit = w.bound): boolean {
+function holds(e: Expr, env: Env, w: World, budget = { left: 3_000_000 }, limit = w.bound): boolean {
   if (--budget.left < 0) throw new CannotTest('there are too many cases to test. Lower the limit, or use fewer variables');
   switch (e.k) {
     case 'not': return !holds(e.a, env, w, budget, limit);
