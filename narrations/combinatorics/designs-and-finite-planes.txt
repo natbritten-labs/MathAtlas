@@ -1,0 +1,11 @@
+Take seven points and draw lines through them, three points to a line. There is one rule. Every two points must lie together on exactly one line. Can it be done? It can, with seven lines, if you allow the lines to bend. With six points, or with eight, it cannot, and a short count shows why.
+
+The figure with seven points is a geometry in its own right. Any two points share a line, and any two lines share a point. Mathematicians call it the Fano plane.
+
+There is a surprising way to build such planes, and it uses a clock. In the second picture, mark a few hours so that the gaps between them are all different and every possible gap appears. Now turn the pattern round. However far you turn it, the copy and the original have exactly one mark in common. Each position of the pattern is a line of a plane.
+
+The third picture turns a plane into a deck of cards. Points become symbols, and lines become cards. Deal any two cards, and one symbol appears on both. There is never none, and there are never two. Look at the whole deck, choose any two symbols, and exactly one card has them both.
+
+The last picture is a puzzle from eighteen fifty. Fifteen people go for a walk every day for a week, in rows of three. Can you arrange them so that no two walk side by side in the same row twice? Swap people around and watch the red rows disappear. Each person has two companions a day, and seven days of that makes fourteen, which is everybody else. So there is no room for waste.
+
+Thomas Kirkman, who set the puzzle, was a country clergyman. The general question he raised, about any number of walkers, was not settled in print until nineteen seventy one.
