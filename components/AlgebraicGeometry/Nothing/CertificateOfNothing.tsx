@@ -66,7 +66,7 @@ export function CertificateOfNothing() {
         <LabeledSlider label="Largest degree allowed in the products" value={D} min={1} max={MOST} onValueChange={setReach} />
         <ActionButton primary onClick={find}>Search until one is found</ActionButton>
         <div className="grid grid-cols-3 gap-3">
-          <DemoStat value={r.multipliers ? 'found' : 'none this small'} label="certificate" alarming={!r.multipliers} />
+          <DemoStat value={r.multipliers ? 'found' : 'none'} label="certificate" alarming={!r.multipliers} />
           <DemoStat value={r.unknowns} label="unknown coefficients" />
           <DemoStat value={r.equations} label="linear equations for them" />
         </div>
