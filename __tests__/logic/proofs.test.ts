@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { atom, letters, not, read, same, show, size, type Formula } from '@/lib/logic/formula';
-import { checkLines, lines, proves, proofSize, usesClassical, type Line, type Proof } from '@/lib/logic/kernel';
+import { lines, proves, proofSize, usesClassical, type Line, type Proof } from '@/lib/logic/kernel';
+import { checkLines } from '@/lib/logic/line-checker';
 import { prove } from '@/lib/logic/prover';
 import { decide, forced, LAWS, LOB, validOn, trueAt, modalDepth, type Frame } from '@/lib/logic/kripke';
 import { closed, ends, finish, openEnds, readBranch, refutationDepth, startArgument, startTree } from '@/lib/logic/tableau';
@@ -18,7 +19,7 @@ const random = (rand: () => number, d: number): Formula => {
 const good = (proof: Proof, goal: Formula, classical: boolean, hyps: [string, Formula][] = []) => {
   expect(proves(proof, hyps, goal, classical), show(goal)).toEqual({ ok: true });
   const ls = lines(proof, hyps, classical);
-  expect(checkLines(ls, classical), show(goal)).toBeNull();
+  expect(checkLines(ls, { facts: hyps.map(([, f]) => f), goal, classical }), show(goal)).toBeNull();
   expect(same(ls.at(-1)!.f, goal)).toBe(true);
   expect(ls.at(-1)!.depth).toBe(0);
   return ls;
@@ -122,7 +123,7 @@ describe('the prover, the kernel and the second checker', () => {
       for (let i = 0; i < 200; i++) {
         const at = Math.floor(rand() * ls.length);
         const bad: Line[] = ls.map((l, j) => (j === at ? { ...l, f: random(rand, 2) } : l));
-        if (checkLines(bad, true) === null) expect(isTautology(bad.at(-1)!.f)).toBe(true);
+        if (checkLines(bad, { facts: [], classical: true }) === null) expect(isTautology(bad.at(-1)!.f)).toBe(true);
       }
       expect(proofSize(r.proof)).toBeGreaterThan(3);
     }

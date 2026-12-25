@@ -1,7 +1,7 @@
 /**
  * Natural deduction after Gentzen (1935). A proof is a tree of rules. The kernel below is the only code that decides
  * whether a proof is good: everything else (dragging, tactics, the automatic prover) just builds trees for it to judge.
- * `lines` writes a tree out as numbered lines, and `checkLines` judges those again without using the kernel.
+ * `lines` writes a tree out as numbered lines, which the checker in line-checker.ts judges again without using any of this.
  */
 import { type Formula, type Term, BOT, TOP, and, freeVars, iff, imp, not, or, same, show, showTerm, subst, v } from './formula';
 
@@ -224,71 +224,4 @@ export function lines(p: Proof, hyps: Context, classical: boolean): Line[] {
   const last = go(p, hyps, 0);
   if (last !== out.length - 1) put({ f: out[last].f, rule: 'copy', from: [last], depth: 0 });
   return out;
-}
-
-/** Judge numbered lines on their own terms: each must follow from the lines it cites, which must still be open. −1 when all is well. */
-export function checkLines(ls: readonly Line[], classical: boolean): { line: number; why: string } | null {
-  const blockOf = (i: number): number[] => {
-    // The suppositions open at line i, outermost first.
-    const open: number[] = [];
-    for (let j = 0; j <= i; j++) {
-      open.length = Math.min(open.length, ls[j].rule === 'suppose' ? ls[j].depth - 1 : ls[j].depth);
-      if (ls[j].rule === 'suppose') open.push(j);
-    }
-    return open;
-  };
-  for (let i = 0; i < ls.length; i++) {
-    const { f, rule, from, depth, fresh, term } = ls[i];
-    const no = (why: string) => ({ line: i, why });
-    const mine = blockOf(i);
-    if (mine.length !== depth) return no('its place in the blocks is wrong');
-    const cited: Formula[] = [];
-    const blocks: { start: Line; end: Formula }[] = [];
-    for (const c of from) {
-      const [s, e] = typeof c === 'number' ? [c, c] : c;
-      if (!(s >= 0 && s <= e && e < i)) return no('it cites a line that does not come before it');
-      const open = blockOf(s);
-      if (typeof c === 'number') {
-        if (open.some((b, j) => mine[j] !== b)) return no(`line ${c + 1} belongs to a supposition that has been closed`);
-        cited.push(ls[c].f);
-      } else {
-        const inner = blockOf(e);
-        if (ls[s].rule !== 'suppose' || inner.at(-1) !== s || open.slice(0, -1).some((b, j) => mine[j] !== b) || open.length !== depth + 1) return no('it cites something that is not a finished block');
-        if (e + 1 < ls.length && blockOf(e + 1).includes(s)) return no('it cites a block that is not finished');
-        blocks.push({ start: ls[s], end: ls[e].f });
-      }
-    }
-    const [a, b] = cited;
-    const [k, l] = blocks;
-    const eq = (x: Formula | undefined, y: Formula) => x !== undefined && same(x, y);
-    let ok = false;
-    switch (rule) {
-      case 'given': ok = depth === 0 && ls.slice(0, i).every((x) => x.rule === 'given'); break;
-      case 'suppose': {
-        ok = true;
-        if (fresh) for (let j = 0; j < i; j++) if (mine.slice(0, -1).length >= blockOf(j).length && blockOf(j).every((x, n) => mine[n] === x) && freeVars(ls[j].f).has(fresh)) return no(`${fresh} is not a new name`);
-        break;
-      }
-      case 'copy': ok = eq(a, f); break;
-      case '⊤': ok = f.k === 'top'; break;
-      case '⊥': ok = a?.k === 'bot'; break;
-      case '∧ in': ok = f.k === 'and' && eq(a, f.a) && eq(b, f.b); break;
-      case '∧ out': ok = a?.k === 'and' && (same(a.a, f) || same(a.b, f)); break;
-      case '∨ in': ok = f.k === 'or' && (eq(a, f.a) || eq(a, f.b)); break;
-      case '∨ cases': ok = a?.k === 'or' && !!k && !!l && same(k.start.f, a.a) && same(l.start.f, a.b) && same(k.end, f) && same(l.end, f); break;
-      case '→ in': ok = f.k === 'imp' && !!k && same(k.start.f, f.a) && same(k.end, f.b); break;
-      case '→ out': ok = a?.k === 'imp' && eq(b, a.a) && same(a.b, f); break;
-      case '¬ in': ok = f.k === 'not' && !!k && same(k.start.f, f.a) && k.end.k === 'bot'; break;
-      case '¬ out': ok = f.k === 'bot' && a?.k === 'not' && eq(b, a.a); break;
-      case '↔ in': ok = f.k === 'iff' && eq(a, imp(f.a, f.b)) && eq(b, imp(f.b, f.a)); break;
-      case '↔ out': ok = a?.k === 'iff' && (same(f, imp(a.a, a.b)) || same(f, imp(a.b, a.a))); break;
-      case 'contradiction': ok = classical && !!k && same(k.start.f, not(f)) && k.end.k === 'bot'; break;
-      case '∀ in': ok = f.k === 'all' && !!k?.start.fresh && !freeVars(f).has(k.start.fresh) && same(k.end, subst(f.a, f.v, v(k.start.fresh))); break;
-      case '∀ out': ok = a?.k === 'all' && !!term && same(f, subst(a.a, a.v, term)); break;
-      case '∃ in': ok = f.k === 'ex' && !!term && eq(a, subst(f.a, f.v, term)); break;
-      case '∃ out': ok = a?.k === 'ex' && !!k?.start.fresh && !freeVars(f).has(k.start.fresh) && !freeVars(a).has(k.start.fresh) && same(k.start.f, subst(a.a, a.v, v(k.start.fresh))) && same(k.end, f); break;
-    }
-    if (!ok) return no(rule === 'contradiction' && !classical ? 'proof by contradiction is switched off' : `“${rule}” does not give this from the lines it cites`);
-  }
-  return null;
 }

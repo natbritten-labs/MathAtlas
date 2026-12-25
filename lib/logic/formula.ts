@@ -444,12 +444,18 @@ export function freshName(base: string, avoid: ReadonlySet<string>): string {
   for (let i = 1; ; i++) if (!avoid.has(`${stem}${i}`)) return `${stem}${i}`;
 }
 
+/** Every name in a term, constants included: a bound variable with the name of a constant would look as if it had caught it. */
+function termNames(t: Term, out = new Set<string>()): Set<string> {
+  out.add(t.name);
+  if (t.t === 'fn') t.args.forEach((a) => termNames(a, out));
+  return out;
+}
 /** Put a term for a free variable, renaming bound variables that would capture it. */
 export function subst(f: Formula, x: string, by: Term): Formula {
   if (f.k === 'atom') return { ...f, args: f.args.map((a) => substTerm(a, x, by)) };
   if (isQuantified(f)) {
     if (f.v === x || !freeVars(f.a).has(x)) return f;
-    const danger = termVars(by);
+    const danger = termNames(by);
     if (!danger.has(f.v)) return { ...f, a: subst(f.a, x, by) };
     const w = freshName(f.v, new Set([...danger, ...allNames(f.a), x]));
     return { ...f, v: w, a: subst(subst(f.a, f.v, v(w)), x, by) };

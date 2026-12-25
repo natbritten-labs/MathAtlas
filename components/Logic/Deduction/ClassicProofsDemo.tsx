@@ -4,7 +4,8 @@ import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { TextField } from '@/components/Goldbach/shared/Plot';
 import { parse, read, show, type Formula } from '@/lib/logic/formula';
-import { checkLines, lines, type Context, type Line, type LineRule } from '@/lib/logic/kernel';
+import { lines, type Context, type Line, type LineRule } from '@/lib/logic/kernel';
+import { checkLines } from '@/lib/logic/line-checker';
 import { prove } from '@/lib/logic/prover';
 import { Fitch } from '../shared/Fitch';
 import { Board, Caption, INK, plural } from '../shared/kit';
@@ -38,7 +39,8 @@ export function ClassicProofsDemo() {
   const [text, setText] = useState<string | null>(null);
   const [hidden, setHidden] = useState<{ line: number; told: boolean } | null>(null);
   const [luck, setLuck] = useState(1);
-  const fault = useMemo(() => checkLines(ls, true), [ls]);
+  const facts = useMemo(() => PROOFS[id].facts.map((f) => read(f)), [id]);
+  const fault = useMemo(() => checkLines(ls, { facts, classical: true }), [ls, facts]);
   const edit = (i: number, d: Partial<Line>) => {
     setNow({ id, lines: ls.map((l, j) => (j === i ? { ...l, ...d } : l)) });
     setHidden(null);
@@ -60,7 +62,7 @@ export function ClassicProofsDemo() {
       const l = good[j];
       if (l.rule === 'given' || l.rule === 'suppose') continue;
       const next = good.map((x, m) => (m === j ? { ...l, f: swap(l.f) } : x));
-      if (checkLines(next, true)) {
+      if (checkLines(next, { facts, classical: true })) {
         setNow({ id, lines: next });
         setHidden({ line: j, told: false });
         break;
@@ -77,7 +79,7 @@ export function ClassicProofsDemo() {
     if (quiet) setHidden({ ...hidden, told: true });
   };
   const goal = read(PROOFS[id].goal);
-  const proves = !fault && show(ls[ls.length - 1].f) === show(goal);
+  const proves = !fault && !checkLines(ls, { facts, goal, classical: true });
   return (
     <DemoFrame>
       <Board>
