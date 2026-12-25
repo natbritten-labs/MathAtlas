@@ -195,7 +195,7 @@ export function SpanningTreeFinder() {
               ? `You are through, in ${trail.length - 1} steps. ${trail.length === answer.length ? 'There is no other way: in a tree, any two places are joined by exactly one path.' : ''}`
               : `Drag the white dot to the amber one. ${how === 'fair' ? 'Among all mazes of this size, each had the same chance of being this one.' : how === 'deep' ? 'This method favours long, winding corridors with few dead ends.' : 'This method favours short, bushy branches with many dead ends.'}`}
         </DemoCallout>
-        <DemoNote>{'For mazes chosen fairly on a very large board, the share of dead ends tends to 8/π^{2} · (1 − 2/π), or 29.5% (Manna, Dhar and Majumdar, 1992). A small board can differ by a few percent.'}</DemoNote>
+        <DemoNote>For mazes chosen fairly on a very large board, the share of dead ends tends to 8/π<sup>2</sup> · (1 − 2/π), or 29.5% (Manna, Dhar and Majumdar, 1992). A small board can differ by a few percent.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

@@ -745,6 +745,12 @@ const PRONUNCIATIONS = [
   ['\\bGonthier\\b', 'Gon-tee-ay'],
   ['\\bBirkhoff\\b', 'Burk-hoff'],
   ['\\bKuratowski\\b', 'Koo-rah-tov-skee'],
+  // Graph Theory names
+  ['\\bPrüfer\\b', 'Proo-fer'],
+  ['\\bKirchhoff\\b', 'Keerkh-hoff'],
+  ['\\bLászló\\b', 'Lahss-loh'],
+  ['\\bKazimierz\\b', 'Kah-zhee-myezh'],
+  ['\\bKleinberg\\b', 'Kline-berg'],
   ['\\bThomassen\\b', 'Toh-mah-sen'],
   ['\\bRingel\\b', 'Ring-el'],
   ['\\bHeawood\\b', 'Hay-wood'],

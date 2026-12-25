@@ -209,15 +209,17 @@ export const MATH_MODULES = [
   {
     id: 'graph-theory',
     title: 'Graph Theory',
-    description: 'Networks, algorithms, and discrete structures',
+    description: 'Dots and lines, and what follows from them: tours, maps, networks, chance and the ways things spread',
     longDescription:
-      'Master the mathematics of networks and connections. From fundamental graph properties to spectral theory and random networks, explore algorithms like BFS, DFS, Dijkstra, and Ford-Fulkerson through interactive visualizations.',
+      'Begin with dots and lines and see how far connections alone will take you. Drag a tangled graph apart or be shown why it can’t be done, draw on a torus, race a computer round a tour, '
+      + 'hear the notes of a graph, watch a giant form among a hundred thousand vertices, and close the bridges of Venice to see where the walks go.',
     accentColor: 'teal',
     features: [
-      'Algorithm visualizations (BFS, DFS, Dijkstra)',
-      'Network flow and max-flow min-cut',
-      'Spectral graph theory and clustering',
-      'Random networks (Erdős-Rényi, small-world, scale-free)',
+      'Planarity decided exactly, with a Kuratowski subgraph as the reason, circle packings, and drawings on the torus',
+      'Flows, matchings and tours solved with a certificate: a cut, a group that is too small, a lower bound',
+      'Exact colourings, minors, cops and robbers, tree decompositions, and symmetries counted without a miss',
+      'Spectra you can hear, exact resistances, mixing walks, expanders, and random graphs with a hundred thousand vertices',
+      'Real networks under open licences: airports, the nerve cells of a worm, and the streets and bridges of Venice',
     ],
     pages: GRAPH_THEORY_PAGES,
   },

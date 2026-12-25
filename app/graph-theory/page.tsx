@@ -1,33 +1,55 @@
-import Link from 'next/link';
 import type { Metadata } from 'next';
-import {
-  GRAPH_THEORY_PAGES,
-  getTotalGraphTheoryDemos,
-} from '@/lib/graph-theory-config';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { GraphTheoryIcon } from '@/components/shared/ModuleIcons';
+import { GRAPH_THEORY_PAGES } from '@/lib/graph-theory-config';
+import { demoCount, getModule } from '@/lib/modules';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: moduleSearchTitle('graph-theory'),
   description:
-    'Find a route through a network, color a map and send flow across a graph. See how paths, cycles and trees shape the solutions.',
+    'Untangle a graph, race round a tour, hear a network ring, grow a giant from chance and close the bridges of Venice: graph theory you can take hold of.',
   keywords: [
     'graph theory',
     'networks',
-    'vertices',
-    'edges',
+    'vertices and edges',
+    'trees',
+    'spanning trees',
+    'Euler path',
+    'seven bridges of Königsberg',
+    'travelling salesman problem',
+    'knight’s tour',
     'shortest path',
-    'graph coloring',
+    'matching',
+    'Hall’s theorem',
+    'maximum flow',
+    'minimum cut',
     'planar graphs',
-    'mathematics education',
+    'Kuratowski’s theorem',
+    'crossing number',
+    'circle packing',
+    'graph coloring',
+    'chromatic polynomial',
+    'graphs on a torus',
+    'graph minors',
+    'treewidth',
+    'graph isomorphism',
+    'spectral graph theory',
+    'expander graphs',
+    'random walks',
+    'random graphs',
+    'giant component',
+    'small-world networks',
+    'scale-free networks',
+    'betweenness',
+    'percolation',
+    'epidemic threshold',
   ],
   ...moduleShareMetadata('graph-theory'),
 };
 
 export default function GraphTheoryOverview() {
-  const totalDemos = getTotalGraphTheoryDemos();
-
   return (
     <ModuleOverviewLayout
       name="Graph Theory"
@@ -37,23 +59,19 @@ export default function GraphTheoryOverview() {
       pages={GRAPH_THEORY_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        {metadata.description}
-        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
+        Take away the distances, the angles and the names, and keep only who is connected to whom. What is left is a graph, and it still knows a great deal. In{' '}
+        <strong>{demoCount(getModule('graph-theory'))} interactive demonstrations</strong> you can pull a tangle apart or get a proof that it is impossible, walk the bridges of Königsberg, draw seven countries that all touch on a torus, corner a
+        robber, pluck a graph and hear its notes, and watch a hundred thousand vertices join up into one giant. Three real networks are here as well: the airports of the world, the nerve cells of a worm, and the streets of Venice.
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
-        <Link href="/combinatorics" className="text-orange-600 dark:text-orange-400 hover:underline">
-          Combinatorics
-        </Link>
-        {' '}for counting problems and extremal results on graphs,{' '}
-        <Link href="/linear-algebra" className="text-indigo-600 dark:text-indigo-400 hover:underline">
-          Linear Algebra
-        </Link>
-        {' '}for adjacency-matrix eigenvalues and spectral graph theory, and{' '}
-        <Link href="/algorithms" className="text-indigo-600 dark:text-indigo-400 hover:underline">
-          Algorithms
-        </Link>
-        {' '}for shortest paths, flows, and traversal as core building blocks.
+        <ModuleLink href="/combinatorics">Combinatorics</ModuleLink> for counting,{' '}
+        <ModuleLink href="/algorithms">Algorithms</ModuleLink> for finding ways through networks step by step,{' '}
+        <ModuleLink href="/linear-algebra">Linear Algebra</ModuleLink> for eigenvalues and vectors,{' '}
+        <ModuleLink href="/four-color-theorem">The Four Color Theorem</ModuleLink> for the most famous question about maps,{' '}
+        <ModuleLink href="/ramsey-theory">Ramsey Theory</ModuleLink> for the order that no large graph avoids,{' '}
+        <ModuleLink href="/topology">Topology</ModuleLink> for surfaces, and{' '}
+        <ModuleLink href="/probability">Probability</ModuleLink> for random walks and chance.
       </p>
     </ModuleOverviewLayout>
   );
