@@ -5,6 +5,12 @@ import { growMaze } from '@/components/GraphTheory/Trees/SpanningTreeFinder';
 import { roundTree } from '@/components/GraphTheory/Trees/PruferCode';
 import { scatter } from '@/components/GraphTheory/Tours/TourRace';
 import { solidGraph } from '@/components/GraphTheory/Tours/HamiltonianPathExplorer';
+import { sample, smallPicture } from '@/components/GraphTheory/Flow/CutItOut';
+import { outSince, shareOut } from '@/components/GraphTheory/Flow/OutOfTheRace';
+import { RACES } from '@/lib/graph-theory/data/baseball';
+import { tableOn, verdict } from '@/lib/graph-theory/elimination';
+import { paintScene } from '@/lib/graph-theory/scenes';
+import { segment } from '@/lib/graph-theory/segment';
 import { near, venice } from '@/components/GraphTheory/shared/venice';
 import { degrees, distances, isConnected, makeGraph, neighbours } from '@/lib/graph-theory/graph';
 import { growDiamond, inDiamond, type Domino } from '@/lib/graph-theory/aztec';
@@ -158,5 +164,40 @@ describe('dominoes', () => {
     for (const c of seen.values()) expect(Math.abs(c - 3000 / ways)).toBeLessThan(250);
     expect(randomTiling(3, Array(9).fill(true), rand)).toBeNull();
     expect(randomTiling(3, Array(12).fill(true), rand)).toHaveLength(6);
+  });
+});
+
+describe('cuts at work', () => {
+  it('finds each painted subject from the sample strokes', () => {
+    for (const [scene, most] of [['fish', 110], ['toadstool', 130], ['moon', 40]] as const) {
+      const { inside } = segment(smallPicture(scene), sample(scene), 1.5)!;
+      const { subject } = paintScene(scene, 132, 88);
+      expect(subject.reduce((s, v, i) => s + (v !== inside[i] ? 1 : 0), 0)).toBeLessThan(most);
+    }
+  });
+  it('knows a team is out no later than the totals do, and gives the dates told in the lesson', () => {
+    RACES.forEach((race, r) => race.teams.forEach((_, x) => {
+      const { plain, flow } = outSince(r, x);
+      if (plain !== null) expect(flow).toBeLessThanOrEqual(plain);
+    }));
+    const colorado = outSince(0, 4);
+    expect([colorado.flow, colorado.plain].map((d) => tableOn(RACES[0], d!).date)).toEqual(['9/8', '9/17']);
+  });
+  it('shares out every game, keeping rivals below the line whenever that is possible', () => {
+    RACES.forEach((race, r) => {
+      for (const day of [0, 10, 20]) race.teams.forEach((_, x) => {
+        const { table } = tableOn(RACES[r], day);
+        const won = shareOut(table, x);
+        const v = verdict(table, x);
+        let over = 0;
+        race.teams.forEach((_, i) => {
+          if (i === x) return;
+          race.teams.forEach((_, j) => j !== x && expect(won[i][j] + won[j][i]).toBe(table.against[i][j]));
+          expect(won[i].every((g) => g >= 0)).toBe(true);
+          if (table.wins[i] + won[i].reduce((a, b) => a + b, 0) > v.best) over++;
+        });
+        expect(over > 0).toBe(v.out);
+      });
+    });
   });
 });
