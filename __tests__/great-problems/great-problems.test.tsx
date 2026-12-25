@@ -17,7 +17,7 @@ afterEach(() => vi.unstubAllEnvs());
  * Modules that entries may name before they are registered, so that their link
  * appears by itself. Remove an id once its module is on main.
  */
-const PLANNED_MODULES = ['goldbach-conjecture'];
+const PLANNED_MODULES: string[] = [];
 
 const byId = (id: string): GreatProblem => GREAT_PROBLEMS.find((p) => p.id === id)!;
 
