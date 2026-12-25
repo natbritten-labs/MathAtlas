@@ -92,7 +92,7 @@ export function ModularExponentiationDemo() {
             ? `The largest known prime is 2 to the power 136,279,841, minus 1. Its 41,024,320 digits end in ${(answer - BigInt(1)).toString().padStart(12, '0')}, found here with ${steps.length + ones} small multiplications.`
             : `Squaring doubles the exponent, so ${plural(steps.length, 'rung')} reach ${showBig(good.e, 24)}. Only remainders are kept, so no number on the way is longer than twice the clock size.`}
         </DemoCallout>
-        <DemoNote>Forms such as 2^127-1 are accepted, up to 40 digits. Record checked 25 December 2026.</DemoNote>
+        <DemoNote>Forms such as 2<sup>127</sup> − 1 are accepted, up to 40 digits. Record checked 25 December 2026.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

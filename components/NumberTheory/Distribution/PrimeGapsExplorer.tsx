@@ -90,7 +90,7 @@ export function PrimeGapsExplorer() {
             ? `The first ${k - 1} numbers here cannot be prime: ${k}! + 2 is divisible by 2, ${k}! + 3 by 3, and so on up to ${k}! + ${k}. Choose a larger k for a longer desert. There is no limit.`
             : `${expected ? `Near ${showBig(from, 24)} about one number in ${ln.toFixed(ln < 10 ? 1 : 0)} is prime. ` : ''}${gap ? `The longest gap in view runs from ${showBig(from + BigInt(desert[0]), 30)} to the next prime, ${count(gap)} further on.` : 'No two primes are in view, so the gap here is longer than this window.'}`}
         </DemoCallout>
-        <DemoNote>Numbers above 3.3 × 10^24 count as prime here if they pass the Miller–Rabin test for the first thirteen prime bases. A record gap is longer than every gap before it.</DemoNote>
+        <DemoNote>Numbers above 3.3 × 10<sup>24</sup> count as prime here if they pass the Miller–Rabin test for the first thirteen prime bases. A record gap is longer than every gap before it.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

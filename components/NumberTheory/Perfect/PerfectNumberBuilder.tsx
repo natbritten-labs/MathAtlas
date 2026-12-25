@@ -97,7 +97,7 @@ export function PerfectNumberBuilder() {
             ? `The last row is empty, so 2^${p} − 1 is prime, and Euclid’s recipe turns it into a perfect number.`
             : `The last row is not empty, so 2^${p} − 1 is composite. The test says so without finding any factor.`}
         </DemoCallout>
-        <DemoNote>The largest known prime is 2^136,279,841 − 1, with {count(digits(136279841))} digits. Luke Durant found it on 12 October 2024 with the volunteer project GIMPS. List retrieved from mersenne.org on 25 December 2026. By that day every exponent below 84,535,393 had been checked twice. Above it, others may still turn up between those listed.</DemoNote>
+        <DemoNote>The largest known prime is 2<sup>136,279,841</sup> − 1, with {count(digits(136279841))} digits. Luke Durant found it on 12 October 2024 with the volunteer project GIMPS. List retrieved from mersenne.org on 25 December 2026. By that day every exponent below 84,535,393 had been checked twice. Above it, others may still turn up between those listed.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

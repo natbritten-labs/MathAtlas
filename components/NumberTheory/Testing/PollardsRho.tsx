@@ -125,7 +125,7 @@ export function PollardsRho() {
               ? `They met after ${count(total)} steps, and ${showBig(n)} = ${showBig(run.factor)} × ${showBig(n / run.factor)}. Trying primes one by one up to ${count(p)} would have taken about ${count(Math.max(1, Math.round(p / Math.max(1, Math.log(p)))))} divisions.`
               : run.capped ? `No meeting within ${count(total)} steps. Try another c.` : `Both prime factors closed their loops at the same step, so the gap is a multiple of all of ${showBig(n)} and nothing is learned. Choose another c.`}
         </DemoCallout>
-        <DemoNote>Remainders repeat after roughly √p steps, for the same reason that 23 people often share a birthday. John Pollard published the method in 1975. 2^32 + 1 is the number Fermat believed prime and Euler split in 1732.</DemoNote>
+        <DemoNote>Remainders repeat after roughly √p steps, for the same reason that 23 people often share a birthday. John Pollard published the method in 1975. 2<sup>32</sup> + 1 is the number Fermat believed prime and Euler split in 1732.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

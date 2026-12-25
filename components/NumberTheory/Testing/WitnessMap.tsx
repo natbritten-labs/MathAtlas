@@ -105,7 +105,7 @@ export function WitnessMap() {
                 : `Fermat’s test asks only whether the base to the power n − 1 leaves 1. ${count(passes)} of these bases are fooled.`
               : `${count(passes)} of these bases are fooled. Michael Rabin proved that for an odd composite number above 9, no more than a quarter of all bases can be. Pick twenty at random and the chance that all are fooled is below one in a trillion.`}
         </DemoCallout>
-        <DemoNote>3,215,031,751 fools 2, 3, 5 and 7 together, and is the only number below 25 billion that does. 2^67 − 1 was listed as prime by Mersenne; Frank Nelson Cole published its factors in 1903.</DemoNote>
+        <DemoNote>3,215,031,751 fools 2, 3, 5 and 7 together, and is the only number below 25 billion that does. 2<sup>67</sup> − 1 was listed as prime by Mersenne; Frank Nelson Cole published its factors in 1903.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );
