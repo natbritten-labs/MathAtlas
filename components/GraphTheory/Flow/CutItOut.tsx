@@ -32,6 +32,42 @@ export function sample(scene: Scene): Uint8Array {
 }
 export const smallPicture = (scene: Scene): Picture => ({ width: W, height: H, rgb: paintScene(scene, W, H).rgb });
 
+const painted = new Map<Scene, { canvas: HTMLCanvasElement; rows: number }>();
+/** The scene for the screen. It starts as the coarse picture, stretched. */
+function fineCanvas(scene: Scene, small: Picture): HTMLCanvasElement {
+  const kept = painted.get(scene);
+  if (kept) return kept.canvas;
+  const canvas = document.createElement('canvas');
+  [canvas.width, canvas.height] = [W * FINE, H * FINE];
+  const coarse = document.createElement('canvas');
+  [coarse.width, coarse.height] = [W, H];
+  const [to, from] = [canvas.getContext('2d'), coarse.getContext('2d')];
+  if (to && from) {
+    from.putImageData(pixels(from, small.rgb, W, H), 0, 0);
+    to.drawImage(coarse, 0, 0, canvas.width, canvas.height);
+  }
+  painted.set(scene, { canvas, rows: 0 });
+  return canvas;
+}
+function pixels(ctx: CanvasRenderingContext2D, rgb: Float32Array, w: number, h: number): ImageData {
+  const img = ctx.createImageData(w, h);
+  for (let i = 0; i < w * h; i++) {
+    for (let q = 0; q < 3; q++) img.data[4 * i + q] = 255 * rgb[3 * i + q];
+    img.data[4 * i + 3] = 255;
+  }
+  return img;
+}
+/** Paints rows for a few milliseconds. Says whether any are left. */
+function paintMore(scene: Scene): boolean {
+  const it = painted.get(scene);
+  const ctx = it?.canvas.getContext('2d');
+  if (!it || !ctx) return false;
+  for (const stop = performance.now() + 8; it.rows < H * FINE && performance.now() < stop; it.rows += 2) {
+    ctx.putImageData(pixels(ctx, paintScene(scene, W * FINE, H * FINE, it.rows, it.rows + 2).rgb, W * FINE, 2), 0, it.rows);
+  }
+  return it.rows < H * FINE;
+}
+
 export function CutItOut() {
   const [scene, setScene] = useState<Scene | 'own'>('fish');
   const [own, setOwn] = useState<{ small: Picture; fine: HTMLCanvasElement } | null>(null);
@@ -48,21 +84,19 @@ export function CutItOut() {
     return () => void (live.current = false);
   }, []);
   const small = useMemo(() => (scene === 'own' ? own!.small : smallPicture(scene)), [scene, own]);
-  const fine = useMemo(() => {
-    if (scene === 'own') return own!.fine;
-    const c = document.createElement('canvas');
-    [c.width, c.height] = [W * FINE, H * FINE];
-    const ctx = c.getContext('2d');
-    if (!ctx) return c;
-    const { rgb } = paintScene(scene, c.width, c.height);
-    const img = ctx.createImageData(c.width, c.height);
-    for (let i = 0; i < c.width * c.height; i++) {
-      for (let q = 0; q < 3; q++) img.data[4 * i + q] = 255 * rgb[3 * i + q];
-      img.data[4 * i + 3] = 255;
-    }
-    ctx.putImageData(img, 0, 0);
-    return c;
-  }, [scene, own]);
+  const [rows, setRows] = useState(0);
+  const fine = useMemo(() => (scene === 'own' ? own!.fine : fineCanvas(scene, small)), [scene, own, small]);
+  // The fine picture takes too long to paint at once, so it replaces the coarse one a few rows at a time.
+  useEffect(() => {
+    if (scene === 'own') return;
+    let timer = 0;
+    const more = () => {
+      if (paintMore(scene)) timer = window.setTimeout(more, 16);
+      setRows((r) => r + 1);
+    };
+    timer = window.setTimeout(more, 0);
+    return () => window.clearTimeout(timer);
+  }, [scene]);
   const calm = useDeferredValue(marks);
   const result = useMemo(() => segment(small, calm, smooth), [small, calm, smooth]);
   // The part chosen, as a mask with one pixel per vertex of the graph; stretching it softens the steps.
@@ -116,7 +150,7 @@ export function CutItOut() {
       ctx.arc(x + cursor[0] * s, y + cursor[1] * s, 3 * s, 0, 2 * Math.PI);
       ctx.stroke();
     }
-  }, [fine, mask, result, look, cursor]);
+  }, [fine, rows, mask, result, look, cursor]);
 
   const spot = (e: React.PointerEvent<HTMLCanvasElement>): [number, number] => {
     const [px, py] = cssPoint(e);

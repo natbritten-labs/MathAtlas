@@ -34,22 +34,50 @@ export function findInside(g: Graph, h: Graph): number[] | null {
  */
 export function findMinor(g: Graph, h: Graph): number[][] | null {
   if (g.n > 11) throw new Error('findMinor: at most 11 vertices');
-  const seen = new Set<string>();
-  const go = (now: Graph, sets: number[][]): number[][] | null => {
-    if (now.n < h.n || now.edges.length < h.edges.length) return null;
-    const key = sets.map((s) => s.join('.')).sort().join('|');
+  // Sets of vertices are kept as bits. Each way of merging is met once: its key gives every vertex the least of its set.
+  const near = masks(g);
+  const need = masks(h).map(bits);
+  const H = masks(h);
+  const seen = new Set<number>();
+  const at: number[] = [];
+  const place = (rows: readonly number[], used: number): boolean => {
+    const v = at.length;
+    if (v === h.n) return true;
+    for (let w = 0; w < rows.length; w++) {
+      if ((used >> w) & 1 || bits(rows[w]) < need[v]) continue;
+      if (at.some((x, u) => (H[v] >> u) & 1 && !((rows[w] >> x) & 1))) continue;
+      at.push(w);
+      if (place(rows, used | (1 << w))) return true;
+      at.pop();
+    }
+    return false;
+  };
+  const go = (sets: readonly number[]): number[][] | null => {
+    if (sets.length < h.n) return null;
+    let key = 0;
+    for (let v = 0; v < g.n; v++) key = key * 12 + sets.findIndex((s) => (s >> v) & 1);
     if (seen.has(key)) return null;
     seen.add(key);
-    const at = findInside(now, h);
-    if (at) return at.map((v) => sets[v]);
-    for (const [a, b] of now.edges) {
-      const merged = sets.map((s, i) => (i === a ? [...s, ...sets[b]].sort((x, y) => x - y) : s)).filter((_, i) => i !== b);
-      const found = go(contract(now, a, b), merged);
-      if (found) return found;
+    const rows = sets.map((s, i) => {
+      let reach = 0;
+      for (let v = 0; v < g.n; v++) if ((s >> v) & 1) reach |= near[v];
+      return sets.reduce((row, t, j) => (j !== i && t & reach ? row | (1 << j) : row), 0);
+    });
+    if (rows.reduce((sum, r) => sum + bits(r), 0) < 2 * h.edges.length) return null;
+    at.length = 0;
+    if (place(rows, 0)) return at.map((i) => Array.from({ length: g.n }, (_, v) => v).filter((v) => (sets[i] >> v) & 1));
+    if (sets.length === h.n) return null;
+    for (let a = 0; a < sets.length; a++) {
+      for (let b = a + 1; b < sets.length; b++) {
+        if (!((rows[a] >> b) & 1)) continue;
+        // Sets stay in the order of their least vertices, so equal mergings have equal keys.
+        const found = go(sets.map((s, i) => (i === a ? s | sets[b] : s)).filter((_, i) => i !== b));
+        if (found) return found;
+      }
     }
     return null;
   };
-  return go(g, Array.from({ length: g.n }, (_, i) => [i]));
+  return go(Array.from({ length: g.n }, (_, i) => 1 << i));
 }
 
 /**

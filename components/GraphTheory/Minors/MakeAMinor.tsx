@@ -4,6 +4,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { withoutEdge, withoutVertex, type Graph, type Pt } from '@/lib/graph-theory/graph';
 import { contract, findInside, findMinor } from '@/lib/graph-theory/minors';
+import { isPlanar } from '@/lib/graph-theory/planarity';
 import * as P from '@/lib/graph-theory/presets';
 import { GraphBoard } from '../shared/GraphBoard';
 import { DemoCallout, INK, letter, list, piece, usePositions, useSimLoop, useStill } from '../shared/kit';
@@ -89,7 +90,8 @@ export function MakeAMinor() {
   const cut = (k: number) => put({ ...state, at, graph: withoutEdge(graph, k) });
   const drop = (v: number) => put({ graph: withoutVertex(graph, v), from: from.filter((_, i) => i !== v), at: at.filter((_, i) => i !== v) });
   const ask = () => {
-    const found = findMinor(graph, want);
+    // Shrinking and deleting keep a flat graph flat, so a flat one holds nothing that can't be drawn flat. That saves a long search.
+    const found = isPlanar(graph) && !isPlanar(want) ? null : findMinor(graph, want);
     setHint(found ? found.map((s) => s.flatMap((v) => from[v])) : 'none');
   };
   /** The part of the wanted graph that a present vertex belongs to, by the hint. */

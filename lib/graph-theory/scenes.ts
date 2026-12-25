@@ -77,16 +77,16 @@ function moon(x: number, y: number): [Rgb, number] {
 
 const SCENES = { fish, toadstool, moon };
 
-/** A scene as pixels, three numbers from 0 to 1 each, and which of them belong to the subject. */
-export function paintScene(name: Scene, width: number, height: number): { rgb: Float32Array; subject: Uint8Array } {
-  const rgb = new Float32Array(3 * width * height);
-  const subject = new Uint8Array(width * height);
-  for (let j = 0; j < height; j++) {
+/** A scene as pixels, three numbers from 0 to 1 each, and which of them belong to the subject. It can be made a few rows at a time. */
+export function paintScene(name: Scene, width: number, height: number, first = 0, end = height): { rgb: Float32Array; subject: Uint8Array } {
+  const rgb = new Float32Array(3 * width * (end - first));
+  const subject = new Uint8Array(width * (end - first));
+  for (let j = first; j < end; j++) {
     for (let i = 0; i < width; i++) {
       const [x, y] = [(1.5 * (i + 0.5)) / width, (j + 0.5) / height];
       const [c, d] = SCENES[name](x, y);
       const grain = 0.2 * (hash(i + 0.37, j + 0.11) - 0.5);
-      const k = j * width + i;
+      const k = (j - first) * width + i;
       for (let q = 0; q < 3; q++) rgb[3 * k + q] = Math.min(1, Math.max(0, c[q] + grain));
       subject[k] = d < 0 ? 1 : 0;
     }
