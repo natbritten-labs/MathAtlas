@@ -1,0 +1,9 @@
+Behind every scheme in this module there is one object, called the multiplication tensor. It is a cube of numbers. Along one edge run the entries of A, along another the entries of B, and along the third the entries of the answer, C. A cell holds a one if that entry of A, times that entry of B, belongs in that entry of C, and a zero otherwise. For two by two matrices it is a four by four by four cube with eight ones.
+
+A single product in a scheme, a sum of entries of A times a sum of entries of B, added into some entries of C, fills a whole block of that cube. So a scheme is a way of building the cube out of blocks. In the first demo you can turn the cube in 3D and add a scheme's blocks one at a time. The newest block is yellow, or rose where it subtracts. Green cells are already right. Violet cells hold leftovers that later blocks must cancel. The ordinary method uses one tiny block for each of the eight ones. Strassen's seven blocks are bigger and messier, but by the seventh every leftover has gone.
+
+The fewest blocks that build a tensor is called its rank. For the two by two multiplication tensor the rank is seven.
+
+The cube has symmetries. You can rewrite the matrices in different coordinates, or let A, B and C swap roles. The second demo applies these to Strassen's scheme, and each time a different list of seven products appears, still correct. In fact every seven-product scheme for two by two matrices is Strassen's in some disguise.
+
+Tensors are stranger than matrices, though. The last demo draws random two by two by two tensors with real numbers, and counts their ranks. About seventy-nine percent need two blocks and the rest need three. Both are common, which never happens for matrices. And the next lesson shows something stranger still.

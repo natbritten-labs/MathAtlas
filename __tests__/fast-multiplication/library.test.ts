@@ -118,3 +118,17 @@ describe('records', () => {
     }
   });
 });
+
+describe('random 2 × 2 × 2 tensors', () => {
+  it('have rank 2 about π/4 of the time', async () => {
+    const { hyperdeterminant } = await import('@/components/FastMultiplication/Tensor/RandomRank');
+    const rand = makeRandom(5);
+    const normal = () => Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI * rand());
+    let two = 0;
+    const n = 40000;
+    for (let i = 0; i < n; i++) if (hyperdeterminant(Array.from({ length: 8 }, normal)) > 0) two++;
+    expect(Math.abs(two / n - Math.PI / 4)).toBeLessThan(0.01);
+    expect(hyperdeterminant([1, 0, 0, 0, 0, 0, 0, 1])).toBeGreaterThan(0);
+    expect(hyperdeterminant([1, 0, 0, 1, 0, -1, 1, 0])).toBeLessThan(0);
+  });
+});
