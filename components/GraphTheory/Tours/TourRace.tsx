@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useDeferredValue, useMemo, useRef, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, ToggleButton } from '@/components/shared/DemoControls';
 import type { Edge, Pt } from '@/lib/graph-theory/graph';
 import { improveOnce, localSearch, lowerBound, nearestNeighbour, shortestTour, tourLength } from '@/lib/graph-theory/tours';
@@ -9,6 +9,7 @@ import { GraphBoard, type Pen } from '../shared/GraphBoard';
 import { DemoCallout, INK, percent, several, useAspect, useSimLoop, usePositions } from '../shared/kit';
 
 const EXACT = 12;
+const SHAKES = 40;
 /** Cities scattered so that no two sit on top of each other. */
 export function scatter(n: number, seed: number): Pt[] {
   const rand = makeRandom(seed);
@@ -35,13 +36,23 @@ export function TourRace() {
   const aspect = useAspect(box);
   const pts = useMemo(() => at.map(([x, y]): Pt => [aspect * x, y]), [at, aspect]);
   const done = mine.length === pts.length;
-  // While a city is dragged, the heavy search follows a little behind.
-  const settled = useDeferredValue(pts);
-  const same = settled.length === pts.length;
-  const best = useMemo(() => (same && (rival || done) ? (settled.length <= EXACT ? shortestTour(settled) : localSearch(settled, makeRandom(7), 40)) : null), [rival, done, settled, same]);
-  const bound = useMemo(() => (best ? lowerBound(settled, 300, tourLength(settled, best)) : null), [best, settled]);
+  // The computer searches a little in every picture. While a city is dragged it only mends its tour, and shakes it again afterwards.
+  const key = `${n} ${seed}`;
+  const [found, setFound] = useState<{ key: string; pts: readonly Pt[]; order: number[]; left: number } | null>(null);
+  const mended = found?.key === key ? found : null;
+  const luck = useRef(makeRandom(7));
+  const wanted = rival || done;
+  const searching = wanted && n > EXACT && (mended?.pts !== pts || mended.left > 0);
+  useSimLoop(() => {
+    const fresh = mended?.pts !== pts;
+    const order = localSearch(pts, luck.current, fresh ? 0 : 2, mended?.order);
+    setFound({ key, pts, order, left: fresh ? SHAKES : mended.left - 2 });
+  }, searching, box);
+  const exact = useMemo(() => (wanted && pts.length <= EXACT ? shortestTour(pts) : null), [wanted, pts]);
+  const best = !wanted ? null : n <= EXACT ? exact : mended?.order ?? null;
+  const bound = useMemo(() => (best ? lowerBound(pts, 300, tourLength(pts, best)) : null), [best, pts]);
   const own = tourLength(pts, mine) * 100 - (done || mine.length < 2 ? 0 : 100 * Math.hypot(pts[mine[0]][0] - pts[mine[mine.length - 1]][0], pts[mine[0]][1] - pts[mine[mine.length - 1]][1]));
-  const theirs = best ? tourLength(settled, best) * 100 : 0;
+  const theirs = best ? tourLength(pts, best) * 100 : 0;
   const low = bound ? Math.min(100 * bound.bound, theirs) : 0;
   const proved = n <= EXACT || (best !== null && theirs - low < 0.05);
   const fresh = (m: number, s: number) => {
@@ -123,10 +134,11 @@ export function TourRace() {
         <DemoCallout>
           {!done
             ? mine.length ? `${several(n - mine.length, 'city', 'cities')} to go. Tap the one you would visit next, or the last one again to take it back.` : 'Tap the cities in the order you would visit them. The way home is added at the end. You can also drag the cities.'
+            : !best || searching ? 'Your tour is complete. The computer is still looking for its own.'
             : own <= theirs + 0.05
               ? own < theirs - 0.05 ? `You beat the computer’s search, and you are at most ${over100(own)} above the best possible.` : proved ? 'Your tour is as short as any tour can be.' : `You match the computer. Neither of you is more than ${over100(own)} above the best possible.`
               : `Your tour is ${percent(own / theirs - 1, 1)} longer than the ${n <= EXACT ? 'shortest there is' : 'computer’s'}. ${better ? 'Some single move still makes it shorter. Let the computer show you.' : 'No single move makes it shorter, so it is a dead end for this kind of search: good, and not the best.'}`}
-          {best && n > EXACT && ` ${proved ? 'The bound meets the computer’s tour, which proves that it is the shortest.' : `The computer’s tour is proved to be within ${over100(theirs)} of the shortest.`}`}
+          {best && !searching && n > EXACT && ` ${proved ? 'The bound meets the computer’s tour, which proves that it is the shortest.' : `The computer’s tour is proved to be within ${over100(theirs)} of the shortest.`}`}
         </DemoCallout>
         <DemoNote>
           Up to {EXACT} cities the shortest tour is exact (Held and Karp, 1962). Beyond that the blue tour comes from a search that turns stretches round and moves cities until nothing helps, then shakes the tour and tries again. The bound holds for every tour, up to rounding. It is a cheapest tree with one loop, made dearer by tolls on the cities (Held and Karp, 1970).

@@ -71,7 +71,7 @@ export function OutOfTheRace() {
 
   const columns = (w: number, h: number) => {
     const step = (w - 52) / n;
-    const y = (g: number) => 34 + ((h - 34 - 44) * (high - g)) / (high - low);
+    const y = (g: number) => 54 + ((h - 54 - 44) * (high - g)) / (high - low);
     const blocks = others.flatMap((i) => {
       let at = table.wins[i];
       return others.flatMap((j) => {
@@ -88,7 +88,7 @@ export function OutOfTheRace() {
     label(ctx, 'games won, and still to be won', 10, 14, INK.dim);
     for (let g = Math.ceil(low / 5) * 5; g <= high; g += 5) {
       line(ctx, 40, y(g), w, y(g), INK.grid);
-      label(ctx, String(g), 34, y(g), INK.dim, 'right');
+      if (Math.abs(y(g) - y(v.best)) > 13) label(ctx, String(g), 34, y(g), INK.dim, 'right');
     }
     table.teams.forEach((name, i) => {
       const [x, wide] = [44 + i * step + step * 0.14, step * 0.72];
@@ -118,11 +118,10 @@ export function OutOfTheRace() {
       }
     }
     line(ctx, 40, y(v.best), w, y(v.best), INK.pick, 2.5);
-    const most = `the most ${table.teams[team]} can win: ${v.best}`;
-    ctx.font = BOLD;
-    ctx.fillStyle = 'rgba(8, 10, 20, 0.85)';
-    ctx.fillRect(w - 14 - ctx.measureText(most).width, y(v.best) - 21, ctx.measureText(most).width + 12, 18);
-    label(ctx, most, w - 8, y(v.best) - 11, INK.pick, 'right', BOLD);
+    label(ctx, String(v.best), 34, y(v.best), INK.pick, 'right', BOLD);
+    // Named above the columns, so that nothing is covered.
+    line(ctx, 10, 34, 28, 34, INK.pick, 2.5);
+    label(ctx, `the most ${table.teams[team]} can win: ${v.best}`, 36, 34, INK.pick, 'left', BOLD);
   }, [table, team, won, v, cursor]);
   const give = (i: number, j: number) => {
     if (!won[i][j]) return;

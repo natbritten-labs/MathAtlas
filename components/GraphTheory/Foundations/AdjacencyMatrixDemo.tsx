@@ -87,8 +87,8 @@ export function AdjacencyMatrixDemo() {
         ctx.fillStyle = v ? INK.node : 'rgba(148, 163, 184, 0.09)';
         ctx.fillRect(left + j * s + 1, top + i * s + 1, s - 2, s - 2);
         ctx.globalAlpha = 1;
-        if (power > 1 && v && s >= 18) {
-          ctx.font = `600 ${v > 99 ? 9 : 11}px ui-sans-serif, system-ui, sans-serif`;
+        if (power > 1 && v && s >= (v > 99 ? 19 : 18)) {
+          ctx.font = `600 ${v > 99 ? 10 : 11}px ui-sans-serif, system-ui, sans-serif`;
           ctx.fillStyle = '#ffffff';
           ctx.fillText(String(v), left + (j + 0.5) * s, top + (i + 0.5) * s + 0.5);
         }

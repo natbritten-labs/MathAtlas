@@ -52,9 +52,17 @@ export class Merger {
   }
   /** Sizes of all components, largest first. */
   sizes(): number[] {
+    // Nearly all of them are small, so those are counted instead of sorted.
+    const small = new Int32Array(64);
     const out: number[] = [];
-    for (let v = 0; v < this.n; v++) if (this.root[v] === v) out.push(this.size[v]);
-    return out.sort((a, b) => b - a);
+    for (let v = 0; v < this.n; v++) {
+      if (this.root[v] !== v) continue;
+      if (this.size[v] < 64) small[this.size[v]]++;
+      else out.push(this.size[v]);
+    }
+    out.sort((a, b) => b - a);
+    for (let s = 63; s > 0; s--) for (let k = 0; k < small[s]; k++) out.push(s);
+    return out;
   }
 }
 
