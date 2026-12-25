@@ -25,8 +25,8 @@ describe('fractions', () => {
     expect(show(readFraction('0.25').value!)).toBe('1/4');
     expect(readFraction('1/0').error).toBeTruthy();
     expect(readFraction('cat').error).toBeTruthy();
-    expect(toNumber(frac(1n, 3n ** 400n) )).toBeCloseTo(3 ** -400, 200);
-    expect(toNumber(frac(3n ** 900n + 1n, 3n ** 900n))).toBe(1);
+    expect(toNumber(frac(BigInt(1), BigInt(3) ** BigInt(400)) )).toBeCloseTo(3 ** -400, 200);
+    expect(toNumber(frac(BigInt(3) ** BigInt(900) + BigInt(1), BigInt(3) ** BigInt(900)))).toBe(1);
   });
 });
 
@@ -51,7 +51,7 @@ describe('Cantor sets', () => {
   });
   it('shows the same picture in a window three times smaller at the end', () => {
     const whole = piecesInWindow(frac(0), frac(1), 5);
-    const deep = piecesInWindow(frac(0), frac(1n, 3n ** 50n), 55);
+    const deep = piecesInWindow(frac(0), frac(BigInt(1), BigInt(3) ** BigInt(50)), 55);
     expect(deep.kept.map((p) => p.a.toFixed(9))).toEqual(whole.kept.map((p) => p.a.toFixed(9)));
   });
   it('writes any number from 0 to 2 as a sum of two of its points', () => {
@@ -500,7 +500,7 @@ describe('repeating a map', () => {
       const to = shuffle(kind, N);
       expect(new Set(to).size).toBe(N * N);
       const n = order(to);
-      if (n < 100000n) expect(power(to, Number(n)).every((v, i) => v === i)).toBe(true);
+      if (n < BigInt(100000)) expect(power(to, Number(n)).every((v, i) => v === i)).toBe(true);
       const cells = [...cycleLengths(to)].reduce((s, [l, c]) => s + l * c, 0);
       expect(cells).toBe(N * N);
     }

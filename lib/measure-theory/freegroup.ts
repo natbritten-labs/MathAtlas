@@ -33,15 +33,15 @@ const TIMES_FIVE: readonly M3<number>[] = [
 
 /** 5^n times the rotation of a word of n letters, exactly. */
 export function matrixOf(word: Word): bigint[] {
-  let m: bigint[] = [1n, 0n, 0n, 0n, 1n, 0n, 0n, 0n, 1n];
+  let m: bigint[] = [BigInt(1), BigInt(0), BigInt(0), BigInt(0), BigInt(1), BigInt(0), BigInt(0), BigInt(0), BigInt(1)];
   for (const l of word) {
     const g = TIMES_FIVE[l].map(BigInt);
-    m = m.map((_, i) => [0, 1, 2].reduce((s, k) => s + m[3 * (i / 3 | 0) + k] * g[3 * k + (i % 3)], 0n));
+    m = m.map((_, i) => [0, 1, 2].reduce((s, k) => s + m[3 * (i / 3 | 0) + k] * g[3 * k + (i % 3)], BigInt(0)));
   }
   return m;
 }
 /** The remainders on division by five. The word is the identity only if all nine are 0. */
-export const modFive = (m: readonly bigint[]) => m.map((v) => Number(((v % 5n) + 5n) % 5n));
+export const modFive = (m: readonly bigint[]) => m.map((v) => Number(((v % BigInt(5)) + BigInt(5)) % BigInt(5)));
 
 export type Vec = readonly [number, number, number];
 export function turn(l: Letter, [x, y, z]: Vec, part = 1): Vec {

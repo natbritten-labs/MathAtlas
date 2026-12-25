@@ -1,4 +1,4 @@
-import { compare, frac, type Fraction } from './fraction';
+import { frac, type Fraction } from './fraction';
 
 /** The middle-thirds Cantor set and its staircase, in exact arithmetic at any depth. */
 
@@ -14,17 +14,17 @@ export interface TernaryDigits {
  * digit 1 where there is one, which is the one the Cantor set cares about.
  */
 export function ternary(x: Fraction, limit = 4000): TernaryDigits | null {
-  if (x.n < 0n || x.n > x.d) throw new Error('Outside the interval from 0 to 1');
+  if (x.n < BigInt(0) || x.n > x.d) throw new Error('Outside the interval from 0 to 1');
   if (x.n === x.d) return { head: [], cycle: [2] };
   const seen = new Map<bigint, number>();
   const head: number[] = [];
   let r = x.n;
-  while (r !== 0n) {
+  while (r !== BigInt(0)) {
     const at = seen.get(r);
     if (at !== undefined) return { head: head.slice(0, at), cycle: head.slice(at) };
     if (head.length >= limit) return null;
     seen.set(r, head.length);
-    r *= 3n;
+    r *= BigInt(3);
     const digit = r / x.d;
     head.push(Number(digit));
     r -= digit * x.d;
@@ -44,22 +44,22 @@ export function removedInRound(x: Fraction): number | null {
 
 /** The height of the staircase over a fraction, as an exact fraction. */
 export function staircase(x: Fraction): Fraction | null {
-  if (x.n <= 0n) return frac(0);
+  if (x.n <= BigInt(0)) return frac(0);
   if (x.n >= x.d) return frac(1);
   const t = ternary(x);
   if (!t) return null;
   const all = [...t.head, ...t.cycle];
   const one = all.indexOf(1);
-  let n = 0n;
+  let n = BigInt(0);
   if (one >= 0) {
-    for (let i = 0; i < one; i++) n = 2n * n + (all[i] === 2 ? 1n : 0n);
-    return frac(2n * n + 1n, 1n << BigInt(one + 1));
+    for (let i = 0; i < one; i++) n = BigInt(2) * n + (all[i] === 2 ? BigInt(1) : BigInt(0));
+    return frac(BigInt(2) * n + BigInt(1), BigInt(1) << BigInt(one + 1));
   }
-  for (const d of t.head) n = 2n * n + (d === 2 ? 1n : 0n);
-  if (!t.cycle.length) return frac(n, 1n << BigInt(t.head.length));
-  let c = 0n;
-  for (const d of t.cycle) c = 2n * c + (d === 2 ? 1n : 0n);
-  const period = (1n << BigInt(t.cycle.length)) - 1n;
+  for (const d of t.head) n = BigInt(2) * n + (d === 2 ? BigInt(1) : BigInt(0));
+  if (!t.cycle.length) return frac(n, BigInt(1) << BigInt(t.head.length));
+  let c = BigInt(0);
+  for (const d of t.cycle) c = BigInt(2) * c + (d === 2 ? BigInt(1) : BigInt(0));
+  const period = (BigInt(1) << BigInt(t.cycle.length)) - BigInt(1);
   return frac(n * period + c, period << BigInt(t.head.length));
 }
 
@@ -96,24 +96,24 @@ export function piecesInWindow(x0: Fraction, size: Fraction, round: number, fine
   };
   const go = (index: bigint, k: number, pow: bigint) => {
     const a = share(index, pow);
-    const b = share(index + 1n, pow);
+    const b = share(index + BigInt(1), pow);
     if (b < 0 || a > 1) return;
     if (k >= round || b - a < finest) {
       kept.push({ a, b, round: k });
       return;
     }
-    const p = pow * 3n;
-    go(3n * index, k + 1, p);
-    const [g0, g1] = [share(3n * index + 1n, p), share(3n * index + 2n, p)];
+    const p = pow * BigInt(3);
+    go(BigInt(3) * index, k + 1, p);
+    const [g0, g1] = [share(BigInt(3) * index + BigInt(1), p), share(BigInt(3) * index + BigInt(2), p)];
     if (g1 >= 0 && g0 <= 1) gaps.push({ a: g0, b: g1, round: k + 1 });
-    go(3n * index + 2n, k + 1, p);
+    go(BigInt(3) * index + BigInt(2), k + 1, p);
   };
-  go(0n, 0, 1n);
+  go(BigInt(0), 0, BigInt(1));
   return { kept, gaps };
 }
 
 function ratio(top: bigint, bottom: bigint): number {
-  const scale = 1n << 60n;
+  const scale = BigInt(1) << BigInt(60);
   const q = (top * scale) / bottom;
   return Number(q) / 2 ** 60;
 }
@@ -121,16 +121,16 @@ function ratio(top: bigint, bottom: bigint): number {
 /** Digits 0, 1 or 2 averaged two Cantor points at a time: x + y = s with x and y in the Cantor set. */
 export function splitIntoCantor(s: Fraction, digits = 40): { x: number[]; y: number[] } {
   // s/2 lies in [0, 1]; a digit 0, 1 or 2 of s/2 is (0+0)/2, (0+2)/2 or (2+2)/2.
-  let r = frac(s.n, 2n * s.d);
+  let r = frac(s.n, BigInt(2) * s.d);
   const x: number[] = [];
   const y: number[] = [];
   for (let i = 0; i < digits; i++) {
-    const n = r.n * 3n;
+    const n = r.n * BigInt(3);
     let d = n / r.d;
-    if (d > 2n) d = 2n;
+    if (d > BigInt(2)) d = BigInt(2);
     r = frac(n - d * r.d, r.d);
-    x.push(d === 0n ? 0 : 2);
-    y.push(d === 2n ? 2 : 0);
+    x.push(d === BigInt(0) ? 0 : 2);
+    y.push(d === BigInt(2) ? 2 : 0);
   }
   return { x, y };
 }
@@ -230,4 +230,18 @@ export function meetsFat(m: number, a: number, b: number): boolean {
   return true;
 }
 
-export const inOrder = (a: Fraction, b: Fraction) => compare(a, b) <= 0;
+
+/** The staircase over a fraction from 0 to 1, rounded down to `digits` binary places, as a whole number of units 2^−digits. */
+export function staircaseUnits(x: Fraction, digits: number): bigint {
+  if (x.n <= BigInt(0)) return BigInt(0);
+  if (x.n >= x.d) return BigInt(1) << BigInt(digits);
+  let [r, out] = [x.n, BigInt(0)];
+  for (let i = 0; i < digits; i++) {
+    r *= BigInt(3);
+    const d = r / x.d;
+    r -= d * x.d;
+    if (d === BigInt(1)) return ((out << BigInt(1)) + BigInt(1)) << BigInt(digits - i - 1);
+    out = (out << BigInt(1)) + (d === BigInt(2) ? BigInt(1) : BigInt(0));
+  }
+  return out;
+}

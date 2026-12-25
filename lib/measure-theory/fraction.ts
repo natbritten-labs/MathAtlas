@@ -4,7 +4,7 @@ export interface Fraction {
   d: bigint;
 }
 
-const abs = (a: bigint) => (a < 0n ? -a : a);
+const abs = (a: bigint) => (a < BigInt(0) ? -a : a);
 function gcd(a: bigint, b: bigint): bigint {
   a = abs(a);
   b = abs(b);
@@ -12,11 +12,11 @@ function gcd(a: bigint, b: bigint): bigint {
   return a;
 }
 
-export function frac(n: bigint | number, d: bigint | number = 1n): Fraction {
+export function frac(n: bigint | number, d: bigint | number = BigInt(1)): Fraction {
   let [p, q] = [BigInt(n), BigInt(d)];
-  if (q === 0n) throw new Error('A fraction cannot have 0 underneath');
-  if (q < 0n) [p, q] = [-p, -q];
-  const g = gcd(p, q) || 1n;
+  if (q === BigInt(0)) throw new Error('A fraction cannot have 0 underneath');
+  if (q < BigInt(0)) [p, q] = [-p, -q];
+  const g = gcd(p, q) || BigInt(1);
   return { n: p / g, d: q / g };
 }
 
@@ -25,13 +25,13 @@ export const minus = (a: Fraction, b: Fraction) => frac(a.n * b.d - b.n * a.d, a
 export const times = (a: Fraction, b: Fraction) => frac(a.n * b.n, a.d * b.d);
 export const compare = (a: Fraction, b: Fraction) => {
   const v = a.n * b.d - b.n * a.d;
-  return v < 0n ? -1 : v > 0n ? 1 : 0;
+  return v < BigInt(0) ? -1 : v > BigInt(0) ? 1 : 0;
 };
 
 /** The nearest double, right even when both numbers are far too long for one. */
 export function toNumber({ n, d }: Fraction): number {
-  if (n === 0n) return 0;
-  const sign = n < 0n ? -1 : 1;
+  if (n === BigInt(0)) return 0;
+  const sign = n < BigInt(0) ? -1 : 1;
   const m = abs(n);
   const shift = m.toString(2).length - d.toString(2).length;
   // 64 bits of quotient, then put the binary point back.
@@ -46,7 +46,7 @@ export function toNumber({ n, d }: Fraction): number {
   return sign * v;
 }
 
-export const show = ({ n, d }: Fraction) => (d === 1n ? `${n}` : `${n}/${d}`).replace('-', '−');
+export const show = ({ n, d }: Fraction) => (d === BigInt(1) ? `${n}` : `${n}/${d}`).replace('-', '−');
 
 /** Reads "7/27", "0.25" or "1". Returns an explanation when it cannot. */
 export function readFraction(text: string, maxDigits = 60): { value: Fraction; error: null } | { value: null; error: string } {
@@ -59,6 +59,6 @@ export function readFraction(text: string, maxDigits = 60): { value: Fraction; e
     return { value: frac(BigInt(m[1]), BigInt(m[2])), error: null };
   }
   m = /^(-?)(\d*)(?:\.(\d*))?$/.exec(s);
-  if (m && (m[2] || m[3])) return { value: frac(BigInt(`${m[1]}${m[2] || '0'}${m[3] ?? ''}`), 10n ** BigInt((m[3] ?? '').length)), error: null };
+  if (m && (m[2] || m[3])) return { value: frac(BigInt(`${m[1]}${m[2] || '0'}${m[3] ?? ''}`), BigInt(10) ** BigInt((m[3] ?? '').length)), error: null };
   return { value: null, error: 'That is not a fraction. Try 7/27 or 0.25.' };
 }

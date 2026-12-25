@@ -35,7 +35,7 @@ export function cycleLengths(to: Uint32Array): Map<number, number> {
 /** Steps until every cell is home again: the least common multiple of the cycle lengths. */
 export function order(to: Uint32Array): bigint {
   const gcd = (a: bigint, b: bigint): bigint => (b ? gcd(b, a % b) : a);
-  let l = 1n;
+  let l = BigInt(1);
   for (const n of cycleLengths(to).keys()) l = (l / gcd(l, BigInt(n))) * BigInt(n);
   return l;
 }
