@@ -118,7 +118,11 @@ export function OutOfTheRace() {
       }
     }
     line(ctx, 40, y(v.best), w, y(v.best), INK.pick, 2.5);
-    label(ctx, `the most ${table.teams[team]} can win: ${v.best}`, w - 8, y(v.best) - 11, INK.pick, 'right', BOLD);
+    const most = `the most ${table.teams[team]} can win: ${v.best}`;
+    ctx.font = BOLD;
+    ctx.fillStyle = 'rgba(8, 10, 20, 0.85)';
+    ctx.fillRect(w - 14 - ctx.measureText(most).width, y(v.best) - 21, ctx.measureText(most).width + 12, 18);
+    label(ctx, most, w - 8, y(v.best) - 11, INK.pick, 'right', BOLD);
   }, [table, team, won, v, cursor]);
   const give = (i: number, j: number) => {
     if (!won[i][j]) return;

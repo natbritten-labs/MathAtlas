@@ -9,7 +9,7 @@ import { makeRandom } from '@/lib/quantum-mechanics/random';
 import { NetworkView, bytes, makeNet, type NetPen } from '../shared/NetworkView';
 import { BOLD, DemoCallout, INK, Key, Legend, chart, count, percent, polyline, useCanvas, useSimLoop } from '../shared/kit';
 
-export interface Airport {
+interface Airport {
   code: string;
   city: string;
   lat: number;

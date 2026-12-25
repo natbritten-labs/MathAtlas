@@ -8,7 +8,7 @@ import { weakPoints } from './connectivity';
  */
 
 /** Faces of a drawing of a 2-connected planar graph, each as its boundary in order, or null when there is none. */
-export function facesOf2Connected(g: Graph): number[][] | null {
+function facesOf2Connected(g: Graph): number[][] | null {
   const adj = neighbours(g);
   if (g.n < 3) return null;
   if (g.edges.length > 3 * g.n - 6) return null;
@@ -171,7 +171,7 @@ function solve(A: number[][], rhs: number[][]): number[][] {
 }
 
 /** Tutte's springs (1963): the outer face is pinned to a convex shape and every other vertex settles at the average of its neighbours. */
-export function springDrawing(g: Graph, outer: readonly number[], pins: readonly Pt[], weight: (a: number, b: number) => number = () => 1): Pt[] {
+function springDrawing(g: Graph, outer: readonly number[], pins: readonly Pt[], weight: (a: number, b: number) => number = () => 1): Pt[] {
   const pinned = new Map(outer.map((v, i) => [v, pins[i]]));
   const free = Array.from({ length: g.n }, (_, i) => i).filter((v) => !pinned.has(v));
   const at = new Map(free.map((v, i) => [v, i]));

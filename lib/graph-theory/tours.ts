@@ -3,7 +3,7 @@ import { neighbours, type Graph } from './graph';
 
 /** Tours that visit every place once: through points of the plane, over a chessboard, along the edges of a graph. */
 
-export const gap = (a: Pt, b: Pt) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+const gap = (a: Pt, b: Pt) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 export const tourLength = (pts: readonly Pt[], tour: readonly number[]) => tour.reduce((s, v, i) => s + gap(pts[v], pts[tour[(i + 1) % tour.length]]), 0);
 
 /** Always go to the nearest place not yet visited. */

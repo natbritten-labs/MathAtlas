@@ -29,6 +29,8 @@ export function bridges(city: City): Bridge[] {
 }
 const GRAND = ['Ponte di Rialto', 'Ponte dell’Accademia', 'Ponte degli Scalzi', 'Ponte della Costituzione'];
 const BATCH = 60;
+/** The mean of all shortest walks with every bridge open, in metres; a test computes it again. */
+export const USUAL = 1403;
 
 /** Starting points in an order that samples the whole city early. */
 const starts = (n: number, from: number, size: number) => Array.from({ length: Math.min(size, n - from) }, (_, i) => ((from + i) * 1327) % n);
@@ -50,7 +52,6 @@ export function BusyBridges() {
   }, [city, all, closed]);
   /** Traffic so far: sums over the starting points done, along every stretch. */
   const [work, setWork] = useState<{ open: typeof open; done: number; load: Float64Array }>(() => ({ open, done: 0, load: new Float64Array(city.edges.length) }));
-  const [usual, setUsual] = useState<number | null>(null);
   const add = (w: typeof work, size: number) => {
     const { edge } = betweenness(w.open.graph, w.open.metres, starts(city.n, w.done, size));
     const load = w.load.slice();
@@ -66,9 +67,6 @@ export function BusyBridges() {
   const pairs = linked(work.open.sizes);
   const mean = (scale * work.load.reduce((s, l, k) => s + l * city.metres[k], 0)) / pairs;
   const finished = work.done >= city.n;
-  useEffect(() => {
-    if (finished && !work.open.sizes[1] && work.open.keep.length === city.edges.length) setUsual(mean);
-  }, [finished, work, mean, city]);
   const share = (b: Bridge) => (scale * Math.max(...b.edges.map((k) => work.load[k]))) / pairs;
   const ranking = useMemo(() => all.map((_, i) => i).filter((i) => !closed.has(i)).sort((a, b) => Math.max(...all[b].edges.map((k) => work.load[k])) - Math.max(...all[a].edges.map((k) => work.load[k]))), [all, closed, work]);
   // Junctions are invisible and only carry the streets; the bridges are extra dots to tap.
@@ -148,7 +146,7 @@ export function BusyBridges() {
         </div>
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={closed.has(picked) ? 'closed' : percent(share(chosen), 1)} label={closed.has(picked) ? 'the chosen bridge' : 'of all shortest walks use the chosen bridge'} />
-          <DemoStat value={`${count(Math.round(mean))} m`} label={`mean walk${closed.size && usual ? `, ${count(Math.round(usual))} m with all bridges` : ''}`} />
+          <DemoStat value={`${count(Math.round(mean))} m`} label={`mean walk${closed.size ? `, ${count(USUAL)} m with all bridges` : ''}`} />
           <DemoStat value={`${percent(work.done / city.n, 0)}`} label={finished ? 'of the starting points counted: exact for this map' : 'of the starting points counted so far'} />
         </div>
         <DemoCallout>

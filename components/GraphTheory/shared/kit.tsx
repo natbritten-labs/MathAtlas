@@ -5,8 +5,8 @@ import { drawAxes, label, makePlot } from '@/components/WavesAndOptics/shared/ki
 import { tick, ticks } from '@/components/QuantumMechanics/shared/kit';
 import type { Pt } from '@/lib/graph-theory/graph';
 
-export { CanvasBox, Key, Legend, PlayButtons, clamp, cssPoint, disc, drawCurve, label, line, polyline, useCanvas } from '@/components/WavesAndOptics/shared/kit';
-export { DemoCallout, percent, tick, ticks, useSimLoop } from '@/components/QuantumMechanics/shared/kit';
+export { Key, Legend, clamp, cssPoint, disc, label, line, polyline, useCanvas } from '@/components/WavesAndOptics/shared/kit';
+export { DemoCallout, percent, useSimLoop } from '@/components/QuantumMechanics/shared/kit';
 export { count, several, useStill } from '@/components/Fractals/shared/kit';
 
 /**
@@ -44,7 +44,6 @@ export const INK = {
 export const PIECES = ['#2dd4bf', '#fbbf24', '#38bdf8', '#fb7185', '#a78bfa', '#e2e8f0', '#fb923c', '#a3e635'] as const;
 export const piece = (k: number) => PIECES[((k % PIECES.length) + PIECES.length) % PIECES.length];
 
-export const FONT = '12px ui-sans-serif, system-ui, sans-serif';
 export const BOLD = '600 12px ui-sans-serif, system-ui, sans-serif';
 
 /** Whether the reader has asked for less motion, read once when it matters. */

@@ -27,7 +27,7 @@ export const roundOf = ({ graph, at }: P.Drawn): number[][] =>
   );
 
 /** Angles at which the edges leave a vertex: evenly spaced in the given order, turned to suit the directions they go in. */
-export function ports(round: readonly (readonly number[])[], at: readonly Pt[], stretch = 1): number[][] {
+function ports(round: readonly (readonly number[])[], at: readonly Pt[], stretch = 1): number[][] {
   return round.map((r, v) => {
     const gap = TAU / Math.max(1, r.length);
     let [s, c] = [0, 0];

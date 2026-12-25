@@ -12,7 +12,7 @@ import { DemoCallout, INK, Key, Legend, chart, disc, line, useCanvas, usePositio
 type Kind = 'hubs' | 'class' | 'ring' | 'star';
 const N = 30;
 
-export function arrange(n: number, edges: readonly Edge[], seed: number): Pt[] {
+function arrange(n: number, edges: readonly Edge[], seed: number): Pt[] {
   const l = new ForceLayout(n, edges, makeRandom(seed));
   for (let k = 0; k < 500 && l.heat > 0.01; k++) l.step();
   const [x0, x1] = [Math.min(...l.x), Math.max(...l.x)];

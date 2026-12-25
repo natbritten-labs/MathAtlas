@@ -3,10 +3,10 @@
  * Kuperberg, Larsen and Propp, 1992): dominoes about to collide vanish, the others slide one step, and each empty
  * square of four cells is filled by two dominoes with the toss of a coin.
  */
-export const NORTH = 0;
-export const EAST = 1;
-export const SOUTH = 2;
-export const WEST = 3;
+const NORTH = 0;
+const EAST = 1;
+const SOUTH = 2;
+const WEST = 3;
 const DX = [0, 1, 0, -1];
 const DY = [-1, 0, 1, 0];
 

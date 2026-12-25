@@ -26,7 +26,7 @@ export function TourRace() {
   const [n, setN] = useState(24);
   const [seed, setSeed] = useState(4);
   const { at, set, move } = usePositions(() => scatter(24, 4));
-  const [mine, setMine] = useState<readonly number[]>([]);
+  const [mine, setMine] = useState<readonly number[]>(() => nearestNeighbour(scatter(24, 4)).slice(0, 5));
   const [rival, setRival] = useState(false);
   const [why, setWhy] = useState(false);
   const [polish, setPolish] = useState(false);
@@ -122,7 +122,7 @@ export function TourRace() {
         </div>
         <DemoCallout>
           {!done
-            ? mine.length ? `${several(n - mine.length, 'city', 'cities')} to go. Tap the last one again to take it back.` : 'Tap the cities in the order you would visit them. The way home is added at the end. You can also drag the cities.'
+            ? mine.length ? `${several(n - mine.length, 'city', 'cities')} to go. Tap the one you would visit next, or the last one again to take it back.` : 'Tap the cities in the order you would visit them. The way home is added at the end. You can also drag the cities.'
             : own <= theirs + 0.05
               ? own < theirs - 0.05 ? `You beat the computer’s search, and you are at most ${over100(own)} above the best possible.` : proved ? 'Your tour is as short as any tour can be.' : `You match the computer. Neither of you is more than ${over100(own)} above the best possible.`
               : `Your tour is ${percent(own / theirs - 1, 1)} longer than the ${n <= EXACT ? 'shortest there is' : 'computer’s'}. ${better ? 'Some single move still makes it shorter. Let the computer show you.' : 'No single move makes it shorter, so it is a dead end for this kind of search: good, and not the best.'}`}

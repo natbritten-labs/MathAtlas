@@ -15,15 +15,6 @@ export function genus(round: readonly (readonly number[])[]): { faces: number[][
   return { faces, genus: (2 * pieces - (n - edges + faces.length + alone)) / 2 };
 }
 
-/** Swaps two neighbours in the order round a vertex. */
-export function swap(round: readonly (readonly number[])[], v: number, i: number, j: number): number[][] {
-  return round.map((r, u) => {
-    const next = [...r];
-    if (u === v) [next[i], next[j]] = [next[j], next[i]];
-    return next;
-  });
-}
-
 /** Looks for an order with fewest handles by moving one edge at a time and cooling slowly; an upper bound, not a proof. */
 export function fewestHandles(g: Graph, rand: () => number, tries = 6000, start: readonly (readonly number[])[] = neighbours(g)): { round: number[][]; genus: number } {
   const busy = start.flatMap((r, v) => (r.length > 2 ? [v] : []));
@@ -57,7 +48,7 @@ export const heawood = (handles: number) => Math.floor((7 + Math.sqrt(1 + 48 * h
 
 const wrap = (v: number) => v - Math.floor(v);
 /** Points of the flat torus have coordinates from 0 to 1, and leaving by one side means coming back by the other. */
-export const onTorus = ([x, y]: Pt): Pt => [wrap(x), wrap(y)];
+const onTorus = ([x, y]: Pt): Pt => [wrap(x), wrap(y)];
 
 /** An edge on the torus: from a point, a straight line that goes round `turns` times before it ends. */
 export interface TorusEdge {

@@ -8,7 +8,7 @@ import { neighbours, type Graph } from './graph';
 
 export const HEALTHY = 0;
 export const ILL = 1;
-export const RECOVERED = 2;
+const RECOVERED = 2;
 export const PROTECTED = 3;
 
 export interface Outbreak {

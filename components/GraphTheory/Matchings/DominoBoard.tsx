@@ -174,7 +174,7 @@ export function DominoBoard() {
               <LabeledSlider label="Squares across" value={w} min={2} max={8} onValueChange={(v) => resize(v, h)} />
               <LabeledSlider label="Squares down" value={h} min={2} max={8} onValueChange={(v) => resize(w, v)} />
             </div>
-            <div className="grid grid-cols-3 gap-3">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               <DemoStat value={big(ways)} label="ways to cover it, counted row by row" />
               <DemoStat value={plain ? big(kasteleyn(w, h)) : '—'} label="Kasteleyn’s determinant, for a whole board" />
               <DemoStat value={`${dark} and ${cells - dark}`} label="dark and light squares" />

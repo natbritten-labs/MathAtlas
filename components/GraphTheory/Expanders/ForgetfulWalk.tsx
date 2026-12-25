@@ -19,7 +19,7 @@ const crowds = (): P.Drawn => {
     at: [...ring.map(([x, y]): Pt => [-0.55 + 0.42 * x, y]), ...ring.map(([x, y]): Pt => [0.55 + 0.42 * x, y])],
   };
 };
-export const PLACES = {
+const PLACES = {
   chance: ['By chance', () => ({ graph: regular(64, 4, makeRandom(3)), at: P.ring(64, 0.95) }), PIECES[0]],
   cube: ['Cube in six dimensions', () => P.hypercube(6), PIECES[2]],
   net: ['Net', () => P.grid(8, 8), PIECES[4]],
@@ -64,7 +64,7 @@ export function ForgetfulWalk() {
   const goal = useMemo(() => settled(graph), [graph]);
   const history = useMemo(() => {
     const adj = neighbours(graph);
-    const out = [Float64Array.from(adj, (_, v) => (v === from ? 1 : 0))];
+    const out: Float64Array[] = [Float64Array.from(adj, (_, v) => (v === from ? 1 : 0))];
     for (let i = 0; i < LAST; i++) out.push(lazyStep(adj, out[i]));
     return out;
   }, [graph, from]);

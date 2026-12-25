@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bridges } from '@/components/GraphTheory/RealNetworks/BusyBridges';
+import { bridges, USUAL } from '@/components/GraphTheory/RealNetworks/BusyBridges';
 import { airports } from '@/components/GraphTheory/RealNetworks/CloseTheAirports';
 import { isPharynx, worm } from '@/components/GraphTheory/RealNetworks/GroupsInABrain';
 import { venice } from '@/components/GraphTheory/shared/venice';
@@ -52,6 +52,11 @@ describe('Venice', () => {
     expect(sizes).toHaveLength(2);
     expect(Math.min(...sizes)).toBeGreaterThan(400);
     expect(all.flatMap((b) => b.edges).sort((a, b) => a - b)).toEqual(city.bridge.flatMap((b, k) => (b ? [k] : [])));
+  });
+  it('has the mean walk that the demo compares with', () => {
+    const { edge } = betweenness(city, city.metres);
+    const pairs = (city.n * (city.n - 1)) / 2;
+    expect(Math.round(edge.reduce((s, l, k) => s + l * city.metres[k], 0) / pairs)).toBe(USUAL);
   });
   it('sums walks over streets to the sum of all distances, also in parts', () => {
     const some = Array.from({ length: 40 }, (_, i) => i * 53);

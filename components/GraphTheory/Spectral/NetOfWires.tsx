@@ -91,7 +91,7 @@ export function NetOfWires() {
       <DemoControls>
         <OptionGroup aria-label="Net" value={preset as Preset} onValueChange={load} options={(Object.keys(PRESETS) as Preset[]).map((k) => ({ value: k, label: PRESETS[k][0] }))} />
         <OptionGroup aria-label="Tool" value={tool} onValueChange={setTool} options={[{ value: 'ends', label: 'Move the contacts' }, { value: 'draw', label: 'Add or cut wires' }]} />
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <DemoStat value={exact ? (exact[1] === BigInt(1) ? big(exact[0]) : exact[1] > BigInt(99999) ? R.toFixed(4) : `${exact[0]}/${exact[1]}`) : 'none'} label={exact ? `ohms between the contacts${exact[1] === BigInt(1) ? '' : exact[1] > BigInt(99999) ? ', rounded' : `, or ${R.toFixed(3)}`}` : 'connection between the contacts'} />
           <DemoStat value={trees === null ? '0' : big(trees)} label="spanning trees" />
           <DemoStat value={direct >= 0 ? percent(R, 1) : '—'} label={direct >= 0 ? 'of the trees use the wire between the contacts' : 'the contacts share no wire'} />

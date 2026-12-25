@@ -66,12 +66,6 @@ export const withoutEdge = (g: Graph, k: number): Graph => ({ n: g.n, edges: g.e
 export const withoutVertex = (g: Graph, v: number): Graph =>
   makeGraph(g.n - 1, g.edges.filter((e) => !e.includes(v)).map(([a, b]) => [a > v ? a - 1 : a, b > v ? b - 1 : b]));
 
-/** The part of a graph on some of its vertices, renumbered in the order given. */
-export function induced(g: Graph, keep: readonly number[]): Graph {
-  const at = new Map(keep.map((v, i) => [v, i]));
-  return makeGraph(keep.length, g.edges.flatMap(([a, b]) => (at.has(a) && at.has(b) ? [[at.get(a)!, at.get(b)!]] : [])));
-}
-
 /** Steps from a set of sources to every vertex, −1 where there is no path. */
 export function distances(adj: readonly (readonly number[])[], sources: readonly number[]): Int32Array {
   const d = new Int32Array(adj.length).fill(-1);

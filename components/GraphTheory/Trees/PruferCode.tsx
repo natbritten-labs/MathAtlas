@@ -105,7 +105,7 @@ export function PruferCode() {
           <ActionButton onClick={() => write(code.map((_, i) => i + 1))}>A path</ActionButton>
         </div>
         <LabeledSlider label="Vertices" value={n} min={3} max={16} onValueChange={(m) => write(Array.from({ length: m - 2 }, (_, i) => Math.min(code[i] ?? i, m - 1)))} />
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <DemoStat value={big(BigInt(n) ** BigInt(n - 2))} label={`trees on ${n} numbered vertices`} />
           <DemoStat value={mentions.filter((d) => d === 1).length} label="leaves (blue)" />
           <DemoStat value={count(code.length)} label="numbers in the code" />

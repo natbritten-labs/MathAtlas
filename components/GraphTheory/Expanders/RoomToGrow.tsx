@@ -120,7 +120,7 @@ export function RoomToGrow() {
           {kind === 'comb'
             ? 'In a honeycomb the number within reach grows like the square of the distance, and there is always an easy cut. The second eigenvalue is close to 3.'
             : kind === 'rule'
-              ? 'The vertices are the numbers from 0 to 1008. Each is joined to the next, to the one before and to its inverse, counting round after 1008. Nothing is left to chance, and still the graph spreads as well as a random one.'
+              ? 'The vertices are the numbers from 0 to 1008. Each is joined to the next, to the one before and to its inverse, counting round after 1008. Nothing is left to chance, and still the graph spreads nearly as well as a random one.'
               : 'Everyone has three links, chosen by chance. At first the number within reach doubles with every step, as it would in a tree. After that there is hardly anyone left to reach.'}
           {kind !== 'comb' && ` Large graphs with three links each can’t stay below 2.828 for the second eigenvalue, and this one is ${second < Math.sqrt(8) ? 'even a little below that' : 'not far above it'}.`}
         </DemoCallout>

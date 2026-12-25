@@ -2,7 +2,7 @@ import type { Graph } from './graph';
 
 /** Flow through pipes that carry a limited amount one way each, and the cuts that stop it. */
 
-export interface Pipe {
+interface Pipe {
   from: number;
   to: number;
   capacity: number;
