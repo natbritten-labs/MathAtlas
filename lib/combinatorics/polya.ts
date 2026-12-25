@@ -9,7 +9,7 @@ export const dihedral = (n: number): number[][] => {
 };
 
 /** The 24 turns of a cube as matrices, and what they do to any set of points kept by them. */
-function cubeTurns(): number[][][] {
+export function cubeTurns(): number[][][] {
   const out: number[][][] = [];
   const signs = [-1, 1];
   for (const p of [[0, 1, 2], [1, 2, 0], [2, 0, 1], [0, 2, 1], [2, 1, 0], [1, 0, 2]]) for (const a of signs) for (const b of signs) for (const c of signs) {
