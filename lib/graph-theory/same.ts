@@ -90,16 +90,17 @@ export function isomorphism(g: Graph, h: Graph, fixed: readonly number[] = [], i
 
 /**
  * The symmetries of a graph: how many there are, which vertices can be carried to which, and a few that
- * generate all of them. Vertices are pinned one after another; the number of places each can still go to
+ * generate all of them. Only those that leave the vertices in `fixed` in place count. Vertices are pinned one after another; the number of places each can still go to
  * multiply up to the size of the group.
  */
-export function symmetries(g: Graph): { order: bigint; orbits: number[]; generators: number[][] } {
+export function symmetries(g: Graph, fixed: readonly number[] = []): { order: bigint; orbits: number[]; generators: number[][] } {
   const generators: number[][] = [];
   const orbits = Array.from({ length: g.n }, (_, i) => i);
   const find = (v: number): number => (orbits[v] === v ? v : find(orbits[v]));
   let order = BigInt(1);
-  const pinned: number[] = [];
+  const pinned: number[] = [...fixed];
   for (let v = 0; v < g.n; v++) {
+    if (fixed.includes(v)) continue;
     let images = 1;
     for (let w = 0; w < g.n; w++) {
       if (w === v || pinned.includes(w)) continue;

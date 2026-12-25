@@ -10,6 +10,9 @@ import { ChromaticNumberExplorer } from '@/components/GraphTheory/Coloring/Chrom
 import { GreedyColoringDemo } from '@/components/GraphTheory/Coloring/GreedyColoringDemo';
 import { CountingColorings } from '@/components/GraphTheory/Coloring/CountingColorings';
 import { SudokuGraph } from '@/components/GraphTheory/Coloring/SudokuGraph';
+import { MakeAMinor } from '@/components/GraphTheory/Minors/MakeAMinor';
+import { CopsAndRobber } from '@/components/GraphTheory/Minors/CopsAndRobber';
+import { TreeOfBags } from '@/components/GraphTheory/Minors/TreeOfBags';
 import { testDemos } from '../quantum-mechanics/demoHarness';
 
-testDemos('Graph Theory demos: drawings and colours', { PlanarityTester, KuratowskiTheorem, EulerFormulaDemo, TouchingCoins, FewestCrossings, DrawOnTorus, BandsAndHandles, SevenCountries, ChromaticNumberExplorer, GreedyColoringDemo, CountingColorings, SudokuGraph });
+testDemos('Graph Theory demos: drawings and colours', { PlanarityTester, KuratowskiTheorem, EulerFormulaDemo, TouchingCoins, FewestCrossings, DrawOnTorus, BandsAndHandles, SevenCountries, ChromaticNumberExplorer, GreedyColoringDemo, CountingColorings, SudokuGraph, MakeAMinor, CopsAndRobber, TreeOfBags });

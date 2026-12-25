@@ -69,7 +69,7 @@ export function Blossoms() {
     ring.forEach((b, i) => {
       const c = b.reduce(([p, q], v) => [p + x(at[v][0]) / b.length, q + y(at[v][1]) / b.length], [0, 0]);
       const hull = b.map((v) => [x(at[v][0]), y(at[v][1])]).sort((p, q) => Math.atan2(p[1] - c[1], p[0] - c[0]) - Math.atan2(q[1] - c[1], q[0] - c[0]));
-      ctx.fillStyle = ctx.strokeStyle = ['rgba(167, 139, 250, 0.22)', 'rgba(251, 146, 60, 0.2)', 'rgba(163, 230, 53, 0.16)'][i % 3];
+      ctx.fillStyle = ctx.strokeStyle = ['#2d2850', '#3f2a22', '#28351d'][i % 3];
       ctx.lineWidth = 46;
       ctx.lineJoin = 'round';
       ctx.beginPath();
