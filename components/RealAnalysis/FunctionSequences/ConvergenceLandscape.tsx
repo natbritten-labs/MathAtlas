@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { DemoControls, DemoFrame, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
 import { SpaceScene } from '@/components/Fractals/shared/SpaceScene';
@@ -28,26 +28,35 @@ const [NX, NS] = [110, 170];
 /** The scene is 4 units along the direction of n and 3.2 across. */
 const place = (s: number) => -2 + 4 * s;
 
+const across = (land: Land, i: number) => land.on[0] + ((land.on[1] - land.on[0]) * i) / NX;
+const sideways = (land: Land, x: number) => ((x - land.on[0]) / (land.on[1] - land.on[0]) - 0.5) * 3.2;
+/** The function at place s along the way to infinity, which may lie between two whole numbers n. */
+const functionAt = (land: Land, s: number) => (s >= 1 ? land.limit : (x: number) => land.f(x, 1 / (1 - s)));
+/** The graph of one function as a tube lying on the land. */
+function tubeOf(land: Land, s: number, f: (x: number) => number, r: number) {
+  const pts = Array.from({ length: NX + 1 }, (_, i) => new THREE.Vector3(place(s), sideways(land, across(land, i)), f(across(land, i)) * land.tall + 0.012));
+  return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 220, r, 8);
+}
+
 /** All the functions of a sequence side by side, with n = ∞ as the far edge of the land. */
 export function ConvergenceLandscape() {
   const [id, setId] = useState<Id>('power');
   const [s, setS] = useState(0.8);
   const land = LANDS[id];
   const n = 1 / (1 - s);
+  const now = useRef(s);
+  now.current = s;
   const build = useCallback(() => {
     const group = new THREE.Group();
-    const [a, b] = land.on;
-    const across = (i: number) => a + ((b - a) * i) / NX;
-    const Y = (x: number) => ((x - a) / (b - a) - 0.5) * 3.2;
-    const at = (sq: number) => (sq >= 1 ? land.limit : (x: number) => land.f(x, 1 / (1 - sq)));
+    const Y = (x: number) => sideways(land, x);
     const position = new Float32Array((NX + 1) * (NS + 1) * 3);
     const colour = new Float32Array((NX + 1) * (NS + 1) * 3);
     const c = new THREE.Color();
     for (let j = 0; j <= NS; j++) {
       const sq = Math.min(j / NS, 0.9995);
-      const f = at(sq);
+      const f = functionAt(land, sq);
       for (let i = 0; i <= NX; i++) {
-        const x = across(i);
+        const x = across(land, i);
         const v = f(x);
         const k = 3 * (j * (NX + 1) + i);
         position.set([place(sq), Y(x), v * land.tall], k);
@@ -67,16 +76,18 @@ export function ConvergenceLandscape() {
     g.setIndex(index);
     g.computeVertexNormals();
     group.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.6, side: THREE.DoubleSide, transparent: true, opacity: 0.93 })));
-    const ribbon = (sq: number, f: (x: number) => number, hex: string, r: number, from = 0, to = NX) => {
-      const pts = Array.from({ length: to - from + 1 }, (_, i) => new THREE.Vector3(place(sq), Y(across(from + i)), f(across(from + i)) * land.tall + 0.012));
-      const tube = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 220, r, 8);
-      group.add(new THREE.Mesh(tube, new THREE.MeshBasicMaterial({ color: hex })));
+    const ribbon = (sq: number, f: (x: number) => number, hex: string, r: number) => {
+      const mesh = new THREE.Mesh(tubeOf(land, sq, f, r), new THREE.MeshBasicMaterial({ color: hex }));
+      group.add(mesh);
+      return mesh;
     };
     // whole numbers n, as contour lines on the land
-    for (const m of [1, 2, 3, 4, 5, 6, 8, 10, 15, 25]) ribbon(1 - 1 / m, at(1 - 1 / m), '#a7f3d0', 0.008);
-    ribbon(s, at(s), INK.point, 0.028);
+    for (const m of [1, 2, 3, 4, 5, 6, 8, 10, 15, 25]) ribbon(1 - 1 / m, functionAt(land, 1 - 1 / m), '#a7f3d0', 0.008);
+    const walker = ribbon(now.current, functionAt(land, now.current), INK.point, 0.028);
+    walker.name = 'walker';
+    walker.userData.at = now.current;
     if (id === 'power') {
-      ribbon(1, () => 0, INK.epsilon, 0.03, 0, NX);
+      ribbon(1, () => 0, INK.epsilon, 0.03);
       const ball = new THREE.Mesh(new THREE.SphereGeometry(0.075, 20, 14), new THREE.MeshBasicMaterial({ color: INK.epsilon }));
       ball.position.set(place(1), Y(1), land.tall);
       group.add(ball);
@@ -88,11 +99,19 @@ export function ConvergenceLandscape() {
     // the edge at infinity faces the reader
     group.rotation.z = -0.55;
     return group;
-  }, [land, id, s]);
+  }, [land, id]);
+  // a step along the way moves one ribbon, and the land under it stays as it is
+  const onFrame = useCallback((group: THREE.Object3D) => {
+    const walker = group.getObjectByName('walker') as THREE.Mesh;
+    if (walker.userData.at === now.current) return;
+    walker.userData.at = now.current;
+    walker.geometry.dispose();
+    walker.geometry = tubeOf(land, now.current, functionAt(land, now.current), 0.028);
+  }, [land]);
   const whole = Math.max(1, Math.round(n));
   return (
     <DemoFrame>
-      <SpaceScene build={build} contentKey={`${id}-${s}`} height={430} distance={7.9} label={`Landscape of the functions ${land.name}, with the limit at its far edge`} />
+      <SpaceScene build={build} onFrame={onFrame} contentKey={id} height={430} distance={7.9} label={`Landscape of the functions ${land.name}, with the limit at its far edge`} />
       <DemoControls>
         <Legend>
           <Key colour={INK.point}>function number n</Key>

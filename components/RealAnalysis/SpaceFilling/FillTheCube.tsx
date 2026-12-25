@@ -35,9 +35,10 @@ export function FillTheCube() {
     const m = new THREE.Matrix4();
     const c = new THREE.Color();
     for (let i = 1; i < n; i++) {
-      const at = [0, 1, 2].map((k) => ((p[3 * i + k] + p[3 * i - 3 + k]) / 2 - 0.5) * SIZE);
-      const long = [0, 1, 2].map((k) => Math.abs(p[3 * i + k] - p[3 * i - 3 + k]) * SIZE + thick);
-      m.makeScale(long[0], long[1], long[2]).setPosition(at[0], at[1], at[2]);
+      const j = 3 * i;
+      const mid = (k: number) => ((p[j + k] + p[j + k - 3]) / 2 - 0.5) * SIZE;
+      const long = (k: number) => Math.abs(p[j + k] - p[j + k - 3]) * SIZE + thick;
+      m.makeScale(long(0), long(1), long(2)).setPosition(mid(0), mid(1), mid(2));
       mesh.setMatrixAt(i - 1, m);
       c.setHSL((0.42 + (0.55 * i) / n) % 1, 0.75, 0.55);
       mesh.setColorAt(i - 1, c);

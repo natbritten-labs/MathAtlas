@@ -76,7 +76,7 @@ export function PickALimit() {
         </Legend>
         <OptionGroup aria-label="Sequence" options={(Object.keys(SEQUENCES) as Id[]).map((v) => ({ value: v, label: SEQUENCES[v].label }))} value={id} onValueChange={(v) => (setId(v), setGoal(0.6))} />
         <div className="grid grid-cols-2 gap-3">
-          <Stat value={found.slice(0, 14).map((p) => count(p.n)).join(', ')} label="numbers of the record terms" tone="blue" />
+          <Stat value={`${found.length > 5 ? '…, ' : ''}${found.slice(-5).map((p) => count(p.n)).join(', ')}`} label={found.length > 5 ? `the latest of ${found.length} record terms` : 'numbers of the record terms'} tone="blue" />
           <Stat value={last.gap === 0 ? 'exact hit' : sci(last.gap)} label={`closest approach in ${count(LAST)} terms, at term ${count(last.n)}`} />
         </div>
         <DemoCallout>

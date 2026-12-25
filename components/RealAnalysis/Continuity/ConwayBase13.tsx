@@ -66,9 +66,12 @@ export function ConwayBase13() {
         <div className="rounded-lg bg-[#0a0a1a] p-3 text-slate-400">
           <span className="text-xs">x in base 13: </span>
           <Digits>0.{digits.map((v, i) => <span key={i} className={i < kept ? 'text-slate-400' : v > 9 ? 'text-violet-300' : 'text-amber-300'}>{SYMBOLS[v]}</span>)}000…</Digits>
+          <div className="mt-2">
+            <span className="text-xs">x in ordinary digits: </span>
+            <Digits>{decimalQ(x, Math.min(40, zoom + 8))}…</Digits>
+          </div>
         </div>
-        <div className="grid grid-cols-2 gap-3">
-          <Stat value={<Digits>{decimalQ(x, Math.min(40, zoom + 8))}…</Digits>} label="the same x in ordinary digits" tone="amber" />
+        <div>
           <Stat value={plain(value)} label="value of the function there, exactly" tone="amber" />
         </div>
         <DemoCallout>

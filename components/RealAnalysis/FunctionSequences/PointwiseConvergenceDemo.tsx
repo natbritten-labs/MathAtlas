@@ -41,6 +41,14 @@ export function PointwiseConvergenceDemo() {
   const span = useMemo(() => spanOf(limits.flatMap(({ x: t, l }) => [f(t, 1), f(t, 4), f(t, 30), l ?? NaN]).filter(Number.isFinite), 0.12, 6), [limits, f]);
   const lower = (g: Frame) => makeFrame(g.w, g.h, on, [0, TOP], { left: g.left, right: g.w - g.left - g.width, top: g.h * 0.54 + 34, bottom: 26 });
   const late = waits.filter((w) => w > n).length / waits.length;
+  // x that fall between the columns, closer and closer to the ends of the picture
+  const straggler = useMemo(() => {
+    const probes = [3, 4, 5].flatMap((k) => [on[1] - (on[1] - on[0]) * 10 ** -k, on[0] + (on[1] - on[0]) * 10 ** -k]);
+    return probes.find((t) => {
+      const l = readLimit((m) => f(t, m));
+      return l.kind === 'number' && Math.abs(f(t, n) - l.v) >= eps;
+    });
+  }, [f, on, n, eps]);
   const none = limits.filter((l) => l.l === null).length / limits.length;
   return (
     <DemoFrame>
@@ -95,13 +103,15 @@ export function PointwiseConvergenceDemo() {
         <div className="grid grid-cols-3 gap-3">
           <Stat value={plain(Number(x.toPrecision(3)))} label="x (drag the picture)" tone="amber" />
           <Stat value={limit === null ? 'no limit seen' : Number.isFinite(wait) ? count(wait) : 'over a million'} label="wait at this x, as far as was checked" tone="amber" alarming={!Number.isFinite(wait)} />
-          <Stat value={`${(100 * late).toFixed(0)}%`} label={`of the x in the picture have not arrived at n = ${count(n)}`} tone="purple" />
+          <Stat value={`${late > 0 && late < 0.005 ? 'under 1' : (100 * late).toFixed(0)}%`} label={`of the columns have not arrived at n = ${count(n)}`} tone="purple" />
         </div>
         <DemoCallout>
           {none > 0.5
             ? 'At most of these x the values do not settle, as far as n = one million, so no limit function was found.'
             : late === 0
-              ? 'At this n every x in the picture seems to have arrived. If that can be managed for every ε, with an n that does not depend on x, the convergence is uniform.'
+              ? straggler !== undefined
+                ? `At this n every column of the second picture has arrived. But there are x between the columns, and at x = ${plain(straggler)} the distance is still ${plain(Number(Math.abs(f(straggler, n) - (readLimit((m) => f(straggler, m)) as { v: number }).v).toPrecision(2)))}. Whether one n can serve every x at once is the question of uniform convergence.`
+                : 'At this n every x in the picture seems to have arrived. If that can be managed for every ε, with an n that does not depend on x, the convergence is uniform.'
               : 'Each x waits for its own time and then stays within ε of its limit. That is pointwise convergence. It says nothing about the longest wait: look for places where the second picture grows without bound.'}
           {' The limits and the waits are read off from values for n up to a million, and in between only some n are checked. That is evidence, not proof.'}
         </DemoCallout>

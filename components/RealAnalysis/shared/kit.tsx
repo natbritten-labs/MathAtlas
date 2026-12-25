@@ -210,7 +210,9 @@ export function box(ctx: Ctx, x: number, y: number, w: number, h: number, fill: 
 }
 /** The terms of a sequence as dots: large while they stand apart, small once they crowd. Repeats of a pixel are skipped. */
 export function dots(ctx: Ctx, f: Frame, values: ArrayLike<number>, xOf: (n: number) => number, colour: (n: number, v: number) => string, from = 1) {
-  const seen = new Set<number>();
+  // one byte for every spot of two thirds of a pixel, so that a hundred thousand terms can follow a drag
+  const [cols, rows] = [Math.ceil(f.w * 1.5) + 20, Math.ceil(f.h * 1.5) + 20];
+  const seen = new Uint8Array(cols * rows);
   clipTo(ctx, f, () => {
     for (let k = from - 1; k < values.length; k++) {
       const v = values[k];
@@ -219,9 +221,9 @@ export function dots(ctx: Ctx, f: Frame, values: ArrayLike<number>, xOf: (n: num
       if (!Number.isFinite(y) || x < f.left - 5 || x > f.left + f.width + 5 || y < -5 || y > f.h + 5) continue;
       const room = Math.abs(f.x(xOf(k + 2)) - x);
       const r = room > 9 ? 4 : room > 4 ? 3 : room > 1.5 ? 2 : 1.2;
-      const spot = Math.round(x * 1.5) * 8192 + Math.round(y * 1.5);
-      if (seen.has(spot)) continue;
-      seen.add(spot);
+      const spot = (Math.round(y * 1.5) + 9) * cols + Math.round(x * 1.5) + 9;
+      if (seen[spot]) continue;
+      seen[spot] = 1;
       if (r < 2) {
         ctx.fillStyle = colour(k + 1, v);
         ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
