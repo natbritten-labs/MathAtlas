@@ -19,7 +19,7 @@ const STEP = 0.02;
 const COUNT = Math.round(LONGEST / STEP);
 const CELLS = 9;
 
-/** The dials n<sup>it</sup> turn at speeds log n. Their joint path in the cube shows how many of the speeds are free. */
+/** The dials n^(it) turn at speeds log n. Their joint path in the cube shows how many of the speeds are free. */
 export function LogsOnATorus() {
   const [id, setId] = useState<(typeof SETS)[number]['id']>('free');
   const [time, setTime] = useState(240);
@@ -109,7 +109,7 @@ export function LogsOnATorus() {
           )}{' '}
           The dimension of the shape is the number of independent logarithms: {rank}.
         </DemoCallout>
-        <DemoNote>Each dial is the complex number n^(it), which turns at speed log n. The cube has a dial on each axis, and leaving through one face means coming back through the opposite one.</DemoNote>
+        <DemoNote>Each dial is the complex number n<sup>it</sup>, which turns at speed log n. The cube has a dial on each axis, and leaving through one face means coming back through the opposite one.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );
