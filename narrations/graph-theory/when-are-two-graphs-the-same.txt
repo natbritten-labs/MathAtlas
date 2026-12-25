@@ -1,0 +1,9 @@
+You have two drawings in front of you. One is a star inside a pentagon, the other a ring with a dot in the middle. Do they show the same graph?
+
+There is only one honest way to find out. Drag the vertices of the first drawing onto the vertices of the second. If you can place them all so that every line lies on a line, it was the same graph all along. Lines that fit turn teal. Lines with nothing underneath turn rose. You will find that it works. For some of the other pairs it doesn't, and then you want a reason. Perhaps the one has triangles and the other has none.
+
+The second demo looks for a reason by itself. At first all the dots have the same colour. Then each looks around, and dots that see different things get different colours. Then they look again. When nothing changes any more, count the colours in both graphs. If the counts differ, so do the graphs. It works remarkably often. But not always. One ring of six and two rings of three look the same to it, since every dot just sees two neighbours. And the last pair, with sixteen dots each, fools even the stronger version of the test.
+
+The third demo matches a graph with itself. Press the button and the letters run to new places, and when they arrive, every line lies where a line lay before. The Petersen graph can do this in a hundred and twenty ways. Pin one letter down and far fewer are left. One graph in the list has no symmetry at all, except standing still. That is in fact the normal case. Draw a large graph at random, and it will almost certainly have none.
+
+How hard is it to decide whether two graphs are the same? Nobody quite knows. László Babai found a method that is very nearly fast. Whether a truly fast one exists is open.

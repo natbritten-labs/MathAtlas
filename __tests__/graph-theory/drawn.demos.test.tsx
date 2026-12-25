@@ -13,6 +13,9 @@ import { SudokuGraph } from '@/components/GraphTheory/Coloring/SudokuGraph';
 import { MakeAMinor } from '@/components/GraphTheory/Minors/MakeAMinor';
 import { CopsAndRobber } from '@/components/GraphTheory/Minors/CopsAndRobber';
 import { TreeOfBags } from '@/components/GraphTheory/Minors/TreeOfBags';
+import { DragToMatch } from '@/components/GraphTheory/Same/DragToMatch';
+import { SpreadingColours } from '@/components/GraphTheory/Same/SpreadingColours';
+import { Symmetries } from '@/components/GraphTheory/Same/Symmetries';
 import { testDemos } from '../quantum-mechanics/demoHarness';
 
-testDemos('Graph Theory demos: drawings and colours', { PlanarityTester, KuratowskiTheorem, EulerFormulaDemo, TouchingCoins, FewestCrossings, DrawOnTorus, BandsAndHandles, SevenCountries, ChromaticNumberExplorer, GreedyColoringDemo, CountingColorings, SudokuGraph, MakeAMinor, CopsAndRobber, TreeOfBags });
+testDemos('Graph Theory demos: drawings and colours', { PlanarityTester, KuratowskiTheorem, EulerFormulaDemo, TouchingCoins, FewestCrossings, DrawOnTorus, BandsAndHandles, SevenCountries, ChromaticNumberExplorer, GreedyColoringDemo, CountingColorings, SudokuGraph, MakeAMinor, CopsAndRobber, TreeOfBags, DragToMatch, SpreadingColours, Symmetries });
