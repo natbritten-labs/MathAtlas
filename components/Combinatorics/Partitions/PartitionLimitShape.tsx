@@ -6,7 +6,7 @@ import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
 import { hardyRamanujan, limitCurve, partitionCount, randomPartition, type Partition } from '@/lib/combinatorics/partitions';
 import { log10Big, show } from '@/lib/combinatorics/exact';
 import { makeRng } from '@/lib/combinatorics/random';
-import { DemoCallout, INK, Key, Legend, clamp, count, disc, label, line, several, tint, useCanvas, useSimLoop } from '../shared/kit';
+import { DemoCallout, INK, Key, Legend, clamp, count, disc, label, line, several, useCanvas, useSimLoop } from '../shared/kit';
 
 const SIZES = [10, 30, 100, 300, 1000, 3000, 10_000, 100_000, 1_000_000];
 const LAST_EXACT = 3000;
@@ -72,7 +72,7 @@ export function PartitionLimitShape() {
         ctx.fillStyle = INK.mainSoft;
         ctx.fill();
       }
-      ctx.strokeStyle = s === 0 ? INK.main : tint(s);
+      ctx.strokeStyle = s === 0 ? INK.main : INK.other;
       ctx.globalAlpha = s === 0 ? 1 : 0.32;
       ctx.lineWidth = s === 0 ? 2 : 1.2;
       ctx.stroke();

@@ -122,7 +122,7 @@ export function NoThreeInLine() {
               : lines.length
                 ? `${several(lines.length, 'line')} (dashed) ${lines.length === 1 ? 'goes' : 'go'} through three or more of your points. Tap a crossed point to take it off.`
                 : full
-                  ? `Two in every row and no three in line. ${2 * n} is the most a ${n} by ${n} grid can hold: with one point more, some row would have three.`
+                  ? `Two in every row and no three in line. ${2 * n} is the most ${n === 8 || n === 11 ? 'an' : 'a'} ${n} by ${n} grid can hold: with one point more, some row would have three.`
                   : safe.length === 0
                     ? `Stuck at ${points.length}. Every empty place is on a line through two of your points, though the pigeonholes would allow ${2 * n}.`
                     : `Slanted lines count too, however shallow. Each new point rules out places far away. ${hints ? 'The teal dots are still safe.' : ''}`}

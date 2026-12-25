@@ -205,7 +205,7 @@ export function CycleDecompositionDemo() {
           {done > 0 && moved === 0
             ? `Every token is back in its place after ${several(done, 'round')}. ${home === 1 ? 'Nothing ever moved.' : `A loop of length L comes home every L rounds, so all of them are home together after the least common multiple of the lengths: ${home}.`}`
             : done > 0
-              ? `${several(n - moved, 'token')} ${n - moved === 1 ? 'is' : 'are'} at home after ${several(done, 'round')}. A token never leaves the colour of its own loop.`
+              ? `${n === moved ? 'No token' : several(n - moved, 'token')} ${n - moved <= 1 ? 'is' : 'are'} at home after ${several(done, 'round')}. A token never leaves the colour of its own loop.`
               : `Follow a wire to its end, take the wire that starts there, and go on: you always come back. Of the ${full(factorial(n))} permutations of ${n}, ${full(withCycles(n, loops.length))} ${withCycles(n, loops.length) === BigInt(1) ? 'has' : 'have'} ${several(loops.length, 'loop')}, a share of ${(100 * ratio(withCycles(n, loops.length), factorial(n))).toFixed(1)}%. Swapping two wires joins two loops or splits one.`}
         </DemoCallout>
       </DemoControls>

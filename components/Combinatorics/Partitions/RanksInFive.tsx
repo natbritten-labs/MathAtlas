@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { DemoControls, DemoFrame, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { crank, partitionsOf, rank, type Partition } from '@/lib/combinatorics/partitions';
-import { DemoCallout, INK, Stage, Stepper, Words, pressable, tint, useStill } from '../shared/kit';
+import { DemoCallout, INK, Stage, Stepper, Words, pressable, several, tint, useStill } from '../shared/kit';
 
 const STATISTICS = {
   parts: { name: 'number of parts', of: (p: Partition) => p.length },
@@ -88,11 +88,11 @@ export function RanksInFive() {
         </div>
         <DemoCallout>
           {chosen
-            ? `${chosen.join(' + ')}: ${by === 'parts' ? `it has ${chosen.length} parts` : by === 'rank' ? `largest part minus number of parts is ${chosen[0]} − ${chosen.length} = ${String(rank(chosen)).replace('-', '−')}` : chosen.includes(1) ? `it has ${chosen.filter((v) => v === 1).length} ones and ${chosen.filter((v) => v > chosen.filter((x) => x === 1).length).length} parts larger than that, so its crank is the difference, ${String(crank(chosen)).replace('-', '−')}` : `it has no ones, so its crank is its largest part, ${crank(chosen)}`}. Dividing by ${boxes} leaves ${((STATISTICS[by].of(chosen) % boxes) + boxes) % boxes}.`
+            ? `${chosen.join(' + ')}: ${by === 'parts' ? `it has ${several(chosen.length, 'part')}` : by === 'rank' ? `largest part minus number of parts is ${chosen[0]} − ${chosen.length} = ${String(rank(chosen)).replace('-', '−')}` : chosen.includes(1) ? `it has ${several(chosen.filter((v) => v === 1).length, 'one')} and ${several(chosen.filter((v) => v > chosen.filter((x) => x === 1).length).length, 'part')} larger than that number, so its crank is the difference, ${String(crank(chosen)).replace('-', '−')}` : `it has no ones, so its crank is its largest part, ${crank(chosen)}`}. Dividing by ${boxes} leaves ${((STATISTICS[by].of(chosen) % boxes) + boxes) % boxes}.`
             : even
               ? `All ${boxes} boxes are level${special ? `, and that is no luck: the ${STATISTICS[by].name} does it for every number that leaves ${n % boxes} when divided by ${boxes}` : ''}. So ${boxes} divides ${all.length}.`
               : special
-                ? `${all.length} is divisible by ${boxes}, but the ${STATISTICS[by].name} does not show why: the boxes are uneven. Try ${by === 'parts' ? 'the rank' : 'the crank'}.`
+                ? `${all.length} is divisible by ${boxes}, but the ${STATISTICS[by].name} does not show why: the boxes are uneven. Try ${by === 'parts' && boxes !== 11 ? 'the rank' : 'the crank'}.`
                 : `${all.length} partitions${all.length % boxes === 0 ? `, which ${boxes} happens to divide` : ` cannot be shared evenly among ${boxes} boxes`}. Ramanujan’s pattern is about the numbers ${{ 5: '4, 9, 14, …', 7: '5, 12, 19, …', 11: '6, 17, 28, …' }[boxes]}`}
         </DemoCallout>
       </DemoControls>

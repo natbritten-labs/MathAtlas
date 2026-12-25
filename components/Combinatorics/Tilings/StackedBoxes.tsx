@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoStat, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
 import { canLower, canRaise, lower, lozenges, macMahon, raise, randomStack, sampleStack, stackToWalkers, type Heights, type Lozenge, type Room } from '@/lib/combinatorics/boxes';
 import { show } from '@/lib/combinatorics/exact';
-import { DemoCallout, INK, Stage, Stepper, count, tint } from '../shared/kit';
+import { DemoCallout, INK, Stage, Stepper, count, tint, WRAP_STAT } from '../shared/kit';
 
 const C = Math.sqrt(3) / 2;
 /** A corner of the room on the page: the first two axes run down to the two sides, the third runs up. */
@@ -149,7 +149,7 @@ export function StackedBoxes() {
           <ActionButton onClick={() => resize({ a: 16, b: 16, c: 16 })}>16 × 16 × 16</ActionButton>
         </div>
         <div className="grid grid-cols-2 gap-3">
-          <DemoStat value={show(total, 12)} label="stacks that fit this room, all counted" />
+          <DemoStat className={WRAP_STAT} value={show(total, 20)} label="stacks that fit this room, all counted" />
           <DemoStat value={`${count(boxes)} of ${count(a * b * c)}`} label="boxes in the room" tone="cyan" />
         </div>
         <DemoCallout>

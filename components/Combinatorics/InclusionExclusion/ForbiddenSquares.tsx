@@ -133,7 +133,7 @@ export function ForbiddenSquares() {
           {!seats
             ? 'Some rows have too few squares left between them, so no placement works and the sum comes to zero.'
             : same(rows, diagonal(n))
-              ? `Each row is a person and each column a coat, and nobody may get their own. The chance settles fast on 1/e = 0.3679, so it hardly matters whether there are ${n} people or a million.`
+              ? `Each row is a person and each column a coat, and nobody may get their own. The chance settles fast on 1/e = 0.3679${n < 6 ? ', and with six people it is already within a thousandth of that.' : `, so it hardly matters whether there are ${n} people or a million.`}`
               : same(rows, couples(n))
                 ? `The columns are the gaps between ${n} seated guests, and nobody may sit next to their partner. For large tables the chance tends to 1/e² = 0.1353, though much more slowly.`
                 : forbidden === 0

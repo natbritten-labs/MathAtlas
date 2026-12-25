@@ -51,7 +51,7 @@ const whole = (v: bigint) => ({ value: Number(v), text: full(v) });
 const FIB = Array.from({ length: 40 }, (_, i) => i).reduce<number[]>((a, i) => [...a, i < 2 ? 1 : a[i - 1] + a[i - 2]], []);
 const CHANGE = changeTable([1, 2, 5], 30)[3];
 const CHOICES: Record<Name, Choice> = {
-  fibonacci: { label: 'Strips of 1s and 2s', text: '1/(1 − z − z²)', f: ([x, y]) => inverse([1 - x - (x * x - y * y), -y - 2 * x * y]), exact: (n) => ({ value: FIB[n], text: String(FIB[n]) }), poles: [[(Math.sqrt(5) - 1) / 2, 0], [-(Math.sqrt(5) + 1) / 2, 0]], far: 2, about: 'the coverings of a strip' },
+  fibonacci: { label: 'Strips of 1s and 2s', text: '1/(1 − z − z²)', f: ([x, y]) => inverse([1 - x - (x * x - y * y), -y - 2 * x * y]), exact: (n) => whole(BigInt(FIB[n])), poles: [[(Math.sqrt(5) - 1) / 2, 0], [-(Math.sqrt(5) + 1) / 2, 0]], far: 2, about: 'the coverings of a strip' },
   change: { label: 'Coins 1, 2, 5', text: '1/((1 − z)(1 − z²)(1 − z⁵))', f: (z) => oneOver(z, [1, 2, 5]), exact: (n) => whole(CHANGE[n]), poles: onUnitCircle([1, 2, 5]), far: 1.6, about: 'the ways to pay' },
   exp: { label: 'e to the z', text: 'e^{z}', f: ([x, y]) => [Math.exp(x) * Math.cos(y), Math.exp(x) * Math.sin(y)], exact: (n) => ({ value: 1 / Number(factorial(n)), text: n < 2 ? '1' : `1/${full(factorial(n))}` }), poles: [], far: 14, about: 'one over n factorial' },
   partitions: { label: 'Partitions', text: '1/((1 − z)(1 − z²)(1 − z³) …)', f: (z) => oneOver(z, Array.from({ length: 30 }, (_, i) => i + 1)), exact: (n) => whole(partitionCount(n)), poles: onUnitCircle([1, 2, 3, 4, 5]), far: 0.93, about: 'the partitions of n' },
@@ -177,7 +177,7 @@ export function CauchyCircle() {
               ? `f(z) = ${c.text}. ${n === 0 ? 'At n = 0 nothing is divided out, and the values average' : 'The values swing round and round, but they balance at'} ${exact.text}. Any circle will do that has no cross inside. ${name === 'exp' && n > 0 ? `With radius near ${n} the loop is as calm as it gets.` : 'Change the radius and the loop changes, while the average stays.'}`
               : inside.length === c.poles.length
                 ? 'All the crosses are inside now, and nothing is left: the average is 0. The coefficient was the sum of what each cross contributes, with the sign turned round.'
-                : `One cross has been swallowed, and the average is no longer ${exact.text}. What went missing, ${number(exact.value - mean[0])}, is the share of the cross at ${number(inside[0][0])}. It is nearly everything, and that is why the nearest cross rules the growth.`}
+                : `One cross has been swallowed, and the average is no longer ${exact.text}. What went missing, ${number(exact.value - mean[0])}, is the share of the cross at ${number(inside[0][0])}. ${Math.abs(exact.value - mean[0]) > 0.9 * Math.abs(exact.value) ? 'It is nearly everything, and that is why the nearest cross rules the growth.' : 'For larger n it becomes nearly everything, and that is why the nearest cross rules the growth.'}`}
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

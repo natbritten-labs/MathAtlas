@@ -181,7 +181,7 @@ export function ChoiceTree() {
           {cutCount > 0
             ? `You have cut ${several(cutCount, 'branch', 'branches')}. ${even ? 'What is left still falls into equal shares, so a multiplication would do.' : `The first branches no longer hold equal shares, so one multiplication cannot count them. Adding the shares can: ${perBranch.join(' + ')} = ${count(leaves)}.`}`
             : rule === 'none'
-              ? `Every choice leaves the same number of choices after it, so the counts multiply: ${options.join(' × ')} = ${count(full)}. Tap a branch to pick it, and tap it again to cut it.`
+              ? `${options.length === 1 ? `One choice, so there is nothing to multiply yet: ${several(full, 'branch', 'branches')}. Add a second choice.` : `Every choice leaves the same number of choices after it, so the counts multiply: ${options.join(' × ')} = ${count(full)}.`} Tap a branch to pick it, and tap it again to cut it.`
               : leaves === 0
                 ? 'No branch gets to the edge. There are too few letters to keep the rule.'
                 : product === leaves && same

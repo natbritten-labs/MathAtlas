@@ -6,7 +6,7 @@ import { DemoControls, DemoFrame, LabeledSlider, OptionGroup } from '@/component
 import { MathText } from '@/components/shared/MathText';
 import { binomial } from '@/lib/combinatorics/exact';
 import { SpaceScene } from '@/components/Fractals/shared/SpaceScene';
-import { DemoCallout, INK, several, tint } from '../shared/kit';
+import { DemoCallout, INK, tint } from '../shared/kit';
 
 const NUMBER = ['', '', 'two', 'three', 'four'];
 const term = (n: number, k: number): string => {
@@ -100,7 +100,7 @@ export function BinomialTheoremDemo() {
           <LabeledSlider label="Pull the pieces apart" displayValue={`${Math.round(100 * apart)}%`} value={apart} min={0} max={1} step={0.01} onValueChange={setApart} />
         </div>
         <DemoCallout>
-          {`${several(chosen.length, 'piece')} of size ${shapeName(n, k).slice(0, -3)}${chosen.length > 1 ? ', all the same shape turned different ways' : ''}. Each stands for one word of ${NUMBER[n]} letters with ${several(k, 'b')}, and there are C(${n}, ${k}) = ${chosen.length} such words. Together they fill ${(100 * chosen.length * each).toFixed(1)}% of the whole.${n === 4 ? ' A fourth direction does not fit on a screen, so the two cubes are its two slices: the first one is a units thick in that direction and the second b, and each is drawn with its share of the volume.' : ''}`}
+          {`${chosen.length === 1 ? 'One piece' : `${chosen.length} pieces`} of size ${shapeName(n, k).slice(0, -3)}${chosen.length > 1 ? n === 4 ? ', all with the same four sides in another order' : ', all the same shape turned different ways' : ''}. ${chosen.length === 1 ? `It stands for the only word of ${NUMBER[n]} letters with ${k ? 'nothing but b' : 'no b at all'}: C(${n}, ${k}) = 1.` : `Each stands for one word of ${NUMBER[n]} letters with ${k === 1 ? 'one b' : `${NUMBER[k]} b’s`}, and there are C(${n}, ${k}) = ${chosen.length} such words.`} ${chosen.length === 1 ? 'It fills' : 'Together they fill'} ${(100 * chosen.length * each).toFixed(1)}% of the whole.${n === 4 ? ' A fourth direction does not fit on a screen, so the two cubes are its two slices: the first one is a units thick in that direction and the second b, and each is drawn with its share of the volume.' : ''}`}
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

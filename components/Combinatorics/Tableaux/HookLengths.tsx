@@ -9,7 +9,7 @@ import { hooks, hookWalk, randomTableau, standardCount, standardTableaux } from 
 import { DemoCallout, INK, Key, Legend, Stage, Words, count, pressable, useSimLoop } from '../shared/kit';
 
 const [ROWS, COLS] = [5, 8];
-const LISTED = 60;
+const LISTED = 200;
 type Mode = 'hooks' | 'fill';
 type Rule = 'walk' | 'corner';
 
@@ -27,7 +27,7 @@ function cornerTableau(shape: readonly number[], rng: () => number): number[][] 
 
 /** A shape to build, the hook of every square, and walks along hooks that fill the shape fairly. */
 export function HookLengths() {
-  const [rows, setRows] = useState<readonly number[]>([4, 2, 1]);
+  const [rows, setRows] = useState<readonly number[]>([5, 3, 1]);
   const [mode, setMode] = useState<Mode>('hooks');
   const [at, setAt] = useState<[number, number]>([0, 1]);
   const [rule, setRule] = useState<Rule>('walk');

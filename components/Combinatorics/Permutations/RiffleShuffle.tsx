@@ -150,6 +150,10 @@ export function RiffleShuffle() {
                 ? 'A new deck is one rising line. Shuffle once and watch the cut (dashed) turn it into two.'
                 : only === 'riffle' && !mixed
                   ? `One riffle at most doubles the number of rising sequences, so ${several(times, 'riffle')} can make no more than ${limit >= size ? `${size}, one for each card` : limit}. ${limit < size / 2 ? 'Far too few for this deck to be mixed yet: a random order has about half as many as it has cards.' : curve[Math.min(times, 12)][1] < 0.5 ? 'By the exact count of Bayer and Diaconis, the deck is now closer to mixed than not.' : 'By the exact count of Bayer and Diaconis, the order still gives itself away.'}`
+                  : mixed
+                    ? 'This deck began in a random order, and it is as random as before. No kind of shuffle can make a random order any less random.'
+                  : !only
+                    ? 'You have used more than one kind of shuffle. The exact distance is known for ordinary riffles alone, so it is not shown. The rising lines still show how much of the old order is left.'
                   : only === 'out' && size === 52
                     ? 'Eight perfect shuffles that keep the top card on top bring 52 cards back to their first order. Count along.'
                     : 'A perfect shuffle has no chance in it. Keep going and the deck must come back.'}

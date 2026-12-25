@@ -152,7 +152,7 @@ export function OfficerPuzzle() {
             : n === 6
               ? swaps > 200_000
                 ? `${count(swaps)} swaps, and the best so far still has ${several(total, 'repeat')}. It will never reach zero. There is no solution for six, as Gaston Tarry proved in 1901 by going through all the cases.`
-                : `Euler’s thirty-six officers. This arrangement has only ${several(total, 'repeat')}. Drag officers to swap them, and see how each repair does damage somewhere else.`
+                : `Euler’s thirty-six officers. This arrangement has ${total <= 6 ? 'only ' : ''}${several(total, 'repeat')}. Drag officers to swap them, and see how each repair does damage somewhere else.`
               : n === 10 && swaps > 200_000
                 ? `Solutions exist, but swapping at random is a poor way to find them among so many arrangements. The first ones needed an idea.`
                 : `Drag one officer onto another to swap them. ${several(total, 'repeat')} to remove.`}

@@ -54,7 +54,7 @@ export function KirkmansWalk() {
     if (good) {
       setWeek(good);
       setNote(`A swap that leaves ${low === 0 ? 'nobody out' : `${several(low, 'pair')} still to meet`}, down from ${never}.`);
-    } else setNote('No single swap brings more pairs together from here. That happens long before a solution, which is what makes the puzzle hard.');
+    } else setNote('No single swap brings more pairs together from here. Getting stuck like this, short of a solution, is what makes the puzzle hard.');
   };
   const nearest = (x: number, y: number) => {
     let near = 24;

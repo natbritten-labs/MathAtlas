@@ -201,7 +201,7 @@ export function BraceletPainter() {
           <DemoStat value={group.length} label="moves in all: the product" tone="amber" />
         </div>
         <DemoCallout>
-          {`${disguises.length} × ${still} = ${group.length}. ${still === 1 ? `Nothing but standing still leaves this bracelet as it is, so all ${group.length} moves give different views.` : disguises.length === 1 ? 'Every move leaves this one as it is, so it has no disguises at all.' : `The more symmetric a bracelet is, the fewer disguises it has.`} ${kinds.length === total ? `You have found all ${count(total)} kinds.` : `There are ${count(colours ** n)} ways to paint the beads, but only ${count(total)} kinds.`}`}
+          {`${disguises.length} × ${still} = ${group.length}. ${still === 1 ? `Nothing but standing still leaves this ${over === 'flip' ? 'bracelet' : 'plate'} as it is, so all ${group.length} moves give different views.` : disguises.length === 1 ? 'Every move leaves this one as it is, so it has no disguises at all.' : `The more symmetric a ${over === 'flip' ? 'bracelet' : 'plate'} is, the fewer disguises it has.`} ${kinds.length === total ? `You have found all ${count(total)} kinds.` : `There are ${count(colours ** n)} ways to paint the beads, but only ${count(total)} kinds.`}`}
         </DemoCallout>
       </DemoControls>
     </DemoFrame>
