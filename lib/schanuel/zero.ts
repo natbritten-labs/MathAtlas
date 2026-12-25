@@ -1,7 +1,8 @@
 /**
  * Is this number zero? A small cousin of the procedure in Daniel Richardson, "How to recognize zero",
  * J. Symbolic Comput. 24 (1997) 627–645. Two searches run side by side:
- *  - rewriting to a normal form, where the word "0" is a proof that the number is 0;
+ *  - rewriting to a normal form, where the word "0" is a proof that the number is 0, and where some other forms (one
+ *    product, an algebraic number, a number that an old theorem makes transcendental) prove that it is not;
  *  - balls of growing precision, where a ball that misses 0 is a proof that it is not.
  * Neither can ever give a wrong answer. Schanuel's conjecture promises that one of them succeeds, but only for
  * numbers whose normal form is complete (see `isComplete`); for the others this small version may give up.
@@ -9,7 +10,8 @@
 import type { Expr } from '@/lib/calculus/expr';
 import { NeedMoreDigits, Reals, TooLarge } from './ball';
 import { ballOf } from './evaluate';
-import { isComplete, isZero, normalise, type Num } from './tower';
+import { knownFree } from './machine';
+import { isAlgebraic, isComplete, isZero, normalise, type Num } from './tower';
 
 const B0 = BigInt(0);
 
@@ -27,8 +29,12 @@ export interface ZeroReport {
   /** Why there is no normal form. */
   problem: string | null;
   complete: boolean;
+  /** The exact form alone proves that the number is not 0. */
+  byForm: boolean;
   looks: Look[];
 }
+/** A form that cannot stand for 0: a product of numbers that are not 0, an algebraic number, or a transcendental one. */
+const cannotVanish = (a: Num): boolean => !isZero(a) && (a.terms.length === 1 || isAlgebraic(a) || knownFree(a) === 'classical');
 export const DIGITS = [5, 10, 20, 30, 40, 60, 80, 120, 160, 240];
 
 export function zeroTest(e: Expr): ZeroReport {
@@ -53,7 +59,11 @@ export function zeroTest(e: Expr): ZeroReport {
       looks.push({ digits, middle: Number.isFinite(middle) ? middle : null, radius: Number.isFinite(radius) ? radius : null, misses });
       if (misses) break;
     } catch (x) {
-      if (x instanceof TooLarge) throw x;
+      if (x instanceof TooLarge) {
+        // The digits are out of reach, but the exact form may still decide.
+        if (form && (isZero(form) || cannotVanish(form))) break;
+        throw x;
+      }
       // A logarithm or a quotient could not be started with so few digits.
       if (!(x instanceof NeedMoreDigits)) throw x;
       looks.push({ digits, middle: null, radius: null, misses: false });
@@ -61,7 +71,8 @@ export function zeroTest(e: Expr): ZeroReport {
   }
   const missed = looks.some((l) => l.misses);
   const zero = form !== null && isZero(form);
-  return { answer: zero ? 'zero' : missed ? 'not zero' : 'gave up', form, problem, complete: form !== null && isComplete(form), looks };
+  const byForm = form !== null && cannotVanish(form);
+  return { answer: zero ? 'zero' : missed || byForm ? 'not zero' : 'gave up', form, problem, complete: form !== null && isComplete(form), byForm, looks };
 }
 const log10 = (n: bigint): number => {
   const s = String(n);

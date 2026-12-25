@@ -398,11 +398,11 @@ export interface Verdict {
   runs: { list: Num[]; report: Report }[];
 }
 const bakerSum = (x: Num): boolean => x.terms.every((t) => !t.m.length || (t.m.length === 1 && ratKey(t.m[0][1]) === '1' && (isPi(t.m[0][0]) || primeLog(t.m[0][0]))));
-/** An algebraic multiple of a quotient of two different logarithms, such as log 2 / log 3 or π / log 2. */
+/** An algebraic multiple of a power of a quotient of two different logarithms, such as log 2 / log 3 or (π / log 2)². */
 const quotientOfLogs = (x: Num): boolean => {
   if (x.terms.length !== 1 || x.terms[0].m.length !== 2) return false;
   const { m } = x.terms[0];
-  return m.every(([a]) => isPi(a) || primeLog(a)) && m.map(([, p]) => ratKey(p)).sort().join() === '-1,1';
+  return m.every(([a]) => isPi(a) || primeLog(a)) && !radd(m[0][1], m[1][1]).n;
 };
 /** On what ground is x known to be transcendental, given these facts? Null if it is algebraic or not known. */
 export function knownFree(x: Num, facts: readonly Fact[] = []): Ground | null {

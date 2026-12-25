@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { readNumber } from '@/lib/schanuel/evaluate';
-import { numText } from '@/lib/schanuel/tower';
+import { isAlgebraic, numText } from '@/lib/schanuel/tower';
 import { DIGITS, zeroTest } from '@/lib/schanuel/zero';
 import { Board, Chips, DemoCallout, DemoControls, DemoFrame, DemoNote, Key, NumberField, pathThrough, Plot, powerTick, Verdict, withMath } from '../shared/Kit';
 import { INK } from '../shared/palette';
@@ -40,13 +40,13 @@ export function ZeroTest() {
     <DemoFrame>
       <Board>
         <div className="grid gap-2 sm:grid-cols-2">
-          <div className={box} style={{ borderColor: r?.answer === 'zero' ? INK.good : INK.faint, background: INK.panel }}>
-            <span className="text-xs" style={{ color: INK.dim }}>Search 1: rewrite until it says 0</span>
-            <span className="mt-1 font-semibold [overflow-wrap:anywhere]" style={{ color: r?.answer === 'zero' ? INK.good : INK.text }}>{!r || empty ? '…' : r.form ? withMath(numText(r.form)) : 'no exact form here'}</span>
+          <div className={box} style={{ borderColor: r && (r.answer === 'zero' || r.byForm) ? INK.good : INK.faint, background: INK.panel }}>
+            <span className="text-xs" style={{ color: INK.dim }}>Search 1: rewrite to an exact form</span>
+            <span className="mt-1 font-semibold [overflow-wrap:anywhere]" style={{ color: r && (r.answer === 'zero' || r.byForm) ? INK.good : INK.text }}>{!r || empty ? '…' : r.form ? withMath(numText(r.form)) : 'no exact form here'}</span>
           </div>
-          <div className={box} style={{ borderColor: r?.answer === 'not zero' ? INK.good : INK.faint, background: INK.panel }}>
+          <div className={box} style={{ borderColor: last?.misses ? INK.good : INK.faint, background: INK.panel }}>
             <span className="text-xs" style={{ color: INK.dim }}>Search 2: add digits until 0 is excluded</span>
-            <span className="mt-1 font-semibold" style={{ color: r?.answer === 'not zero' ? INK.good : INK.text }}>{!last ? '…' : last.misses ? `excluded with ${last.digits} digits` : `not excluded with ${last.digits} digits`}</span>
+            <span className="mt-1 font-semibold" style={{ color: last?.misses ? INK.good : INK.text }}>{!last ? (r && !empty ? 'too large to compute' : '…') : last.misses ? `excluded with ${last.digits} digits` : `not excluded with ${last.digits} digits`}</span>
           </div>
         </div>
         <Plot height={250} label="The size of the computed value and the size of its possible error, as digits are added" x={[0, right]} y={[low, high]} yTicks={ticks} formatY={powerTick} xLabel="digits used" yLabel="size">
@@ -72,11 +72,17 @@ export function ZeroTest() {
           {!r || empty ? (
             <>Type a number that the page can work with.</>
           ) : r.answer === 'zero' ? (
-            <><Verdict good>Exactly 0.</Verdict> The rules of arithmetic turn it into the word 0, which is a proof. Digits alone could never have shown this: the error shrinks, but the value always stays inside it.</>
+            <><Verdict good>Exactly 0.</Verdict> The rules of arithmetic turn it into the word 0, which is a proof. Digits alone could never have shown this{last ? ': the error shrinks, but the value always stays inside it' : ''}.</>
+          ) : r.answer === 'not zero' && !last?.misses ? (
+            <><Verdict good>Not 0.</Verdict> This time the exact form decides: {r.form!.terms.length === 1 ? 'it is a product of numbers that are not 0' : isAlgebraic(r.form!) ? 'it is an algebraic number other than 0' : 'an older theorem makes it transcendental'}. {last ? `The number itself is too small to show up in ${last.digits} digits.` : 'The number itself is too large to compute here.'}</>
           ) : r.answer === 'not zero' ? (
-            <><Verdict good>Not 0.</Verdict> With {last.digits} digits the possible error is smaller than the value itself, so 0 is excluded for certain. {last.digits > 10 ? 'With fewer digits you might have been fooled.' : ''}</>
+            <><Verdict good>Not 0.</Verdict> With {last!.digits} digits the possible error is smaller than the value itself, so 0 is excluded for certain. {last!.digits > 10 ? 'With fewer digits you might have been fooled.' : ''}</>
+          ) : r.complete ? (
+            <><Verdict good={null}>Not 0, if Schanuel’s conjecture holds.</Verdict> The exact form is complete and is not the word 0, so the conjecture says that the number is not 0. But {last?.digits} digits do not show it, so the page has no proof.</>
+          ) : last?.radius == null ? (
+            <><Verdict good={null}>This page gives up.</Verdict> Some part of it cannot be told from a forbidden value, such as 0 under a fraction bar or in a logarithm. It may not even have a value.</>
           ) : (
-            <><Verdict good={null}>This page gives up.</Verdict> It stays within {withMath(`10^${Math.round(last.radius ?? 0) < 0 ? '−' : ''}${Math.abs(Math.round(last.radius ?? 0))}`)} of 0, so it surely looks like 0, but the page’s rewriting rules do not reach it. A complete method would look for the missing algebraic step.</>
+            <><Verdict good={null}>This page gives up.</Verdict> It is within about {withMath(`10^${last.radius < 0 ? '−' : ''}${Math.abs(Math.round(last.radius))}`)} of 0. That is no proof that it is 0, and the page’s rewriting rules do not settle it. A complete method would look for the missing algebraic step.</>
           )}
         </DemoCallout>
         <DemoNote>Neither search can give a wrong answer. The question is whether one of them always succeeds. For numbers in this page’s complete form, such as those made from e, π and logarithms of primes, Schanuel’s conjecture says yes{r && !empty ? r.complete ? '. This number is one of them' : '. This number falls outside that form' : ''}. The page stops at {DIGITS[DIGITS.length - 1]} digits.</DemoNote>

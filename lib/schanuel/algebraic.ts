@@ -3,7 +3,7 @@
  * without i. That is the field Q(i, √2, √3, √5, …). A number is a map from the key 2d + (0 or 1) to a fraction,
  * where d is square-free and the last bit says whether there is a factor i.
  */
-import { absBig, radd, R0, R1, rat, ratText, rmul, rneg, type Rat } from './rational';
+import { absBig, longText, radd, R0, R1, rat, ratText, rmul, rneg, type Rat } from './rational';
 import type { CBall, Reals } from './ball';
 
 const B0 = BigInt(0);
@@ -116,8 +116,8 @@ export function rootText(k: number, v: Rat): string {
   const d = k >> 1;
   const top = absBig(v.n);
   const root = `${d > 1 ? `√${d}` : ''}${k & 1 ? 'i' : ''}`;
-  const body = root ? `${top === B1 ? '' : top}${root}` : `${top}`;
-  return v.d === B1 ? body : `${body}/${v.d}`;
+  const body = root ? `${top === B1 ? '' : longText(top)}${root}` : longText(top);
+  return v.d === B1 ? body : `${body}/${longText(v.d)}`;
 }
 export function algText(a: Alg): string {
   if (!a.size) return '0';

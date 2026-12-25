@@ -14,7 +14,7 @@
  */
 import { evaluateWith } from './evaluate';
 import { A0, A1, AI, algAdd, algBall, algInv, algKey, algMul, algNeg, algRat, algRoot, algText, Beyond, isRational, isReal, primesOf, rootText, type Alg } from './algebraic';
-import { type CBall, NeedMoreDigits, Reals } from './ball';
+import { type CBall, NeedMoreDigits, Reals, sizeInBits } from './ball';
 import { radd, R0, R1, rat, ratKey, ratText, rmul, type Rat } from './rational';
 import type { Expr } from '@/lib/calculus/expr';
 
@@ -48,6 +48,8 @@ export interface Num {
 }
 
 const MAX_TERMS = 400;
+/** The most bits that a power may put above or below a fraction bar. */
+const LONGEST_FRACTION = 20000;
 export const monoKey = (m: Mono): string => m.map(([a, p]) => `${a.id}^${ratKey(p)}`).join('*');
 
 export function make(terms: readonly Term[]): Num {
@@ -101,6 +103,8 @@ function powInt(a: Num, n: bigint): Num {
   if (n < B0) return powInt(inverse(a), -n);
   if (n > B400 && a.terms.length > 1) throw new Beyond('That power is too large for this page');
   if (n > B5000) throw new Beyond('That power is too large for this page');
+  const longest = Math.max(0, ...a.terms.flatMap(({ c }) => [...c.values()].map((v) => Math.max(sizeInBits(v.n), sizeInBits(v.d)))));
+  if (longest > 1 && longest * Number(n) > LONGEST_FRACTION) throw new Beyond('That power is too large for this page');
   let [out, base, k] = [ONE, a, n];
   while (k) {
     if (k & B1) out = mul(out, base);
@@ -174,10 +178,25 @@ function signOf(a: Num): 1 | -1 | null {
   }
   return null;
 }
-function approx(a: Num): { re: number; im: number } {
-  const R = new Reals(120);
-  const v = value(R, a);
-  return { re: R.toNumber(v.re), im: R.toNumber(v.im) };
+const halfTurns = (n: bigint): Num => make([{ c: algMul(AI, algRat(rat(n))), m: IPI.terms[0].m }]);
+/**
+ * The whole number k that puts the imaginary part of a − 2πik above −π and at most at π, certified. An edge can only
+ * be told from its neighbourhood exactly, so when the digits run out there the normal form has to settle it.
+ */
+function turnsOf(a: Num): bigint {
+  for (const bits of [160, 400, 1000]) {
+    const R = new Reals(bits);
+    const t = R.add(R.div(value(R, a).im, R.scale(R.pi(), B2)), R.ratio(B1, B2));
+    // k < t ≤ k + 1, so k = ⌈t⌉ − 1.
+    const up = (m: bigint) => -(-m >> R.P);
+    const [low, high] = [up(t.m - t.r), up(t.m + t.r)];
+    if (low === high) return low - B1;
+    if (high === low + B1) {
+      const imaginary = make(a.terms.flatMap(({ c, m }) => (m.every(([x]) => x.real) ? [{ c: new Map([...c].filter(([k]) => k & 1)), m }] : [{ c, m }])));
+      if (isZero(sub(imaginary, halfTurns(B2 * low - B1)))) return low - B1;
+    }
+  }
+  throw new Beyond(`This page could not tell which branch of the logarithm to take for e^(${numText(a)})`);
 }
 
 /* ------------------------------------------------------------ exp and log */
@@ -201,6 +220,8 @@ function expAtom(of: Num): Atom {
 function logAtom(of: Num): Atom {
   const id = `L${of.key}`;
   const above = signOf(sub(of, ONE));
+  // Every atom has to be a number that is certainly not 0, or dividing by it could pass for a proof.
+  if (!above) throw new Beyond(`This page could not tell ${numText(of)} from 1, so it will not work with its logarithm`);
   return { id, kind: 'log', of, real: true, positive: above === 1 };
 }
 
@@ -282,16 +303,18 @@ export function log(w: Num): Num {
   }
   // Back to the principal branch.
   if (isRealForm(out)) return out;
-  const turns = approx(out).im / (2 * Math.PI);
-  const k = Math.abs(turns + 0.5 - Math.round(turns + 0.5)) < 1e-12 ? Math.round(turns - 0.5) : Math.round(turns);
-  return k ? sub(out, make([{ c: algMul(AI, algRat(rat(2 * k))), m: IPI.terms[0].m }])) : out;
+  const k = turnsOf(out);
+  return k ? sub(out, halfTurns(B2 * k)) : out;
 }
 
 function pow(a: Num, b: Num): Num {
   const e = asAlg(b);
   const q = e && isRational(e);
   if (q && q.d === B1) return powInt(a, q.n);
-  if (isZero(a)) throw new Error('Zero to a power that is not a positive whole number');
+  if (isZero(a)) {
+    if (q && q.n > B0) return ZERO;
+    throw new Error('Zero to a power that is not a positive fraction');
+  }
   if (q && q.d === B2) {
     const base = asAlg(a);
     const r = base && isRational(base);

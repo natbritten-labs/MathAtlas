@@ -31,7 +31,12 @@ export const rmul = (a: Rat, b: Rat): Rat => rat(a.n * b.n, a.d * b.d);
 const rdiv = (a: Rat, b: Rat): Rat => rat(a.n * b.d, a.d * b.n);
 export const rneg = (a: Rat): Rat => ({ n: -a.n, d: a.d });
 export const ratKey = (a: Rat): string => (a.d === B1 ? `${a.n}` : `${a.n}/${a.d}`);
-export const ratText = (a: Rat): string => ratKey(a).replace('-', '−');
+/** A whole number for reading: past 60 digits only its ends and its length. */
+export const longText = (n: bigint): string => {
+  const s = String(n).replace('-', '−');
+  return s.length <= 60 ? s : `${s.slice(0, 12)}…${s.slice(-6)} (${s.replace('−', '').length} digits)`;
+};
+export const ratText = (a: Rat): string => (a.d === B1 ? longText(a.n) : `${longText(a.n)}/${longText(a.d)}`);
 export const ratNumber = (a: Rat): number => {
   const direct = Number(a.n) / Number(a.d);
   return Number.isFinite(direct) ? direct : NaN;
