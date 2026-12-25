@@ -1,6 +1,6 @@
-Take a solid ball. Cut it into five pieces. Move the pieces about, without stretching any of them, and put them together again. You have two balls, each the size of the first. Stefan Banach and Alfred Tarski proved this in nineteen twenty-four, and the proof is right.
+Take a solid ball. Cut it into five pieces. Move the pieces about, without stretching any of them, and put them together again. You have two balls, each the size of the first. In nineteen twenty-four Stefan Banach and Alfred Tarski proved that it can be done, and later Raphael Robinson brought it down to five pieces. The proof is right.
 
-Don't reach for a knife. The pieces are not lumps. They are clouds of points, so finely scattered that no volume can be given to them. And since they have none, none has been created.
+Don't reach for a knife. The pieces are not lumps. They are clouds of points, and some are so finely scattered that no volume can be given to them. So there are no volumes to add up, and none has been created.
 
 It begins with two turns of a ball, called a and b, about two axes. In the first demonstration, press the letters and follow the amber point. Whatever you do, it never comes home unless you undo your own steps. The table of numbers shows why. Bring the ball home and all the remainders would be zero. They never are.
 

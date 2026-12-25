@@ -34,7 +34,7 @@ export default function NonMeasurableSetsPage() {
             The proof takes one point from each of endlessly many classes and gives no rule for doing so. That step is the <ModuleLink href="/set-theory/axiom-of-choice">axiom of choice</ModuleLink>. Robert Solovay showed in 1970 that it cannot be avoided. If the usual axioms together with one very large kind of infinite number, called inaccessible, are free of contradiction, then so is a theory in which every
             set of real numbers has a Lebesgue measure and choices are allowed only one after another in a list. Saharon Shelah proved in 1984 that the large number is really needed there.
           </p>
-          <p>So any set you can describe without appealing to choice is safe in practice. A non-measurable set is something the axioms promise and nobody can point to.</p>
+          <p>So if that theory is free of contradiction, nobody can describe a set of numbers and then prove from the usual axioms that it has no measure. A non-measurable set is something the axioms promise and nobody can point to.</p>
         </DeepDive>
       </DemoSection>
 

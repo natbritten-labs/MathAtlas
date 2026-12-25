@@ -39,7 +39,7 @@ export default function DensitiesPage() {
         </Prose>
         <DeepDive title="A proof by dropping a perpendicular" accentColor="rose">
           <p>
-            This idea is due to John von Neumann. Suppose both measures are finite, and work with functions whose square is integrable for μ + ν. Sending g to ∫ g dν is a linear map to numbers, and it is continuous. In a space with right angles every such map is a dot product with some fixed function h:
+            This idea is due to John von Neumann, who published it in 1940. Suppose both measures are finite, and work with functions whose square is integrable for μ + ν. Sending g to ∫ g dν is a linear map to numbers, and it is continuous. In a space with right angles every such map is a dot product with some fixed function h:
           </p>
           <Formula>∫ g dν = ∫ g h d(μ + ν).</Formula>
           <p>

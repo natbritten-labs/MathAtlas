@@ -57,7 +57,7 @@ export default function HausdorffMeasurePage() {
         </Prose>
         <DeepDive title="What is still unknown" accentColor="rose">
           <p>
-            Finding the dimension is much easier than finding the measure. The Sierpiński triangle has dimension log 3 / log 2, and its Hausdorff measure in that dimension is somewhere between 0 and 1. Nobody knows its exact value. The same is true of the Koch curve. The natural covers are not the cheapest ones, and no one has a way to find the best.
+            Finding the dimension is much easier than finding the measure. The Sierpiński triangle has dimension log 3 / log 2, and its Hausdorff measure in that dimension lies between 0.77 and 0.82. As far as we could find in December 2026, nobody knows its exact value. The same is true of the Koch curve. The natural covers are not the cheapest ones, and no one has a way to find the best.
           </p>
           <p>
             <ModuleLink href="/kakeya-conjecture">The Kakeya Conjecture</ModuleLink> is about dimension in this sense: how small can a set be that contains a line segment in every direction?
@@ -67,7 +67,7 @@ export default function HausdorffMeasurePage() {
 
       <SummaryCard title="Key Takeaways" theme="rose">
         <ul className="space-y-2 text-sm">
-          <li>Charge size to the power s for each piece of a cover, and exactly one s can give a price that is neither 0 nor infinite.</li>
+          <li>Charge size to the power s for each piece of a cover, and at most one s can give a price that is neither 0 nor infinite.</li>
           <li>That s is the dimension, and it can be any number from 0 up.</li>
           <li>Covers bound the measure from above, and masses from below.</li>
           <li>Even for well-known fractals the exact measure can be out of reach.</li>

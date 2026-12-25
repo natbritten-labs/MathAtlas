@@ -15,7 +15,7 @@ export default function BanachTarskiPage() {
     <MeasureTheoryPageLayout slug="banach-tarski">
       <PageHeader title="The Banach–Tarski Paradox" theme="rose">
         <p>
-          A solid ball can be cut into five pieces, and the pieces moved without stretching or bending until they form two balls, each as large as the first. Stefan Banach and Alfred Tarski proved in 1924 that such a cutting exists. Nothing is wrong with the proof. The pieces are so scattered that they have no volume, so none is created.
+          A solid ball can be cut into five pieces, and the pieces moved without stretching or bending until they form two balls, each as large as the first. Stefan Banach and Alfred Tarski proved in 1924 that finitely many pieces are enough, and Raphael Robinson brought the number down to five in 1947. Nothing is wrong with the proof. Some of the pieces are so scattered that no volume can be given to them, so there is no sum of volumes that could go wrong.
         </p>
       </PageHeader>
 
@@ -35,11 +35,11 @@ export default function BanachTarskiPage() {
           </p>
         </TheoremProof>
         <Prose>
-          Because of this, different words are different turns, and the words form a <strong>free group</strong> on two letters. Felix Hausdorff found the first pair of free turns in 1914 and used them to break up a sphere. The paradox of Banach and Tarski grew out of his.
+          Because of this, different words are different turns, and the words form a <strong>free group</strong> on two letters. Felix Hausdorff had the idea first. In 1914 he took a half turn and a third of a turn, about two axes that do not interfere, and used them to break up a sphere, except for a scattered list of points. The paradox of Banach and Tarski grew out of his.
         </Prose>
       </DemoSection>
 
-      <DemoSection title="One Piece Becomes Three" try="Choose the first copy and turn the piece. Then do the same for the second copy." demo={<OnePieceBecomesThree />} minHeight={920}>
+      <DemoSection title="One Piece Becomes Three" try="Choose the first copy and turn the piece, then the second. Go back to all four pieces and choose more starting points." demo={<OnePieceBecomesThree />} minHeight={1040}>
         <Prose>
           The places that a starting point can reach fall into four pieces, by the last turn made. Turn one piece back by its own letter and that letter is struck off. The piece now covers everything that its opposite does not. The two of them make the whole orbit, and the other two pieces are still unused.
         </Prose>
@@ -52,7 +52,7 @@ export default function BanachTarskiPage() {
             word. There are only as many of those as there are words, and they can be hidden as in the circle demo below.
           </p>
           <p>
-            For the solid ball, let each point of the sphere carry the spoke that joins it to the centre. The centre is left over, one missing point, which is hidden in the same way. Raphael Robinson showed in 1947 that five pieces are enough for the ball and that four are too few. A paper of 2026 by Cesare Straffelini and Kilian Zambanini, in <em>Fundamenta Mathematicae</em>, asks the same about making any
+            For the solid ball, let each point of the sphere carry the spoke that joins it to the centre. The centre is left over, one missing point, which is hidden in the same way. Robinson showed that five pieces are enough for the ball and that four are too few. A paper of 2026 by Cesare Straffelini and Kilian Zambanini, in <em>Fundamenta Mathematicae</em>, asks the same about making any
             number of balls.
           </p>
         </DeepDive>
@@ -86,7 +86,7 @@ export default function BanachTarskiPage() {
         <ul className="space-y-2 text-sm">
           <li>Two turns of a ball can be independent, so that different chains of them always give different turns.</li>
           <li>In a free group, one piece out of four becomes three of the four when it is moved by one letter.</li>
-          <li>The axiom of choice carries this to the ball. The pieces have no volume, so no volume is doubled.</li>
+          <li>The axiom of choice carries this to the ball. Some of the pieces have no volume, so no volume is doubled.</li>
           <li>In the plane the motions are too tame, and every finite cutting keeps area.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
