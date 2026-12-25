@@ -92,4 +92,11 @@ export const SCHANUEL_PAGES: LessonInfo[] = [
     description: 'Nail an algebraic curve to the graph of the exponential, wind a path around a torus, and count free functions exactly',
     demoCount: 3,
   },
+  {
+    slug: 'the-perfect-exponential',
+    title: 'The Perfect Exponential',
+    shortTitle: 'Perfect Exponential',
+    description: 'Find every complex number with e to the z equal to z, count where a curve meets the exponential, and build a field that never breaks the rule',
+    demoCount: 3,
+  },
 ];
