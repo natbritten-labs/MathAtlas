@@ -34,7 +34,7 @@ export default function OnePerfectCoincidencePage() {
 
       <Part
         title="The Algebraic Sky"
-        intro={<>A number is algebraic if it is a root of some polynomial with whole-number coefficients, such as x<sup>2</sup> − 2. Here are the simplest ones, up to two hundred thousand of them. Pinch, scroll or use the buttons to fly.</>}
+        intro={<>A number is algebraic if it is a root of some polynomial with whole-number coefficients, such as x<sup>2</sup> − 2. Here are the simplest ones, several hundred thousand of them. Pinch, scroll or use the buttons to fly.</>}
         demo={<TheAlgebraicSky />}
         minHeight={920}
       >

@@ -71,9 +71,14 @@ export function AllThePowers() {
               const r = 1 + e / REACH;
               pen.line(Array.from({ length: 121 }, (_, k) => cx(r * Math.cos((k * Math.PI) / 60), r * Math.sin((k * Math.PI) / 60))), e ? INK.faint : 'rgba(148,163,184,0.75)', { width: e ? 1 : 1.6 });
             }
-            pen.text(cx(0, 1), 'size 1', INK.dim, { dx: 5, dy: -5 });
-            pen.text(cx(0, 1.75), '1000', INK.dim, { dx: 5, dy: -4, size: 11 });
-            pen.text(cx(0, 0.25), '1/1000', INK.dim, { dx: 5, dy: -3, size: 11 });
+            // Name the circles in the direction with the fewest dots in the way.
+            const spots = points.map((p) => place(p.size, p.turn));
+            const clear = (u: { re: number; im: number }) => Math.min(9, ...spots.map((q) => Math.hypot(q.re - u.re, q.im - u.im)));
+            const way = [90, 270, 60, 120, 240, 300, 45, 135, 225, 315].map((d) => (d * Math.PI) / 180).reduce((b, a) => (clear(cx(Math.cos(a) + 0.08, Math.sin(a) + 0.04)) > clear(cx(Math.cos(b) + 0.08, Math.sin(b) + 0.04)) + 0.05 ? a : b));
+            const on = (r: number) => cx(r * Math.cos(way), r * Math.sin(way));
+            pen.text(on(1), 'size 1', INK.dim, { dx: 5, dy: -5 });
+            pen.text(on(1.75), '1000', INK.dim, { dx: 5, dy: -4, size: 11 });
+            pen.text(on(0.25), '1/1000', INK.dim, { dx: 5, dy: -3, size: 11 });
             if (points.length > 1) pen.line(points.map((p) => place(p.size, p.turn)), 'rgba(253,224,71,0.35)', { width: 1.2 });
             for (const p of points) if (p.k) pen.dot(place(p.size, p.turn), verdict?.kind === 'transcendental' ? INK.free : verdict?.kind === 'silent' ? INK.slate : INK.algebraic, 5);
             if (main) {

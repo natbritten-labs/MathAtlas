@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { curveAt, curveThrough, pointsFor, zeroSet } from '@/lib/schanuel/functions';
-import { ActionButton, Board, Caption, DemoCallout, DemoControls, DemoFrame, DemoNote, Key, LabeledSlider, OptionGroup, pathThrough, Plot, small, Stat, withMath } from '../shared/Kit';
+import { ActionButton, Board, Caption, DemoCallout, DemoControls, DemoFrame, DemoNote, Key, LabeledSlider, OptionGroup, pathThrough, Plot, signed, small, Stat, withMath } from '../shared/Kit';
 import { INK } from '../shared/palette';
 
 const [LEFT, RIGHT, GAP] = [-3.4, 1.8, 0.12];
@@ -73,7 +73,7 @@ export function NailTheCurve() {
       </Board>
       <DemoControls>
         <OptionGroup aria-label="Degree of the curve" value={degree} onValueChange={(d) => (setDegree(d), setXs(spread(d)), setChosen(1))} options={[1, 2, 3].map((d) => ({ value: d, label: d === 1 ? 'line' : `degree ${d}` }))} />
-        <LabeledSlider label={`Point ${at + 1} of ${xs.length}`} value={xs[at]} min={LEFT} max={RIGHT} step={0.02} onValueChange={(v) => move(at, v)} />
+        <LabeledSlider label={`Point ${at + 1} of ${xs.length}`} value={xs[at]} min={LEFT} max={RIGHT} step={0.02} displayValue={signed(xs[at], 2)} onValueChange={(v) => move(at, v)} />
         <div className="flex flex-wrap gap-2">
           <ActionButton onClick={() => setChosen((at + 1) % xs.length)}>Next point</ActionButton>
           <ActionButton onClick={() => setXs(spread(degree))}>Spread them out</ActionButton>

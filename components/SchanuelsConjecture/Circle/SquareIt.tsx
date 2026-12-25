@@ -62,7 +62,7 @@ export function SquareIt() {
                   <line x1={mx - (over ? px : -px) / 2} x2={mx - (over ? px : -px) / 2} y1={my - mr} y2={my + mr} stroke={INK.good} strokeWidth={3} strokeDasharray="8 5" />
                 </g>
                 <line x1={mx - px / 2} x2={mx + px / 2} y1={my + 26} y2={my + 26} stroke={INK.white} strokeWidth={2} />
-                <text x={mx} y={my + 46} textAnchor="middle" fontSize={13} fill={INK.white}>{lengthText(gap)}</text>
+                <text x={mx} y={my + 46} textAnchor="middle" fontSize={13} fill={INK.white} stroke="#050510" strokeWidth={5} paintOrder="stroke">{lengthText(gap)}</text>
                 <text x={mx} y={my - mr - 8} textAnchor="middle" fontSize={12} fill={INK.dim}>{power < 1 ? 'not magnified' : <SvgMathText>{`magnified about ${power < 4 ? (10 ** power).toLocaleString('en-US') : `10^${power}`} times`}</SvgMathText>}</text>
               </g>
             );

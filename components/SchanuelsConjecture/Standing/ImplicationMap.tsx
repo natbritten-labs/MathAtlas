@@ -53,7 +53,7 @@ export function ImplicationMap() {
           ) : others.length === 0 ? (
             <><Verdict good={null}>Nothing more on this map.</Verdict> This statement is the end of a chain. {me.proved ? 'It has an accepted proof.' : 'It has no refereed proof.'}</>
           ) : (
-            <><Verdict good>{plural(others.length, 'other statement follows', 'other statements follow')}.</Verdict> {older === others.length ? others.length === 1 ? 'It has an accepted proof of its own.' : `${both} of them have accepted proofs of their own.` : older === 0 ? 'None of them has a refereed proof.' : `${older} of them ${older === 1 ? 'has an accepted proof' : 'have accepted proofs'} of their own, and the other ${others.length - older} ${others.length - older === 1 ? 'has' : 'have'} no refereed proof.`}</>
+            <><Verdict good>{plural(others.length, 'other statement follows', 'other statements follow')}.</Verdict> {older === others.length ? others.length === 1 ? 'It has an accepted proof of its own.' : `${both} of them have accepted proofs of their own.` : older === 0 ? 'None of them has a refereed proof.' : `${older} of them ${older === 1 ? 'has an accepted proof' : 'have accepted proofs'} of their own, and the other${others.length - older === 1 ? ' has' : ` ${others.length - older} have`} no refereed proof.`}</>
           )}
         </DemoCallout>
         <DemoNote>A solid border means an accepted proof, and a dashed one means there is none yet. The Lean proof of 2026, re-checked but not refereed, covers Schanuel’s conjecture and so everything below it, but not the two larger guesses at the top. Some lines lean on a further theorem that is proved already: the one to “Real equations decided” uses the work of Macintyre and Wilkie.</DemoNote>

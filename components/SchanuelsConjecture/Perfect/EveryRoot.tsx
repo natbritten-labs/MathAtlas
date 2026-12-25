@@ -72,7 +72,7 @@ export function EveryRoot() {
           <ActionButton onClick={() => setView({ ...view, half: Math.min(60, view.half * 1.6) })} disabled={view.half >= 60}>See more of the plane</ActionButton>
         </div>
         <div className="grid grid-cols-2 gap-3">
-          <Stat value={zeros.length >= LIMIT ? `${LIMIT} or more` : `${zeros.length}`} label="solutions in view" />
+          <Stat value={zeros.length >= LIMIT ? `${LIMIT} or more` : `${zeros.length}`} label={zeros.length === 1 ? 'solution in view' : 'solutions in view'} />
           {at && <Stat value={formatComplex(at.z, 5)} label={<>z, with e<sup>z</sup> ≈ {formatComplex(exp(cx(at.z.re, at.z.im)), 4)}</>} />}
         </div>
         <DemoCallout>
