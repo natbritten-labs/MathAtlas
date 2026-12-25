@@ -2,6 +2,7 @@
 
 import React, { useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
+import { outOfPage } from '@/lib/electromagnetism/biot';
 import { cageTorque, statorField, stepCage, type Cage, type CageState } from '@/lib/electromagnetism/motor';
 import { DemoCallout, INK, Key, Legend, PlayButtons, above, arrow, disc, drawAxes, drawCurve, fmt, line, panel, tick, useCanvas, useLatest, useOverlay, useRedraw, useRunning, useSimLoop } from '../shared/kit';
 
@@ -83,7 +84,7 @@ export function TurningFieldDemo() {
       ctx.fill();
       f.phases.forEach((_, k) => {
         const a = k * THIRD;
-        for (const side of [1, -1]) {
+        for (const side of [1, -1] as const) {
           const b = a + (side * Math.PI) / 2;
           for (const off of [-0.16, 0, 0.16]) {
             const [x, y] = [cx + R * 0.76 * Math.cos(b + off), cy - R * 0.76 * Math.sin(b + off)];
@@ -91,8 +92,7 @@ export function TurningFieldDemo() {
             ctx.globalAlpha = f.amps[k] ? 0.25 + 0.75 * Math.abs(now[k]) : 0.12;
             disc(ctx, x, y, r, COLOURS[k]);
             ctx.globalAlpha = 1;
-            // Current out of the page on the side from which the thumb rule sends the field along a.
-            const out = -side * now[k];
+            const out = outOfPage(side, now[k]);
             if (Math.abs(out) > 0.12) {
               ctx.strokeStyle = '#0a0a1a';
               ctx.lineWidth = 1.8;
@@ -109,7 +109,8 @@ export function TurningFieldDemo() {
           }
         }
       });
-      // The rotor: a cage of bars, brighter where more current runs.
+      const total = now.reduce<[number, number]>(([x, y], i, k) => [x + i * Math.cos(k * THIRD), y + i * Math.sin(k * THIRD)], [0, 0]);
+      // The rotor: a cage of bars, brighter where more current runs, each pushed by the field.
       ctx.fillStyle = '#141b2e';
       ctx.beginPath();
       ctx.arc(cx, cy, R * 0.6, 0, 2 * Math.PI);
@@ -118,10 +119,30 @@ export function TurningFieldDemo() {
         const a = q.s.angle + (2 * Math.PI * b) / BARS;
         const I = q.s.i[0] * Math.sin(a - q.s.angle) - q.s.i[1] * Math.cos(a - q.s.angle);
         ctx.globalAlpha = 0.18 + 0.82 * Math.min(1, Math.abs(I) / 1.1);
-        disc(ctx, cx + R * 0.53 * Math.cos(a), cy - R * 0.53 * Math.sin(a), R * 0.045, INK.current);
+        const [x, y] = [cx + R * 0.5 * Math.cos(a), cy - R * 0.5 * Math.sin(a)];
+        const r = R * 0.05;
+        disc(ctx, x, y, r, INK.current);
         ctx.globalAlpha = 1;
+        if (Math.abs(I) < 0.12) continue;
+        if (I > 0) disc(ctx, x, y, r * 0.34, '#0a0a1a');
+        else {
+          ctx.strokeStyle = '#0a0a1a';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          for (const s of [1, -1]) {
+            ctx.moveTo(x - r * 0.5, y - s * r * 0.5);
+            ctx.lineTo(x + r * 0.5, y + s * r * 0.5);
+          }
+          ctx.stroke();
+        }
+        // Current out of the page, crossed with the field: only the part along the rim turns the rotor.
+        const F = R * 0.1 * I;
+        const [fx, fy] = [-total[1] * F, total[0] * F];
+        const l = Math.hypot(fx, fy);
+        const cut = Math.min(1, (R * 0.3) / Math.max(l, 1e-9));
+        if (l > 5) arrow(ctx, x, y, x + fx * cut, y - fy * cut, INK.force, 1.6);
       }
-      disc(ctx, cx + R * 0.4 * Math.cos(q.s.angle), cy - R * 0.4 * Math.sin(q.s.angle), R * 0.03, '#ffffff');
+      disc(ctx, cx + R * 0.38 * Math.cos(q.s.angle), cy - R * 0.38 * Math.sin(q.s.angle), R * 0.03, '#ffffff');
       // What each coil adds, head to tail, and the sum.
       const unit = R * 0.3;
       let [px, py] = [cx, cy];
@@ -190,7 +211,8 @@ export function TurningFieldDemo() {
           <Key colour={COLOURS[1]} dashed>second</Key>
           <Key colour={COLOURS[2]} dashed>third</Key>
           <Key colour={INK.B}>the field they make together</Key>
-          <Key colour={INK.current} dot>current in the bars of the rotor</Key>
+          <Key colour={INK.current} dot>current in the bars of the rotor: dot towards you, cross away</Key>
+          <Key colour={INK.force}>push of the field on each bar</Key>
           <Key colour={INK.measured} dot>where the motor is running</Key>
           <Key colour={INK.exact} dashed>load</Key>
         </Legend>

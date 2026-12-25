@@ -32,6 +32,13 @@ export function wireField(points: readonly V3[], closed: boolean, I: number, p: 
   return B;
 }
 
+/**
+ * Coils cut through by the page, seen from the side. For a field along the axis one way (`along` > 0), the
+ * current comes out of the page where the wire is a quarter turn anticlockwise from that way (`side` 1), and
+ * goes in where it is a quarter turn clockwise (`side` −1). Positive means out.
+ */
+export const outOfPage = (side: 1 | -1, along: number) => side * along;
+
 /** Complete elliptic integrals K and E of parameter m = k², by the arithmetic–geometric mean. */
 export function ellipticKE(m: number): [number, number] {
   let a = 1;

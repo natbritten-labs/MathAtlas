@@ -77,6 +77,12 @@ export const calm = () => typeof window !== 'undefined' && !!window.matchMedia?.
 /** Whether an animation is running; it waits to be started when the reader prefers less movement. */
 export const useRunning = () => useState(() => !calm());
 
+/** A number in plain digits, for canvas text and for screen readers, where a power of ten cannot be set. */
+export function written(v: number, digits = 1): string {
+  if (!Number.isFinite(v)) return '—';
+  return Number(v.toPrecision(digits + 1)).toLocaleString('en', { maximumFractionDigits: 12 }).replace('-', '−');
+}
+
 /** A straight arrow in pixels; the head shrinks with short arrows. */
 export function arrow(ctx: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number, colour: string, width = 2) {
   const l = Math.hypot(x1 - x0, y1 - y0);
