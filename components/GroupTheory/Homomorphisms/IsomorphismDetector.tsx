@@ -1,69 +1,109 @@
 'use client';
 
-import React, { useState } from 'react';
-import { cyclicGroup, klein4, dihedralGroup, symmetricGroup3, buildCayleyTable, type Permutation } from '@/lib/galois/groups';
-import { checkIsomorphism } from '@/lib/group-theory/homomorphisms';
+import React, { useMemo, useState } from 'react';
+import { alternating, cyclic, dihedral, group, projectiveSpecialLinear, specialLinear, unitsModulo, abelian } from '@/lib/group-theory/catalogue';
+import { automorphisms, direct, isomorphism, times, type FiniteGroup } from '@/lib/group-theory/finite';
+import { turnGroup } from '@/lib/group-theory/solids';
+import { QUESTIONS } from '@/lib/group-theory/tests-of-kind';
 import { MathText } from '@/components/shared/MathText';
+import { ActionButton, DemoCallout, DemoControls, DemoFrame, INK, OptionGroup, Panels, ToggleButton, count, shade } from '../shared/kit';
+import { TableView } from '../shared/TableView';
+import { nested, rainbow } from '../Remarkable/LargerGroupsShowcase';
 
-const GROUPS: { label: string; getElements: () => Permutation[] }[] = [
-  { label: 'Z2', getElements: () => cyclicGroup(2) },
-  { label: 'Z3', getElements: () => cyclicGroup(3) },
-  { label: 'Z4', getElements: () => cyclicGroup(4) },
-  { label: 'V4', getElements: () => klein4() },
-  { label: 'Z6', getElements: () => cyclicGroup(6) },
-  { label: 'S3 (D3)', getElements: symmetricGroup3 },
-  { label: 'D4', getElements: () => dihedralGroup(4) },
+interface Pair {
+  id: string;
+  a: [string, () => FiniteGroup];
+  b: [string, () => FiniteGroup];
+}
+const PAIRS: Pair[] = [
+  { id: 'Cube and S_4', a: ['the turns of a cube', () => turnGroup('cube').group], b: ['S_4', () => group('S_4')] },
+  { id: 'Z_6 and Z_2 × Z_3', a: ['Z_6', () => cyclic(6)], b: ['Z_2 × Z_3', () => abelian([2, 3])] },
+  { id: 'Z_12 and Z_2 × Z_6', a: ['Z_12', () => cyclic(12)], b: ['Z_2 × Z_6', () => abelian([2, 6])] },
+  { id: 'D_6 and S_3 × Z_2', a: ['D_6', () => dihedral(6)], b: ['S_3 × Z_2', () => direct(group('S_3'), cyclic(2))] },
+  { id: 'Units mod 15 and Z_2 × Z_4', a: ['the numbers prime to 15, multiplied mod 15', () => unitsModulo(15)], b: ['Z_2 × Z_4', () => abelian([2, 4])] },
+  { id: 'D_4 and Q_8', a: ['D_4', () => group('D_4')], b: ['Q_8', () => group('Q_8')] },
+  { id: 'D_6 and A_4', a: ['D_6', () => dihedral(6)], b: ['A_4', () => alternating(4)] },
+  { id: 'SL(2, 3) and S_4', a: ['SL(2, 3)', () => specialLinear(3)], b: ['S_4', () => group('S_4')] },
+  { id: 'Icosahedron and PSL(2, 5)', a: ['the turns of an icosahedron', () => turnGroup('icosahedron').group], b: ['PSL(2, 5)', () => projectiveSpecialLinear(5)] },
 ];
+const made = new Map<string, [FiniteGroup, FiniteGroup]>();
+const pairOf = (id: string) => {
+  const p = PAIRS.find((x) => x.id === id)!;
+  if (!made.has(id)) made.set(id, [p.a[1](), p.b[1]()]);
+  return made.get(id)!;
+};
 
+/** Two tables that look different. Either one can be rearranged into the other, or some question has two answers. */
 export function IsomorphismDetector() {
-  const [aIdx, setAIdx] = useState(4); // Z6
-  const [bIdx, setBIdx] = useState(5); // S3
-
-  const elemA = GROUPS[aIdx].getElements();
-  const elemB = GROUPS[bIdx].getElements();
-  const tableA = buildCayleyTable(elemA);
-  const tableB = buildCayleyTable(elemB);
-
-  const sameOrder = elemA.length === elemB.length;
-  const isIso = sameOrder ? checkIsomorphism(tableA, tableB) : false;
+  const [id, setId] = useState(PAIRS[0].id);
+  const pair = PAIRS.find((p) => p.id === id)!;
+  const [A, B] = pairOf(id);
+  const [matched, setMatched] = useState(false);
+  const [which, setWhich] = useState(0);
+  const first = useMemo(() => isomorphism(A, B), [A, B]);
+  const autos = useMemo(() => (first ? automorphisms(A) : []), [A, first]);
+  // Do an automorphism of A first, and then the match that was found.
+  const map = useMemo(() => first && Int32Array.from({ length: A.n }, (_, a) => first[(autos[which % autos.length] ?? [])[a] ?? a]), [first, autos, which, A]);
+  const back = useMemo(() => {
+    const out = new Int32Array(B.n);
+    map?.forEach((b, a) => (out[b] = a));
+    return out;
+  }, [map, B]);
+  const listed = useMemo(() => Array.from({ length: A.n }, (_, i) => i), [A]);
+  // The first table is listed so that its subgroups show as blocks.
+  const own = useMemo(() => nested(A), [A]);
+  const rank = useMemo(() => {
+    const out = new Int32Array(A.n);
+    own.forEach((x, i) => (out[x] = i));
+    return out;
+  }, [A, own]);
+  const order = useMemo(() => (matched && map ? own.map((a) => map[a]) : listed), [matched, map, own, listed]);
+  const tint = (i: number) => (i === 0 ? INK.home : A.n <= 12 ? shade(i - 1, A.n - 1) : rainbow(i / A.n));
+  const colour = (x: number) => tint(rank[x]);
+  const differ = useMemo(() => (first ? [] : QUESTIONS.filter((q) => q.answer(A) !== q.answer(B))), [A, B, first]);
+  const short = (s: string) => (s.length > 24 ? 'numbers' : s);
+  const texts = A.n <= 12;
+  const probe = A.gens;
 
   return (
-    <div className="bg-card rounded-xl border border-border p-6">
-      <p className="text-sm text-muted-foreground mb-4">
-        Select two groups and check if they are isomorphic (have the same structure).
-      </p>
-
-      <div className="flex flex-wrap items-center gap-3 mb-6">
-        <select value={aIdx} onChange={e => setAIdx(Number(e.target.value))} className="px-3 py-2 text-sm rounded-lg border border-border bg-white dark:bg-gray-700 text-foreground">
-          {GROUPS.map((g, i) => <option key={i} value={i}>{g.label} (order {g.getElements().length})</option>)}
-        </select>
-        <span className="text-muted-foreground font-mono text-lg">=?</span>
-        <select value={bIdx} onChange={e => setBIdx(Number(e.target.value))} className="px-3 py-2 text-sm rounded-lg border border-border bg-white dark:bg-gray-700 text-foreground">
-          {GROUPS.map((g, i) => <option key={i} value={i}>{g.label} (order {g.getElements().length})</option>)}
-        </select>
-      </div>
-
-      <div className={`p-4 rounded-lg text-center ${
-        !sameOrder
-          ? 'bg-red-50 dark:bg-red-900/20'
-          : isIso
-          ? 'bg-primary/10'
-          : 'bg-amber-50 dark:bg-amber-900/20'
-      }`}>
-        {!sameOrder ? (
-          <p className="text-red-700 dark:text-red-300">
-            Different orders ({elemA.length} vs {elemB.length}). <strong>Not isomorphic.</strong>
-          </p>
-        ) : isIso ? (
-          <p className="text-module">
-            <strong><MathText>{GROUPS[aIdx].label}</MathText></strong> and <strong><MathText>{GROUPS[bIdx].label}</MathText></strong> are <strong className="text-module">isomorphic!</strong> They have identical structure.
-          </p>
-        ) : (
-          <p className="text-amber-700 dark:text-amber-300">
-            Same order ({elemA.length}) but <strong className="text-amber-600">not isomorphic</strong>. Different structure!
-          </p>
-        )}
-      </div>
-    </div>
+    <DemoFrame>
+      <Panels>
+        <TableView n={A.n} order={own} names={A.names} height={380} label={`The multiplication table of ${pair.a[0]}, ${A.n} elements.`} cell={(a, b) => ({ colour: colour(times(A, a, b)), text: texts ? A.names[times(A, a, b)] : undefined })} />
+        <TableView n={B.n} order={order} names={B.names} height={380} label={`The multiplication table of ${pair.b[0]}, ${matched ? 'rearranged to match the first' : 'as it is usually listed'}.`} cell={(a, b) => {
+          const c = times(B, a, b);
+          return { colour: map && matched ? colour(back[c]) : tint(c), text: texts ? B.names[c] : undefined };
+        }} />
+      </Panels>
+      <DemoControls>
+        <OptionGroup aria-label="Pair of groups" options={PAIRS.map((p) => ({ value: p.id, label: <MathText>{p.id}</MathText> }))} value={id} onValueChange={(v) => {
+          setId(v);
+          setMatched(false);
+          setWhich(0);
+        }} />
+        <div className="flex flex-wrap gap-2">
+          <ToggleButton pressed={matched} onPressedChange={setMatched} disabled={!first}>Rearrange the second to match</ToggleButton>
+          <ActionButton onClick={() => {
+            setMatched(true);
+            setWhich((w) => (w + 1) % autos.length);
+          }} disabled={autos.length < 2}>Another way to match</ActionButton>
+        </div>
+        <DemoCallout>
+          {first && map ? (
+            matched ? (
+              <>
+                Square for square, the two pictures are the same. One matching sends {probe.map((g, i) => <span key={g}>{i > 0 && (i === probe.length - 1 ? ' and ' : ', ')}<strong><MathText>{A.names[g]}</MathText></strong> to <strong><MathText>{B.names[map[g]]}</MathText></strong></span>)}. There {autos.length === 1 ? 'is only one' : <>are {count(autos.length)}</>} that work{autos.length === 1 ? 's' : ''}.
+              </>
+            ) : (
+              <>These two have different elements and different tables, and yet they are the same group. Rearrange the second to see it.</>
+            )
+          ) : (
+            <>
+              No matching exists. {differ.slice(0, 2).map((q) => <span key={q.id} className="block">{q.ask} <strong><MathText>{short(pair.a[0])}</MathText></strong>: {q.answer(A)}. <strong><MathText>{pair.b[0]}</MathText></strong>: {q.answer(B)}.</span>)}
+              <span className="block">A matching would have to carry one answer to the other.</span>
+            </>
+          )}
+        </DemoCallout>
+      </DemoControls>
+    </DemoFrame>
   );
 }

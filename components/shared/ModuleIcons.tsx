@@ -6,7 +6,7 @@ interface IconProps {
 }
 
 /**
- * Group Theory - Rubik's Cube icon
+ * Group Theory - Cayley diagram icon
  */
 export function GroupTheoryIcon({ className = '', size = 32 }: IconProps) {
   return (
@@ -18,19 +18,24 @@ export function GroupTheoryIcon({ className = '', size = 32 }: IconProps) {
       xmlns="http://www.w3.org/2000/svg"
       className={className}
     >
-      {/* 3D cube face - front */}
-      <rect x="8" y="12" width="6" height="6" className="fill-blue-500" stroke="currentColor" strokeWidth="0.5" />
-      <rect x="14" y="12" width="6" height="6" className="fill-blue-400" stroke="currentColor" strokeWidth="0.5" />
-      <rect x="8" y="18" width="6" height="6" className="fill-blue-600" stroke="currentColor" strokeWidth="0.5" />
-      <rect x="14" y="18" width="6" height="6" className="fill-blue-500" stroke="currentColor" strokeWidth="0.5" />
-
-      {/* Top face */}
-      <polygon points="8,12 14,8 26,8 20,12" className="fill-white dark:fill-gray-200" stroke="currentColor" strokeWidth="0.5" />
-      <polygon points="14,12 20,8 26,8 20,12" className="fill-gray-100 dark:fill-gray-300" stroke="currentColor" strokeWidth="0.5" />
-
-      {/* Right face */}
-      <polygon points="20,12 26,8 26,20 20,24" className="fill-red-500" stroke="currentColor" strokeWidth="0.5" />
-      <polygon points="20,18 26,14 26,20 20,24" className="fill-red-600" stroke="currentColor" strokeWidth="0.5" />
+      {/* Cayley diagram of the symmetries of a triangle: two triangles of turns, joined by flips */}
+      <g stroke="currentColor" strokeWidth="0.75">
+        <line x1="16" y1="4" x2="16" y2="12" />
+        <line x1="4.7" y1="24.5" x2="12" y2="20.6" />
+        <line x1="27.3" y1="24.5" x2="20" y2="20.6" />
+      </g>
+      <polygon points="16,4 27.3,24.5 4.7,24.5" className="stroke-teal-500" strokeWidth="1.8" strokeLinejoin="round" />
+      <polygon points="16,12 20,20.6 12,20.6" className="stroke-amber-500" strokeWidth="1.8" strokeLinejoin="round" />
+      <g className="fill-teal-500" stroke="currentColor" strokeWidth="0.5">
+        <circle cx="16" cy="4" r="2.6" />
+        <circle cx="4.7" cy="24.5" r="2.6" />
+        <circle cx="27.3" cy="24.5" r="2.6" />
+      </g>
+      <g className="fill-amber-500" stroke="currentColor" strokeWidth="0.5">
+        <circle cx="16" cy="12" r="2" />
+        <circle cx="12" cy="20.6" r="2" />
+        <circle cx="20" cy="20.6" r="2" />
+      </g>
     </svg>
   );
 }

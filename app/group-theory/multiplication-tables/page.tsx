@@ -1,129 +1,66 @@
-'use client';
-
+import React from 'react';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Formula } from '@/components/ProofTechniques/shared/Proof';
 import { GroupTheoryPageLayout } from '@/components/GroupTheory/GroupTheoryPageLayout';
-import { DeepDive } from '@/components/shared/DeepDive';
-import { CayleyTableBuilder } from '@/components/GroupTheory/MultiplicationTables/CayleyTableBuilder';
-import { TableColoring } from '@/components/GroupTheory/MultiplicationTables/TableColoring';
-import { AbelianComparison } from '@/components/GroupTheory/MultiplicationTables/AbelianComparison';
+import { AbelianComparison } from '@/components/GroupTheory/Tables/AbelianComparison';
+import { CayleyTableBuilder } from '@/components/GroupTheory/Tables/CayleyTableBuilder';
+import { TableColoring } from '@/components/GroupTheory/Tables/TableColoring';
+import { Closing, Drawer, Fact, LessonLink, Opening, Part, Prose } from '@/components/GroupTheory/shared/Lesson';
 
 export default function MultiplicationTablesPage() {
   return (
     <GroupTheoryPageLayout slug="multiplication-tables">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Multiplication Tables
-        </h2>
-        <p className="text-foreground/80">
-          A multiplication table lists every product in a group. Color it in and
-          hidden patterns jump out.
-        </p>
-      </section>
+      <Opening title="Multiplication Tables">
+        Write every product of a small group in a square and you have the whole of it on one page. The square is never a jumble. It obeys strict rules, and its patterns show what the group is made of.
+      </Opening>
 
-      {/* Demo 1: Table Builder */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Build the Table
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Choose a group and click cells to reveal products one at a time,
-          predicting each before you click. Notice that no row or column ever
-          repeats an element.
-        </p>
-        <CayleyTableBuilder />
-        <DeepDive title="Multiplication Tables" accentColor="teal">
-          <p>
-            A group&apos;s <strong>Cayley table</strong> (or multiplication table) lists every
-            possible product. Color-coding reveals deep structure: the Latin square property,
-            subgroup patterns, and whether the group is abelian.
-          </p>
-          <p>
-            While Cayley diagrams show the &quot;shape&quot; of a group, multiplication
-            tables give a complete, unambiguous specification of its operation.
-          </p>
-        </DeepDive>
-        <DeepDive title="Build the Table" accentColor="teal">
-          <p>
-            Click cells to reveal products one at a time. Can you predict the result before
-            clicking? Try to fill in the entire table for Z3 or V4.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Every row and every column contains each element
-            exactly once. This is the <em>Latin square</em> property, and it follows
-            directly from the group axioms.
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="A Table Fills Itself In" intro="The row gives the first letter and the column the second. Put a letter in any open box and watch how many others are settled by it." demo={<CayleyTableBuilder />} minHeight={860}>
+        <Fact kind="Fact" name="every row is a rearrangement">
+          In a group table each element appears exactly once in every row and once in every column. If <em>ax</em> = <em>ay</em>, undo the <em>a</em> on both sides and <em>x</em> = <em>y</em>.
+        </Fact>
+        <Prose>
+          With five or seven letters there is one group, however you fill it in. With six there are two, and with eight there are five. The other tables are the same groups with the letters renamed. Two groups that differ only in their names are called <strong>isomorphic</strong>, and from here on they count as one.
+        </Prose>
+      </Part>
 
-      {/* Demo 2: Table Coloring */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Color-Coded Tables
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Choose a group and switch between the element, diagonal and none
-          coloring modes. Compare Z4, whose table mirrors across the diagonal,
-          with S3, whose table does not.
-        </p>
-        <TableColoring />
-        <DeepDive title="Color-Coded Tables" accentColor="teal">
-          <p>
-            Apply different coloring modes to reveal hidden structure. Element coloring
-            shows the Latin square pattern. Diagonal mode highlights symmetry -- abelian
-            groups have symmetric tables.
-          </p>
-          <p>
-            <strong>Key insight:</strong> A group is abelian if and only if its
-            multiplication table is symmetric across the main diagonal. Switch between
-            Z4 (symmetric) and S3 (not symmetric) to see this clearly.
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="Rearranged Until It Shows" intro="Move whole rows and columns about and the group does not change. Gather them by a subgroup, and blocks may appear." demo={<TableColoring />} minHeight={960}>
+        <Prose>
+          Each colour is a <strong>coset</strong>, a copy of the subgroup shifted by one element. In S<sub>4</sub> the subgroup Z<sub>2</sub> × Z<sub>2</sub> comes in two sorts. One gives clean blocks and the other stripes. <LessonLink slug="products-and-quotients">Products and Quotients</LessonLink> is about that
+          difference.
+        </Prose>
+      </Part>
 
-      {/* Demo 3: Abelian Comparison */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Abelian vs Non-Abelian
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Compare Z6 and S3, two groups of order 6, side by side. Red outlines
-          mark the cells where a · b differs from b · a.
-        </p>
-        <AbelianComparison />
-        <DeepDive title="Abelian vs Non-Abelian" accentColor="teal">
+      <Part title="How Often Does Order Matter?" intro="In the first picture a square is lit when its row and column commute. In the second, each dot is a group. Tap one to look at it." demo={<AbelianComparison />} minHeight={960}>
+        <Fact name="the five eighths bound">
+          If more than 5/8 of the pairs of elements in a finite group commute, then all of them do.
+        </Fact>
+        <Drawer title="Why there is a gap">
           <p>
-            Compare Z6 (abelian, cyclic) with S3 (non-abelian) side by side. Both have
-            order 6, but their multiplication tables look very different. Red outlines mark
-            cells where a · b is different from b · a.
+            Let <em>Z</em> be the <strong>centre</strong>, the elements that commute with everything. If the group is not abelian, <em>Z</em> is at most a quarter of it. A group in which the centre were a half or a third of everything would have to be abelian after all, because one element and the centre
+            would generate it.
           </p>
           <p>
-            <strong>Key insight:</strong> Z6 and S3 both have 6 elements, but they are
-            fundamentally different groups. Z6 is generated by a single element of order 6,
-            while S3 requires two generators and has non-commuting elements.
+            An element outside the centre commutes with at most half of the group, since the elements that do commute with it form a subgroup that is not everything. So the share of commuting pairs is at most
           </p>
-        </DeepDive>
-      </section>
+          <Formula>
+            ¼ × 1 + ¾ × ½ = ⅝.
+          </Formula>
+          <p>
+            The symmetries of a square reach the bound, and so do the quaternions. The share always equals the number of conjugacy classes divided by the order of the group, a fact noted by Paul Erdős and Pál Turán in the 1960s.
+          </p>
+        </Drawer>
+      </Part>
 
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-teal-50 to-cyan-50 dark:from-teal-900/20 dark:to-cyan-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>
-            <strong>Cayley table</strong> -- lists every product a · b in the group
-          </li>
-          <li>
-            <strong>Latin square</strong> -- each element appears exactly once per row and column
-          </li>
-          <li>
-            <strong>Abelian detection</strong> -- symmetric table means commutative group
-          </li>
-          <li>
-            <strong>Same order, different structure</strong> -- Z6 and S3 prove that order alone does not determine a group
-          </li>
-        </ul>
-      </section>
+      <Closing
+        points={[
+          'A table holds everything there is to know about a finite group.',
+          'Each row and each column contains every element once.',
+          'Rows and columns can be reordered freely. The right order brings out subgroups and cosets.',
+          'A group either is abelian or has at most five eighths of its pairs commuting.',
+        ]}
+      >
+        <LessonLink slug="conjugacy">Conjugacy</LessonLink> for the classes behind that share, and <ModuleLink href="/representation-theory/character-tables">Character Tables</ModuleLink> for a much smaller square that says nearly as much.
+      </Closing>
     </GroupTheoryPageLayout>
   );
 }
