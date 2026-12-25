@@ -164,13 +164,19 @@ function unify(a0: Ty, b0: Ty, where: Lam): void {
   }
 }
 const WORD = { imp: 'a function', and: 'a pair', or: 'a choice', top: 'the empty token', bot: 'the impossible' } as const;
-export type Typed = { ok: true; type: Formula; inputs: { x: string; type: Formula }[] } | { ok: false; error: string };
+export type Typed = { ok: true; type: Formula; inputs: { x: string; type: Formula }[]; /** The type of every part, by its path. */ parts: ReadonlyMap<LamPath, Formula> } | { ok: false; error: string };
 /** The most general type (Hindley 1969, Milner 1978), read as a formula with letters A, B, C … Loose variables become assumptions. */
 export function typeOf(t: Lam): Typed {
   let n = 0;
   const fresh = (): Ty => ({ v: n++ });
   const loose = new Map<string, Ty>();
-  const go = (e: Lam, env: ReadonlyMap<string, Ty>): Ty => {
+  const at = new Map<LamPath, Ty>();
+  const go = (e: Lam, env: ReadonlyMap<string, Ty>, path: LamPath = ''): Ty => {
+    const ty = look(e, env, path);
+    at.set(path, ty);
+    return ty;
+  };
+  const look = (e: Lam, env: ReadonlyMap<string, Ty>, path: LamPath): Ty => {
     switch (e.k) {
       case 'var': {
         const known = env.get(e.x) ?? loose.get(e.x);
@@ -182,32 +188,32 @@ export function typeOf(t: Lam): Typed {
       case 'unit': return { op: 'top' };
       case 'lam': {
         const a = fresh();
-        return { op: 'imp', a, b: go(e.a, new Map(env).set(e.x, a)) };
+        return { op: 'imp', a, b: go(e.a, new Map(env).set(e.x, a), `${path}a`) };
       }
       case 'app': {
-        const f = go(e.a, env);
-        const a = go(e.b, env);
+        const f = go(e.a, env, `${path}a`);
+        const a = go(e.b, env, `${path}b`);
         const b = fresh();
         unify(f, { op: 'imp', a, b }, e);
         return b;
       }
-      case 'pair': return { op: 'and', a: go(e.a, env), b: go(e.b, env) };
+      case 'pair': return { op: 'and', a: go(e.a, env, `${path}a`), b: go(e.b, env, `${path}b`) };
       case 'fst':
       case 'snd': {
         const [a, b] = [fresh(), fresh()];
-        unify(go(e.a, env), { op: 'and', a, b }, e);
+        unify(go(e.a, env, `${path}a`), { op: 'and', a, b }, e);
         return e.k === 'fst' ? a : b;
       }
-      case 'inl': return { op: 'or', a: go(e.a, env), b: fresh() };
-      case 'inr': return { op: 'or', a: fresh(), b: go(e.a, env) };
+      case 'inl': return { op: 'or', a: go(e.a, env, `${path}a`), b: fresh() };
+      case 'inr': return { op: 'or', a: fresh(), b: go(e.a, env, `${path}a`) };
       case 'absurd':
-        unify(go(e.a, env), { op: 'bot' }, e);
+        unify(go(e.a, env, `${path}a`), { op: 'bot' }, e);
         return fresh();
       case 'case': {
         const [a, b] = [fresh(), fresh()];
-        unify(go(e.a, env), { op: 'or', a, b }, e.a);
-        const p = go(e.b, new Map(env).set(e.x, a));
-        unify(p, go(e.c, new Map(env).set(e.y, b)), e);
+        unify(go(e.a, env, `${path}a`), { op: 'or', a, b }, e.a);
+        const p = go(e.b, new Map(env).set(e.x, a), `${path}b`);
+        unify(p, go(e.c, new Map(env).set(e.y, b), `${path}c`), e);
         return p;
       }
     }
@@ -228,7 +234,8 @@ export function typeOf(t: Lam): Typed {
       return x.op === 'imp' ? (b.k === 'bot' ? not(a) : imp(a, b)) : x.op === 'and' ? and(a, b) : or(a, b);
     };
     const inputs = [...loose].map(([x, y]) => ({ x, type: read(y) }));
-    return { ok: true, type: read(ty), inputs };
+    const type = read(ty);
+    return { ok: true, type, inputs, parts: new Map([...at].map(([k, t]) => [k, read(t)])) };
   } catch (e) {
     if (e instanceof Problem) return { ok: false, error: e.message };
     throw e;
@@ -373,12 +380,12 @@ export function prettyNames(t: Lam): Lam {
 export interface Deal {
   /** What the program says now. */
   answer: 'no' | 'yes';
-  evidence: number | null;
+  evidence: string | null;
   rewinds: number;
   log: string[];
 }
 export const openDeal = (): Deal => ({ answer: 'no', evidence: null, rewinds: 0, log: ['The program must answer “A” or “not A”. It has no evidence, so it says “not A” and saves this moment.'] });
-export function challenge(d: Deal, evidence: number, good: boolean): Deal {
+export function challenge(d: Deal, evidence: string, good: boolean): Deal {
   if (d.answer === 'yes') return d;
   if (!good) return { ...d, log: [...d.log, `The customer offers ${evidence}. It is not evidence for A, so “not A” still stands.`] };
   return { answer: 'yes', evidence, rewinds: d.rewinds + 1, log: [...d.log, `The customer hands over ${evidence}, which proves A.`, `The program goes back to the saved moment and answers “A”, with ${evidence} as its evidence.`] };

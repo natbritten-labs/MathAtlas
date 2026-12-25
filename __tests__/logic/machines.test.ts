@@ -64,11 +64,11 @@ describe('programs and their types', () => {
   });
   it('goes back on its word once', () => {
     let d = openDeal();
-    d = challenge(d, 4, false);
+    d = challenge(d, '4', false);
     expect(d.answer).toBe('no');
-    d = challenge(d, 7, true);
-    expect(d).toMatchObject({ answer: 'yes', evidence: 7, rewinds: 1 });
-    expect(challenge(d, 9, true)).toBe(d);
+    d = challenge(d, '7', true);
+    expect(d).toMatchObject({ answer: 'yes', evidence: '7', rewinds: 1 });
+    expect(challenge(d, '9', true)).toBe(d);
   });
 });
 

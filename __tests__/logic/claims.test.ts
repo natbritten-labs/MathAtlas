@@ -7,6 +7,7 @@ import { solveSudoku } from '@/lib/logic/puzzles';
 import { truth } from '@/lib/logic/model';
 import { skyWorld, type Thing } from '@/lib/logic/sky';
 import { SENTENCES, START } from '@/components/Logic/Predicate/skyStart';
+import { CLAIMS } from '@/components/Logic/Programs/TheTurncoat';
 import { SUDOKUS, cellsOf } from '@/lib/logic/sudokus';
 
 /** Numbers that the pages and narrations state outright. */
@@ -60,5 +61,20 @@ describe('games', () => {
     const g = (m: number, n: number) => new Game({ a: orderWorld(m), b: orderWorld(n), words: [['<', 2]] });
     expect(g(6, 7).copierWins([], 3)).toBe(false);
     expect(g(7, 8).copierWins([], 3)).toBe(true);
+  });
+
+  it('evidence offered to the program that goes back on its word', () => {
+    for (const c of [CLAIMS.euler, CLAIMS.square]) expect(c.good(BigInt(c.known!))).toBe(true);
+    for (let n = 0; n < 40; n++) expect(CLAIMS.euler.good(BigInt(n))).toBe(false);
+    // The least solution of x² − 991y² = 1, from the continued fraction of √991.
+    let [m, d, a] = [0, 1, 31];
+    let [p0, p1, q0, q1] = [BigInt(1), BigInt(31), BigInt(0), BigInt(1)];
+    while (p1 * p1 - BigInt(991) * q1 * q1 !== BigInt(1)) {
+      m = d * a - m;
+      d = (991 - m * m) / d;
+      a = Math.floor((31 + m) / d);
+      [p0, p1, q0, q1] = [p1, BigInt(a) * p1 + p0, q1, BigInt(a) * q1 + q0];
+    }
+    expect(String(q1)).toBe(CLAIMS.square.known);
   });
 });
