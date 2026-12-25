@@ -1,0 +1,9 @@
+You tell a secret to two friends. By the evening, does everyone know, or has it been forgotten? The answer depends less on the secret than on the network it travels through.
+
+In the first demo something spreads through a network of twelve hundred. Rose means ill, amber means recovered, and blue means protected from the start. It is a very simple model, and it describes no real disease. But it shows one thing clearly. Suppose you can protect one in ten. If you choose them at random, it helps a little. If you choose the best connected, it helps a lot. But who are they? Here is a neat trick. Pick people at random, ask each of them to name a friend, and protect the friend. Popular people get named more often. So you find many of them, without ever seeing the network.
+
+In the second demo every dot is a whole outbreak. Look at how the dots are split. Along the bottom are those that died out at once. High up, close to the white curve, are those that took off. In between there is almost nothing. Move the amber line towards the shaded part. There, each case leads to fewer than one new case on average, and nothing can take off. In the network with hubs, the shaded part nearly disappears.
+
+The third demo is a net with some of its threads cut. Is there still a way from one side to the other? Below one half, no. Above one half, yes. In a large net the change comes very suddenly.
+
+And exactly at one half? Then the chance of getting across is one half as well, for any size of this net. The reason is beautiful. Either you can cross along the threads, or someone else can walk from top to bottom through the gaps. Exactly one of you succeeds, and by symmetry the game is fair.

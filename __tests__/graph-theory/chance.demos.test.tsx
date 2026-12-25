@@ -13,6 +13,9 @@ import { PassTheLetter } from '@/components/GraphTheory/SmallWorlds/PassTheLette
 import { CloseTheAirports } from '@/components/GraphTheory/RealNetworks/CloseTheAirports';
 import { GroupsInABrain } from '@/components/GraphTheory/RealNetworks/GroupsInABrain';
 import { BusyBridges } from '@/components/GraphTheory/RealNetworks/BusyBridges';
+import { AnOutbreak } from '@/components/GraphTheory/Spreading/AnOutbreak';
+import { DieOutOrTakeOff } from '@/components/GraphTheory/Spreading/DieOutOrTakeOff';
+import { ThroughTheNet } from '@/components/GraphTheory/Spreading/ThroughTheNet';
 import { testDemos } from '../quantum-mechanics/demoHarness';
 
-testDemos('Graph Theory demos: spectra, chance and networks', { HearTheGraph, DrawnByVibrations, NetOfWires, ForgetfulWalk, FindTheBottleneck, RoomToGrow, TheGiant, OneEdgeAtATime, SuddenChange, SmallWorldDemo, ScaleFreeDemo, PassTheLetter, CloseTheAirports, GroupsInABrain, BusyBridges });
+testDemos('Graph Theory demos: spectra, chance and networks', { HearTheGraph, DrawnByVibrations, NetOfWires, ForgetfulWalk, FindTheBottleneck, RoomToGrow, TheGiant, OneEdgeAtATime, SuddenChange, SmallWorldDemo, ScaleFreeDemo, PassTheLetter, CloseTheAirports, GroupsInABrain, BusyBridges, AnOutbreak, DieOutOrTakeOff, ThroughTheNet });

@@ -107,3 +107,38 @@ export function protect(g: Graph, count: number, rule: Rule, rand: () => number)
   for (let v = 0; chosen.size < want; v++) chosen.add(v);
   return [...chosen];
 }
+
+/** One outbreak in which every link passes it on with chance t, each on its own: how many it reaches. */
+export function reach(adj: readonly (readonly number[])[], t: number, first: number, rand: () => number): number {
+  const seen = new Uint8Array(adj.length);
+  seen[first] = 1;
+  const queue = [first];
+  for (let i = 0; i < queue.length; i++) {
+    for (const w of adj[queue[i]]) {
+      if (seen[w] || rand() >= t) continue;
+      seen[w] = 1;
+      queue.push(w);
+    }
+  }
+  return queue.length;
+}
+
+/** The share that a large outbreak reaches, predicted from the numbers of links alone as if they were joined at random (Newman, 2002). It is also the chance that an outbreak becomes large. */
+export function largeShare(degree: readonly number[], t: number): number {
+  const tally = new Map<number, number>();
+  for (const d of degree) tally.set(d, (tally.get(d) ?? 0) + 1);
+  const total = degree.reduce((a, b) => a + b, 0);
+  if (!total) return 0;
+  // The chance that following a link does not lead into the large outbreak.
+  let u = 0;
+  for (let k = 0; k < 5000; k++) {
+    const x = 1 - t + t * u;
+    let next = 0;
+    for (const [d, c] of tally) if (d) next += (c * d * x ** (d - 1)) / total;
+    if (Math.abs(next - u) < 1e-12) break;
+    u = next;
+  }
+  let miss = 0;
+  for (const [d, c] of tally) miss += (c / degree.length) * (1 - t + t * u) ** d;
+  return Math.max(0, 1 - miss);
+}
