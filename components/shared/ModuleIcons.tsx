@@ -544,93 +544,17 @@ export function FluidDynamicsIcon({ className = '', size = 32 }: IconProps) {
 }
 
 /**
- * General Relativity - Curved spacetime grid with light bending
+ * Relativity - A light cone, with one life curving up through the present moment
  */
 export function RelativityIcon({ className = '', size = 32 }: IconProps) {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 32 32"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-    >
-      {/* Curved spacetime grid lines - horizontal */}
-      <path
-        d="M4,10 Q16,10 28,10"
-        stroke="currentColor"
-        strokeWidth="0.8"
-        fill="none"
-        opacity="0.25"
-      />
-      <path
-        d="M4,16 Q12,16 16,20 Q20,16 28,16"
-        stroke="currentColor"
-        strokeWidth="0.8"
-        fill="none"
-        opacity="0.25"
-      />
-      <path
-        d="M4,22 Q12,22 16,26 Q20,22 28,22"
-        stroke="currentColor"
-        strokeWidth="0.8"
-        fill="none"
-        opacity="0.25"
-      />
-
-      {/* Curved spacetime grid lines - vertical */}
-      <path
-        d="M10,4 Q10,12 12,18 Q10,24 10,28"
-        stroke="currentColor"
-        strokeWidth="0.8"
-        fill="none"
-        opacity="0.25"
-      />
-      <path
-        d="M16,4 Q16,10 16,18 Q16,24 16,28"
-        stroke="currentColor"
-        strokeWidth="0.8"
-        fill="none"
-        opacity="0.25"
-      />
-      <path
-        d="M22,4 Q22,12 20,18 Q22,24 22,28"
-        stroke="currentColor"
-        strokeWidth="0.8"
-        fill="none"
-        opacity="0.25"
-      />
-
-      {/* Central mass (black hole) */}
-      <circle cx="16" cy="20" r="3" className="fill-amber-500" />
-
-      {/* Light ray bending around mass */}
-      <path
-        d="M4,7 Q10,7 14,12 Q16,15 18,12 Q22,7 28,7"
-        className="stroke-amber-400"
-        strokeWidth="2"
-        fill="none"
-        strokeLinecap="round"
-      />
-
-      {/* Second light ray */}
-      <path
-        d="M6,13 Q12,13 15,17"
-        className="stroke-amber-300"
-        strokeWidth="1.5"
-        fill="none"
-        strokeLinecap="round"
-        opacity="0.6"
-      />
-      <path
-        d="M17,17 Q20,13 26,13"
-        className="stroke-amber-300"
-        strokeWidth="1.5"
-        fill="none"
-        strokeLinecap="round"
-        opacity="0.6"
-      />
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <path d="M5,6 L27,26 A11,2.8 0 0 1 5,26 L27,6 A11,2.8 0 0 0 5,6 Z" className="fill-amber-500" opacity="0.22" />
+      <path d="M5,6 L27,26 M27,6 L5,26" className="stroke-amber-500" strokeWidth="2" strokeLinecap="round" />
+      <ellipse cx="16" cy="6" rx="11" ry="2.8" className="stroke-amber-500" strokeWidth="1.6" />
+      <ellipse cx="16" cy="26" rx="11" ry="2.8" className="stroke-amber-500" strokeWidth="1.6" />
+      <path d="M13,27 C13.5,22 16,19 16,16 S18.5,10 19,5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="16" cy="16" r="2.4" fill="currentColor" />
     </svg>
   );
 }

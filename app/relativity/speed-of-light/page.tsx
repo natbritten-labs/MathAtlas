@@ -1,165 +1,97 @@
-'use client';
-
-import dynamic from 'next/dynamic';
-import { RelativityPageLayout } from '@/components/Relativity/RelativityPageLayout';
+import React from 'react';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { PageHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
-const LightClockDemo = dynamic(() => import('@/components/Relativity/SpeedOfLight/LightClockDemo').then(m => m.LightClockDemo), { ssr: false });
-const VelocityAddition = dynamic(() => import('@/components/Relativity/SpeedOfLight/VelocityAddition').then(m => m.VelocityAddition), { ssr: false });
-const SpacetimeIntervalCalc = dynamic(() => import('@/components/Relativity/SpeedOfLight/SpacetimeIntervalCalc').then(m => m.SpacetimeIntervalCalc), { ssr: false });
-const MuonDecayDemo = dynamic(() => import('@/components/Relativity/SpeedOfLight/MuonDecayDemo').then(m => m.MuonDecayDemo), { ssr: false });
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Formula, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
+import { RelativityPageLayout } from '@/components/Relativity/RelativityPageLayout';
+import { DemoSection, LINK, Prose } from '@/components/Relativity/shared/DemoSection';
+import { MichelsonDemo } from '@/components/Relativity/Light/MichelsonDemo';
+import { LightClockDemo } from '@/components/Relativity/Light/LightClockDemo';
+import { VelocityAddition } from '@/components/Relativity/Light/VelocityAddition';
+
+export const metadata: Metadata = {
+  title: 'The Speed of Light | Relativity | MathAtlas',
+  description:
+    'Turn the Michelson–Morley interferometer against its real 1887 readings, see why moving light clocks must run slow and shrink, and add speeds that never pass light.',
+};
 
 export default function SpeedOfLightPage() {
   return (
     <RelativityPageLayout slug="speed-of-light">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          The Cosmic Speed Limit
-        </h2>
-        <p className="text-foreground/80">
-          Light moves at the same speed for every observer, however fast they are going. Hold
-          that one fact fixed and clocks slow down, lengths shrink, and speeds stop adding up.
+      <PageHeader title="The Speed of Light" theme="amber">
+        <p>
+          Run after a sound and it seems slower. Run after a flash of light and nothing changes: it still leaves you at 299,792,458 metres a second. That one stubborn fact, taken seriously, remakes time and space.
         </p>
-      </section>
+      </PageHeader>
 
-      {/* Demo 1: Light Clock */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          The Light Clock
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Drag the velocity slider and watch the moving clock&apos;s photon take a longer
-          diagonal path. Light can&apos;t go faster, so the moving clock ticks slower; at 86.6%
-          of light speed it runs at half rate.
-        </p>
-        <LightClockDemo />
-        <DeepDive title="The Cosmic Speed Limit" accentColor="amber">
+      <DemoSection title="The Wind That Was Not There" try="Drag the grip to turn the stone slab, and compare the pattern you would expect with the readings taken in 1887." demo={<MichelsonDemo />} minHeight={1000}>
+        <Prose>
+          In the 1880s light was thought to be a wave in a medium, the ether, filling all of space. The Earth moves through space at 30 kilometres a second, so an ether wind should blow through every laboratory, and light should take a little
+          longer to go there and back along the wind than across it. Albert Michelson and Edward Morley floated a stone slab on mercury in Cleveland, Ohio, and turned it slowly while watching the interference of two beams at right angles.
+        </Prose>
+        <Prose>
+          The pattern hardly moved. Modern versions compare lasers in turning cavities, and limit any difference in the speed of light between two directions to about one part in 10<sup>18</sup> (Moritz Nagel and colleagues, 2015).
+        </Prose>
+      </DemoSection>
+
+      <DemoSection title="A Clock Made of Light" try="Set the clocks moving and see them disagree. Then drag the front mirror of the lowest clock until the two moving clocks tick together." demo={<LightClockDemo />} minHeight={820}>
+        <Prose>
+          In 1905 Albert Einstein kept two statements: the laws of physics are the same for everyone who moves steadily, and light in empty space has one speed for all of them. Then a pulse bouncing between two mirrors is an honest clock, and one
+          that flies past has farther to go between ticks.
+        </Prose>
+        <TheoremProof
+          kind="Theorem"
+          name="Time dilation"
+          accent="amber"
+          statement={<>A clock moving at speed v takes γ times as long between ticks as the same clock at rest, where γ = 1/√(1 − v²/c²).</>}
+        >
           <p>
-            In 1905, Einstein proposed something radical: the speed of light in vacuum,
-            <em> c</em> = 299,792,458 m/s, is the same for all observers regardless of
-            their motion. This single postulate, combined with the principle of relativity,
-            overturns our everyday intuitions about space and time.
+            Let the mirrors be L apart, across the motion. At rest a tick takes T = 2L/c. If the moving clock takes T′, then in half that time the pulse goes along the slanted side of a right triangle with legs L and vT′/2. Its speed is still c, so
+            (cT′/2)² = L² + (vT′/2)². Hence T′² (c² − v²) = 4L², and T′ = T/√(1 − v²/c²).
+          </p>
+        </TheoremProof>
+        <Prose>
+          Turn the clock to lie along the motion. The pulse now chases the front mirror and meets the back one: a round trip of L/(c − v) + L/(c + v) = γ² · 2L/c, too long by a factor γ. The two clocks can only agree if lengths along the motion
+          are divided by γ.
+        </Prose>
+      </DemoSection>
+
+      <DemoSection title="Adding Speeds" try="Launch a few more ships, then drag along the lowest scale to climb aboard one of them." demo={<VelocityAddition />} minHeight={820}>
+        <Formula>
+          speed of w on top of v = (v + w) / (1 + vw/c²)
+        </Formula>
+        <Prose>
+          At everyday speeds the denominator is 1 to within rounding, and speeds simply add. Put w = c and the answer is c whatever v is. Hippolyte Fizeau had measured the rule in 1851, half a century early: light in flowing water is carried
+          along by only part of the water’s speed, just as this formula says.
+        </Prose>
+        <DeepDive title="Rapidity, the quantity that does add" accentColor="amber">
+          <p>
+            Define the rapidity of a speed v by tanh η = v/c. The addition formula for the hyperbolic tangent, tanh(a + b) = (tanh a + tanh b)/(1 + tanh a tanh b), is exactly the rule above, so rapidities add like ordinary numbers. The speed of
+            light sits at infinite rapidity: however many equal steps you take, it is as far away as before.
           </p>
           <p>
-            Time slows down for moving objects. Lengths contract. And nothing with mass
-            can ever reach the speed of light. These aren&apos;t just theoretical
-            predictions — they&apos;re experimentally verified facts that GPS satellites
-            must account for every day.
+            Rapidity is an angle in the geometry of spacetime, in the sense in which slopes are awkward to add but the angles of slopes are not. See <ModuleLink href="/hyperbolic-geometry">Hyperbolic Geometry</ModuleLink>: the space of all
+            possible velocities, measured by rapidity, is the hyperbolic one.
           </p>
         </DeepDive>
-        <DeepDive title="The Light Clock" accentColor="amber">
-          <p>
-            Imagine a clock that ticks by bouncing a photon between two mirrors.
-            When the clock is stationary, the photon travels straight up and down.
-            But when the clock moves, the photon must travel a longer diagonal path —
-            yet light speed is constant. The only resolution: <strong>time itself
-            slows down</strong> for the moving clock.
-          </p>
-          <p>
-            <strong>Try it:</strong> Drag the velocity slider and watch the photon&apos;s
-            path stretch. The moving clock ticks slower by a factor of
-            &gamma; = 1/&radic;(1 - v&sup2;/c&sup2;). At 86.6% of light speed,
-            the clock runs at half the rate.
-          </p>
-        </DeepDive>
-      </section>
+      </DemoSection>
 
-      {/* Demo 2: Velocity Addition */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Relativistic Velocity Addition
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Set the two velocity sliders and compare the Galilean sum with Einstein&apos;s. Push
-          both close to c: the simple sum passes light speed, but the relativistic result never
-          does.
-        </p>
-        <VelocityAddition />
-        <DeepDive title="Relativistic Velocity Addition" accentColor="amber">
-          <p>
-            In everyday life, velocities simply add: if you walk at 5 km/h on a
-            train moving at 100 km/h, you move at 105 km/h relative to the ground.
-            But Einstein showed that the true formula is
-            v = (v₁ + v₂) / (1 + v₁v₂/c²). No matter how you combine velocities,
-            the result <strong>never exceeds c</strong>.
-          </p>
-        </DeepDive>
-      </section>
-
-      {/* Demo 3: Spacetime Interval */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          The Spacetime Interval
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Click the diagram to place two events and read off ds&sup2;. Try different placements
-          to see the pair switch between timelike, spacelike, and lightlike.
-        </p>
-        <SpacetimeIntervalCalc />
-        <DeepDive title="The Spacetime Interval" accentColor="amber">
-          <p>
-            While distances and time intervals change between reference frames,
-            the <strong>spacetime interval</strong> ds² = -c²dt² + dx² + dy² + dz²
-            is invariant — all observers agree on its value. It classifies pairs of
-            events as timelike (causally connected), spacelike (causally disconnected),
-            or lightlike (connected by light).
-          </p>
-          <p>
-            <strong>Key insight:</strong> The spacetime interval replaces the
-            Euclidean distance formula of everyday geometry. Its minus sign in
-            front of the time term is what makes spacetime fundamentally different
-            from ordinary 4D space.
-          </p>
-        </DeepDive>
-      </section>
-
-      {/* Demo 4: Muon Decay */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Cosmic Muons: Time Dilation in Nature
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Press Start in Classical mode and see how few muons reach the ground, then switch to
-          Relativistic. Time dilation stretches their lifetime by about 22 times, so most
-          survive the 15 km trip.
-        </p>
-        <MuonDecayDemo />
-        <DeepDive title="Cosmic Muons: Time Dilation in Nature" accentColor="amber">
-          <p>
-            Muons are subatomic particles created when cosmic rays hit the upper
-            atmosphere. They have a mean lifetime of just 2.2 &mu;s — at nearly the
-            speed of light, they should only travel ~660 m before decaying.
-            Yet we detect them at sea level, 15 km below their creation point.
-            The explanation: time dilation stretches their lifetime by a factor
-            of ~22.
-          </p>
-        </DeepDive>
-      </section>
-
-      {/* Summary */}
-      <section className="bg-gradient-to-r from-amber-50 to-orange-50 dark:from-amber-900/20 dark:to-orange-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>
-            <strong>Constant speed of light</strong> — c is the same in all
-            inertial reference frames, regardless of the motion of source or observer
-          </li>
-          <li>
-            <strong>Time dilation</strong> — Moving clocks tick slower by a
-            factor of &gamma; = 1/&radic;(1 - v²/c²)
-          </li>
-          <li>
-            <strong>Velocity addition</strong> — Speeds combine via
-            (v₁ + v₂)/(1 + v₁v₂/c²), never exceeding c
-          </li>
-          <li>
-            <strong>Spacetime interval</strong> — The invariant ds² classifies
-            causal relationships between events
-          </li>
+      <SummaryCard title="Key Takeaways" theme="amber">
+        <ul className="space-y-2 text-sm">
+          <li>No experiment has found a direction or a state of motion in which light in empty space goes faster or slower.</li>
+          <li>If light has one speed for everyone, a moving clock runs slow by γ and a moving ruler is short by γ.</li>
+          <li>Speeds combine as (v + w)/(1 + vw/c²), which never exceeds c. Rapidities simply add.</li>
         </ul>
-      </section>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also:{' '}
+          <Link href="/relativity/lorentz" className={LINK}>
+            Lorentz Transformations
+          </Link>{' '}
+          for both effects in one rule, <ModuleLink href="/waves-and-optics">Waves and Optics</ModuleLink> for interference, and <ModuleLink href="/electromagnetism">Electromagnetism</ModuleLink> for why light has a speed at all.
+        </p>
+      </SummaryCard>
     </RelativityPageLayout>
   );
 }

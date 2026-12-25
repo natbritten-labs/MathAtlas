@@ -448,16 +448,16 @@ export const MATH_MODULES = [
   {
     id: 'relativity',
     title: 'Relativity',
-    description: 'Bend light around black holes and ride gravitational waves',
+    description: 'Fly near light speed, bend starlight and find a gravitational wave',
     longDescription:
-      'Experience Einstein\'s general relativity through stunning GPU-accelerated visualizations. Bend light around black holes, watch spacetime curve under mass, trace precessing orbits, and ride gravitational waves — all rendered in real time in your browser.',
+      'Fly down a street at nearly the speed of light, plan a journey that brings you home younger than your twin, and find the Z boson in real collisions. Then fall with Einstein into general relativity: bend a galaxy’s light with your own hands, set the clocks of the GPS satellites, pull the clearest gravitational wave on record out of its noise, and weigh the evidence that dark energy is changing.',
     accentColor: 'amber',
     features: [
-      'GPU-accelerated gravitational lensing shader',
-      'Interactive spacetime curvature mesh',
-      'Schwarzschild orbit simulator with precession',
-      'Gravitational wave binary inspiral',
-      'Cosmological expansion models',
+      'A street and a night sky as they would look near light speed',
+      'Gravitational lensing of a real Hubble picture, and the plates of the 1919 eclipse',
+      'Mercury’s orbit, GPS clocks and radar echoes computed from the metric',
+      'GW250114, dug out of real LIGO noise',
+      'Universes fitted to real supernovae and galaxy maps',
     ],
     pages: RELATIVITY_PAGES,
   },

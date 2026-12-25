@@ -621,6 +621,7 @@ const PRONUNCIATIONS = [
   ['\\bFriedmann', 'Freed-mahn'],
   ['\\bWeyl', 'Vile'],
   ['\\bLIGO', 'Lye-go'],
+  ['\\bBetelgeuse\\b', 'Beetle-juice'],
   ['\\bFedorov', 'Feh-dor-ov'],
   ['\\bTopkapi', 'Top-kah-puh'],
   ['\\bFeigenbaum', 'Fye-gen-bowm'],
