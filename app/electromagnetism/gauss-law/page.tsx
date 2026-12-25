@@ -53,7 +53,7 @@ export default function GaussLawPage() {
       <DemoSection title="Symmetry Does the Work" try="Draw a cloud of charge with the grips, then slide the dashed surface through it." demo={<SymmetricFieldDemo />} minHeight={960}>
         <Prose>
           The law gives a total, not the field at each point. When the charge is symmetrical, the field must have the same strength all over a well-chosen surface, and then the total gives everything. For a ball of charge, E × 4πr<sup>2</sup> is the charge inside radius
-          r, over ε<sub>0</sub>. Isaac Newton spent years on the same result for gravity: a planet pulls on things outside it as if its mass were all at its centre.
+          r, over ε<sub>0</sub>. Isaac Newton proved the same thing for gravity: a round planet pulls on things outside it as if its mass were all at its centre.
         </Prose>
       </DemoSection>
 

@@ -1,53 +1,93 @@
-'use client';
+import React from 'react';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { PageHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Formula, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
 import { ElectromagnetismPageLayout } from '@/components/Electromagnetism/ElectromagnetismPageLayout';
-import { EquipotentialMapDemo } from '@/components/Electromagnetism/EquipotentialMapDemo';
-import { GradientRelationDemo } from '@/components/Electromagnetism/GradientRelationDemo';
-import { ParallelPlateDemo } from '@/components/Electromagnetism/ParallelPlateDemo';
+import { DemoSection, LINK, Prose } from '@/components/Electromagnetism/shared/DemoSection';
+import { EquipotentialMapDemo } from '@/components/Electromagnetism/Potential/EquipotentialMapDemo';
+import { GradientRelationDemo } from '@/components/Electromagnetism/Potential/GradientRelationDemo';
+import { ParallelPlateDemo } from '@/components/Electromagnetism/Potential/ParallelPlateDemo';
+
+export const metadata: Metadata = {
+  title: 'Electric Potential | Electromagnetism | MathAtlas',
+  description:
+    'Let a charged marble go on a landscape of volts, draw any path across a field and watch the total come out the same, and steer a beam of electrons over a glowing screen.',
+};
 
 export default function ElectricPotentialPage() {
   return (
     <ElectromagnetismPageLayout slug="electric-potential">
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">Electric Potential</h2>
-        <p className="text-foreground/80 mb-4">Voltage turns the electric field into a landscape of hills and valleys. Charges roll downhill, and the field arrows point the way down.</p>
-      </section>
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">Equipotential Map</h2>
-        <p className="text-foreground/80 mb-4">Choose a preset, or pick + or &minus; and click to place charges; hover to read the voltage. Notice that contour lines always cross field lines at right angles.</p>
-        <EquipotentialMapDemo />
-        <DeepDive title="Equipotential Map" accentColor="purple">
-          <p>The <strong>electric potential</strong> V is a scalar field whose negative gradient gives the electric field: E = -&nabla;V. Equipotential surfaces are perpendicular to field lines everywhere. Working with V rather than E simplifies many problems because scalars are easier to add than vectors.</p>
-          <p>Contour lines of constant voltage are always perpendicular to electric field lines. Place charges and see both simultaneously.</p>
-          <p><strong>Key insight:</strong> No work is done moving a charge along an equipotential. Work is only done moving across equipotentials, which is why E is perpendicular to them.</p>
+      <PageHeader title="Electric Potential" theme="purple">
+        <p>
+          The field takes three numbers at every point. For charges that stay put, one is enough. Give each point a height, called the potential and measured in volts, and the field is the downhill slope.
+        </p>
+      </PageHeader>
+
+      <DemoSection title="Hills and Hollows" try="Pick up the orange marble and let it go somewhere. Drag the charges to reshape the land." demo={<EquipotentialMapDemo />} minHeight={920}>
+        <Prose>
+          The potential V at a point is the energy needed to bring one coulomb there from far away. One volt is one joule per coulomb. A point charge q raises a hill, or digs a pit if it is negative, and the heights of several charges simply add.
+        </Prose>
+        <Formula>
+          V = (1/4πε<sub>0</sub>) Σ q<sub>i</sub>/r<sub>i</sub>, &nbsp; E = −∇V, &nbsp; energy = qV
+        </Formula>
+        <Prose>
+          Watch the mountain pass. A marble left exactly at the top of the pass would stay, but the slightest nudge sends it down one side. No arrangement of fixed charges has a hollow in empty space where a positive marble would settle for good. Samuel Earnshaw
+          proved that in 1842, and you can try to beat him with the three hills, remembering that the marble there is held to the table.
+        </Prose>
+      </DemoSection>
+
+      <DemoSection title="Any Way You Like" try="Draw a wandering path from A to B on the map, and compare it with the one before." demo={<GradientRelationDemo />} minHeight={920}>
+        <Prose>
+          A height only makes sense if it does not depend on how you climbed to it. Going from A to B, the field does work on you with every step, and the total has to be the same along every path. For the field of charges at rest it always is.
+        </Prose>
+        <DeepDive title="Why every path agrees" accentColor="purple">
+          <TheoremProof
+            kind="Theorem"
+            name="The field of fixed charges is a slope"
+            accent="purple"
+            statement={<>For any charges at rest, ∫E · dl from A to B depends only on A and B.</>}
+          >
+            <p>
+              Take one charge q first. Its field points along the line from the charge, so in a small step dl only the change in distance, dr, counts: E · dl = q dr/4πε<sub>0</sub>r<sup>2</sup>. A step sideways, round the charge, adds nothing.
+            </p>
+            <p>
+              The sum along the path is then the integral of q/4πε<sub>0</sub>r<sup>2</sup> from r<sub>A</sub> to r<sub>B</sub>, which is (q/4πε<sub>0</sub>)(1/r<sub>A</sub> − 1/r<sub>B</sub>). The path itself has dropped out. The field of many charges is the sum of such
+              fields, and so its integral is a sum of terms that each depend only on the two ends.
+            </p>
+          </TheoremProof>
+          <p>
+            Fields made by a changing magnet do not have this property. Round a loop they can add up to something, and <Link href="/electromagnetism/ampere-faraday" className={LINK}>every generator depends on it</Link>.
+          </p>
         </DeepDive>
-      </section>
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">The Gradient Relationship</h2>
-        <p className="text-foreground/80 mb-4">Switch between the 2D Contour View and the 3D Surface View. The field arrows always point downhill, along the steepest drop in voltage.</p>
-        <GradientRelationDemo />
-        <DeepDive title="The Gradient Relationship" accentColor="purple">
-          <p>E = -&nabla;V means the electric field points in the direction of steepest voltage decrease. On a 3D potential surface, the field arrows point &quot;downhill.&quot;</p>
-          <p><strong>Key insight:</strong> The gradient relationship turns a vector problem (find E) into a scalar problem (find V, then differentiate). This is a massive simplification for complex charge distributions.</p>
-        </DeepDive>
-      </section>
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">Parallel Plate Capacitor</h2>
-        <p className="text-foreground/80 mb-4">Adjust the plate separation d and the charge Q. Between the plates the field stays nearly uniform, and the voltage falls steadily from one plate to the other.</p>
-        <ParallelPlateDemo />
-        <DeepDive title="Parallel Plate Capacitor" accentColor="purple">
-          <p>Two parallel plates with opposite charges create a nearly uniform electric field between them. The voltage drops linearly from one plate to the other. Capacitance C = &epsilon;A/d stores energy U = &frac12;CV&sup2;.</p>
-          <p><strong>Key insight:</strong> Capacitors store energy in the electric field itself. Doubling the voltage quadruples the stored energy. This is why capacitors are essential in electronics.</p>
-        </DeepDive>
-      </section>
-      <section className="bg-gradient-to-r from-purple-50 to-fuchsia-50 dark:from-purple-900/20 dark:to-fuchsia-900/20 rounded-lg p-6">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">Key Takeaways</h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>E = -&nabla;V: the field is the negative gradient of the potential.</li>
-          <li>Equipotentials are perpendicular to field lines; no work is done along them.</li>
-          <li>Capacitors store energy in the electric field: U = &frac12;CV&sup2;.</li>
+      </DemoSection>
+
+      <DemoSection title="Writing with Electrons" try="Steer the beam yourself, or let two voltages draw the figure. Then change the speed of the electrons." demo={<ParallelPlateDemo />} minHeight={900}>
+        <Prose>
+          Between two flat plates the potential climbs steadily and the field is the same everywhere: V/d, the volts divided by the gap. An electron that falls through 2,000 volts reaches about a twelfth of the speed of light. Send it between such plates and it curves like a thrown ball,
+          then flies straight to the screen.
+        </Prose>
+        <Prose>
+          In 1897 J. J. Thomson bent such rays with electric plates and with magnets, and worked out the ratio of their charge to their mass. It was more than a thousand times that of a hydrogen ion. He had found the electron.
+        </Prose>
+        <Formula>shift at the screen = V L D / (2 d V<sub>gun</sub>)</Formula>
+        <Prose>Here L is the length of the plates, d their gap and D the distance from their middle to the screen. The mass and charge of the electron cancel.</Prose>
+      </DemoSection>
+
+      <SummaryCard title="Key Takeaways" theme="purple">
+        <ul className="space-y-2 text-sm">
+          <li>Potential is energy per coulomb, and its unit is the volt. Potentials of several charges add as plain numbers.</li>
+          <li>The electric field is the downhill slope of the potential, and crosses every equipotential at a right angle.</li>
+          <li>For charges at rest, the volts between two points do not depend on the path.</li>
+          <li>Between parallel plates the field is V/d, which steers a beam in proportion to the voltage.</li>
         </ul>
-      </section>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also: <ModuleLink href="/vector-calculus/gradients-and-optimization">Gradients and Optimization</ModuleLink> for slopes of functions in general, and{' '}
+          <ModuleLink href="/classical-mechanics">Classical Mechanics</ModuleLink> for energy as a landscape.
+        </p>
+      </SummaryCard>
     </ElectromagnetismPageLayout>
   );
 }
