@@ -13,6 +13,8 @@ export interface SkyMap {
   /** Row 0 is next to the north pole. */
   values: Float32Array;
   rms: number;
+  /** Strength D_l of each multipole as this sky happens to have it, by l. */
+  strength: Float64Array;
 }
 /** `power` holds D_l = l(l+1)C_l/2π; multipoles from 2 to `top` are used. */
 export function skyMap(power: ArrayLike<number>, top: number, width: number, seed: number): SkyMap {
@@ -30,6 +32,12 @@ export function skyMap(power: ArrayLike<number>, top: number, width: number, see
       ar[idx(l, m)] = (s * g()) / Math.SQRT2;
       ai[idx(l, m)] = (s * g()) / Math.SQRT2;
     }
+  }
+  const strength = new Float64Array(lMax + 1);
+  for (let l = 2; l <= lMax; l++) {
+    let s = ar[idx(l, 0)] ** 2;
+    for (let m = 1; m <= l; m++) s += 2 * (ar[idx(l, m)] ** 2 + ai[idx(l, m)] ** 2);
+    strength[l] = (s / (2 * l + 1)) * ((l * (l + 1)) / (2 * Math.PI));
   }
   // Recurrence factors for normalised Legendre functions.
   const A = new Float64Array(size);
@@ -120,7 +128,7 @@ export function skyMap(power: ArrayLike<number>, top: number, width: number, see
       weight += w * width;
     }
   }
-  return { width, height, values, rms: Math.sqrt(sum / weight) };
+  return { width, height, values, rms: Math.sqrt(sum / weight), strength };
 }
 /** The mean square a map should have: Σ (2l+1) C_l / 4π. */
 export function expectedSquare(power: ArrayLike<number>, top: number): number {
