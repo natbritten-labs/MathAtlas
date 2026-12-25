@@ -3,6 +3,9 @@ import { buildBdd } from '@/lib/logic/bdd';
 import { read } from '@/lib/logic/formula';
 import { blocks } from '@/lib/logic/forms';
 import { solveSudoku } from '@/lib/logic/puzzles';
+import { truth } from '@/lib/logic/model';
+import { skyWorld, type Thing } from '@/lib/logic/sky';
+import { SENTENCES, START } from '@/components/Logic/Predicate/skyStart';
 import { SUDOKUS, cellsOf } from '@/lib/logic/sudokus';
 
 /** Numbers that the pages and narrations state outright. */
@@ -34,5 +37,19 @@ describe('numbers quoted in the lessons', () => {
     expect(r.sly.forced.length).toBeGreaterThan(0);
     expect(r.sly.forced.length).toBeLessThan(open('sly'));
     expect(r.hard.forced).toHaveLength(0);
+  });
+
+  it('the sky of sentences starts mixed, and all of them can be true together', () => {
+    const all = [...SENTENCES.map(([f]) => read(f)), read('∀x. Sun(x) → ∃y (Moon(y) ∧ bigger(x, y))')];
+    const start = all.map((f) => truth(f, skyWorld(START)));
+    expect(start).toContain(true);
+    expect(start).toContain(false);
+    const sky: Thing[] = [
+      { body: 'sun', size: 3, x: 20, y: 80 },
+      { body: 'sun', size: 2, x: 40, y: 60 },
+      { body: 'moon', size: 1, x: 45, y: 40 },
+      { body: 'comet', size: 1, x: 80, y: 20 },
+    ];
+    expect(all.map((f) => truth(f, skyWorld(sky)))).toEqual(all.map(() => true));
   });
 });
