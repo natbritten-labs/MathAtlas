@@ -5,7 +5,7 @@ import { direct, fromPerms, type FiniteGroup } from './finite';
 import { fromCycles, parseCycles } from './perm';
 
 /** The most elements that are listed. */
-export const MOST = 720;
+const MOST = 720;
 export type Reading = { group: FiniteGroup; name: string } | { order: bigint } | { error: string };
 
 function single(token: string): { order: number; make: () => FiniteGroup; name: string } | string {

@@ -133,19 +133,6 @@ export function unitsModulo(n: number): FiniteGroup {
   return fromTable(units.length, mul, units.map(String));
 }
 
-/** N ⋊ H, where h turns x into act[h][x]. Each act[h] must be an automorphism, and act must respect products. */
-function semidirectBy(N: FiniteGroup, H: FiniteGroup, act: readonly ArrayLike<number>[]): FiniteGroup {
-  const n = N.n * H.n;
-  const mul = new Uint16Array(n * n);
-  for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) {
-    const [x, h, y, k] = [a % N.n, Math.floor(a / N.n), b % N.n, Math.floor(b / N.n)];
-    mul[a * n + b] = times(N, x, act[h][y]) + times(H, h, k) * N.n;
-  }
-  return fromTable(n, mul, undefined);
-}
-/** An abelian group with a swap that turns every element into its inverse. */
-export const generalisedDihedral = (A: FiniteGroup) => semidirectBy(A, cyclic(2), [identity(A.n), A.inv]);
-
 /* ------------------------------------------------------- every group of an order */
 
 /** Orders up to this one can be listed in full in a moment. */

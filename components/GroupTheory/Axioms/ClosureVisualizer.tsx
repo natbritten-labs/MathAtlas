@@ -24,7 +24,7 @@ export function inspect(n: number, op: Op, chosen: readonly number[]): Closure {
   const stranded = home === undefined ? [...chosen] : chosen.filter((a) => !chosen.some((b) => f(a, b) === home));
   return { escapes, hasIdentity: home !== undefined, stranded, group: chosen.length > 0 && !escapes.length && home !== undefined && !stranded.length };
 }
-export function identityOf(n: number, op: Op, chosen: readonly number[]): number | undefined {
+function identityOf(n: number, op: Op, chosen: readonly number[]): number | undefined {
   return chosen.find((e) => chosen.every((a) => (op === 'add' ? (a + e) % n : (a * e) % n) === a));
 }
 

@@ -31,15 +31,15 @@ suite('the cube', () => {
   it('has 43,252,003,274,489,856,000 positions, by the stabiliser chain and by counting pieces', () => {
     const chain = groupOf(FACES.map((face) => ({ face, quarters: 1 })));
     expect(chain.order).toBe(CUBE_ORDER);
-    const f = (n: number): bigint => (n < 2 ? 1n : BigInt(n) * f(n - 1));
-    expect(CUBE_ORDER).toBe((f(8) * 3n ** 8n * f(12) * 2n ** 12n) / 12n);
+    const f = (n: number): bigint => (n < 2 ? BigInt(1) : BigInt(n) * f(n - 1));
+    expect(CUBE_ORDER).toBe((f(8) * BigInt(3) ** BigInt(8) * f(12) * BigInt(2) ** BigInt(12)) / BigInt(12));
     // Five faces are enough.
     expect(groupOf(FACES.slice(0, 5).map((face) => ({ face, quarters: 1 }))).order).toBe(CUBE_ORDER);
-    expect(groupOf([{ face: 'U', quarters: 1 }, { face: 'R', quarters: 1 }]).order).toBe(73_483_200n);
-    expect(groupOf([{ face: 'U', quarters: 2 }, { face: 'R', quarters: 2 }]).order).toBe(12n);
+    expect(groupOf([{ face: 'U', quarters: 1 }, { face: 'R', quarters: 1 }]).order).toBe(BigInt(73483200));
+    expect(groupOf([{ face: 'U', quarters: 2 }, { face: 'R', quarters: 2 }]).order).toBe(BigInt(12));
     // The subgroup of the solver's second phase, and the one made by half-turns alone.
-    expect(groupOf([...'UD'].map((face) => ({ face, quarters: 1 }) as Move).concat([...'RLFB'].map((face) => ({ face, quarters: 2 }) as Move))).order).toBe(19_508_428_800n);
-    expect(groupOf(FACES.map((face) => ({ face, quarters: 2 }))).order).toBe(663_552n);
+    expect(groupOf([...'UD'].map((face) => ({ face, quarters: 1 }) as Move).concat([...'RLFB'].map((face) => ({ face, quarters: 2 }) as Move))).order).toBe(BigInt(19508428800));
+    expect(groupOf(FACES.map((face) => ({ face, quarters: 2 }))).order).toBe(BigInt(663552));
   });
   it('knows which reassembled cubes can be solved', () => {
     const chain = groupOf(FACES.map((face) => ({ face, quarters: 1 })));

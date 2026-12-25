@@ -29,14 +29,14 @@ suite('perfect shuffles', () => {
   });
   it('generate the groups that Diaconis, Graham and Kantor found (1983)', () => {
     const order = (n: number) => new StabiliserChain(n, [perfectShuffle(n, 'in'), perfectShuffle(n, 'out')]).order;
-    const f = (n: number): bigint => (n < 2 ? 1n : BigInt(n) * f(n - 1));
+    const f = (n: number): bigint => (n < 2 ? BigInt(1) : BigInt(n) * f(n - 1));
     // Decks of 2^k cards: k·2^k.
-    expect([4, 8, 16, 32, 64].map(order)).toEqual([8n, 24n, 64n, 160n, 384n]);
+    expect([4, 8, 16, 32, 64].map(order)).toEqual([BigInt(8), BigInt(24), BigInt(64), BigInt(160), BigInt(384)]);
     // 24 cards: the Mathieu group M12 and 2^11.
-    expect(order(24)).toBe(95040n * 2n ** 11n);
-    expect(order(12)).toBe(120n * 2n ** 6n);
+    expect(order(24)).toBe(BigInt(95040) * BigInt(2) ** BigInt(11));
+    expect(order(12)).toBe(BigInt(120) * BigInt(2) ** BigInt(6));
     // 52 cards: 26! times 2^26.
-    expect(order(52)).toBe(f(26) * 2n ** 26n);
+    expect(order(52)).toBe(f(26) * BigInt(2) ** BigInt(26));
   });
 });
 

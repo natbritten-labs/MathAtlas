@@ -194,7 +194,7 @@ export function solid(name: SolidName): Solid {
 }
 
 /** Where a turn sends each of the points, or null if it does not land them on themselves. */
-export function permOf(m: Mat3, points: readonly Vec[], tolerance = 1e-4): number[] | null {
+function permOf(m: Mat3, points: readonly Vec[], tolerance = 1e-4): number[] | null {
   const out: number[] = [];
   for (const p of points) {
     const q = apply(m, p);
@@ -216,7 +216,7 @@ export interface TurnGroup {
  * Every turn that lands the solid on itself, found by trying: send one corner and a neighbour of it
  * to every other corner and neighbour, and keep the turns that carry all the corners along.
  */
-export function turnsOf(s: Solid): TurnGroup {
+function turnsOf(s: Solid): TurnGroup {
   const [a, b] = s.edges[0];
   const frame = (p: Vec, q: Vec): Mat3 | null => {
     const z = cross(p, q);

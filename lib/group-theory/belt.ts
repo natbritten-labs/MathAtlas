@@ -25,7 +25,7 @@ export function carry(q: Quat, v: readonly [number, number, number]): [number, n
   return [a + w * tx + y * tz - z * ty, b + w * ty + z * tx - x * tz, c + w * tz + x * ty - y * tx];
 }
 /** A turn about axis 0, 1 or 2 of the box by an angle. */
-export const spin = (axis: number, angle: number): Quat => [Math.cos(angle / 2), axis === 0 ? Math.sin(angle / 2) : 0, axis === 1 ? Math.sin(angle / 2) : 0, axis === 2 ? Math.sin(angle / 2) : 0];
+const spin = (axis: number, angle: number): Quat => [Math.cos(angle / 2), axis === 0 ? Math.sin(angle / 2) : 0, axis === 1 ? Math.sin(angle / 2) : 0, axis === 2 ? Math.sin(angle / 2) : 0];
 
 export const LINKS = 56;
 export const straight = (): Quat[] => Array.from({ length: LINKS + 1 }, () => [1, 0, 0, 0] as Quat);
@@ -54,7 +54,7 @@ export function relax(path: Quat[], rounds: number): number {
 }
 const angle = (a: Quat, b: Quat) => 2 * Math.asin(Math.min(1, Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2], a[3] - b[3]) / 2));
 /** In radians of turning. */
-export const slack = (path: readonly Quat[]) => 2 * (path.slice(1).reduce((s, q, i) => s + angle(path[i], q), 0) - angle(path[0], path[LINKS]));
+const slack = (path: readonly Quat[]) => 2 * (path.slice(1).reduce((s, q, i) => s + angle(path[i], q), 0) - angle(path[0], path[LINKS]));
 
 /** Which of 1, −1, i, −i, j, −j, k, −k (in that order) a path ends at, if any. */
 export function endsAt(path: readonly Quat[]): number {

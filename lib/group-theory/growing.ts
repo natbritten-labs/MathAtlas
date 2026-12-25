@@ -192,7 +192,7 @@ export function discApply(m: DiscMotion, z: Complex): Complex {
 }
 export const discTurn = (angle: number): DiscMotion => ({ a: [Math.cos(angle / 2), Math.sin(angle / 2)], b: [0, 0] });
 /** Slide the disc along the real axis by a hyperbolic distance. */
-export const discSlide = (distance: number): DiscMotion => ({ a: [Math.cosh(distance / 2), 0], b: [Math.sinh(distance / 2), 0] });
+const discSlide = (distance: number): DiscMotion => ({ a: [Math.cosh(distance / 2), 0], b: [Math.sinh(distance / 2), 0] });
 export const discInverse = (m: DiscMotion): DiscMotion => ({ a: bar(m.a), b: [-m.b[0], -m.b[1]] });
 
 const discKey = (m: DiscMotion) => {

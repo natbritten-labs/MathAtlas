@@ -20,7 +20,7 @@ const COLOURS: Record<string, string> = { free: '#fb7185', grid: '#38bdf8', heis
 const PAIRS = [INK.a, INK.b, '#f472b6', '#a3e635'];
 const FACE: Mat3 = combine(UPRIGHT, turn([1, 0, 0], -0.35));
 /** How many elements lie within each distance. */
-export const within = (b: Ball) => b.spheres.reduce<number[]>((s, v) => [...s, (s.at(-1) ?? 0) + v], []);
+const within = (b: Ball) => b.spheres.reduce<number[]>((s, v) => [...s, (s.at(-1) ?? 0) + v], []);
 
 /** Infinite groups, growing outwards one step at a time. */
 export function CayleyDiagramExplorer() {

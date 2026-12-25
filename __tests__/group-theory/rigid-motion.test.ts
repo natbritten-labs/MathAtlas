@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { compose } from '@/lib/galois/groups';
 import type { Point } from '@/lib/group-theory/geometry';
 import { interpolateSymmetry, motionBetween, type RigidMotion } from '@/lib/group-theory/rigid-motion';
+
+/** The permutation that does b first and then a. */
+const compose = (a: number[], b: number[]) => b.map((i) => a[i]);
 
 /**
  * Compute vertices of a regular n-gon centered at origin with given radius.

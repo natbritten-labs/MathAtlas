@@ -20,7 +20,7 @@ const PRESETS: { value: string; label: string; turns: Partial<Record<Face, Allow
   { value: 'five', label: 'All but B', turns: { U: 1, D: 1, R: 1, L: 1, F: 1 } },
   { value: 'all', label: 'Everything', turns: { U: 1, D: 1, R: 1, L: 1, F: 1, B: 1 } },
 ];
-const DRAWABLE = 200n;
+const DRAWABLE = BigInt(200);
 /** Corners first and then edges, so that the numbers read as corners and edges. */
 const BASE = [...CORNERS, ...EDGES].map((p) => p.stickers[0]);
 
@@ -54,7 +54,7 @@ export function ChosenTurns() {
   const gens = useMemo(() => moves.map(movePerm), [moves]);
   const chain = useMemo(() => new StabiliserChain(48, gens, BASE), [gens]);
   const order = chain.order;
-  const small = useMemo(() => (order <= DRAWABLE && order > 1n ? listOut(gens) : null), [order, gens]);
+  const small = useMemo(() => (order <= DRAWABLE && order > BigInt(1) ? listOut(gens) : null), [order, gens]);
   const cube = useCube(SOLVED);
   // Places that a sticker can travel between share a colour.
   const orbits = useMemo(() => {
@@ -128,7 +128,7 @@ export function ChosenTurns() {
           ))}
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
-          <DemoStat value={count(order)} label={order === 1n ? 'position' : 'positions within reach'} />
+          <DemoStat value={count(order)} label={order === BigInt(1) ? 'position' : 'positions within reach'} />
           <DemoStat value={order === CUBE_ORDER ? 'all of them' : `1 in ${count(CUBE_ORDER / order)}`} label="of all the positions of the cube" />
         </div>
         <DemoCallout>

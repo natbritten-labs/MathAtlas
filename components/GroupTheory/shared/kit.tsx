@@ -5,7 +5,7 @@ import { parseMathText } from '@/lib/math-text';
 
 export { DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup, ToggleButton, ActionButton, LabeledSlider } from '@/components/shared/DemoControls';
 export { DemoCallout, useSimLoop } from '@/components/QuantumMechanics/shared/kit';
-export { CanvasBox, Key, Legend, clamp, cssPoint, disc, label, line, useCanvas } from '@/components/WavesAndOptics/shared/kit';
+export { cssPoint, label, line, useCanvas } from '@/components/WavesAndOptics/shared/kit';
 
 /**
  * Shared pieces for the Group Theory demos.
@@ -79,7 +79,7 @@ export const count = (n: number | bigint) => n.toLocaleString('en-US');
 export const several = (n: number, one: string, many = `${one}s`) => `${count(n)} ${n === 1 ? one : many}`;
 export const listed = (xs: readonly (string | number)[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
 
-export const INPUT = 'w-full min-w-0 rounded-md border bg-background px-3 py-2 font-mono text-base outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm';
+const INPUT = 'w-full min-w-0 rounded-md border bg-background px-3 py-2 font-mono text-base outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm';
 
 /** A labelled text box with room underneath for what is wrong with it. */
 export function TextBox({ label, value, onChange, error, placeholder }: { label: string; value: string; onChange: (v: string) => void; error?: string | null; placeholder?: string }) {

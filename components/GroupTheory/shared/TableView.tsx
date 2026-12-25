@@ -5,7 +5,7 @@ import { INK, label, mark, useStill } from './kit';
 import { Space } from './Space';
 
 /** Where a square table of n rows sits in a canvas, leaving room for headings. */
-export function tableBox(w: number, h: number, n: number, headings: boolean) {
+function tableBox(w: number, h: number, n: number, headings: boolean) {
   const head = headings ? 30 : 0;
   const side = Math.min(w - 16 - head, h - 14 - head);
   return { x: (w - side + head) / 2, y: (h - side + head) / 2, u: side / n, side };

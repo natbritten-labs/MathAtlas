@@ -86,7 +86,7 @@ export function holder(n: number): number {
   return total;
 }
 /** Ways to write k as a sum of whole numbers, which is the number of abelian groups of order p^k. */
-export const partitions = (k: number, most = k): number => (k === 0 ? 1 : Array.from({ length: Math.min(k, most) }, (_, i) => partitions(k - i - 1, i + 1)).reduce((a, b) => a + b, 0));
+const partitions = (k: number, most = k): number => (k === 0 ? 1 : Array.from({ length: Math.min(k, most) }, (_, i) => partitions(k - i - 1, i + 1)).reduce((a, b) => a + b, 0));
 export const abelianCount = (n: number) => factors(n).reduce((s, [, k]) => s * partitions(k), 1);
 
 export type Kind = 'alone' | 'squarefree' | 'two' | 'rest';

@@ -8,7 +8,7 @@ import { ActionButton, INK, blend, mark, useStill } from '../shared/kit';
 import { Space, TILTED } from '../shared/Space';
 import { drawGround, inOutline, lit, project, type Spot, type View } from '../shared/perspective';
 
-export const PAINT: Record<Face, string> = { U: '#f8fafc', D: '#facc15', F: '#22c55e', B: '#3b82f6', R: '#ef4444', L: '#fb923c' };
+const PAINT: Record<Face, string> = { U: '#f8fafc', D: '#facc15', F: '#22c55e', B: '#3b82f6', R: '#ef4444', L: '#fb923c' };
 const PLASTIC = '#111827';
 /** Half the width of a small cube, in the units of the scene. */
 const HALF = 0.235;

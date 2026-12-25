@@ -233,7 +233,7 @@ suite('the stabiliser chain', () => {
     }
   });
   it('gets n! for a swap and a turn, and half of it for even generators', () => {
-    let f = 1n;
+    let f = BigInt(1);
     for (let n = 2; n <= 30; n++) {
       f *= BigInt(n);
       const turn = identity(n).map((i) => (i + 1) % n);
@@ -244,7 +244,7 @@ suite('the stabiliser chain', () => {
   it('gives the same order from any base', () => {
     const gens = projectiveSpecialLinear(7);
     const regular = gens.gens.map((g) => identity(168).map((x) => times(gens, x, g)));
-    expect(new StabiliserChain(168, regular, [5, 99]).order).toBe(168n);
+    expect(new StabiliserChain(168, regular, [5, 99]).order).toBe(BigInt(168));
   });
   it('conjugation agrees between tables and permutations', () => {
     const G = symmetric(4);

@@ -50,7 +50,7 @@ export interface FaceLook {
   text?: string;
 }
 /** Pull a polygon in towards its middle. */
-export const inset = (pts: readonly Vec[], t: number): Vec[] => {
+const inset = (pts: readonly Vec[], t: number): Vec[] => {
   const m = mean(pts);
   return pts.map((p) => [p[0] + (m[0] - p[0]) * t, p[1] + (m[1] - p[1]) * t, p[2] + (m[2] - p[2]) * t]);
 };

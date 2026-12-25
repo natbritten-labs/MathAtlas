@@ -38,10 +38,6 @@ export const commutator = (a: Perm, b: Perm): number[] => compose(compose(a, b),
 
 export const isIdentity = (p: Perm) => p.every((v, i) => v === i);
 export const samePerm = (a: Perm, b: Perm) => a.length === b.length && a.every((v, i) => v === b[i]);
-export const isPerm = (p: readonly number[]) => {
-  const seen = new Set(p);
-  return seen.size === p.length && p.every((v) => Number.isInteger(v) && v >= 0 && v < p.length);
-};
 
 /** The cycles of length two or more, each starting at its smallest member. Pass true to keep the fixed points too. */
 export function cycles(p: Perm, fixed = false): number[][] {

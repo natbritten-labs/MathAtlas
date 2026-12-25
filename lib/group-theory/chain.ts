@@ -92,7 +92,7 @@ export class StabiliserChain {
   }
 
   get order(): bigint {
-    return this.levels.reduce((n, l) => n * BigInt(l.reach.size), 1n);
+    return this.levels.reduce((n, l) => n * BigInt(l.reach.size), BigInt(1));
   }
 
   /** An element chosen with equal chances: one representative per level, multiplied together. */

@@ -48,8 +48,8 @@ describe('reading a group', () => {
     expect(nameOf(G('(1 2 3 4 5 6 7), (2 3)(4 7)'))).toBe('PSL(2, 7)');
     expect(G('SL(2, 3)').n).toBe(24);
     expect(G('S_6').n).toBe(720);
-    expect(readGroup('S_10')).toEqual({ order: 3628800n });
-    expect(readGroup('(1 2 3 4 5 6 7 8), (1 2)')).toEqual({ order: 40320n });
+    expect(readGroup('S_10')).toEqual({ order: BigInt(3628800) });
+    expect(readGroup('(1 2 3 4 5 6 7 8), (1 2)')).toEqual({ order: BigInt(40320) });
     for (const bad of ['', 'M_11', 'Z_0', 'S_4 ×', 'D_2', '(1 2', 'S_40', 'PSL(2, 11)']) expect(readGroup(bad), bad).toHaveProperty('error');
   });
   it('profiles agree with known values', () => {

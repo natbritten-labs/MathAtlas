@@ -15,7 +15,7 @@ export function burnside(perms: readonly Perm[], colours: number): Tally {
 }
 
 /** A pattern after a permutation: what was in place i is now in place p[i]. */
-export function moved(pattern: readonly number[], p: Perm): number[] {
+function moved(pattern: readonly number[], p: Perm): number[] {
   const out = new Array<number>(pattern.length);
   pattern.forEach((c, i) => (out[p[i]] = c));
   return out;

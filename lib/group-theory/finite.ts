@@ -19,7 +19,6 @@ export interface FiniteGroup {
 }
 
 export const times = (G: FiniteGroup, a: number, b: number) => G.mul[a * G.n + b];
-export const product = (G: FiniteGroup, ...xs: number[]) => xs.reduce((a, b) => G.mul[a * G.n + b], 0);
 /** g x g⁻¹ */
 export const conj = (G: FiniteGroup, x: number, g: number) => times(G, times(G, g, x), G.inv[g]);
 export const comm = (G: FiniteGroup, a: number, b: number) => times(G, times(G, a, b), times(G, G.inv[a], G.inv[b]));
@@ -97,11 +96,6 @@ function once<T>(G: FiniteGroup, key: string, make: () => T): T {
 }
 export const orders = (G: FiniteGroup): readonly number[] => once(G, 'orders', () => Array.from({ length: G.n }, (_, a) => elementOrder(G, a)));
 export const exponent = (G: FiniteGroup) => orders(G).reduce(lcm, 1);
-export const powersOf = (G: FiniteGroup, a: number): number[] => {
-  const out = [0];
-  for (let x = a; x !== 0; x = times(G, x, a)) out.push(x);
-  return out;
-};
 export const isAbelian = (G: FiniteGroup) => once(G, 'abelian', () => ({ v: G.gens.every((a) => G.gens.every((b) => times(G, a, b) === times(G, b, a))) })).v;
 
 /** Breadth-first search from the identity: how far each element is, and a shortest word for it (indices into gens). */
@@ -242,7 +236,7 @@ export function covers(subgroups: readonly Subgroup[]): number[][] {
 }
 
 /** gHg⁻¹ */
-export const conjugateSubgroup = (G: FiniteGroup, H: Subgroup, g: number): number[] => H.map((h) => conj(G, h, g)).sort((a, b) => a - b);
+const conjugateSubgroup = (G: FiniteGroup, H: Subgroup, g: number): number[] => H.map((h) => conj(G, h, g)).sort((a, b) => a - b);
 
 export function isNormal(G: FiniteGroup, H: Subgroup): boolean {
   const inside = new Set(H);
@@ -338,7 +332,7 @@ export function classes(G: FiniteGroup): readonly (readonly number[])[] {
 export const centre = (G: FiniteGroup): number[] => identity(G.n).filter((a) => G.gens.every((g) => times(G, a, g) === times(G, g, a)));
 export const centraliser = (G: FiniteGroup, x: number): number[] => identity(G.n).filter((g) => times(G, g, x) === times(G, x, g));
 /** The smallest normal subgroup containing the given elements. */
-export function normalClosure(G: FiniteGroup, elements: readonly number[]): number[] {
+function normalClosure(G: FiniteGroup, elements: readonly number[]): number[] {
   const cls = classes(G);
   const which = blockOf(G.n, cls);
   return generate(G, elements.flatMap((x) => cls[which[x]]));
@@ -423,7 +417,7 @@ export const kernel = (map: ArrayLike<number>): number[] => Array.from(map).flat
 export const image = (map: ArrayLike<number>): number[] => [...new Set(Array.from(map))].sort((a, b) => a - b);
 
 /** For each element, facts that any isomorphism keeps: its order, class size, and number of square roots. */
-export const profiles = (G: FiniteGroup): readonly string[] => once(G, 'profiles', () => {
+const profiles = (G: FiniteGroup): readonly string[] => once(G, 'profiles', () => {
   const which = blockOf(G.n, classes(G));
   const roots = new Int32Array(G.n);
   for (let a = 0; a < G.n; a++) roots[times(G, a, a)]++;
