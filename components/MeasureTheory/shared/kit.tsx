@@ -39,7 +39,7 @@ export const HUES = ['#fb7185', '#38bdf8', '#fbbf24', '#a78bfa', '#2dd4bf', '#e2
 
 export const fmt = (v: number, digits = 3) => (Number.isFinite(v) ? v.toFixed(digits).replace(/^-(0(?:\.0*)?)$/, '$1').replace('-', '−') : '∞');
 /** A lower bound rounded down and an upper bound rounded up, so that what is shown is still a bound. */
-export const fmtDown = (v: number, digits = 3) => fmt(Math.floor(v * 10 ** digits) / 10 ** digits, digits);
+const fmtDown = (v: number, digits = 3) => fmt(Math.floor(v * 10 ** digits) / 10 ** digits, digits);
 export const fmtUp = (v: number, digits = 3) => fmt(Math.ceil(v * 10 ** digits) / 10 ** digits, digits);
 export const intervals = (n: number) => several(n, 'interval');
 
