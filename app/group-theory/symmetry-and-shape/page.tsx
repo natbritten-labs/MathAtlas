@@ -39,7 +39,7 @@ export default function SymmetryAndShapePage() {
           a few moves done over and over.
         </Prose>
         <Fact kind="Definition">
-          The <strong>dihedral group</strong> D<sub>n</sub> is the set of 2<em>n</em> symmetries of a regular polygon with <em>n</em> sides: <em>n</em> turns and <em>n</em> reflections. Two mirrors at an angle of 180°⁄<em>n</em> generate it.
+          The <strong>dihedral group</strong> D<sub>n</sub> is the set of 2<em>n</em> symmetries of a regular polygon with <em>n</em> sides: <em>n</em> turns and <em>n</em> reflections. Two mirrors at an angle of 180°/<em>n</em> generate it.
         </Fact>
         <Prose>
           Some books write D<sub>2n</sub> for the same group, naming it by its size. What happens with mirrors that do not all pass through one point is the subject of <ModuleLink href="/symmetry/kaleidoscopes">Kaleidoscopes</ModuleLink>, and of the three-mirror demo in{' '}

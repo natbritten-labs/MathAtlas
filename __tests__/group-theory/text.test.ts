@@ -15,7 +15,7 @@ const BEFORE: Record<string, string[]> = {
   'what-makes-a-group': ['closure-visualizer', 'identity-inverse-finder', 'associativity-checker'],
   'cayley-diagrams': ['cayley-diagram-builder', 'cayley-diagram-explorer', 'path-tracer'],
   'multiplication-tables': ['cayley-table-builder', 'table-coloring', 'abelian-comparison'],
-  'remarkable-tables': ['quaternion-table', 'order-8-gallery', 'larger-groups-showcase'],
+  'remarkable-tables': ['quaternion-table', 'order-8gallery', 'larger-groups-showcase'],
   'subgroups-and-cosets': ['subgroup-highlighter', 'coset-painter', 'lagrange-visual'],
   'products-and-quotients': ['direct-product-builder', 'normal-vs-non-normal', 'quotient-collapse'],
   'homomorphisms': ['homomorphism-mapper', 'kernel-visualizer', 'isomorphism-detector'],
