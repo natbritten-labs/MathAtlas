@@ -166,7 +166,7 @@ export const cross = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2
 
 export interface Tracer {
   /** Distance along the ray to the surface inside the ball, or −1. */
-  hit: (o: Vec3, d: Vec3, radius: number, cut?: number) => number;
+  hit: (o: Vec3, d: Vec3, radius: number, cut?: number, cutNormal?: Vec3) => number;
   value: (p: Vec3) => number;
   gradient: (p: Vec3) => Vec3;
 }
@@ -192,8 +192,8 @@ export function tracer(p: Poly): Tracer {
   return {
     value,
     gradient: (v) => [g[0](v), g[1](v), g[2](v)],
-    hit(o, dir, radius, cut) {
-      const range = clip(o, dir, radius, cut);
+    hit(o, dir, radius, cut, cutNormal) {
+      const range = clip(o, dir, radius, cut, cutNormal);
       if (!range) return -1;
       const [near, far] = range;
       for (let i = 0; i <= d; i++) samples[i] = value(along(o, dir, near + (far - near) * nodeAt(d, i)));
@@ -206,15 +206,16 @@ export function tracer(p: Poly): Tracer {
     },
   };
 }
-/** The piece of a ray inside the ball, and behind the cutting plane if there is one: d·x ≤ cut for the unit view-independent normal (0.6, −0.64, 0.48). */
-export const CUT_NORMAL: Vec3 = [0.6, -0.64, 0.48];
-function clip(o: Vec3, d: Vec3, radius: number, cut?: number): [number, number] | null {
+/** The usual cutting direction, a unit vector. */
+export const CUT_NORMAL: Vec3 = [0.6, 0.64, 0.48];
+/** The piece of a ray inside the ball and on the near side of the cutting plane, if there is one. */
+function clip(o: Vec3, d: Vec3, radius: number, cut?: number, cutNormal = CUT_NORMAL): [number, number] | null {
   const b = dot(o, d);
   const disc = b * b - dot(o, o) + radius * radius;
   if (disc <= 0) return null;
   let [near, far] = [Math.max(0, -b - Math.sqrt(disc)), -b + Math.sqrt(disc)];
   if (cut !== undefined) {
-    const [dn, on] = [dot(d, CUT_NORMAL), dot(o, CUT_NORMAL)];
+    const [dn, on] = [dot(d, cutNormal), dot(o, cutNormal)];
     if (Math.abs(dn) < 1e-9) {
       if (on > cut) return null;
     } else {
