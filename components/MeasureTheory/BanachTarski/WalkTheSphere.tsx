@@ -2,7 +2,7 @@
 
 import React, { useCallback, useMemo, useState } from 'react';
 import * as THREE from 'three';
-import { SpaceScene } from '@/components/Fractals/shared/SpaceScene';
+import { LiveScene } from '../shared/LiveScene';
 import { seeded } from '@/lib/measure-theory/random';
 import { LETTERS, ball, inverse, matrixOf, modFive, reduce, treePoint, turn, type Letter, type Vec } from '@/lib/measure-theory/freegroup';
 import { Board, type Pen } from '../shared/Board';
@@ -66,7 +66,7 @@ export function WalkTheSphere() {
   return (
     <DemoFrame>
       <div className="grid grid-cols-1 sm:grid-cols-2">
-        <SpaceScene build={build} contentKey={steps.join('')} height={380} distance={6} label="A point on a ball, moved by a chain of turns about two axes" />
+        <LiveScene build={build} contentKey={steps.join('')} height={380} distance={6} label="A point on a ball, moved by a chain of turns about two axes" />
         <Board view={[-2.05, 2.05, -2.05, 2.05]} height={380} even draw={tree} label="The same walk on a map of all words, which is a tree without loops" />
       </div>
       <DemoControls>

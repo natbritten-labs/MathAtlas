@@ -2,7 +2,7 @@
 
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { SpaceScene } from '@/components/Fractals/shared/SpaceScene';
+import { LiveScene } from '../shared/LiveScene';
 import { LETTERS, ball, inverse, orbit, pieceSize, treePoint, turn, type Letter, type Vec } from '@/lib/measure-theory/freegroup';
 import { seeded } from '@/lib/measure-theory/random';
 import { Board, type Pen } from '../shared/Board';
@@ -135,7 +135,7 @@ export function OnePieceBecomesThree() {
   return (
     <DemoFrame>
       <div ref={holder} className="grid grid-cols-1 sm:grid-cols-2">
-        <SpaceScene build={build} contentKey={`${depth}${show}${orbits}.${choice}`} onFrame={onFrame} height={380} distance={5.6} label="The orbit of one point on the ball, coloured by the last turn made" />
+        <LiveScene build={build} contentKey={`${depth}${show}${orbits}.${choice}`} onFrame={onFrame} height={380} distance={5.6} label="The orbit of one point on the ball, coloured by the last turn made" />
         <Board view={[-2.05, 2.05, -2.05, 2.05]} height={380} even draw={tree} label="The same points as a tree of words, coloured by first letter" />
       </div>
       <DemoControls>

@@ -2,7 +2,7 @@
 
 import React, { useCallback, useMemo, useState } from 'react';
 import * as THREE from 'three';
-import { SpaceScene } from '@/components/Fractals/shared/SpaceScene';
+import { LiveScene } from '../shared/LiveScene';
 import { pBallVolume, pNorm } from '@/lib/measure-theory/norms';
 import { sci } from '@/components/QuantumMechanics/shared/kit';
 import { Board, axes, curve, type Pen } from '../shared/Board';
@@ -40,7 +40,7 @@ export function BallsInSpace() {
   return (
     <DemoFrame>
       <div className="grid grid-cols-1 sm:grid-cols-2">
-        <SpaceScene build={build} contentKey={String(inv)} height={360} distance={6.6} label="The unit ball of the p-norm in three dimensions, inside its cube" />
+        <LiveScene build={build} contentKey={String(inv)} height={360} distance={6.6} label="The unit ball of the p-norm in three dimensions, inside its cube" />
         <Board view={[0, 2, 0, 1.03]} height={360} margin={{ left: 34, right: 16, top: 30, bottom: 42 }} draw={chart} onTap={(x) => setInv(clamp(Math.round(100 * x) / 100, 0, 2))} label="Share of the cube that the ball fills, against 1 over p" />
       </div>
       <DemoControls>

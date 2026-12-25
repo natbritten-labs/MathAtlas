@@ -84,9 +84,10 @@ function triangleMeetsBox(t: readonly Point[], x0: number, y0: number, x1: numbe
     const [ax, ay] = t[i];
     const [bx, by] = t[(i + 1) % 3];
     const [cx, cy] = t[(i + 2) % 3];
-    const side = (px: number, py: number) => (bx - ax) * (py - ay) - (by - ay) * (px - ax);
-    const sign = Math.sign(side(cx, cy));
-    if (sign && [[x0, y0], [x1, y0], [x0, y1], [x1, y1]].every(([px, py]) => side(px, py) * sign < 0)) return false;
+    // Point the normal of this side towards the third corner, and look at the box's farthest corner that way.
+    const sign = Math.sign((bx - ax) * (cy - ay) - (by - ay) * (cx - ax));
+    const [nx, ny] = [sign * (ay - by), sign * (bx - ax)];
+    if (nx * ((nx > 0 ? x1 : x0) - ax) + ny * ((ny > 0 ? y1 : y0) - ay) < 0) return false;
   }
   return true;
 }
@@ -177,8 +178,15 @@ function refineTiling(region: Region, t: Tiling): Tiling {
   return { level: t.level + 1, inside, edge, lower, upper: lower + (edge.length / 2) * s * s, full: false };
 }
 
+/** The levels already worked out for a region, so that a slider moving through them asks nothing twice. */
+const known = new WeakMap<Region, Tiling[]>();
+
 export function tile(region: Region, level: number): Tiling {
-  let t = startTiling(region);
-  while (t.level < level && !t.full && t.edge.length) t = refineTiling(region, t);
-  return t;
+  const steps = known.get(region) ?? [startTiling(region)];
+  known.set(region, steps);
+  for (let t = steps[steps.length - 1]; steps.length <= level && !t.full && t.edge.length; ) {
+    t = refineTiling(region, t);
+    steps.push(t);
+  }
+  return steps[Math.min(level, steps.length - 1)];
 }

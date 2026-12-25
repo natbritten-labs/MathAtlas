@@ -2,7 +2,7 @@
 
 import React, { useCallback, useMemo, useState } from 'react';
 import * as THREE from 'three';
-import { SpaceScene } from '@/components/Fractals/shared/SpaceScene';
+import { LiveScene } from '../shared/LiveScene';
 import { land, simpson, sliceArea, type Hill } from '@/lib/measure-theory/products';
 import { Board, axes, box, curve, type Pen } from '../shared/Board';
 import { DemoCallout, DemoControls, DemoFrame, DemoStat, INK, LabeledSlider, OptionGroup, clamp, fmt, line } from '../shared/kit';
@@ -84,7 +84,7 @@ export function SliceTheLand() {
   };
   return (
     <DemoFrame>
-      <SpaceScene build={build} contentKey={`${across}${t}${hills.map((h) => `${h.x.toFixed(3)},${h.y.toFixed(3)}`).join()}`} height={360} distance={7} label="A hilly landscape over a square, cut by an upright slice" />
+      <LiveScene build={build} contentKey={`${across}${t}${hills.map((h) => `${h.x.toFixed(3)},${h.y.toFixed(3)}`).join()}`} height={360} distance={7} label="A hilly landscape over a square, cut by an upright slice" />
       <div className="grid grid-cols-1 sm:grid-cols-2">
         <Board view={[0, 1, 0, 1]} height={260} even margin={{ left: 30, right: 14, top: 28, bottom: 24 }} draw={plan} label="Plan of the land, with its two hilltops" handles={hills.map((h, i) => ({ id: `hill${i}`, label: `hilltop ${i + 1}`, x: h.x, y: h.y, colour: INK.set, step: 0.02, onMove: (x: number, y: number) => setHills((o) => o.map((q, k) => (k === i ? { ...q, x: clamp(x, 0, 1), y: clamp(y, 0, 1) } : q))) }))} />
         <Board view={[0, 1, 0, top]} height={260} margin={{ left: 16, right: 14, top: 28, bottom: 24 }} draw={chart} label="Area of the slice against its place, both ways" />
