@@ -63,7 +63,7 @@ export function ParitySwitch() {
         </div>
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={`${ones}, ${odd ? 'odd' : 'even'}`} label={`ones among the first ${n} digits`} />
-          <DemoStat value={odd ? 'in the set' : 'outside'} label="the amber point" />
+          <DemoStat value={odd ? 'inside' : 'outside'} label="where the amber point is" />
           <DemoStat value={`${fmt(100 * share, 0)}%`} label="of this window lies in the set" />
         </div>
         <DemoCallout>

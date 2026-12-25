@@ -111,7 +111,7 @@ export function OnePieceBecomesThree() {
   const n = pieceSize(depth);
   return (
     <DemoFrame>
-      <div ref={holder} className="grid sm:grid-cols-2">
+      <div ref={holder} className="grid grid-cols-1 sm:grid-cols-2">
         <SpaceScene build={build} contentKey={`${depth}${show}`} onFrame={onFrame} height={380} distance={5.6} label="The orbit of one point on the ball, coloured by the last turn made" />
         <Board view={[-2.05, 2.05, -2.05, 2.05]} height={380} even draw={tree} label="The same points as a tree of words, coloured by first letter" />
       </div>

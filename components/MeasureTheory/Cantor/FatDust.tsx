@@ -31,8 +31,8 @@ export function FatDust() {
   const draw = (pen: Pen) => {
     const { ctx, x, y } = pen;
     rows.forEach((row, k) => {
-      for (const [a, b] of row) box(pen, a, -k * 0.6, b, -k * 0.6 - 0.46, INK.set);
-      label(ctx, `round ${k}`, x(0) + 4, y(-k * 0.6 - 0.53), INK.dim, 'left', '10px ui-sans-serif, system-ui, sans-serif');
+      for (const [a, b] of row) box(pen, a, -k * 0.6, b, -k * 0.6 - 0.32, INK.set);
+      label(ctx, `round ${k}`, x(0) + 4, y(-k * 0.6 - 0.46), INK.dim, 'left', '10px ui-sans-serif, system-ui, sans-serif');
     });
     const top = -ROWS * 0.6 - 0.3;
     box(pen, 0, top, 1, top - 1.6, 'rgba(148,163,184,0.08)');
@@ -56,7 +56,7 @@ export function FatDust() {
         </div>
         <SqueezeBar lower={0} upper={m + (1 - m) * 2 ** -(ROWS - 1)} exact={m} label={`length after round ${ROWS - 1}`} />
         <div className="grid grid-cols-3 gap-3">
-          <DemoStat value={`${count(hits)} of ${count(n)}`} label="darts that hit the finished set" />
+          <DemoStat value={count(hits)} label={`of ${count(n)} darts hit the finished set`} />
           <DemoStat value={fmt(share, 3)} label="share of hits" />
           <DemoStat value={fmt(fatGap(m, 1), 3)} label="length of the first gap" />
         </div>

@@ -65,9 +65,9 @@ export function WalkTheSphere() {
   };
   return (
     <DemoFrame>
-      <div className="grid sm:grid-cols-[3fr_2fr]">
+      <div className="grid grid-cols-1 sm:grid-cols-2">
         <SpaceScene build={build} contentKey={steps.join('')} height={380} distance={6} label="A point on a ball, moved by a chain of turns about two axes" />
-        <Board view={[-2.05, 2.05, -2.05, 2.05]} height={300} even draw={tree} label="The same walk on a map of all words, which is a tree without loops" />
+        <Board view={[-2.05, 2.05, -2.05, 2.05]} height={380} even draw={tree} label="The same walk on a map of all words, which is a tree without loops" />
       </div>
       <Legend>
         <Key colour={INK.exact}>start</Key>
