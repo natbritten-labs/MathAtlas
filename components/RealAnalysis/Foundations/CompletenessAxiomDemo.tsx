@@ -24,7 +24,8 @@ export function CompletenessAxiomDemo() {
   const number = useMemo(() => tryNumber(source).expr!, [source]);
   const walls = useMemo(() => closingIn(number, DEEP + 3), [number]);
   // a fraction p/q stops the fall about where it has been the nearest of all for a while
-  const floor = walls.hit ? Math.max(1.5, Math.log10(Number(walls.hit.d)) * 2 + 1.2) : Infinity;
+  const ground = walls.hit ?? walls.seems;
+  const floor = ground ? Math.max(1.5, Math.log10(Number(ground.d)) * 2 + 1.2) : Infinity;
   const stop = Math.min(DEEP, floor);
   useSimLoop((dt) => {
     const next = Math.min(stop, depth + dt * (2.2 + depth * 0.14));
@@ -102,13 +103,13 @@ export function CompletenessAxiomDemo() {
               }
               ctx.restore();
             });
-            if (walls.hit) {
+            if (ground) {
               const y = f.y(floor);
               box(ctx, f.x(0) - 34, y + 10, 68, f.h, 'rgba(251, 191, 36, 0.22)', INK.point);
               ctx.font = MONO;
               ctx.fillStyle = INK.point;
               ctx.textAlign = 'center';
-              ctx.fillText(textQ(walls.hit), f.x(0), Math.min(f.h - 8, y + 30));
+              ctx.fillText(textQ(ground), f.x(0), Math.min(f.h - 8, y + 30));
             }
             ctx.save();
             ctx.shadowColor = INK.point;
@@ -134,13 +135,15 @@ export function CompletenessAxiomDemo() {
           <Stat value={above ? <Digits className="whitespace-normal text-base">{textQ(above.x)}</Digits> : '—'} label="last fraction to slide out of view, above" tone="blue" />
         </div>
         <DemoCallout>
-          {landed
+          {landed && !walls.hit
+            ? `The ball has stopped at ${textQ(ground!)}. More than a hundred digits of your number agree with it. That is no proof that the two are equal, but here a little algebra may give one.`
+            : landed
             ? `The ball has landed. This number is the fraction ${textQ(walls.hit!)}, about ${toNumber(walls.hit!).toPrecision(6)}, so there is something there to stand on.`
             : at >= DEEP
-              ? walls.hit
-                ? 'Still falling, but this number is a fraction with a very large denominator, and it lies further down.'
-                : `Sixty powers of ten down and no fraction has stopped the ball. ${/sqrt|pi|e/.test(source) ? 'If the number is irrational, none ever will.' : 'Whether one ever would is not something a zoom can settle.'} On a line made of fractions alone, there is a hole here.`
-              : 'Every fraction that comes close slides away to one side as the magnification grows. The walls crowd in again and again, and the middle stays empty.'}
+              ? ground
+                ? 'Still falling, but this number seems to be a fraction with a very large denominator, and it lies further down.'
+                : 'Sixty powers of ten down and no fraction has stopped the ball. A zoom cannot settle whether one ever would. But if the number is irrational none will, and a line made of fractions alone has a hole here.'
+              : 'Every fraction that comes close slides away to one side as the magnification grows. The walls crowd in again and again, and so far the middle is empty.'}
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

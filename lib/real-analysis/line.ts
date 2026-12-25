@@ -10,11 +10,21 @@ export interface Neighbour {
   gap: number;
 }
 /**
+ * A fraction far too simple to be this close by accident, such as 2 for sqrt(4). Digits can never prove
+ * that the two are equal, so whoever shows it has to say so.
+ */
+export function seemsFraction(v: Enclosure): Q | null {
+  const d = BigInt(1) << BigInt(v.bits);
+  const x = simplestBetween(q(v.lo - BigInt(1), d), q(v.hi + BigInt(1), d));
+  return x.d < BigInt(1) << BigInt(Math.floor(v.bits / 4)) ? x : null;
+}
+
+/**
  * The fractions met on the way down the Stern–Brocot tree to a number, one after the other. Each is
  * closer to the number than every fraction with a smaller denominator on its side. Stops at gaps
  * below 10^−places, or at the number itself if that is a fraction the tree reaches.
  */
-export function closingIn(e: Expr, places: number, runLimit = 40): { list: Neighbour[]; hit: Q | null } {
+export function closingIn(e: Expr, places: number, runLimit = 40): { list: Neighbour[]; hit: Q | null; seems: Q | null } {
   const bits = Math.ceil(places * 6.8) + 80;
   const v = enclose(e, bits);
   const D = BigInt(1) << BigInt(bits + 1);
@@ -23,7 +33,9 @@ export function closingIn(e: Expr, places: number, runLimit = 40): { list: Neigh
   // a formula made of whole numbers and + − × ÷ is a fraction, known exactly
   const exactly = rationalValue(e);
   const hit = exactly && exactly.d < powBig(10, places) ? exactly : null;
-  const terms = hit ? continuedQ(hit) : sureContinued(v, 4 * places + 20);
+  const seems = exactly ? null : seemsFraction(v);
+  const end = hit ?? seems;
+  const terms = end ? continuedQ(end) : sureContinued(v, 4 * places + 20);
   const list: Neighbour[] = [];
   let [p0, q0, p1, q1] = [BigInt(0), BigInt(1), BigInt(1), BigInt(0)];
   const floor = 10 ** -places;
@@ -35,13 +47,13 @@ export function closingIn(e: Expr, places: number, runLimit = 40): { list: Neigh
       const x = { n: step * p1 + p0, d: step * q1 + q0 };
       if (x.d === BigInt(0)) continue;
       const gap = gapOf(x);
-      if (hit && cmpQ(x, hit) === 0) break outer;
+      if (end && cmpQ(x, end) === 0) break outer;
       list.push({ x, gap });
       if (Math.abs(gap) < floor) break outer;
     }
     [p0, q0, p1, q1] = [p1, q1, t * p1 + p0, t * q1 + q0];
   }
-  return { list, hit };
+  return { list, hit, seems };
 }
 
 /** The value of a formula built from numbers by + − × ÷ and whole powers, exactly; null for anything else. */

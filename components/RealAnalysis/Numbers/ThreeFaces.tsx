@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { DemoControls, DemoFrame, LabeledSlider } from '@/components/shared/DemoControls';
 import { enclose, sureContinued, sureDigits, tryNumber } from '@/lib/real-analysis/digits';
-import { rationalValue } from '@/lib/real-analysis/line';
+import { rationalValue, seemsFraction } from '@/lib/real-analysis/line';
 import { continuedQ, convergents, repeating, textQ } from '@/lib/real-analysis/rational';
 import { Digits, INK, MONO, Stage, TypeBox, Stat, DemoCallout, box, clamp, makeFrame } from '../shared/kit';
 
@@ -21,14 +21,17 @@ const problem = (s: string): string | null => {
 export function ThreeFaces() {
   const [source, setSource] = useState('sqrt(2)');
   const [stage, setStage] = useState(0);
-  const { x, terms, exact, digits, cycle } = useMemo(() => {
+  const { x, terms, exact, proved, digits, cycle } = useMemo(() => {
     const expr = tryNumber(source).expr!;
     const v = enclose(expr, 420);
-    const exact = rationalValue(expr);
+    const proved = rationalValue(expr);
+    // sqrt(4) is 2, but digits alone cannot say so
+    const exact = proved ?? seemsFraction(v);
     const r = exact && repeating(exact, 400);
     return {
       x: Number(enclose(expr, 50).lo) / 2 ** 50,
       exact,
+      proved: !!proved,
       terms: exact ? continuedQ(exact) : sureContinued(v, 60),
       digits: exact && r ? `${r.whole}.${r.start}` : sureDigits(v, 60)!.text,
       cycle: exact && r ? r.cycle : null,
@@ -111,14 +114,16 @@ export function ThreeFaces() {
             <span className="text-xs text-slate-400">squares </span>
             <Digits>{terms.slice(0, 40).map((t, k) => <React.Fragment key={k}><span style={{ color: SHADES[k % SHADES.length] }}>{String(t)}</span>{k === 0 ? '; ' : k < Math.min(39, terms.length - 1) ? ', ' : ''}</React.Fragment>)}{exact ? '' : ' …'}</Digits>
           </div>
-          <div><span className="text-xs text-slate-400">fractions </span><Digits>{best.map(textQ).join('  ')}{exact && best.length === terms.length ? '' : ' …'}</Digits></div>
+          <div><span className="text-xs text-slate-400">fractions </span><Digits>{best.map((v) => <React.Fragment key={textQ(v)}><span className="whitespace-nowrap">{textQ(v)}</span>{'  '}</React.Fragment>)}{exact && best.length === terms.length ? '' : ' …'}</Digits></div>
         </div>
-        <Stat value={exact ? textQ(exact) : period ? `repeats: ${period.join(', ')}` : 'no end and no pattern seen'} label={exact ? 'the squares use up the whole rectangle, so x is this fraction' : 'pattern in the numbers of squares computed'} tone="amber" />
+        <Stat value={exact ? textQ(exact) : period ? `repeats: ${period.join(', ')}` : 'no end and no pattern seen'} label={exact ? (proved ? 'the squares use up the whole rectangle, so x is this fraction' : 'x agrees with this fraction to more than a hundred digits') : 'pattern in the numbers of squares computed'} tone="amber" />
         <DemoCallout>
-          {exact
+          {exact && !proved
+            ? `As far as digits can tell, x is ${textQ(exact)}, and the squares of that fraction are drawn here. Digits cannot prove that the two are equal. Algebra can.`
+            : exact
             ? `The last squares fill what is left exactly. That happens for fractions and for nothing else. The decimal ${cycle ? `repeats a block of ${cycle.length} ${cycle.length === 1 ? 'digit' : 'digits'}` : 'ends'} for the same reason.`
             : period
-              ? 'Move the slider: the piece that is left keeps returning to the same shape. A rectangle that contains a smaller copy of itself in this way can never be used up, so the number is not a fraction.'
+              ? 'Move the slider: the piece that is left keeps returning to the same shape. A rectangle that contains a smaller copy of itself can never be used up. So if the pattern goes on, the number is not a fraction.'
               : 'There is always a sliver left over. Large counts mean that the sliver is very thin, and then the fraction just before it is unusually good.'}
         </DemoCallout>
       </DemoControls>

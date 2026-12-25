@@ -21,6 +21,13 @@ describe('closing in on a number', () => {
     expect(textQ(closingIn(num('2'), 40).hit!)).toBe('2');
     expect(closingIn(num('pi'), 40).hit).toBeNull();
     expect(closingIn(num('sqrt(2)^2'), 30).hit).toBeNull();
+    // equal to a fraction, though digits can only suggest it
+    for (const [s, x] of [['sqrt(2)^2', '2'], ['sqrt(4)', '2'], ['sqrt(9/4)', '3/2'], ['sin(0)', '0'], ['cos(pi)', '−1']]) {
+      const w = closingIn(num(s), 60);
+      expect(textQ(w.seems!).replace('-', '−'), s).toBe(x);
+      expect(w.list.every((k) => Math.abs(k.gap) > 1e-12)).toBe(true);
+    }
+    for (const s of ['sqrt(2)', 'pi', 'e', 'sqrt(4.0000001)', 'e^(pi sqrt(163))']) expect(closingIn(num(s), 60).seems, s).toBeNull();
     expect(treePath(q(3, 7)).map(textQ)).toEqual(['1/2', '1/3', '2/5', '3/7']);
   });
 });
