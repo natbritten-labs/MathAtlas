@@ -50,7 +50,7 @@ export function ConductorShieldingDemo() {
           const d = Math.hypot(gx, gy);
           if (d < 0.05 || (d > 0.93 && d < 1.12) || d > 1.25) continue;
           const f = shellForce(d, n);
-          const l = clamp(f * 40, -26, 26);
+          const l = Math.sign(f) * Math.min(26, 34 * Math.sqrt(Math.abs(f)));
           if (Math.abs(l) < 0.7) {
             disc(ctx, x + gx * s, y - gy * s, 1.6, INK.Esoft);
             continue;
@@ -149,7 +149,7 @@ export function ConductorShieldingDemo() {
           <Key colour={INK.measured} dashed>how far your power is from 2</Key>
         </Legend>
         <DemoNote>
-          The shell is evenly charged, and its push is integrated over the whole sphere, not over the ring you see. Limits in the second chart are the largest departure from 2 that each experiment left open: Cavendish about 1/50, Maxwell and MacAlister 1/21,600, Plimpton and Lawton {'2 × 10^{−9}'}, and Williams, Faller and Hill, whose result was {'(2.7 ± 3.1) × 10^{−16}'}. A comment published in 1986 argued that the geometry of the last one makes its limit a few times weaker.
+          The shell is evenly charged, and its push is integrated over the whole sphere, not over the ring you see. Arrows are longer where it is stronger, though not in proportion. Limits in the second chart are the largest departure from 2 that each experiment left open: Cavendish about 1/50, Maxwell and MacAlister 1/21,600, Plimpton and Lawton {'2 × 10^{−9}'}, and Williams, Faller and Hill, whose result was {'(2.7 ± 3.1) × 10^{−16}'}. A comment published in 1986 argued that the geometry of the last one makes its limit a few times weaker.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

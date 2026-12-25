@@ -135,6 +135,8 @@ export function ElectricFieldVectorDemo() {
     [grid, strokes, chain, probe, w, h],
   );
 
+  const total = pieces.reduce((a, p) => a + p.q, 0);
+  const full = strokes.reduce((n, k) => n + k.points.length, 0) >= MAX_SEGMENTS;
   const drag = useSinglePointerDrag<{ stroke: Stroke }>({
     onStart: (e) => {
       const [x, y] = cssPoint(e);
@@ -158,15 +160,23 @@ export function ElectricFieldVectorDemo() {
       });
     },
   });
-  const total = pieces.reduce((a, p) => a + p.q, 0);
-  const full = strokes.reduce((n, k) => n + k.points.length, 0) >= MAX_SEGMENTS;
 
   return (
     <DemoFrame>
       <div ref={box} className="relative h-[400px] w-full overflow-hidden sm:h-[500px]" style={{ background: INK.background }}>
         <canvas ref={ref} className="absolute inset-0 h-full w-full cursor-crosshair" style={{ touchAction: 'pinch-zoom' }} role="img" aria-label={`A drawn shape carrying ${fmt(total * 1e9, 1)} nanocoulombs and the field around it`} {...drag} />
         <Grips
-          grips={[{ x: X(probe[0]), y: Y(probe[1]), name: 'Probe', colour: INK.measured, value: `field ${sci(size)} volts per metre` }]}
+          grips={[{ x: X(probe[0]), y: Y(probe[1]), name: 'Probe; press Enter to draw charge from here to the next place', colour: INK.measured, value: `field ${sci(size)} volts per metre` }]}
+          onKey={(_, k) => {
+            if (k !== 'Enter' || density === 0 || full) return false;
+            const own = preset === 'own' ? strokes : [];
+            const last = own[own.length - 1];
+            setPreset('own');
+            // The first press puts the pen down; each one after that draws a straight piece.
+            if (last && last.line === density * 1e-9) setStrokes([...own.slice(0, -1), { ...last, points: [...last.points, ...straight(last.points[last.points.length - 1], probe, 12).slice(1)] }]);
+            else setStrokes([...own, { points: [probe], line: density * 1e-9 }]);
+            return true;
+          }}
           onMove={(_, x, y) => setProbe([clamp((x - w / 2) / s, -w / 2 / s, w / 2 / s), clamp((h / 2 - y) / s, -TALL / 2, TALL / 2)])}
         />
       </div>
@@ -226,7 +236,7 @@ export function ElectricFieldVectorDemo() {
           <Key colour={INK.measured}>their sum, at the probe</Key>
           <Key colour={INK.E}>field everywhere else</Key>
         </Legend>
-        <DemoNote>Every short straight piece of a stroke uses the exact field of a charged rod in three dimensions. Amber arrows are longer where the field is stronger, but not in proportion. The sheet is 60 cm high. Drawing on a ready-made shape starts a clean sheet.</DemoNote>
+        <DemoNote>Every short straight piece of a stroke uses the exact field of a charged rod in three dimensions. Amber arrows are longer where the field is stronger, but not in proportion. The sheet is 60 cm high. Drawing on a ready-made shape starts a clean sheet. With a keyboard, move the probe and press Enter at each corner.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

@@ -23,7 +23,7 @@ const MASS = 1e-4;
 const TRAIL = 900;
 type Preset = 'pair' | 'hills' | 'ring' | 'pass';
 const PRESETS: Record<Preset, { charges: Charge[]; marble: [number, number]; kick: [number, number] }> = {
-  pair: { charges: [{ x: -0.045, y: 0.01, q: 1.5 * nC }, { x: 0.05, y: -0.01, q: -1.5 * nC }], marble: [-0.05, 0.06], kick: [0, 0] },
+  pair: { charges: [{ x: -0.045, y: 0.01, q: 1.5 * nC }, { x: 0.05, y: -0.01, q: -1.5 * nC }], marble: [0.05, 0.1], kick: [0, 0] },
   hills: { charges: [{ x: -0.06, y: -0.03, q: 1.5 * nC }, { x: 0.06, y: -0.035, q: 1.5 * nC }, { x: 0, y: 0.065, q: 1.5 * nC }], marble: [0.012, 0.005], kick: [0, 0] },
   ring: { charges: [{ x: 0, y: 0, q: -1.5 * nC }], marble: [0, 0.055], kick: [0.05, 0] },
   pass: { charges: [{ x: -0.05, y: 0, q: nC }, { x: 0.05, y: 0, q: nC }, { x: 0, y: 0.06, q: -nC }, { x: 0, y: -0.06, q: -nC }], marble: [-0.004, 0.002], kick: [0, 0] },
@@ -35,8 +35,6 @@ interface Marble {
   y: number;
   vx: number;
   vy: number;
-  /** Energy it was let go with, J. */
-  energy: number;
   state: 'held' | 'free' | 'caught' | 'gone';
   trail: V3[];
 }
@@ -51,8 +49,8 @@ export function EquipotentialMapDemo() {
   const stage = useRef<Scene3 | null>(null);
   const [, redraw] = useRedraw();
   const pushes = useRef(PRESETS.pair.kick);
-  const drop = (x: number, y: number, q: number, v: readonly [number, number], c: readonly Charge[], state: Marble['state'] = 'free'): Marble => ({ x, y, vx: v[0], vy: v[1], energy: 0.5 * MASS * (v[0] ** 2 + v[1] ** 2) + q * nC * potential(c, x, y), state, trail: [] });
-  const marble = useRef<Marble>(drop(...PRESETS.pair.marble, 1, [0, 0], PRESETS.pair.charges));
+  const drop = (x: number, y: number, v: readonly [number, number], state: Marble['state'] = 'free'): Marble => ({ x, y, vx: v[0], vy: v[1], state, trail: [] });
+  const marble = useRef<Marble>(drop(...PRESETS.pair.marble, [0, 0]));
   const live = useLatest({ charges, sign, start });
 
   const surface = useMemo(() => {
@@ -83,6 +81,7 @@ export function EquipotentialMapDemo() {
       const trail = makeThread(TRAIL, INK.measured);
       s.scene.add(mesh, rings, ball, trail.line);
       let last: unknown = null;
+      let ended = 0;
       return (dt) => {
         const now = surfaceRef.current;
         if (now !== last) {
@@ -130,6 +129,15 @@ export function EquipotentialMapDemo() {
           if (m.trail.length > TRAIL) m.trail.shift();
           redraw();
         }
+        // A run that is over starts again by itself after a while.
+        ended = m.state === 'gone' || m.state === 'caught' ? ended + dt : 0;
+        if (ended > 4) {
+          ended = 0;
+          const [x, y] = live.current.start;
+          const [vx, vy] = pushes.current;
+          marble.current = { x, y, vx, vy, state: 'free', trail: [] };
+          redraw();
+        }
         ball.position.set(clamp(m.x, -HALF, HALF) * U, clamp(m.y, -HALF, HALF) * U, height(potential(c, m.x, m.y)) + 0.1);
         trail.set(m.trail);
       };
@@ -142,14 +150,14 @@ export function EquipotentialMapDemo() {
   const V = potential(charges, m.x, m.y);
   const speed = Math.hypot(m.vx, m.vy);
   const ke = 0.5 * MASS * speed * speed;
-  const letGo = (x = start[0], y = start[1], c: readonly Charge[] = charges, q = sign, push = pushes.current) => {
-    marble.current = drop(x, y, q, push, c);
+  const letGo = (x = start[0], y = start[1], push = pushes.current) => {
+    marble.current = drop(x, y, push);
     setKick((k) => k + 1);
   };
 
   return (
     <DemoFrame>
-      <Stage3 make={make} running={running} redraw={`${charges.map((c) => `${c.x},${c.y},${c.q}`).join('|')}|${kick}|${sign}`} view={{ turn: 0.5, tilt: 0.72 }} distance={9.6} target={[0, 0, -0.2]} label="A landscape whose height is the electric potential. Drag to turn it." className="h-[420px] sm:h-[520px]" stage={stage} onView={redraw}>
+      <Stage3 make={make} running={running} redraw={`${charges.map((c) => `${c.x},${c.y},${c.q}`).join('|')}|${kick}|${sign}`} view={{ turn: 0.5, tilt: 0.72 }} distance={10.6} target={[0, -0.3, -0.5]} label="A landscape whose height is the electric potential. Drag to turn it." className="h-[420px] sm:h-[520px]" stage={stage} onView={redraw}>
         <Balls balls={charges.map((c) => ({ x: at(c.x, c.y, 0.12)[0], y: at(c.x, c.y, 0.12)[1], q: c.q }))} />
         <Grips
           grips={[
@@ -157,7 +165,7 @@ export function EquipotentialMapDemo() {
             { x: at(clamp(m.x, -HALF, HALF), clamp(m.y, -HALF, HALF), 0.1)[0], y: at(clamp(m.x, -HALF, HALF), clamp(m.y, -HALF, HALF), 0.1)[1], name: 'Marble; move it and it rolls from there', value: `${fmt(V, 0)} volts`, ring: false },
           ]}
           onDown={(i) => i === charges.length && (marble.current.state = 'held')}
-          onUp={(i) => i === charges.length && letGo(marble.current.x, marble.current.y, charges, sign, [0, 0])}
+          onUp={(i) => i === charges.length && letGo(marble.current.x, marble.current.y, [0, 0])}
           onMove={(i, x, y) => {
             const s = stage.current;
             if (!s) return;
@@ -167,12 +175,10 @@ export function EquipotentialMapDemo() {
             const [px, py] = [clamp(to[0] / U, -HALF * 0.96, HALF * 0.96), clamp(to[1] / U, -HALF * 0.96, HALF * 0.96)];
             if (i < charges.length) {
               setCharges(charges.map((c, k) => (k === i ? { ...c, x: px, y: py } : c)));
-              // Moving a hill does work on the marble, so its account starts afresh.
-              marble.current = { ...marble.current, energy: ke + sign * nC * V };
             } else {
               pushes.current = [0, 0];
               setStart([px, py]);
-              marble.current = drop(px, py, sign, [0, 0], charges, marble.current.state === 'held' ? 'held' : 'free');
+              marble.current = drop(px, py, [0, 0], marble.current.state === 'held' ? 'held' : 'free');
               setKick((k) => k + 1);
             }
           }}
@@ -189,7 +195,7 @@ export function EquipotentialMapDemo() {
             setCharges(PRESETS[p].charges);
             setStart(PRESETS[p].marble);
             pushes.current = PRESETS[p].kick;
-            letGo(...PRESETS[p].marble, PRESETS[p].charges, 1);
+            letGo(...PRESETS[p].marble);
           }}
         />
         <div className="flex flex-wrap items-center gap-2">
@@ -199,7 +205,7 @@ export function EquipotentialMapDemo() {
             value={sign}
             onValueChange={(v) => {
               setSign(v as 1 | -1);
-              letGo(start[0], start[1], charges, v as 1 | -1);
+              letGo();
             }}
           />
           <ActionButton primary onClick={() => letGo()}>Let go again</ActionButton>

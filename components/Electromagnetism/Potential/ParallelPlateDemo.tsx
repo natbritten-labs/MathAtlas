@@ -73,7 +73,7 @@ export function ParallelPlateDemo() {
       const plain = new THREE.Color(INK.metal);
       let last: [number, number] | null = null;
       if (ctx) {
-        ctx.fillStyle = '#06120d';
+        ctx.fillStyle = '#0a2016';
         ctx.fillRect(0, 0, PIXELS, PIXELS);
       }
       const aim = (t: number): [number, number] => {
@@ -93,7 +93,7 @@ export function ParallelPlateDemo() {
         if (ctx) {
           ctx.globalCompositeOperation = 'source-over';
           if (dt > 0) {
-            ctx.fillStyle = `rgba(6, 18, 13, ${Math.min(0.5, dt * (m === 'raster' ? 0.7 : 1.4)).toFixed(3)})`;
+            ctx.fillStyle = `rgba(10, 32, 22, ${Math.min(0.5, dt * (m === 'raster' ? 0.6 : 0.9)).toFixed(3)})`;
             ctx.fillRect(0, 0, PIXELS, PIXELS);
           }
           const steps = dt > 0 ? 24 : 1;
@@ -106,7 +106,7 @@ export function ParallelPlateDemo() {
             const p: [number, number] | null = at && [((at[0] + HALF) / (2 * HALF)) * PIXELS, ((HALF - at[1]) / (2 * HALF)) * PIXELS];
             const jump = p && last && Math.hypot(p[0] - last[0], p[1] - last[1]) > 90;
             if (p && last && !jump && dt > 0) {
-              ctx.strokeStyle = 'rgba(74, 222, 128, 0.75)';
+              ctx.strokeStyle = 'rgba(34, 197, 94, 0.5)';
               ctx.lineWidth = 4;
               ctx.beginPath();
               ctx.moveTo(...last);
@@ -116,7 +116,7 @@ export function ParallelPlateDemo() {
             last = p;
           }
           if (last) {
-            ctx.fillStyle = 'rgba(190, 255, 215, 0.9)';
+            ctx.fillStyle = 'rgba(110, 255, 160, 0.35)';
             ctx.beginPath();
             ctx.arc(last[0], last[1], 5, 0, 2 * Math.PI);
             ctx.fill();
@@ -155,7 +155,7 @@ export function ParallelPlateDemo() {
   const grip = stage.current?.project([spot[0], Y_SCREEN, spot[1]]) ?? [-100, -100];
   return (
     <DemoFrame>
-      <Stage3 make={make} running={running} redraw={`${accel}|${mode}|${ratio}|${hand.join()}`} view={{ turn: 0.62, tilt: 0.24 }} distance={33} target={[0, -1, 0]} label="An electron gun, two pairs of plates and a glowing screen. Drag to turn it." className="h-[400px] sm:h-[500px]" stage={stage} onView={redraw}>
+      <Stage3 make={make} running={running} redraw={`${accel}|${mode}|${ratio}|${hand.join()}`} view={{ turn: 0.62, tilt: 0.24 }} distance={29} target={[0, -3, -0.4]} label="An electron gun, two pairs of plates and a glowing screen. Drag to turn it." className="h-[400px] sm:h-[500px]" stage={stage} onView={redraw}>
         {mode === 'hand' && (
           <Grips
             grips={[{ x: grip[0], y: grip[1], name: 'Spot on the screen', value: `${fmt(spot[0], 1)}, ${fmt(spot[1], 1)} centimetres`, colour: '#4ade80' }]}

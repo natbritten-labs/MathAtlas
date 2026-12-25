@@ -22,7 +22,7 @@ type Shape = 'ball' | 'potato' | 'waist' | 'spikes' | 'own';
 const unit = (a: V3): V3 => scale(a, 1 / Math.max(1e-9, norm(a)));
 const DIRECTIONS: V3[] = [[1, -0.35, 0.25], [-0.7, -0.7, 0.35], [0.1, -0.3, 1], [-0.2, 0.9, -0.2], [0.3, -0.5, -0.9]].map((d) => unit(d as V3));
 const RADII: Record<Exclude<Shape, 'own'>, number[]> = { ball: [1, 1, 1, 1, 1], potato: [1.35, 0.95, 0.8, 1.2, 0.75], waist: [1.5, 1.45, 0.45, 1.2, 0.45], spikes: [1.9, 1.7, 1.8, 0.7, 0.6] };
-const START = [{ p: [0.35, -0.1, 0.15] as V3, q: 2 }, { p: [-1.75, 0.1, 0.3] as V3, q: -3 }];
+const START = [{ p: [0.35, -0.1, 0.15] as V3, q: 2 }, { p: [-1.7, 0.1, 0.3] as V3, q: 3 }];
 
 /** Radius in every direction so that the surface passes through each pulled point. */
 function shape(pulls: readonly V3[]): Float32Array {
@@ -137,7 +137,7 @@ export function FluxCalculatorDemo() {
 
   return (
     <DemoFrame>
-      <Stage3 make={make} running={false} redraw={`${total}|${charges.map((c) => c.p.join()).join('|')}|${pulls.map((p) => p.join()).join('|')}`} view={{ turn: 0.35, tilt: 0.3 }} distance={7.4} label="A closed surface round some charges. Drag to turn it." className="h-[420px] sm:h-[520px]" stage={stage} onView={redraw}>
+      <Stage3 make={make} running={false} redraw={`${total}|${charges.map((c) => c.p.join()).join('|')}|${pulls.map((p) => p.join()).join('|')}`} view={{ turn: 0.35, tilt: 0.3 }} distance={5.9} label="A closed surface round some charges. Drag to turn it." className="h-[420px] sm:h-[520px]" stage={stage} onView={redraw}>
         <Balls balls={charges.map((c) => ({ x: at(c.p)[0], y: at(c.p)[1], q: c.q, size: 18 + 4 * Math.sqrt(Math.abs(c.q)) }))} />
         <Grips
           grips={[
@@ -198,7 +198,7 @@ export function FluxCalculatorDemo() {
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <DemoStat value={`+${fmt(sum.outward, 1)}`} label="flux out, V·m" />
-          <DemoStat value={fmt(sum.inward, 1).replace(/^0/, '−0')} label="flux in, V·m" />
+          <DemoStat value={sum.inward > -0.05 ? '0' : fmt(sum.inward, 1)} label="flux in, V·m" />
           <DemoStat value={fmt(total, 1)} label="flux out minus flux in, V·m" />
           <DemoStat value={`${fmt((EPS0 * total) / nC, 2)} nC`} label={<>ε<sub>0</sub> × net flux</>} />
         </div>

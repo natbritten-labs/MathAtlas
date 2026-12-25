@@ -59,7 +59,7 @@ function walk(charges: readonly Charge[], path: readonly Vec[]): Walk {
 export function GradientRelationDemo() {
   const [preset, setPreset] = useState<Preset>('pair');
   const [A0, B0]: Vec[] = [[-0.06, -0.06], [0.06, 0.06]];
-  const [paths, setPaths] = useState<Vec[][]>([bow(A0, B0, -0.34), bow(A0, B0, 0.3)]);
+  const [paths, setPaths] = useState<Vec[][]>([bow(A0, B0, -0.52), bow(A0, B0, 0.13)]);
   const [along, setAlong] = useState(0.45);
   const [box, w, h] = useOverlay();
   const charges = PRESETS[preset];
