@@ -222,10 +222,10 @@ export function atInfinity(e: Expr, n = 'n'): Expr {
   return go(e);
 }
 
-export type TailVerdict = { status: 'holds' } | { status: 'fails'; n: number; y: number } | { status: 'undecided'; checked: number };
+export type TailVerdict = { status: 'holds' } | { status: 'fails'; n: number; y: number } | { status: 'hole'; n: number } | { status: 'undecided'; checked: number };
 
 export interface TailJudge {
-  /** Is |aₙ − L| < ε for every whole n ≥ N? */
+  /** Is |aₙ − L| < ε for every whole n ≥ N? A term without a value counts as a hole, not as a success. */
   judge: (N: number, limit: number, eps: number) => TailVerdict;
 }
 
@@ -245,7 +245,8 @@ export function tailJudge(e: Expr, f: (n: number) => number): TailJudge {
         const y = f(n);
         if (Math.abs(y - limit) < eps * (1 - 1e-9)) continue;
         const e1 = direct.at(n);
-        if (e1 && outside(e1, L, eps)) return { status: 'fails', n, y };
+        if (!e1) return { status: 'hole', n };
+        if (outside(e1, L, eps)) return { status: 'fails', n, y };
       }
       // further out, look at widely spread terms before trying to prove anything
       for (let k = 0; k < 400; k++) {
@@ -254,7 +255,8 @@ export function tailJudge(e: Expr, f: (n: number) => number): TailJudge {
         const y = f(n);
         if (Math.abs(y - limit) < eps * (1 - 1e-9)) continue;
         const e1 = direct.at(n);
-        if (e1 && outside(e1, L, eps)) return { status: 'fails', n, y };
+        if (!e1) return { status: 'hole', n };
+        if (outside(e1, L, eps)) return { status: 'fails', n, y };
       }
       // a proof for the whole tail: one interval for the far end, finite stretches before it
       const prove = (from: number): boolean => {

@@ -127,7 +127,7 @@ export function TaylorPolynomials() {
         <LabeledSlider label="Centre a" displayValue={plain(a)} value={a} min={-reach * 0.95} max={reach * 0.95} step={0.02} onValueChange={move} tone="amber" />
         <div className="grid grid-cols-2 gap-3">
           <Stat value={!good ? 'no series' : radius === Infinity ? (known || zero ? 'no limit' : 'none seen') : plain(Number(radius.toPrecision(4)))} label={known ? 'radius of convergence' : `radius, estimated from ${ORDER} coefficients`} tone="blue" alarming={!good} />
-          <Stat value={good && Number.isFinite(err) ? sci(err) : 'none'} label={`error at a + ${plain(Number(edge.toPrecision(3)))}`} />
+          <Stat value={good && Number.isFinite(err) ? sci(err) : 'none'} label={good ? `error at a + ${plain(Number(edge.toPrecision(3)))}` : 'error'} />
         </div>
         <DemoCallout>
           {!good

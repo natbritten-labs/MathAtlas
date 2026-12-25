@@ -5,13 +5,13 @@ import { compileInterval, rangeOf } from './interval';
 
 export type Terms = (n: number) => number;
 
-/** sup and inf of a_N, a_{N+1}, … over the terms that were computed. */
+/** sup and inf of a_N, a_{N+1}, … over the terms that were computed; sup < inf where none of them has a value. */
 export function envelopes(a: Terms, count: number): { sup: Float64Array; inf: Float64Array; values: Float64Array } {
   const values = Float64Array.from({ length: count }, (_, k) => a(k + 1));
   const [sup, inf] = [new Float64Array(count), new Float64Array(count)];
   let [hi, lo] = [-Infinity, Infinity];
   for (let k = count - 1; k >= 0; k--) {
-    if (Number.isFinite(values[k])) [hi, lo] = [Math.max(hi, values[k]), Math.min(lo, values[k])];
+    if (!Number.isNaN(values[k])) [hi, lo] = [Math.max(hi, values[k]), Math.min(lo, values[k])];
     [sup[k], inf[k]] = [hi, lo];
   }
   return { sup, inf, values };

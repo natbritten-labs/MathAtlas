@@ -26,7 +26,8 @@ export function LimsupCurtain() {
     return { sup: Math.abs(a - b) < 1e-3 * Math.max(1, Math.abs(b)) ? b : null, inf: Math.abs(c - d) < 1e-3 * Math.max(1, Math.abs(d)) ? d : null };
   }, [env]);
   const [top, low] = [env.sup[N - 1], env.inf[N - 1]];
-  const short = (v: number) => plain(Number(v.toPrecision(3)));
+  const empty = !(top >= low);
+  const short = (v: number) => (empty ? 'none' : Number.isFinite(v) ? plain(Number(v.toPrecision(3))) : 'too large to compute');
   const curve = (list: Float64Array): [number, number][] => {
     const out: [number, number][] = [];
     for (let k = 1; k <= LAST; k = Math.max(k + 1, Math.floor(k * 1.004))) out.push([Math.log10(k), list[k - 1]]);
@@ -77,12 +78,14 @@ export function LimsupCurtain() {
           <Stat value={end.inf === null ? 'not settled' : short(end.inf)} label="where the lower curtain comes to rest" tone="purple" />
         </div>
         <DemoCallout>
-          {end.sup === null || end.inf === null
+          {empty
+            ? `No term from number ${count(N)} on has a value that could be computed.`
+            : end.sup === null || end.inf === null
             ? `At least one of the curtains is still moving after ${count(LAST / 2)} terms, so nothing can be read off yet. If a sequence has no upper bound, its lim sup is +∞.`
             : Math.abs(end.sup - end.inf) < 2e-3
               ? 'The two curtains close completely. That is the same as saying that the sequence converges: lim sup and lim inf are equal, and both are the limit.'
               : 'Moving N to a later term can only remove candidates, so the upper curtain never rises and the lower one never falls. They come to rest with a gap between them, and the sequence keeps crossing the gap for ever.'}
-          {sure && Number.isFinite(sure.hi - sure.lo) ? ` Interval arithmetic vouches for the rest: no term from number ${count(N)} on, however late, is outside ${plain(Math.floor(sure.lo * 100) / 100)} to ${plain(Math.ceil(sure.hi * 100) / 100)}.` : ''}
+          {!empty && sure && Number.isFinite(sure.hi - sure.lo) ? ` Interval arithmetic vouches for the rest: no term from number ${count(N)} on, however late, is outside ${plain(Math.floor(sure.lo * 100) / 100)} to ${plain(Math.ceil(sure.hi * 100) / 100)}.` : ''}
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

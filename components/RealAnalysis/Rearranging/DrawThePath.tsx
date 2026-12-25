@@ -14,7 +14,7 @@ const SHAPES: Record<string, Pt[]> = {
     const t = (i / 120) * 2 * Math.PI;
     return [0.075 * 16 * Math.sin(t) ** 3 * 0.8, 0.06 * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t))];
   }),
-  Infinity: Array.from({ length: 121 }, (_, i) => {
+  Loop: Array.from({ length: 121 }, (_, i) => {
     const t = (i / 120) * 2 * Math.PI;
     return [(1.6 * Math.cos(t)) / (1 + Math.sin(t) ** 2), (1.9 * Math.sin(t) * Math.cos(t)) / (1 + Math.sin(t) ** 2)];
   }),
