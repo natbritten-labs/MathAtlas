@@ -19,12 +19,35 @@ type Z = { re: number; im: number };
 
 /** The x of every meeting of the curve with y = m x + c. */
 function meetings(f: ReturnType<typeof poly>, m: number, c: number): Z[] {
-  const [mq, cq] = [q(Math.round(m * 100), 100), q(Math.round(c * 1000), 1000)];
+  const [mq, cq] = [q(Math.round(m * 100), 100), q(Math.round(c * 1e5), 1e5)];
   const x = variable(1, 0);
   const p = substitute(f, [x, add(scale(x, mq), constant(1, cq))]);
   const d = degree(p);
   const u = Array.from({ length: d + 1 }, (_, i) => ({ re: qnum(coefficient(p, [i])), im: 0 }));
   return polyRoots(u);
+}
+
+const isReal = (z: Z) => Math.abs(z.im) < 1e-6;
+/** The meetings for heights from −top to top, closer together where they move fast, which is near a tangent. */
+function journey(at: (h: number) => Z[], top: number): Z[][] {
+  const out: Z[][] = [];
+  const between = (a: number, za: Z[], b: number, zb: Z[], deep: number) => {
+    out.push(zb);
+    const gap = Math.max(...za.map((z) => (isReal(z) && zb.every(isReal) ? 0 : Math.min(...zb.map((w) => Math.hypot(z.re - w.re, z.im - w.im))))));
+    if (!deep || gap < top / 90) return;
+    const h = (a + b) / 2;
+    const mid = at(h);
+    between(a, za, h, mid, deep - 1);
+    between(h, mid, b, zb, deep - 1);
+  };
+  let [h, z] = [-top, at(-top)];
+  for (let i = 1; i <= 160; i++) {
+    const g = -top + (2 * top * i) / 160;
+    const next = at(g);
+    between(h, z, g, next, 8);
+    [h, z] = [g, next];
+  }
+  return out;
 }
 
 export function ComplexMeetings() {
@@ -41,13 +64,12 @@ export function ComplexMeetings() {
   const roots = useMemo(() => meetings(f, m, c), [f, m, c]);
   const top = C.span * 0.95;
   // the whole journey of the meetings as the line slides, as faint dust
-  const dust = useMemo(() => Array.from({ length: 241 }, (_, i) => meetings(f, m, -top + (2 * top * i) / 240)), [f, m, top]);
+  const dust = useMemo(() => journey((h) => meetings(f, m, h), top), [f, m, top]);
   useSimLoop((dt) => {
     const next = c + dir.current * Math.min(dt, 0.05) * 0.45;
     if (Math.abs(next) > top) dir.current = -Math.sign(next);
     setC(Math.max(-top, Math.min(top, next)));
   }, run, box);
-  const isReal = (z: Z) => Math.abs(z.im) < 1e-6;
   const real = roots.filter(isReal).length;
   const close = roots.some((a, i) => roots.some((b, j) => j > i && Math.hypot(a.re - b.re, a.im - b.im) < 0.12));
   return (

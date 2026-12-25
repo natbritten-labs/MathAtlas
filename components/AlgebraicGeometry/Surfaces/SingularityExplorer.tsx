@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, LabeledSlider, OptionGroup } from '@/components/shared/DemoControls';
-import { add, constant } from '@/lib/algebraic-geometry/poly';
+import { add, constant, equal, poly } from '@/lib/algebraic-geometry/poly';
 import { criticalPoints } from '@/lib/algebraic-geometry/critical';
 import { qfrom, qneg } from '@/lib/algebraic-geometry/rational';
 import { surfaceData } from '@/lib/algebraic-geometry/surface';
@@ -20,6 +20,7 @@ export function SingularityExplorer() {
   const [id, setId] = useState('cayley');
   const family = FAMILIES.find((f) => f.id === id)!;
   const eq = usePoly(family.equation, 'xyz', { maxDegree: 6, check: (p) => (surfaceData(p).exponents.every((e) => e.every((k) => k === 0)) ? 'That has no letters left in it.' : null) });
+  const same = useMemo(() => equal(eq.poly, poly(family.equation, 'xyz')), [eq.poly, family]);
   const [level, setLevel] = useState(family.start);
   const points = useMemo(() => criticalPoints(eq.poly, family.radius), [eq.poly, family.radius]);
   const values = useMemo(() => points.reduce<number[]>((v, p) => (v.length && Math.abs(v[v.length - 1] - p.value) < 1e-6 * (1 + Math.abs(p.value)) ? v : [...v, p.value]), []), [points]);
@@ -49,9 +50,13 @@ export function SingularityExplorer() {
       <DemoControls>
         <OptionGroup
           aria-label="Family of surfaces"
-          options={FAMILIES.map((f) => ({ value: f.id, label: f.name }))}
-          value={id}
+          options={[...FAMILIES.map((f) => ({ value: f.id, label: f.name })), { value: 'own', label: 'Your own' }]}
+          value={same ? id : 'own'}
           onValueChange={(v) => {
+            if (v === 'own') {
+              eq.setText('x^2 + y^2 + z^4 - z^2');
+              return;
+            }
             const f = FAMILIES.find((q) => q.id === v)!;
             setId(v);
             eq.setText(f.equation);

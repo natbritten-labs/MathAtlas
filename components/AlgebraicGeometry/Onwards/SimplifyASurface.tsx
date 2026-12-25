@@ -70,7 +70,9 @@ export function SimplifyASurface() {
               const m = middle(i);
               const l = Math.hypot(...e.v);
               label(ctx, show(selfMeeting(t, i)), f.x(m[0]) - (e.v[0] / l) * 18, f.y(m[1]) + (e.v[1] / l) * 18, thin ? INK.found : INK.text, 'center', FONT);
-              label(ctx, `edge ${i + 1}`, f.x(m[0]) + (e.v[0] / l) * 24, f.y(m[1]) - (e.v[1] / l) * 16, INK.dim, 'center', '11px ui-sans-serif, system-ui, sans-serif');
+              // a short edge has room for its number only
+              const long = Math.hypot(f.x(a[0]) - f.x(b[0]), f.y(a[1]) - f.y(b[1])) > 75;
+              label(ctx, long ? `edge ${i + 1}` : `${i + 1}`, f.x(m[0]) + (e.v[0] / l) * 24, f.y(m[1]) - (e.v[1] / l) * 16, INK.dim, 'center', '11px ui-sans-serif, system-ui, sans-serif');
             });
             for (const c of corners) mark(ctx, f.x(c[0]), f.y(c[1]), 'disc', INK.other, 4.5);
           }}

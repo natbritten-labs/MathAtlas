@@ -36,9 +36,13 @@ export function ClassicSurfaceGallery() {
       <DemoControls>
         <OptionGroup
           aria-label="Surface"
-          options={SURFACE_PRESETS.map((s) => ({ value: s.id, label: s.name }))}
-          value={id}
+          options={[...SURFACE_PRESETS.map((s) => ({ value: s.id, label: s.name })), { value: 'own', label: 'Your own' }]}
+          value={same ? id : 'own'}
           onValueChange={(v) => {
+            if (v === 'own') {
+              eq.setText('x^2 + y^2 - z^2 - 1/4');
+              return;
+            }
             const s = SURFACE_PRESETS.find((q) => q.id === v)!;
             setId(v);
             eq.setText(s.equation);

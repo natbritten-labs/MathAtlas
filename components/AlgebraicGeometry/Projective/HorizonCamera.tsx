@@ -85,7 +85,7 @@ export function HorizonCamera() {
             line(ctx, 0, y0, f.width, y0, INK.infinite, 2.4, [8, 5]);
             ctx.save();
             ctx.beginPath();
-            ctx.rect(0, y0, f.width, f.height);
+            ctx.rect(0, y0, f.width, Math.max(0, f.height - y0));
             ctx.clip();
             inkConic(ctx, f, q, INK.curveSoft, 10);
             inkConic(ctx, f, q, INK.curve, 3);

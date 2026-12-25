@@ -93,19 +93,24 @@ export function IntoPieces() {
             r.sheets.start.forEach((z) => mark(ctx, fr.x(z.re), fr.y(z.im), 'ring', 'rgba(226, 232, 240, 0.6)', 8));
             (walk?.walk.y[now] ?? r.sheets.start).forEach((z, i) => mark(ctx, fr.x(z.re), fr.y(z.im), sheetPiece(i) % 2 ? 'square' : 'disc', colourOf(sheetPiece(i)), 7));
             if (!walk) return;
-            // the walk itself, in a small picture of the x-plane
+            // the walk itself, in a small picture of the x-plane, in the corner that hides least
             const S = Math.min(130, fr.width * 0.34);
+            const spots = walk.walk.y.flat().concat(r.sheets.start, r.sheets.start.flatMap((z) => Array<Complex>(40).fill(z)));
+            const [X0, Y0] = [[1, 1], [1, 0], [0, 1], [0, 0]]
+              .map(([i, j]): [number, number] => [i ? fr.width - 8 - S : 8, j ? fr.height - 8 - S : 8])
+              .map((o) => ({ o, hides: spots.filter((z) => Math.abs(fr.x(z.re) - o[0] - S / 2) < S / 2 + 10 && Math.abs(fr.y(z.im) - o[1] - S / 2) < S / 2 + 10).length }))
+              .reduce((best, v) => (v.hides < best.hides ? v : best)).o;
             const reach = Math.max(...walk.walk.x.map(abs), ...r.sheets.branch.map(abs)) * 1.15;
-            const at = (z: Complex): [number, number] => [fr.width - 8 - S / 2 + (z.re / reach) * (S / 2), fr.height - 8 - S / 2 - (z.im / reach) * (S / 2)];
+            const at = (z: Complex): [number, number] => [X0 + S / 2 + (z.re / reach) * (S / 2), Y0 + S / 2 - (z.im / reach) * (S / 2)];
             ctx.fillStyle = 'rgba(30, 27, 75, 0.92)';
-            ctx.fillRect(fr.width - 8 - S, fr.height - 8 - S, S, S);
+            ctx.fillRect(X0, Y0, S, S);
             ctx.strokeStyle = 'rgba(226, 232, 240, 0.4)';
             ctx.lineWidth = 1;
-            ctx.strokeRect(fr.width - 8 - S, fr.height - 8 - S, S, S);
+            ctx.strokeRect(X0, Y0, S, S);
             for (const b of r.sheets.branch) mark(ctx, ...at(b), 'cross', INK.singular, 3);
             polyline(ctx, walk.walk.x.map(at), 'rgba(226, 232, 240, 0.75)', 1.4);
             disc(ctx, ...at(walk.walk.x[now]), 5, '#ffffff');
-            label(ctx, 'x', fr.width - S + 2, fr.height - S + 4, INK.text, 'center', '12px ui-sans-serif, system-ui, sans-serif');
+            label(ctx, 'x', X0 + 10, Y0 + 12, INK.text, 'center', '12px ui-sans-serif, system-ui, sans-serif');
           }}
         />
       </div>
