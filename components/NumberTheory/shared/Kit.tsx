@@ -133,11 +133,11 @@ export function segment(ctx: CanvasRenderingContext2D, x0: number, y0: number, x
   ctx.setLineDash([]);
 }
 
-/** A big readout inside a board: a short name over a value. */
 export function Caption({ children }: { children: React.ReactNode }) {
   return <p className="text-xs" style={{ color: INK.dim }}>{withMath(children)}</p>;
 }
 
+/** A big readout inside a board: a short name over a value. */
 export function Reading({ name, children, colour = INK.text }: { name: React.ReactNode; children: React.ReactNode; colour?: string }) {
   return (
     <div className="min-w-0">
