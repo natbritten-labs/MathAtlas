@@ -92,6 +92,11 @@ export class Solver {
     if (refuted) this.refute();
   }
 
+  /** What the next step will do. */
+  get next(): 'clash' | 'follow' | 'choice' | 'over' {
+    return this.status !== 'running' ? 'over' : this.clash >= 0 ? 'clash' : this.head < this.trail.length ? 'follow' : 'choice';
+  }
+
   /** One visible move: follow one assignment through, handle a clash, or make a choice. */
   step(choice?: Lit): SolverEvent {
     if (this.status !== 'running') return { kind: this.status === 'sat' ? 'sat' : 'unsat' };
