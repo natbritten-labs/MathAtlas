@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, LabeledSlider, ToggleButton } from '@/components/shared/DemoControls';
 import { gcd } from '@/lib/number-theory/divisibility';
 import { primitiveTriples } from '@/lib/number-theory/triples';
@@ -14,6 +14,8 @@ const limitAt = (i: number) => { const v = LEAST * (MOST / LEAST) ** (i / STOPS)
 
 /** Every right triangle with whole sides as a dot at its two legs. */
 export function CloudOfTriples() {
+  // The dots stay as they are while the choice moves, so they are painted once and kept.
+  const cloud = useRef<{ key: unknown[]; canvas: HTMLCanvasElement } | null>(null);
   const [stop, setStop] = useState(33);
   const [pick, setPick] = useState<readonly [m: number, n: number]>([62, 25]);
   const [all, setAll] = useState(false);
@@ -70,15 +72,28 @@ export function CloudOfTriples() {
             ctx.lineWidth = 1.2;
             ctx.stroke();
             const size = clamp(170 / Math.sqrt(total), 1.1, 4.5);
-            const put = (x: number, y: number) => ctx.fillRect(x0 + x * s - size / 2, y0 - y * s - size / 2, size, size);
-            if (all) {
-              ctx.fillStyle = alpha(INK.other, 0.5);
-              // Multiples stop where their dots would only make a solid patch.
-              const top = Math.min(limit, 20_000);
-              for (let i = 0; i < found.length; i += 3) for (let k = 2; k * found[i + 2] <= top; k++) { put(k * found[i], k * found[i + 1]); put(k * found[i + 1], k * found[i]); }
+            const sharp = Math.min(3, window.devicePixelRatio || 1);
+            const key = [found, all, w, h, sharp];
+            if (!cloud.current || key.some((v, i) => v !== cloud.current!.key[i])) {
+              const canvas = cloud.current?.canvas ?? document.createElement('canvas');
+              canvas.width = Math.round(w * sharp);
+              canvas.height = Math.round(h * sharp);
+              // Many thousands of small squares are quicker to paint without the graphics processor.
+              const to = canvas.getContext('2d', { willReadFrequently: true });
+              if (!to) return;
+              cloud.current = { key, canvas };
+              to.setTransform(sharp, 0, 0, sharp, 0, 0);
+              const put = (x: number, y: number) => to.fillRect(x0 + x * s - size / 2, y0 - y * s - size / 2, size, size);
+              if (all) {
+                to.fillStyle = alpha(INK.other, 0.5);
+                // Multiples stop where their dots would only make a solid patch.
+                const top = Math.min(limit, 20_000);
+                for (let i = 0; i < found.length; i += 3) for (let k = 2; k * found[i + 2] <= top; k++) { put(k * found[i], k * found[i + 1]); put(k * found[i + 1], k * found[i]); }
+              }
+              to.fillStyle = alpha(INK.prime, 0.85);
+              for (let i = 0; i < found.length; i += 3) { put(found[i], found[i + 1]); put(found[i + 1], found[i]); }
             }
-            ctx.fillStyle = alpha(INK.prime, 0.85);
-            for (let i = 0; i < found.length; i += 3) { put(found[i], found[i + 1]); put(found[i + 1], found[i]); }
+            ctx.drawImage(cloud.current.canvas, 0, 0, w, h);
             if (curves) {
               const line = (f: (t: number) => [number, number], from: number, to: number, colour: string) => {
                 ctx.beginPath();
