@@ -36,13 +36,35 @@ function setUp(id: string): { locals: Free[]; pieces: Piece[]; goal: Term; state
   return { locals, goal: t, statement, kernel, pieces: [...p.extra.map((n) => readTerm(n, kernel)), ...things] };
 }
 
+/** A piece as it was put together: whatever was given to a function sits inside it. */
+function Assembled({ term, kernel, tone = INK.good }: { term: Term; kernel: Kernel; tone?: string }) {
+  const [h, all] = spine(term);
+  // The types handed to “and” are guessed, so they are left out here, as they are in what one types.
+  const args = h.k === 'const' && h.name.startsWith('And.') ? all.slice(2) : all;
+  const names: Record<string, string> = { 'And.left': 'first part of', 'And.right': 'second part of', 'And.intro': 'pair of' };
+  const type = kernel.infer(term);
+  const label = args.length ? (h.k === 'const' && names[h.name]) || print(h) : print(term);
+  return (
+    <span className="inline-block max-w-full rounded-md p-1.5 text-left align-top" style={{ border: `1.5px solid ${tone}`, background: INK.panel }}>
+      <span className="block font-mono text-xs"><strong>{label}</strong></span>
+      {args.length > 0 && <span className="my-1 flex flex-wrap gap-1.5">{args.map((a, i) => <Assembled key={i} term={a} kernel={kernel} tone={a.k === 'free' && kernel.whnf(a.type).k === 'pi' ? INK.known : INK.type} />)}</span>}
+      <span className="block font-mono text-[11px]" style={{ color: tone, overflowWrap: 'anywhere' }}>: {print(type)}</span>
+    </span>
+  );
+}
+/** The opening position: one fit has been made already, so that the idea can be seen. */
+function firstFit([f, , x]: readonly Piece[]): Piece[] {
+  return f.type.k === 'pi' ? [{ term: app(f.term, x.term), type: open(f.type.b, x.term) }] : [];
+}
+
 export function FitThePieces() {
-  const [id, setId] = useState('swap');
+  const [id, setId] = useState('chain');
   const start = useMemo(() => setUp(id), [id]);
-  const [made, setMade] = useState<Piece[]>([]);
+  const [made, setMade] = useState<Piece[]>(() => firstFit(start.pieces));
   const [first, setFirst] = useState<number | null>(null);
   const [said, setSaid] = useState<{ text: string; ok: boolean } | null>(null);
   const pieces = [...start.pieces, ...made];
+  const last = made.at(-1);
   const { kernel } = start;
   kernel.begin();
   const done = pieces.find((p) => kernel.equal(p.type, start.goal));
@@ -121,6 +143,7 @@ export function FitThePieces() {
         </div>
         <Key items={[[INK.known, 'a function'], [INK.type, 'anything else'], [INK.good, 'what was asked for']]} />
         {done && <Box tone={INK.good} title={verified ? '✓ The kernel accepts it' : 'The kernel refuses it'}><Code text={print(lams(start.locals, done.term))} small /></Box>}
+        {last && <Box tone={INK.type} title={done ? 'How it is put together' : 'The newest piece, and what went into it'}><Assembled term={(done ?? last).term} kernel={kernel} tone={done ? INK.good : INK.type} /></Box>}
         {!done && <Caption>Press a function, then the thing to give it.</Caption>}
       </Board>
       <DemoControls>

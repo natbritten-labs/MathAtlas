@@ -5,7 +5,7 @@ import { DemoCallout, DemoControls, DemoFrame, DemoNote, LabeledSlider, OptionGr
 import { print } from '@/lib/proof-assistants/print';
 import { writeTerm } from '@/lib/proof-assistants/raw';
 import { arithmeticKernel, checkFile } from '@/lib/proof-assistants/session';
-import { Board, Box, Code, Stat, Stats } from '../shared/Kit';
+import { Board, Box, Code, Key, Stat, Stats } from '../shared/Kit';
 import { INK } from '../shared/palette';
 
 const PROOFS = [
@@ -20,9 +20,26 @@ const LEVELS = [
   { title: 'As another program reads it', text: 'One symbol after another, with numbers for variables. Numbers count binders outwards, so no name can be confused with another. A second checker can start from here.' },
 ] as const;
 
+const words = (s: string): string[] => s.match(/\s+|[\p{L}\p{N}_.']+|=>|:=|./gu) ?? [];
+/** The words of a text, each marked as already there at the level before or not: a longest common subsequence. */
+function whatIsNew(before: string, after: string): { word: string; fresh: boolean }[] {
+  const a = words(before).filter((w) => w.trim());
+  const b = words(after);
+  const best = Array.from({ length: a.length + 1 }, () => new Uint16Array(b.length + 1));
+  for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) best[i][j] = a[i] === b[j] ? best[i + 1][j + 1] + 1 : Math.max(best[i + 1][j], best[i][j + 1]);
+  let i = 0;
+  return b.map((word, j) => {
+    if (!word.trim()) return { word, fresh: false };
+    while (i < a.length && a[i] !== word && best[i + 1][j] >= best[i][j + 1]) i++;
+    const kept = i < a.length && a[i] === word;
+    if (kept) i++;
+    return { word, fresh: !kept };
+  });
+}
+
 export function UnfoldOneLine() {
   const [id, setId] = useState<string>('and');
-  const [level, setLevel] = useState(0);
+  const [level, setLevel] = useState(1);
   const proof = PROOFS.find((p) => p.id === id)!;
   const forms = useMemo(() => {
     const d = checkFile(proof.source, arithmeticKernel()).lines[0].decl!;
@@ -31,13 +48,19 @@ export function UnfoldOneLine() {
   }, [proof]);
   const text = forms[level];
   const shown = text.length > 1500 ? `${text.slice(0, 1500)} …` : text;
+  const marked = useMemo(() => (level === 1 || level === 2 ? whatIsNew(forms[level - 1].slice(0, 1500), shown) : null), [forms, level, shown]);
   const most = Math.max(...forms.map((f) => f.length));
   return (
     <DemoFrame>
       <Board>
         <Box tone={INK.type} title={LEVELS[level].title}>
-          <div className="max-h-72 overflow-y-auto" tabIndex={0} role="region" aria-label={LEVELS[level].title}><Code text={shown} plain={level === 3} /></div>
+          <div className="max-h-72 overflow-y-auto" tabIndex={0} role="region" aria-label={LEVELS[level].title}>{marked ? (
+            <code className="block whitespace-pre-wrap font-mono text-[13px] leading-relaxed" style={{ color: INK.dim, overflowWrap: 'anywhere' }}>
+              {marked.map((m, i) => (m.fresh ? <span key={i} style={{ color: INK.picked }}>{m.word}</span> : m.word))}
+            </code>
+          ) : <Code text={shown} plain={level === 3} />}</div>
         </Box>
+        {marked && <Key items={[[INK.picked, 'added at this level'], [INK.dim, 'there before']]} />}
         <div className="space-y-1.5" role="img" aria-label={`Length in characters: ${forms.map((f) => f.length).join(', ')}`}>
           {forms.map((f, i) => (
             <div key={i} className="flex items-center gap-2 text-xs">

@@ -40,7 +40,7 @@ export default function WhatIsAFormalProofPage() {
 
       <Part
         title="One Line, Unfolded"
-        intro={<>What you type is short because the assistant fills in the rest. Move the slider to see how much there is.</>}
+        intro={<>What you type is short because the assistant fills in the rest. The words it added are in yellow. Move the slider to see more, or to go back to what was typed.</>}
         demo={<UnfoldOneLine />}
         minHeight={620}
       >

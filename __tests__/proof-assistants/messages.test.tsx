@@ -86,7 +86,7 @@ describe('what the demos tell the reader', () => {
       pick(name);
       const alive = page().split('✓ still true').length - 1;
       if (name === 'the true primes') expect(alive).toBe(6);
-      else expect(page(), name).toContain(alive === 1 ? 'one of the six statements is still true' : `${alive} of the six statements are still true`);
+      else expect(page(), name).toContain(alive === 1 ? 'one of the six statements is still true' : `${['none', 'one', 'two', 'three', 'four', 'five'][alive]} of the six statements are still true`);
     }
   });
 

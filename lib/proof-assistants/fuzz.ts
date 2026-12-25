@@ -10,6 +10,8 @@ type Verdict = 'accepted' | 'refused' | 'gave up';
 export interface Report {
   tests: number;
   accepted: number;
+  /** What happened to each damaged proof, in order: both refused it, both accepted it, they differ, or the first gave up. */
+  log: ('refused' | 'accepted' | 'differ' | 'gave up')[];
   kinds: Record<Damage, { tests: number; accepted: number }>;
   /** Damaged proofs that the kernel under test accepted and the other refused, or the reverse. */
   found: { test: number; name: string; damage: Damage; proof: Theorem; first: Verdict; second: Verdict }[];
@@ -35,7 +37,7 @@ export function* attack(rules: Partial<Rules>, seed: number, tests: number, batc
   const names = [...base.env].filter(([, e]) => e.kind !== 'recursor' && e.kind !== 'axiom').map(([n]) => n);
   const kinds = Object.keys(DAMAGE) as Damage[];
   const rng = seeded(seed);
-  const out: Report = { tests: 0, accepted: 0, kinds: { variable: none(), name: none(), swap: none(), drop: none(), copy: none() }, found: [] };
+  const out: Report = { tests: 0, accepted: 0, log: [], kinds: { variable: none(), name: none(), swap: none(), drop: none(), copy: none() }, found: [] };
   while (out.tests < tests) {
     const d = theorems[Math.floor(rng() * theorems.length)];
     const kind = kinds[Math.floor(rng() * kinds.length)];
@@ -49,8 +51,9 @@ export function* attack(rules: Partial<Rules>, seed: number, tests: number, batc
     }
     if (first !== 'gave up') {
       const other: Verdict = second.accepts(proof) ? 'accepted' : 'refused';
+      out.log.push(other === first ? first : 'differ');
       if (other !== first) out.found.push({ test: out.tests, name: d.name, damage: kind, proof, first, second: other });
-    }
+    } else out.log.push('gave up');
     if (out.tests % batch === 0) yield out;
   }
   return out;

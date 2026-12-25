@@ -47,7 +47,7 @@ export function EvidenceFactory() {
         <Box tone={INK.good} title="The evidence itself"><Code text={print(evidence).slice(0, 260) + (print(evidence).length > 260 ? '…' : '')} small /></Box>
         <div className="grid grid-cols-5 gap-1 text-center font-mono text-xs sm:grid-cols-10">
           {made.map((m, i) => (
-            <button key={i} type="button" onClick={() => setN(i)} aria-pressed={i === n} aria-label={`n is ${i}, witness ${m.witness}`} className="rounded py-1 focus-visible:outline-2 focus-visible:outline-yellow-300" style={{ background: i === n ? INK.picked : INK.panel, color: i === n ? INK.background : INK.text }}>
+            <button key={i} type="button" onClick={() => setN(i)} aria-pressed={i === n} aria-label={`n is ${i}, witness ${m.witness}`} className="min-h-9 rounded py-1 focus-visible:outline-2 focus-visible:outline-yellow-300" style={{ background: i === n ? INK.picked : INK.panel, color: i === n ? INK.background : INK.text }}>
               {i} → {m.witness}
             </button>
           ))}

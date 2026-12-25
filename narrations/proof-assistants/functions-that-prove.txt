@@ -8,4 +8,4 @@ The second demo asks an awkward question. Here are two proofs that every number 
 
 Nothing is wrong with the axiom. Most mathematicians use it without thinking, and Lean has it too. But a proof that avoids it tells you more.
 
-The third demo lists all the programs of a type. For "A to A" there's just one. For "A to A to A" there are two: keep the first, or keep the second. Then choose the third type in the row, and make the programs longer. You'll see something do its job once, twice, three times. Those programs are the numbers.
+The third demo writes out all the programs of a type, and draws each one as a little tree. The type on screen takes a function and a starting point. You can leave the starting point alone, or use the function once, twice, three times. Those programs are the numbers. Then try "A to A". There's just one. For "A to A to A" there are two: keep the first, or keep the second.

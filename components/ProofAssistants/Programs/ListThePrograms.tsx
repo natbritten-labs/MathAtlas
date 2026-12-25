@@ -7,6 +7,7 @@ import { parseExpr } from '@/lib/proof-assistants/parser';
 import { arithmeticKernel, checkFile } from '@/lib/proof-assistants/session';
 import { Board, Box, Caption, Stat, Stats, TextField, plural } from '../shared/Kit';
 import { INK } from '../shared/palette';
+import { ProgramTree } from '../shared/ProgramTree';
 
 const PRESETS: readonly { text: string; note: string }[] = [
   { text: 'A → A', note: 'Knowing nothing about A, a program can only give back what it got.' },
@@ -20,7 +21,7 @@ const PRESETS: readonly { text: string; note: string }[] = [
 const CAP = 200;
 
 export function ListThePrograms() {
-  const [text, setText] = useState('A → A → A');
+  const [text, setText] = useState('(A → A) → A → A');
   const [uses, setUses] = useState(4);
   const found = useMemo((): { list: string[]; bad: number; error?: string } => {
     try {
@@ -44,8 +45,8 @@ export function ListThePrograms() {
         </Stats>
         <Box tone={INK.known} title={text || 'No type yet'}>
           {list.length ? (
-            <ol className="max-h-64 space-y-1 overflow-y-auto" tabIndex={0} aria-label="Programs">
-              {list.slice(0, 40).map((p, i) => <li key={p} className="font-mono text-[13px]" style={{ overflowWrap: 'anywhere' }}><span style={{ color: INK.dim }}>{i + 1}.</span> {p}</li>)}
+            <ol className="flex max-h-96 flex-wrap items-start gap-2 overflow-y-auto" tabIndex={0} aria-label="Programs">
+              {list.slice(0, 40).map((p) => <li key={p} className="min-w-28 max-w-full flex-1 rounded-md p-2 text-center font-mono text-xs" style={{ border: `1px solid ${INK.faint}`, overflowWrap: 'anywhere' }}><ProgramTree text={p} />{p}</li>)}
             </ol>
           ) : <Caption>{error ? 'This is not a type that can be searched.' : 'No program of this length.'}</Caption>}
           {list.length > 40 && <Caption>Only the first 40 are shown.</Caption>}
@@ -58,7 +59,7 @@ export function ListThePrograms() {
         <DemoCallout tone={error ? 'rose' : undefined}>
           {error ? 'Use the letters A, B, C and D, arrows and brackets.' : preset?.note ?? (list.length ? `The page has found ${list.length >= CAP ? 'more than it will list' : plural(list.length, 'program')}. Each one is a proof of the statement.` : 'No program was found up to this length. A longer one may exist.')}
         </DemoCallout>
-        <DemoNote>Programs are listed in a fully worked-out form, so no two in the list do the same thing. In Lean’s universe of statements, two proofs of the same statement count as equal. Here the letters are types of data, where the difference matters.</DemoNote>
+        <DemoNote>In the drawings, each circle is an input being used, and whatever hangs below it is what it is given. Programs are listed in a fully worked-out form, so no two in the list do the same thing. In Lean’s universe of statements, two proofs of the same statement count as equal. Here the letters are types of data, where the difference matters.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

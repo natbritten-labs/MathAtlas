@@ -58,7 +58,7 @@ export function WhatPrimeMeans() {
         <DemoCallout tone={real ? 'emerald' : 'amber'}>
           {real ? 'With the true primes all six hold, as far as they are tested here. Now give the word another meaning.'
             : passed === STATEMENTS.length ? 'Your meaning is wrong, and none of the six statements notices. More tests are needed.'
-              : `The word “prime” now means something else, and ${passed === 1 ? 'one of the six statements is' : `${passed} of the six statements are`} still true. The second one always is, so it says nothing about primes.`}
+              : `The word “prime” now means something else, and ${passed === 1 ? 'one of the six statements is' : `${['none', 'one', 'two', 'three', 'four', 'five'][passed]} of the six statements are`} still true. The second one always is, so it says nothing about primes.`}
         </DemoCallout>
         <DemoNote>A definition is part of the statement. When reading somebody’s theorem, follow each word back to its definition, or check that it comes from a library that many people use. Tested for numbers up to {BOUND} (16 for “primes do not split”), looking for a p as far as {MOST}.</DemoNote>
       </DemoControls>

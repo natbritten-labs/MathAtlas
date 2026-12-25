@@ -76,7 +76,7 @@ export function TwoReadings() {
             type="button"
             aria-pressed={i === at}
             onClick={() => setRow(i)}
-            className="block w-full rounded px-2 py-1 text-left text-xs focus-visible:outline-2 focus-visible:outline-yellow-300"
+            className="block min-h-9 w-full rounded px-2 py-1 text-left text-xs focus-visible:outline-2 focus-visible:outline-yellow-300"
             style={{ marginLeft: r.depth * 12, width: `calc(100% - ${r.depth * 12}px)`, background: i === at ? INK.picked : INK.panel, color: i === at ? INK.background : INK.text }}
           >
             {r[key]}

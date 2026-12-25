@@ -26,7 +26,7 @@ export default function PropositionsAsTypesPage() {
         minHeight={620}
       >
         <Fact kind="Correspondence" name="Curry and Howard">
-          <span className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
+          <span className="grid grid-cols-[minmax(6.5rem,auto)_1fr] gap-x-5 gap-y-1">
             <span>a statement</span><span>is a type</span>
             <span>a proof of it</span><span>is a member of that type</span>
             <span><em>p</em> implies <em>q</em></span><span>is the type of functions from <em>p</em> to <em>q</em></span>

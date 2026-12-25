@@ -1,12 +1,12 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
 import { type Report, attack } from '@/lib/proof-assistants/fuzz';
 import type { Rules } from '@/lib/proof-assistants/kernel';
 import { print } from '@/lib/proof-assistants/print';
 import { DAMAGE } from '@/lib/proof-assistants/sabotage';
-import { Board, Box, Code, Stat, Stats, useLoop } from '../shared/Kit';
+import { Board, Box, Code, Key, Stat, Stats, useLoop, useWidth } from '../shared/Kit';
 import { INK } from '../shared/palette';
 
 const TESTS = 12_000;
@@ -15,10 +15,41 @@ const TARGETS: { value: string; label: string; rules: Partial<Rules> }[] = [
   { value: 'universes', label: 'Type is in Type', rules: { universes: false } },
   { value: 'sound', label: 'No known mistake', rules: {} },
 ];
-/** The first few tests are run at once, so that there is something to see. */
+const AT_ONCE = 2000;
+const BATCH = 100;
+/** The first tests are run at once, so that there is something to see. It takes less than a tenth of a second. */
 function opening(rules: Partial<Rules>, seed: number) {
-  const work = attack(rules, seed, TESTS, 100);
-  return { work, report: work.next().value };
+  const work = attack(rules, seed, TESTS, BATCH);
+  let report = work.next().value;
+  while (report.tests < AT_ONCE) report = work.next().value;
+  return { work, report };
+}
+
+const DOTS: Record<Report['log'][number], string> = { refused: 'rgba(148, 163, 184, 0.35)', accepted: INK.good, differ: INK.bad, 'gave up': INK.axiom };
+/** One dot for each proof tried, row by row. Drawn on a canvas because there are thousands. */
+function EveryTest({ log, count }: { log: Report['log']; count: number }) {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [box, width] = useWidth<HTMLDivElement>(340);
+  const columns = width > 600 ? 240 : 150;
+  const size = width / columns;
+  const height = Math.ceil((TESTS / columns) * size);
+  useEffect(() => {
+    const c = canvas.current;
+    const g = c?.getContext('2d');
+    if (!c || !g) return;
+    const scale = window.devicePixelRatio || 1;
+    c.width = Math.round(width * scale);
+    c.height = Math.round(height * scale);
+    g.scale(scale, scale);
+    // Disagreements last and a little larger, so that a single one can be seen.
+    for (const pass of [false, true]) for (let i = 0; i < count; i++) {
+      if ((log[i] === 'differ') !== pass) continue;
+      const more = pass ? 0.8 : 0;
+      g.fillStyle = DOTS[log[i]];
+      g.fillRect((i % columns) * size - more, Math.floor(i / columns) * size - more, size * 0.82 + 2 * more, size * 0.82 + 2 * more);
+    }
+  }, [log, count, width, height, columns, size]);
+  return <div ref={box} className="rounded" style={{ background: INK.panel }}><canvas ref={canvas} role="img" aria-label={`${count} proofs tried, one dot each`} className="block w-full" style={{ height }} /></div>;
 }
 
 export function HuntAtRandom() {
@@ -51,9 +82,8 @@ export function HuntAtRandom() {
           <Stat value={report.found.length.toLocaleString('en-US')} label="where the second checker says otherwise" tone={report.found.length ? INK.bad : INK.good} />
           <Stat value={find ? find.test.toLocaleString('en-US') : '–'} label="first disagreement, at test" tone={find ? INK.bad : undefined} />
         </Stats>
-        <div className="h-2 overflow-hidden rounded-full" style={{ background: INK.panel }} role="progressbar" aria-label="Tests done" aria-valuenow={report.tests} aria-valuemin={0} aria-valuemax={TESTS}>
-          <div className="h-full" style={{ width: `${(100 * report.tests) / TESTS}%`, background: find ? INK.bad : INK.good }} />
-        </div>
+        <EveryTest log={report.log} count={report.tests} />
+        <Key items={[[DOTS.refused, 'both refuse it'], [DOTS.accepted, 'both accept it: still a proof'], [DOTS.differ, 'they disagree'], ...(report.log.includes('gave up') ? [[DOTS['gave up'], 'stopped at the step limit'] as const] : [])]} />
         {find ? (
           <Box tone={INK.bad} title={`Test ${find.test}: a proof of ${find.name} that ${DAMAGE[find.damage]}`}>
             <div className="max-h-52 overflow-y-auto" tabIndex={0} role="region" aria-label="The proof they disagree about"><Code text={print(find.proof.value)} small /></div>

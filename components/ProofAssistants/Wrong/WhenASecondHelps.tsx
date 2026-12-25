@@ -69,7 +69,7 @@ export function WhenASecondHelps() {
           {!own && !common ? 'Checkers without mistakes. Then one is enough.'
             : !common ? `With nothing shared, each extra checker multiplies the chance by ${percent(own / 100)}. For ${plural(n, 'checker')} it is ${percent(rate(n))}.`
               : rate(n) - common / 100 < 0.0005 ? `What is left is the ${common}% they share. Another checker of the same kind would change nothing. A different rule book, or a proof about the rules, could.`
-                : `A wrong file gets past all ${n > 1 ? `${n} ` : ''}with chance ${percent(rate(n))}. More checkers bring that down to ${common}%, and never below it. After that, only a different rule book, or a proof about the rules, helps.`}
+                : `A wrong file gets past ${n === 1 ? 'the only checker' : n === 2 ? 'both' : `all ${n}`} with chance ${percent(rate(n))}. More checkers bring that down to ${common}%, and never below it. After that, only a different rule book, or a proof about the rules, helps.`}
         </DemoCallout>
         <DemoNote>The percentages are made up and far too large, so that you can see them. Nobody knows the real ones. A person who looks for a mistake in each checker, as in July 2026, does not respect them either.</DemoNote>
       </DemoControls>
