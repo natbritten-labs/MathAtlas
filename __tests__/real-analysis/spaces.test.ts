@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { bernstein, chebyshevNodes, distances, evenNodes, fourierSum, gridX, integral01, interpolant, leastSquares, lebesgueFunction, lerp, minimax } from '@/lib/real-analysis/approximate';
 import { bareSpot, finiteCover, lebesgueNumber, openEndCover } from '@/lib/real-analysis/covers';
-import { bestCut, enclosures, popcornUpper, runningArea, squeeze, tallKernels } from '@/lib/real-analysis/darboux';
+import { bestCut, enclosures, runningArea, squeeze, tallKernels, tallestIn, type Spikes } from '@/lib/real-analysis/darboux';
 import { applyMap, fixedPoint, fromCorners, gap, picard, solution, stepsFor, stretch } from '@/lib/real-analysis/fixed-points';
 import { formula } from '@/lib/real-analysis/formula';
 import { exact, q } from '@/lib/real-analysis/rational';
@@ -67,20 +67,26 @@ describe('upper and lower sums', () => {
       expect(Math.max(...cells.map((c) => c.hi))).toBeCloseTo(top, 2);
     }
   });
-  it('box in Thomae’s popcorn below any allowance', () => {
+  it('finds the tallest kernel of Thomae’s popcorn in every piece', () => {
     const phi = (m: number) => range(m).filter((k) => { let [a, b] = [k + 1, m]; while (b) [a, b] = [b, a % b]; return a === 1; }).length;
-    for (const e of [0.3, 0.1, 0.03]) {
-      const count = 1 + range(Math.ceil(1 / e) - 1).reduce((s, k) => s + phi(k + 1), 0);
-      expect(tallKernels(e).length).toBe(count);
-      const u = popcornUpper(e);
-      expect(u.total).toBeLessThan(2 * e);
-      expect(u.boxes.reduce((s, b) => s + b.b - b.a, 0)).toBeCloseTo(1, 10);
-      for (let d = 1; d < 60; d++) for (let n = 0; n <= d; n++) {
-        const x = q(n, d);
-        const at = n / d;
-        expect(u.boxes.some((b) => b.a <= at && at <= b.b && b.h >= 1 / Number(x.d) - 1e-12)).toBe(true);
+    for (const e of [0.3, 0.1, 0.03]) expect(tallKernels(e).length).toBe(1 + range(Math.ceil(1 / e) - 1).reduce((s, k) => s + phi(k + 1), 0));
+    for (const m of [1, 2, 7, 60, 240]) {
+      const top = tallestIn(m, (d) => 1 / d);
+      for (let i = 0; i < m; i++) {
+        // the simplest fraction n/d with i/m ≤ n/d ≤ (i + 1)/m, by trying them all in order
+        let d = 1;
+        while (!range(d + 1).some((n) => n * m >= i * d && n * m <= (i + 1) * d)) d++;
+        expect(top[i].h).toBe(1 / d);
+        expect(top[i].x * m).toBeGreaterThanOrEqual(i - 1e-9);
+        expect(top[i].x * m).toBeLessThanOrEqual(i + 1 + 1e-9);
       }
     }
+    // the largest sum tends to 0, unless every fraction counts the same
+    const largest = (m: number, h: Spikes) => tallestIn(m, h).reduce((s, t) => s + t.h / m, 0);
+    expect(largest(2000, (d) => 1 / d)).toBeLessThan(0.05);
+    expect(largest(2000, () => 1)).toBeCloseTo(1, 12);
+  });
+  it('adds up running areas', () => {
     expect(runningArea([0, 1, 1, 3], [0, 2, -1, -1])).toEqual([0, 1, 1, -1]);
   });
 });
@@ -213,6 +219,49 @@ describe('space-filling curves', () => {
     expect([...counts].sort()).toEqual([2, 3, 4]);
     // a point off every grid line is met once
     expect(timesAt('hilbert', q(1, 3), q(3, 7))).toHaveLength(1);
+  });
+  it('visits each point as often as a separate construction of the two curves says', () => {
+    // Hilbert’s order by the usual bit rule; Peano’s by its serpentine rule on base-3 digits
+    const hilbert = (n: number, d: number): [number, number] => {
+      let [x, y, t] = [0, 0, d];
+      for (let s = 1; s < n; s *= 2) {
+        const rx = 1 & (t >> 1);
+        const ry = 1 & (t ^ rx);
+        if (!ry) {
+          if (rx) [x, y] = [s - 1 - x, s - 1 - y];
+          [x, y] = [y, x];
+        }
+        [x, y, t] = [x + s * rx, y + s * ry, t >> 2];
+      }
+      return [x, y];
+    };
+    const peano = (n: number, d: number): [number, number] => {
+      let [x, y, fx, fy] = [0, 0, false, false];
+      for (let s = (n * n) / 9; s >= 1; s /= 9) {
+        const k = Math.floor(d / s) % 9;
+        const a = Math.floor(k / 3);
+        const b = a % 2 ? 2 - (k % 3) : k % 3;
+        [x, y] = [3 * x + (fx ? 2 - a : a), 3 * y + (fy ? 2 - b : b)];
+        [fx, fy] = [fx !== (b % 2 === 1), fy !== (a % 2 === 1)];
+      }
+      return [x, y];
+    };
+    for (const [c, n, grid, walk] of [['hilbert', 256, 16, hilbert], ['peano', 243, 9, peano]] as const) {
+      const when = new Int32Array(n * n);
+      for (let d = 0; d < n * n; d++) {
+        const [x, y] = walk(n, d);
+        when[x * n + y] = d;
+      }
+      const seen = new Set<number>();
+      for (let i = 0; i <= grid; i++) for (let j = 0; j <= grid; j++) {
+        const [X, Y] = [(i * n) / grid, (j * n) / grid];
+        const cells = [X - 1, X].flatMap((x) => [Y - 1, Y].filter((y) => x >= 0 && y >= 0 && x < n && y < n).map((y) => when[x * n + y])).sort((p, r) => p - r);
+        const visits = 1 + cells.slice(1).filter((d, k) => d - cells[k] > 1).length;
+        seen.add(visits);
+        expect(timesAt(c, q(i, grid), q(j, grid)).length, `${c} ${i} ${j}`).toBe(visits);
+      }
+      expect(Math.max(...seen)).toBe(4);
+    }
   });
   it('shows the same surroundings from close by as from the whole drawing', () => {
     const digits = timeDigits('hilbert', q(5, 13), 40);

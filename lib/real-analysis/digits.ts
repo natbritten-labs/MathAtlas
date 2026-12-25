@@ -313,6 +313,19 @@ export function enclose(e: Expr, bits: number, x?: Enclosure): Enclosure {
 
 
 const TEN = BigInt(10);
+/**
+ * Bounds no further apart than two units of the last bit asked for. Large numbers inside a formula, as in
+ * e^(π√163), widen the plain bounds, and then the work is repeated with more bits.
+ */
+export function encloseWell(e: Expr, bits: number): Enclosure {
+  let v = enclose(e, bits);
+  for (let extra = 32; v.hi - v.lo > BigInt(2) && extra <= 1024; extra *= 2) {
+    const w = enclose(e, bits + extra);
+    v = { lo: w.lo >> BigInt(extra), hi: -(-w.hi >> BigInt(extra)), bits };
+  }
+  return v;
+}
+
 /** The digits on which both ends agree: they are digits of the number. Null if not even its sign is settled. */
 export function sureDigits(v: Enclosure, places: number): { text: string; places: number } | null {
   if (v.lo < ZERO && v.hi > ZERO) return null;

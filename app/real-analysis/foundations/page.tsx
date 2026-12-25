@@ -31,7 +31,7 @@ export default function FoundationsPage() {
 
       <Part
         title="Trap a Number"
-        intro={<>One end of the bar gives a negative value, the other a positive one. Cut it in the middle and keep the half where the sign still changes.</>}
+        intro={<>One end of the bar gives a negative value, the other a positive one. Drag the amber point to where you think the change is, cut there, and keep the part where the sign still changes.</>}
         demo={<NestedIntervalsDemo />}
         minHeight={900}
       >

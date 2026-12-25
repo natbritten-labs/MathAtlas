@@ -245,6 +245,22 @@ export function powerSum(p: number, N: number): number {
 
 /* ------------------------------------------------------------------ a tower of blocks */
 
+/** How many terms of Σ 1/nᵖ it takes to reach `goal`: exact while they can be counted, then to about ten digits. Null beyond 10^300. */
+export function termsToReach(p: number, goal: number): number | null {
+  if (powerSum(p, 1e300) < goal) return null;
+  let [a, b] = [0, 300];
+  for (let k = 0; k < 70; k++) {
+    const m = (a + b) / 2;
+    if (powerSum(p, 10 ** m) >= goal) b = m;
+    else a = m;
+  }
+  let n = Math.max(1, Math.ceil(10 ** b));
+  if (n > 1e9) return n;
+  while (n > 1 && powerSum(p, n - 1) >= goal) n--;
+  while (powerSum(p, n) < goal) n++;
+  return n;
+}
+
 /** How far each block's right end reaches; block 0 is at the top, each is `length` long and rests on the next. The table ends at 0. */
 export interface TowerCheck {
   stands: boolean;

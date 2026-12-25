@@ -47,7 +47,7 @@ export default function WhatIsARealNumberPage() {
 
       <Part
         title="Equality Rings No Bell"
-        intro={<>Two numbers are worked out side by side, to twice as many places each time. Try <em>Almost whole</em>, and then type a pair of your own.</>}
+        intro={<>Two numbers run side by side through their digits. Drag down to work out more places and see whether they part. Then type a pair of your own that stays together for longer.</>}
         demo={<EqualityRace />}
         minHeight={950}
       >

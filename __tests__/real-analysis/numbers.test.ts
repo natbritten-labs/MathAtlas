@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { parse } from '@/lib/calculus/expr';
-import { compare, enclose, sureContinued, sureDigits, tryNumber } from '@/lib/real-analysis/digits';
+import { compare, enclose, encloseWell, sureContinued, sureDigits, tryNumber } from '@/lib/real-analysis/digits';
 import { bitLength, cmpQ, continuedQ, convergents, decimalQ, exact, fractionsBetween, q, repeating, simplestBetween, textQ, toNumber } from '@/lib/real-analysis/rational';
 
 const digits = (s: string, places: number, bits = Math.ceil(places * 3.33) + 20) => sureDigits(enclose(parse(s, []), bits), places)!.text;
@@ -87,6 +87,10 @@ describe('digits of real numbers', () => {
     }
   });
   it('only gives terms of a continued fraction that are certain', () => {
+    // large numbers on the way cost no digits: e^(π√163) = 262537412640768743.99999999999925…
+    const near = encloseWell(parse('e^(pi sqrt(163))', []), 60);
+    expect(near.hi - near.lo <= BigInt(2)).toBe(true);
+    expect(sureDigits(near, 15)!.text).toBe('262537412640768743.999999999999250');
     expect(sureContinued(enclose(parse('pi', []), 200), 12).map(Number)).toEqual([3, 7, 15, 1, 292, 1, 1, 1, 2, 1, 3, 1]);
     expect(sureContinued(enclose(parse('sqrt(2)', []), 60), 90).every((t, i) => Number(t) === (i ? 2 : 1))).toBe(true);
     expect(sureContinued(enclose(parse('e', []), 300), 11).map(Number)).toEqual([2, 1, 2, 1, 1, 4, 1, 1, 6, 1, 1]);

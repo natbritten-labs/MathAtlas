@@ -26,7 +26,7 @@ export default function SeriesPage() {
 
       <Part
         title="Halves for Ever"
-        intro={<>The terms 1/n<sup>p</sup> are gathered in runs of 1, 2, 4, 8, … terms, and each run is stacked into a bar. Slide p across 1.</>}
+        intro={<>The terms 1/n<sup>p</sup> are gathered in runs of 1, 2, 4, 8, … terms, and each run is stacked into a bar. Drag the second cap to change p. Then ask for a total and see how many terms it takes.</>}
         demo={<HarmonicVsPSeries />}
         minHeight={850}
       >

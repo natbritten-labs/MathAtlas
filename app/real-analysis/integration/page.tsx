@@ -31,7 +31,7 @@ export default function IntegrationPage() {
 
       <Part
         title="Integrating Popcorn"
-        intro={<>This function is 1/q at the fraction p/q in lowest terms, and 0 at every irrational number. Lower ε and watch the boxes close in on it.</>}
+        intro={<>This function is 1/q at the fraction p/q in lowest terms, and 0 at every irrational number. Choose where each piece of a Riemann sum reads its height by painting high or low, and try to keep the sum away from 0.</>}
         demo={<IntegrabilityConditions />}
         minHeight={900}
       >

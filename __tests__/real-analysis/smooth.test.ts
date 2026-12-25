@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { nthDiff, evaluate, parse } from '@/lib/calculus/expr';
 import { bothWays, readLimit, showEnd, staircase } from '@/lib/real-analysis/limits';
-import { flat, flatLog, glueJet, jet, overtakes, polyAt, radiusGuess, smoothSwitch, switchJet } from '@/lib/real-analysis/taylor';
+import { flat, flatLog, glueJet, jet, logSize, overtakes, polyAt, radiusGuess, smoothSwitch, switchJet } from '@/lib/real-analysis/taylor';
 
 const fact = (k: number) => Array.from({ length: k }, (_, i) => i + 1).reduce((a, b) => a * b, 1);
 
@@ -37,6 +37,14 @@ describe('smooth but not analytic', () => {
     expect(overtakes(5)).toBe(1);
     expect(overtakes(100)).toBeLessThan(0.2);
     expect(flatLog(1)).toBeCloseTo(Math.log10(flat(0.1)), 9);
+    // sizes far below the smallest double
+    const size = (f: string, x: number) => logSize(parse(f), x) / Math.LN10;
+    expect(size('e^(-1/x^2)', 1e-3)).toBeCloseTo(flatLog(3), 6);
+    expect(size('exp(-1/x^2)/x^3', 0.01)).toBeCloseTo(flatLog(2) + 6, 8);
+    expect(size('x^60/1000', 1e-9)).toBeCloseTo(-543, 8);
+    expect(size('-3x^2 sin(x)', 0.5)).toBeCloseTo(Math.log10(0.75 * Math.sin(0.5)), 12);
+    expect(size('0x', 0.5)).toBe(-Infinity);
+    expect(size('sqrt(x)', -1)).toBeNaN();
   });
   it('the switch runs smoothly from 0 to 1', () => {
     expect(smoothSwitch(0.5)).toBe(0.5);

@@ -68,26 +68,19 @@ export function tallKernels(epsilon: number): { x: number; q: number }[] {
   const most = Math.max(1, Math.ceil(1 / epsilon - 1e-9) - 1);
   return fractionsBetween(q(0), q(1), BigInt(most), 20000).list.map((f) => ({ x: toNumber(f), q: Number(f.d) }));
 }
-/** An upper sum for Thomae's function below 2ε: half of the allowance goes to the tall kernels, the rest of [0, 1] has height ε. */
-export function popcornUpper(epsilon: number): { boxes: { a: number; b: number; h: number }[]; total: number; kernels: number } {
-  const tall = tallKernels(epsilon);
-  const w = epsilon / Math.max(1, tall.length);
-  const spans: { a: number; b: number; h: number }[] = [];
-  for (const k of tall) {
-    const [a, b] = [Math.max(0, k.x - w / 2), Math.min(1, k.x + w / 2)];
-    const last = spans[spans.length - 1];
-    if (last && last.b >= a) [last.b, last.h] = [b, Math.max(last.h, 1 / k.q)];
-    else spans.push({ a, b, h: 1 / k.q });
-  }
-  const boxes: { a: number; b: number; h: number }[] = [];
-  let at = 0;
-  for (const s of spans) {
-    if (s.a > at) boxes.push({ a: at, b: s.a, h: epsilon });
-    boxes.push(s);
-    at = s.b;
-  }
-  if (at < 1) boxes.push({ a: at, b: 1, h: epsilon });
-  return { boxes, total: boxes.reduce((t, b) => t + (b.b - b.a) * b.h, 0), kernels: tall.length };
+/** Height at a fraction in lowest terms, from its denominator alone. It must never grow with the denominator. */
+export type Spikes = (denominator: number) => number;
+/**
+ * [0, 1] in equal pieces, ends included: in each the fraction with the smallest denominator, which is where a
+ * function of this kind is highest. Whole numbers throughout, so no kernel on a cut is missed.
+ */
+export function tallestIn(pieces: number, height: Spikes): { x: number; h: number }[] {
+  return Array.from({ length: pieces }, (_, i) => {
+    for (let d = 1; ; d++) {
+      const n = Math.ceil((i * d) / pieces);
+      if (n * pieces <= (i + 1) * d) return { x: n / d, h: height(d) };
+    }
+  });
 }
 
 /** The running area under straight pieces (which may jump): exact, since each piece is a trapezium. */

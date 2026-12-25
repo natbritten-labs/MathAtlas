@@ -29,7 +29,7 @@ export default function PowerSeriesPage() {
 
       <Part
         title="Flatter Than Any Power"
-        intro={<>One curve is e<sup>−1/x²</sup>, the other a power of x that you choose. The window is always stretched so that the power fills it. Zoom in.</>}
+        intro={<>One curve is e<sup>−1/x²</sup>, the other a rival that you choose. The window is always stretched so that the rival fills it. Pull it outwards to zoom, and tilt the line in the second picture for a higher power.</>}
         demo={<FlatterThanAnyPower />}
         minHeight={850}
       >

@@ -151,6 +151,30 @@ export function radiusGuess(c: ArrayLike<number>): number {
   return most ? 1 / most : Infinity;
 }
 
+/**
+ * ln |e(x)|, worked out from the logarithms of the parts, so that e^(−1/x²) or x^60 has a size even where the
+ * number itself is far below the smallest double. −Infinity where the value is 0, NaN where there is none.
+ */
+export function logSize(e: Expr, x: number): number {
+  switch (e.k) {
+    case 'neg':
+      return logSize(e.a, x);
+    case 'mul':
+      return logSize(e.a, x) + logSize(e.b, x);
+    case 'div':
+      return logSize(e.a, x) - logSize(e.b, x);
+    case 'pow':
+      if (e.a.k === 'const' && e.a.n === 'e') return evaluate(e.b, { x });
+      return Number.isNaN(evaluate(e, { x })) ? NaN : evaluate(e.b, { x }) * logSize(e.a, x);
+    case 'fn':
+      if (e.f === 'exp') return evaluate(e.a, { x });
+      if (e.f === 'abs') return logSize(e.a, x);
+      return Math.log(Math.abs(evaluate(e, { x })));
+    default:
+      return Math.log(Math.abs(evaluate(e, { x })));
+  }
+}
+
 /** e^(−1/x²), with 0 at 0. */
 export const flat = (x: number) => (x === 0 ? 0 : Math.exp(-1 / (x * x)));
 /** log₁₀ of e^(−1/x²) and of xⁿ at x = 10^−s, where the numbers themselves are too small to hold. */

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { parse } from '@/lib/calculus/expr';
 import { PLANE_SERIES, RIEMANN_SERIES, climb, mixFor, pattern, patternSum, steer, steerPlane } from '@/lib/real-analysis/rearrange';
 import { closing, envelopes, hunt, iterate, tailBounds, trend } from '@/lib/real-analysis/sequences';
-import { bestTower, blocksFor, checkTower, conclude, condensed, powerSum, testSeries } from '@/lib/real-analysis/series-tests';
+import { bestTower, blocksFor, checkTower, conclude, condensed, powerSum, termsToReach, testSeries } from '@/lib/real-analysis/series-tests';
 
 const harmonic = RIEMANN_SERIES[0].term;
 
@@ -97,6 +97,17 @@ describe('convergence tests', () => {
     expect(powerSum(1.3, 5000)).toBeCloseTo(s, 11);
     expect(powerSum(2, 1e12)).toBeCloseTo((Math.PI * Math.PI) / 6, 11);
     expect(powerSum(1, 1e100)).toBeCloseTo(100 * Math.LN10 + 0.5772156649, 9);
+  });
+  it('counts the terms that reach a total', () => {
+    // 1 + 1/2 + … first passes 2, 3, 5 and 10 at these n
+    for (const [goal, n] of [[1, 1], [2, 4], [3, 11], [5, 83], [10, 12367]]) expect(termsToReach(1, goal)).toBe(n);
+    for (const p of [0.5, 0.9, 1.2, 2]) for (const goal of [0.7, 1.3, 1.6]) {
+      const n = termsToReach(p, goal)!;
+      expect(powerSum(p, n)).toBeGreaterThanOrEqual(goal);
+      if (n > 1) expect(powerSum(p, n - 1)).toBeLessThan(goal);
+    }
+    expect(Math.log10(termsToReach(1, 100)!)).toBeCloseTo((100 - 0.5772156649) / Math.LN10, 8);
+    expect(termsToReach(2, 1.65)).toBeNull();
   });
 });
 
