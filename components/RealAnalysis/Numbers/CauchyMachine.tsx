@@ -1,9 +1,9 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { DemoControls, DemoFrame, DemoStat, LabeledSlider, ToggleButton } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, LabeledSlider, ToggleButton } from '@/components/shared/DemoControls';
 import { formula, tryFormula } from '@/lib/real-analysis/formula';
-import { INK, Key, Legend, MARGIN, Stage, TypeBox, DemoCallout, axes, box, caption, clamp, count, makeFrame, sci } from '../shared/kit';
+import { INK, Key, Legend, MARGIN, Stage, TypeBox, Stat, DemoCallout, axes, box, caption, clamp, count, makeFrame, sci } from '../shared/kit';
 
 const LAST = 100000;
 const CELLS = 200;
@@ -111,9 +111,9 @@ export function CauchyMachine() {
         <ToggleButton pressed={sums} onPressedChange={setSums}>Add the terms up as you go</ToggleButton>
         <LabeledSlider label="ε" displayValue={eps.toPrecision(2)} value={e} min={-4} max={0.5} step={0.05} onValueChange={setE} tone="violet" />
         <div className="grid grid-cols-3 gap-3">
-          <DemoStat value={count(N)} label="N (drag the corner)" tone="amber" />
-          <DemoStat value={Number.isFinite(spread) ? sci(spread) : 'undefined'} label="furthest apart from term N on" alarming={!good} />
-          <DemoStat value={first === null ? 'none seen' : count(first)} label={`first N that works, up to ${count(LAST / 10)}`} />
+          <Stat value={count(N)} label="N (drag the corner)" tone="amber" />
+          <Stat value={Number.isFinite(spread) ? sci(spread) : 'undefined'} label="furthest apart from term N on" alarming={!good} />
+          <Stat value={first === null ? 'none seen' : count(first)} label={`first N that works, up to ${count(LAST / 10)}`} />
         </div>
         <DemoCallout>
           {!Number.isFinite(spread)

@@ -1,11 +1,11 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { DemoControls, DemoFrame, DemoStat, ToggleButton } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, ToggleButton } from '@/components/shared/DemoControls';
 import { compileInterval } from '@/lib/real-analysis/interval';
 import { readCondition, upperEdge } from '@/lib/real-analysis/line';
 import { exact, fractionsBetween, textQ, toNumber } from '@/lib/real-analysis/rational';
-import { INK, Key, Legend, SMALL, Stage, TypeBox, DemoCallout, box, disc, line, makeFrame, plain, ring, ticks } from '../shared/kit';
+import { INK, Key, Legend, SMALL, Stage, TypeBox, Stat, DemoCallout, box, disc, line, makeFrame, plain, ring, ticks } from '../shared/kit';
 
 const EXAMPLES = ['x^2 < 2', 'x^3 + x < 1', '3x < 1', 'x^2 < -1', 'x^2 < 3x', 'e^x < 5'];
 const RANGE = 6;
@@ -82,7 +82,7 @@ export function DedekindCutsDemo() {
         </Legend>
         <TypeBox label="All fractions x with" aria-label="condition that defines a set of fractions" value={source} check={(s) => readCondition(s).error} onChange={setSource} presets={EXAMPLES} />
         <ToggleButton pressed={reals} onPressedChange={setReals}>Fill the holes with real numbers</ToggleButton>
-        <DemoStat
+        <Stat
           value={edge.kind === 'edge' ? (edge.at ? textQ(edge.at) : `${((edge.lo + edge.hi) / 2).toFixed(9)}…`) : edge.kind === 'empty' ? 'no such fractions' : edge.kind === 'unbounded' ? `still going at ${RANGE}` : 'could not tell'}
           label="where the cut falls, looking from −6 to 6"
           tone={edge.kind === 'edge' ? 'amber' : undefined}

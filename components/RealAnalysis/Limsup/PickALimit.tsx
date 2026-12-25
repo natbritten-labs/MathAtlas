@@ -1,9 +1,9 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { DemoControls, DemoFrame, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, OptionGroup } from '@/components/shared/DemoControls';
 import { closing } from '@/lib/real-analysis/sequences';
-import { INK, Key, Legend, Stage, DemoCallout, axes, caption, clamp, count, disc, line, makeFrame, plain, powerTick, sci, trace } from '../shared/kit';
+import { INK, Key, Legend, Stage, Stat, DemoCallout, axes, caption, clamp, count, disc, line, makeFrame, plain, powerTick, sci, trace } from '../shared/kit';
 
 const ROOT = Math.SQRT2;
 const SEQUENCES = {
@@ -74,10 +74,10 @@ export function PickALimit() {
           <Key colour={INK.point}>the value you aim for</Key>
           <Key colour={INK.other}>terms closer than all before them</Key>
         </Legend>
-        <OptionGroup label="Sequence" options={(Object.keys(SEQUENCES) as Id[]).map((v) => ({ value: v, label: SEQUENCES[v].label }))} value={id} onValueChange={(v) => (setId(v), setGoal(0.6))} />
+        <OptionGroup aria-label="Sequence" options={(Object.keys(SEQUENCES) as Id[]).map((v) => ({ value: v, label: SEQUENCES[v].label }))} value={id} onValueChange={(v) => (setId(v), setGoal(0.6))} />
         <div className="grid grid-cols-2 gap-3">
-          <DemoStat value={found.slice(0, 14).map((p) => count(p.n)).join(', ')} label="numbers of the record terms" tone="blue" className="[&>div:first-child]:whitespace-normal" />
-          <DemoStat value={last.gap === 0 ? 'exact hit' : sci(last.gap)} label={`closest approach in ${count(LAST)} terms, at term ${count(last.n)}`} />
+          <Stat value={found.slice(0, 14).map((p) => count(p.n)).join(', ')} label="numbers of the record terms" tone="blue" />
+          <Stat value={last.gap === 0 ? 'exact hit' : sci(last.gap)} label={`closest approach in ${count(LAST)} terms, at term ${count(last.n)}`} />
         </div>
         <DemoCallout>
           {id !== 'third'

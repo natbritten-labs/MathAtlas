@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
+import { ActionButton, DemoControls, DemoFrame, LabeledSlider } from '@/components/shared/DemoControls';
 import { tailJudge } from '@/lib/real-analysis/duel';
 import { formula, tryFormula } from '@/lib/real-analysis/formula';
-import { INK, Key, Legend, MARGIN, Stage, TypeBox, DemoCallout, axes, box, clamp, count, cross, dots, line, makeFrame, plain, powerTick, spanOf, ticks } from '../shared/kit';
+import { INK, Key, Legend, MARGIN, Stage, TypeBox, Stat, DemoCallout, axes, box, clamp, count, cross, dots, line, makeFrame, plain, powerTick, spanOf, ticks } from '../shared/kit';
 
 const EXAMPLES = ['(-1)^n/n', '(2n+1)/(n+3)', 'sin(n)/sqrt(n)', '(1+1/n)^n', '(-1)^n', 'ln(n)/n'];
 const START: Record<string, number> = { '(-1)^n/n': 0, '(2n+1)/(n+3)': 2, 'sin(n)/sqrt(n)': 0, '(1+1/n)^n': 2.718281828, '(-1)^n': 1, 'ln(n)/n': 0 };
@@ -85,9 +85,9 @@ export function EpsilonNDefinition() {
           <ActionButton primary disabled={verdict.status !== 'holds' || e <= -3.5} onClick={() => (setE(Math.max(-3.5, e - 0.5)), setWon(won + 1))}>Next ε, about three times smaller</ActionButton>
         </div>
         <div className="grid grid-cols-3 gap-3">
-          <DemoStat value={count(N)} label="your N (drag it)" tone="blue" />
-          <DemoStat value={plain(L)} label="your L (drag it)" tone="amber" />
-          <DemoStat value={won} label="demands met" />
+          <Stat value={count(N)} label="your N (drag it)" tone="blue" />
+          <Stat value={plain(L)} label="your L (drag it)" tone="amber" />
+          <Stat value={won} label="demands met" />
         </div>
         <DemoCallout>
           {verdict.status === 'holds'

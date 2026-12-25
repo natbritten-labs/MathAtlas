@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useMemo, useRef, useState } from 'react';
-import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
+import { ActionButton, DemoControls, DemoFrame, LabeledSlider } from '@/components/shared/DemoControls';
 import { formula, tryFormula } from '@/lib/real-analysis/formula';
 import { tailBounds } from '@/lib/real-analysis/sequences';
-import { INK, Key, Legend, MARGIN, Stage, TypeBox, DemoCallout, axes, box, caption, clamp, count, disc, dots, line, makeFrame, plain, ring, sci, spanOf, ticks, useSimLoop } from '../shared/kit';
+import { INK, Key, Legend, MARGIN, Stage, TypeBox, Stat, DemoCallout, axes, box, caption, clamp, count, disc, dots, line, makeFrame, plain, ring, sci, spanOf, ticks, useSimLoop } from '../shared/kit';
 
 const EXAMPLES = ['1 + (-1)^n/n', 'cos(n)/n', '(-1)^n(1+2/n)', 'sin(n)', 'n sin(1/n)', 'sqrt(n)'];
 
@@ -88,8 +88,8 @@ export function ConvergentSequenceExplorer() {
           <ActionButton primary onClick={() => setGoal(goal !== null ? null : z > 5.9 ? 0 : 6)}>{goal !== null ? 'Stop' : z > 5.9 ? 'Come back' : 'Travel towards infinity'}</ActionButton>
         </div>
         <div className="grid grid-cols-2 gap-3">
-          <DemoStat value={bounded ? sci(Math.max(0, all!.hi - all!.lo)) : 'no bound found'} label={`all terms from number ${count(first)} on fit in a strip this wide`} tone="amber" alarming={!bounded} />
-          <DemoStat value={limit !== null ? plain(Number(limit.toPrecision(6))) : 'none found'} label="value that fits at infinity" />
+          <Stat value={bounded ? sci(Math.max(0, all!.hi - all!.lo)) : 'no bound found'} label={`all terms from number ${count(first)} on fit in a strip this wide`} tone="amber" alarming={!bounded} />
+          <Stat value={limit !== null ? plain(Number(limit.toPrecision(6))) : 'none found'} label="value that fits at infinity" />
         </div>
         <DemoCallout>
           {limit !== null

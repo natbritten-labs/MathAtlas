@@ -1,11 +1,11 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { DemoControls, DemoFrame, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, LabeledSlider } from '@/components/shared/DemoControls';
 import { enclose, sureContinued, sureDigits, tryNumber } from '@/lib/real-analysis/digits';
 import { rationalValue } from '@/lib/real-analysis/line';
 import { continuedQ, convergents, repeating, textQ } from '@/lib/real-analysis/rational';
-import { Digits, INK, MONO, Stage, TypeBox, DemoCallout, box, clamp, makeFrame } from '../shared/kit';
+import { Digits, INK, MONO, Stage, TypeBox, Stat, DemoCallout, box, clamp, makeFrame } from '../shared/kit';
 
 const EXAMPLES = ['sqrt(2)', '(1+sqrt(5))/2', 'e', 'pi', '17/12', 'sqrt(3)'];
 const SHADES = ['#34d399', '#38bdf8', '#a78bfa', '#fbbf24', '#fb7185'];
@@ -113,7 +113,7 @@ export function ThreeFaces() {
           </div>
           <div><span className="text-xs text-slate-400">fractions </span><Digits>{best.map(textQ).join('  ')}{exact && best.length === terms.length ? '' : ' …'}</Digits></div>
         </div>
-        <DemoStat value={exact ? textQ(exact) : period ? `repeats: ${period.join(', ')}` : 'no end and no pattern seen'} label={exact ? 'the squares use up the whole rectangle, so x is this fraction' : 'pattern in the numbers of squares computed'} tone="amber" />
+        <Stat value={exact ? textQ(exact) : period ? `repeats: ${period.join(', ')}` : 'no end and no pattern seen'} label={exact ? 'the squares use up the whole rectangle, so x is this fraction' : 'pattern in the numbers of squares computed'} tone="amber" />
         <DemoCallout>
           {exact
             ? `The last squares fill what is left exactly. That happens for fractions and for nothing else. The decimal ${cycle ? `repeats a block of ${cycle.length} ${cycle.length === 1 ? 'digit' : 'digits'}` : 'ends'} for the same reason.`

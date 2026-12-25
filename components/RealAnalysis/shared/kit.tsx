@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { ActionButton } from '@/components/shared/DemoControls';
+import { ActionButton, DemoStat } from '@/components/shared/DemoControls';
 import { MathText } from '@/components/shared/MathText';
 import { useWidth } from '@/components/CollatzConjecture/shared/chart';
 import { disc, label, line } from '@/components/WavesAndOptics/shared/kit';
@@ -454,6 +454,11 @@ export function TypeBox({
       )}
     </div>
   );
+}
+
+/** A figure with its label; long values wrap on a narrow screen instead of being cut off. */
+export function Stat({ className, ...rest }: React.ComponentProps<typeof DemoStat>) {
+  return <DemoStat {...rest} className={cn('[&>div:first-child]:whitespace-normal', className)} />;
 }
 
 /** Long digits that wrap instead of running off the page. */

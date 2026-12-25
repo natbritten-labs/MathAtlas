@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { ActionButton, DemoControls, DemoFrame, DemoStat, ToggleButton } from '@/components/shared/DemoControls';
+import { ActionButton, DemoControls, DemoFrame, ToggleButton } from '@/components/shared/DemoControls';
 import { formula, tryFormula } from '@/lib/real-analysis/formula';
 import { hunt } from '@/lib/real-analysis/sequences';
-import { INK, Key, Legend, MARGIN, Stage, TypeBox, DemoCallout, axes, box, caption, clamp, count, disc, dots, line, makeFrame, plain, powerTick, sci, spanOf, ticks } from '../shared/kit';
+import { INK, Key, Legend, MARGIN, Stage, TypeBox, Stat, DemoCallout, axes, box, caption, clamp, count, disc, dots, line, makeFrame, plain, powerTick, sci, spanOf, ticks } from '../shared/kit';
 
 const EXAMPLES = ['sin(n)', '(-1)^n(1+1/n)', 'sin(n^2)', 'cos(ln(n))', 'sin(n)cos(sqrt(2)n)'];
 const LAST = 100000;
@@ -89,8 +89,8 @@ export function BolzanoWeierstrassDemo() {
           <ToggleButton pressed={zoom} onPressedChange={setZoom}>Look inside the box</ToggleButton>
         </div>
         <div className="grid grid-cols-2 gap-3">
-          <DemoStat value={picks.length ? picks.map(count).join(', ') : 'none yet'} label="numbers of the terms picked" tone="amber" className="[&>div:first-child]:whitespace-normal" />
-          <DemoStat value={sci(now.hi - now.lo)} label="height of the box" tone="blue" />
+          <Stat value={picks.length ? picks.map(count).join(', ') : 'none yet'} label="numbers of the terms picked" tone="amber" />
+          <Stat value={sci(now.hi - now.lo)} label="height of the box" tone="blue" />
         </div>
         <DemoCallout>
           {over

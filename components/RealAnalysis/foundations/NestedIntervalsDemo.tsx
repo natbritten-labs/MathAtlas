@@ -1,11 +1,11 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { ActionButton, DemoControls, DemoFrame, DemoStat } from '@/components/shared/DemoControls';
+import { ActionButton, DemoControls, DemoFrame } from '@/components/shared/DemoControls';
 import { formula, tryFormula } from '@/lib/real-analysis/formula';
 import { half, signAt, type Trap } from '@/lib/real-analysis/line';
 import { decimalQ, q, subQ, textQ, toNumber } from '@/lib/real-analysis/rational';
-import { Digits, INK, SMALL, Stage, TypeBox, box, DemoCallout, cross, disc, line, makeFrame, sci } from '../shared/kit';
+import { Digits, INK, SMALL, Stage, TypeBox, box, Stat, DemoCallout, cross, disc, line, makeFrame, sci } from '../shared/kit';
 
 const EXAMPLES = ['x^2 - 2', 'x^3 - x - 1', 'cos(x) - x', 'e^x - 3', '3x - 1'];
 const MOST = 340;
@@ -139,9 +139,9 @@ export function NestedIntervalsDemo() {
           <div><Digits>to{'  '} <span className="text-emerald-400">{hi.slice(0, same)}</span>{hi.slice(same)}</Digits></div>
         </div>
         <div className="grid grid-cols-3 gap-3">
-          <DemoStat value={steps} label="halvings" />
-          <DemoStat value={sci(toNumber(subQ(now.hi, now.lo)))} label="width of the trap" />
-          <DemoStat value={settled} label="decimal places on which both ends agree" tone="amber" />
+          <Stat value={steps} label="halvings" />
+          <Stat value={sci(toNumber(subQ(now.hi, now.lo)))} label="width of the trap" />
+          <Stat value={settled} label="decimal places on which both ends agree" tone="amber" />
         </div>
         <DemoCallout>
           {exactHit

@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { DemoControls, DemoFrame, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, LabeledSlider } from '@/components/shared/DemoControls';
 import { formula, tryFormula } from '@/lib/real-analysis/formula';
 import { envelopes, tailBounds } from '@/lib/real-analysis/sequences';
-import { INK, Key, Legend, MARGIN, Stage, TypeBox, DemoCallout, axes, box, caption, clamp, count, dots, line, makeFrame, plain, powerTick, spanOf, ticks, trace } from '../shared/kit';
+import { INK, Key, Legend, MARGIN, Stage, TypeBox, Stat, DemoCallout, axes, box, caption, clamp, count, dots, line, makeFrame, plain, powerTick, spanOf, ticks, trace } from '../shared/kit';
 
 const EXAMPLES = ['sin(n)(1+5/n)', '(-1)^n(1+3/n)', 'cos(n pi/3)+4/n', 'sin(n)', 'n^(sin(n))', '1/n'];
 const LAST = 100000;
@@ -71,10 +71,10 @@ export function LimsupCurtain() {
         <TypeBox label={<>a<sub>n</sub> =</>} aria-label="nth term" value={source} check={(s) => tryFormula(s, 'n').error} onChange={setSource} presets={EXAMPLES} />
         <LabeledSlider label="N" displayValue={count(N)} value={at} min={0} max={4} step={0.01} onValueChange={setAt} />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <DemoStat value={short(top)} label={`highest of terms ${count(N)} to ${count(LAST)}`} tone="blue" />
-          <DemoStat value={short(low)} label={`lowest of terms ${count(N)} to ${count(LAST)}`} tone="purple" />
-          <DemoStat value={end.sup === null ? 'not settled' : short(end.sup)} label="where the upper curtain comes to rest" tone="blue" />
-          <DemoStat value={end.inf === null ? 'not settled' : short(end.inf)} label="where the lower curtain comes to rest" tone="purple" />
+          <Stat value={short(top)} label={`highest of terms ${count(N)} to ${count(LAST)}`} tone="blue" />
+          <Stat value={short(low)} label={`lowest of terms ${count(N)} to ${count(LAST)}`} tone="purple" />
+          <Stat value={end.sup === null ? 'not settled' : short(end.sup)} label="where the upper curtain comes to rest" tone="blue" />
+          <Stat value={end.inf === null ? 'not settled' : short(end.inf)} label="where the lower curtain comes to rest" tone="purple" />
         </div>
         <DemoCallout>
           {end.sup === null || end.inf === null

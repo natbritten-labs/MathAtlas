@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { ActionButton, DemoControls, DemoFrame, DemoStat } from '@/components/shared/DemoControls';
+import { ActionButton, DemoControls, DemoFrame } from '@/components/shared/DemoControls';
 import { treePath } from '@/lib/real-analysis/line';
 import { cmpQ, decimalQ, exact, floorDiv, mulQ, addQ, q, simplestBetween, subQ, textQ, toNumber, type Q } from '@/lib/real-analysis/rational';
-import { Digits, INK, Key, Legend, MONO, SMALL, Stage, DemoCallout, box, clipTo, count, disc, line, makeFrame, ring, sci } from '../shared/kit';
+import { Digits, INK, Key, Legend, MONO, SMALL, Stage, Stat, DemoCallout, box, clipTo, count, disc, line, makeFrame, ring, sci } from '../shared/kit';
 
 const round = (x: number) => exact(String(Math.round(x * 1e4) / 1e4));
 /** An irrational number between two fractions: a + (b − a)/√2, to 40 places. */
@@ -118,9 +118,9 @@ export function DensityDemo() {
           <ActionButton onClick={reset}>Start again</ActionButton>
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <DemoStat value={sci(toNumber(width))} label="distance between the points" tone="amber" />
-          <DemoStat value={<Digits>{textQ(mid)}</Digits>} label="simplest fraction between them" className="[&>div:first-child]:whitespace-normal" />
-          <DemoStat value={<Digits>{`${decimalQ(other, Math.min(38, mid.d.toString().length * 2 + 6))}…`}</Digits>} label="an irrational number between them" tone="blue" className="[&>div:first-child]:whitespace-normal" />
+          <Stat value={sci(toNumber(width))} label="distance between the points" tone="amber" />
+          <Stat value={<Digits>{textQ(mid)}</Digits>} label="simplest fraction between them" />
+          <Stat value={<Digits>{`${decimalQ(other, Math.min(38, mid.d.toString().length * 2 + 6))}…`}</Digits>} label="an irrational number between them" tone="blue" />
         </div>
         <DemoCallout>
           {`However small the distance, some whole number N makes 1/N smaller. Here N = ${N.toString().length < 16 ? count(Number(N)) : `a number with ${N.toString().length} digits`} will do, so the fractions with N underneath are too close together to jump over the gap. `}

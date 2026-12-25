@@ -1,11 +1,11 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { ActionButton, DemoControls, DemoFrame, DemoStat } from '@/components/shared/DemoControls';
+import { ActionButton, DemoControls, DemoFrame } from '@/components/shared/DemoControls';
 import { enclose, sureDigits, tryNumber } from '@/lib/real-analysis/digits';
 import { rationalValue } from '@/lib/real-analysis/line';
 import { cmpQ, powBig, toNumber } from '@/lib/real-analysis/rational';
-import { Digits, INK, SMALL, Stage, TypeBox, DemoCallout, box, clamp, count, line, makeFrame, sci } from '../shared/kit';
+import { Digits, INK, SMALL, Stage, TypeBox, Stat, DemoCallout, box, clamp, count, line, makeFrame, sci } from '../shared/kit';
 
 const PLACES = [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024];
 const PAIRS = [
@@ -108,7 +108,7 @@ export function EqualityRace() {
           <div><Digits className="text-xs"><span className="text-amber-300">{s.slice(0, same)}</span><span className="text-rose-400">{s.slice(same)}</span></Digits></div>
           <div><Digits className="text-xs"><span className="text-amber-300">{t.slice(0, same)}</span><span className="text-rose-400">{t.slice(same)}</span></Digits></div>
         </div>
-        <DemoStat value={done ? (now.hi < 0 ? 'A is smaller' : 'A is larger') : 'not yet known'} label={`after ${count(now.p)} decimal places`} tone={done ? 'rose' : 'amber'} />
+        <Stat value={done ? (now.hi < 0 ? 'A is smaller' : 'A is larger') : 'not yet known'} label={`after ${count(now.p)} decimal places`} tone={done ? 'rose' : 'amber'} />
         <DemoCallout>
           {done
             ? `They differ, by about ${sci(((now.lo + now.hi) / 2) * 10 ** -now.p)}. Once two numbers part, finitely many digits prove it.`

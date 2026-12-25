@@ -1,10 +1,10 @@
 'use client';
 
 import React, { useMemo, useRef, useState } from 'react';
-import { DemoControls, DemoFrame, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
+import { DemoControls, DemoFrame, LabeledSlider } from '@/components/shared/DemoControls';
 import { tryFormula, formula } from '@/lib/real-analysis/formula';
 import { iterate, trend } from '@/lib/real-analysis/sequences';
-import { INK, Key, Legend, PlayButtons, Stage, TypeBox, DemoCallout, axes, caption, clamp, disc, graphOf, line, makeFrame, plain, spanOf, ticks, trace, useSimLoop, useStill } from '../shared/kit';
+import { INK, Key, Legend, PlayButtons, Stage, TypeBox, Stat, DemoCallout, axes, caption, clamp, disc, graphOf, line, makeFrame, plain, spanOf, ticks, trace, useSimLoop, useStill } from '../shared/kit';
 
 const PRESETS: { value: string; start: number }[] = [
   { value: 'sqrt(2 + x)', start: 0 },
@@ -86,9 +86,9 @@ export function BoundedMonotoneDemo() {
         <LabeledSlider label="Steps shown" value={steps} min={0} max={60} onValueChange={(n) => (setPlay(false), setShown(n))} />
         <PlayButtons running={play} onToggle={() => (play ? setPlay(false) : (setShown(shown >= 24 ? 0 : shown), setPlay(true)))} />
         <div className="grid grid-cols-3 gap-3">
-          <DemoStat value={plain(Number(run[steps].toPrecision(10)))} label={`value after ${steps} ${steps === 1 ? 'step' : 'steps'}`} tone="amber" />
-          <DemoStat className="[&>div:first-child]:whitespace-normal" value={names[way]} label={`over the ${run.length - 1} steps computed`} />
-          <DemoStat value={settled ? plain(Number(last.toPrecision(10))) : 'not settled'} label={`where it stands after ${run.length - 1}`} />
+          <Stat value={plain(Number(run[steps].toPrecision(10)))} label={`value after ${steps} ${steps === 1 ? 'step' : 'steps'}`} tone="amber" />
+          <Stat value={names[way]} label={`over the ${run.length - 1} steps computed`} />
+          <Stat value={settled ? plain(Number(last.toPrecision(10))) : 'not settled'} label={`where it stands after ${run.length - 1}`} />
         </div>
         <DemoCallout>
           {run.length <= STEPS

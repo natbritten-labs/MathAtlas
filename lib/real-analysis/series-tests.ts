@@ -153,7 +153,7 @@ export function testSeries(a: Expr): TestResult[] {
   const high = from((r) => Number.isFinite(r.hi));
 
   const grows = g.beta > 1 + 1e-9 || (steady && (g.alpha > 1e-9 || (near(g.alpha, 0) && g.logs > -1e-9)));
-  push('terms', 'Do the terms go to 0?', low && grows ? 'diverges' : 'silent',
+  push('terms', 'Size of the terms', low && grows ? 'diverges' : 'silent',
     low && grows ? `No. From some place on every term is at least ${show(steady && near(g.alpha, 0) && near(g.logs, 0) ? low.lo * 0.99 : 1)} in size, so the sum cannot settle.` : high && !grows ? 'Yes, they do. That alone decides nothing.' : 'This could not be shown, so it decides nothing.');
 
   // |a(n+1)/a(n)| ≤ β · (1 + 1/N)^α · (ln(N+1)/ln N)^λ · max R / min R, for every n ≥ N

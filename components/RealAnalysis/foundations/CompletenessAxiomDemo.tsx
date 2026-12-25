@@ -1,11 +1,11 @@
 'use client';
 
 import React, { useMemo, useRef, useState } from 'react';
-import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
+import { ActionButton, DemoControls, DemoFrame, LabeledSlider } from '@/components/shared/DemoControls';
 import { closingIn } from '@/lib/real-analysis/line';
 import { tryNumber } from '@/lib/real-analysis/digits';
 import { textQ, toNumber } from '@/lib/real-analysis/rational';
-import { Digits, INK, Key, Legend, MONO, SMALL, Stage, TypeBox, box, disc, DemoCallout, line, makeFrame, useSimLoop, useStill } from '../shared/kit';
+import { Digits, INK, Key, Legend, MONO, SMALL, Stage, TypeBox, box, disc, Stat, DemoCallout, line, makeFrame, useSimLoop, useStill } from '../shared/kit';
 
 const DEEP = 60;
 const EXAMPLES = ['sqrt(2)', '22/7', 'pi', '(1+sqrt(5))/2', '0.375', 'e'];
@@ -130,8 +130,8 @@ export function CompletenessAxiomDemo() {
         </div>
         <LabeledSlider label="Depth, in powers of ten" displayValue={`10^${at.toFixed(1)}`} value={at} min={0} max={DEEP} step={0.1} onValueChange={(v) => (setFalling(false), setDepth(v))} />
         <div className="grid grid-cols-2 gap-3">
-          <DemoStat value={below ? <Digits className="whitespace-normal text-base">{textQ(below.x)}</Digits> : '—'} label="last fraction to slide out of view, below" className="[&>div:first-child]:whitespace-normal" />
-          <DemoStat value={above ? <Digits className="whitespace-normal text-base">{textQ(above.x)}</Digits> : '—'} label="last fraction to slide out of view, above" tone="blue" className="[&>div:first-child]:whitespace-normal" />
+          <Stat value={below ? <Digits className="whitespace-normal text-base">{textQ(below.x)}</Digits> : '—'} label="last fraction to slide out of view, below" />
+          <Stat value={above ? <Digits className="whitespace-normal text-base">{textQ(above.x)}</Digits> : '—'} label="last fraction to slide out of view, above" tone="blue" />
         </div>
         <DemoCallout>
           {landed
