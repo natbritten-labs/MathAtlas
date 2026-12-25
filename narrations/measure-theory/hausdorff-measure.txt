@@ -2,7 +2,7 @@ How long is a sheet of paper? The question sounds silly. You could draw an endle
 
 What is the right question for a fractal? In nineteen eighteen Felix Hausdorff found the answer. Cover the shape with small pieces. Each piece has a price. Take its size, and raise it to some power. If the power is one, you are adding lengths. If it is two, you are adding something like areas. But nothing stops you from trying one and a half.
 
-In the first demonstration the amber line is the power. Move it to the left, and as the pieces get smaller, the total price shoots up without end. Move it to the right, and the price sinks to nothing. In between is one power at which the price stays put, marked by the dashed teal line. That is the dimension. For the triangle full of holes it is about one point five eight.
+In the first demonstration the amber line is the power. Lower it, and as the pieces get smaller, the total price shoots up without end. Raise it, and the price sinks to nothing. In between is one power at which the price stays put, marked by the dashed teal line. That is the dimension. For the triangle full of holes it is about one point five eight.
 
 The second demonstration looks for the cheapest cover of a drawing of your own. When the power is low, small squares are expensive, and a few large ones win. When it is high, small squares are cheap, and the blue cover creeps close to the ink.
 
