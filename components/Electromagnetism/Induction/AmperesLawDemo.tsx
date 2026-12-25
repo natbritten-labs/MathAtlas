@@ -164,7 +164,7 @@ export function AmperesLawDemo() {
     [wires, chosen, loop, sketch, w, h, at],
   );
 
-  const drag = useSinglePointerDrag<{ p: Vec[] }>({
+  const drag = useSinglePointerDrag<{ p: Vec[] }, HTMLDivElement>({
     onStart: (e) => {
       const p = [Q(...cssPoint(e))];
       setSketch(p);
@@ -175,7 +175,7 @@ export function AmperesLawDemo() {
       st.p = [...st.p, Q(clamp(x, 4, w - 4), clamp(y, 4, ph - 4))];
       setSketch(st.p);
     },
-    onEnd: (_, st) => {
+    onEnd: (st) => {
       setSketch(null);
       const next = tidy(st.p);
       // A tap is not a loop.

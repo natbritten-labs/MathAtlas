@@ -191,7 +191,7 @@ export function EddyBrakeDemo() {
     setShape('own');
     return next;
   };
-  const drag = useSinglePointerDrag<{ at: [number, number]; m: Uint8Array }>({
+  const drag = useSinglePointerDrag<{ at: [number, number]; m: Uint8Array }, HTMLDivElement>({
     onStart: (e) => {
       const at = cssPoint(e);
       q.held = true;

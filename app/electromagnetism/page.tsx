@@ -1,34 +1,50 @@
-import Link from 'next/link';
-import { ModuleLink } from '@/components/shared/ModuleLink';
+import React from 'react';
 import type { Metadata } from 'next';
-import {
-  ELECTROMAGNETISM_PAGES,
-  getTotalElectromagnetismDemos,
-} from '@/lib/electromagnetism-config';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { ElectromagnetismIcon } from '@/components/shared/ModuleIcons';
+import { ELECTROMAGNETISM_PAGES } from '@/lib/electromagnetism-config';
+import { demoCount, getModule } from '@/lib/modules';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
   title: moduleSearchTitle('electromagnetism'),
   description:
-    'Explore the electric field around charges and see how changing magnetic flux induces a voltage. Connect field diagrams to Maxwell’s equations.',
+    'Push charges about and watch their field, wire up circuits, drop a magnet down a copper pipe, crank a generator, and shake an electron until it gives off light.',
   keywords: [
     'electromagnetism',
-    'Maxwell equations',
     'electric field',
+    'Coulomb’s law',
+    'Gauss’s law',
+    'electric potential',
+    'capacitor',
+    'Ohm’s law',
+    'circuit simulator',
     'magnetic field',
+    'Biot–Savart law',
+    'Lorentz force',
+    'Van Allen belts',
+    'cyclotron',
+    'magnetic domains',
+    'hysteresis',
+    'Ampère’s law',
+    'Faraday’s law',
+    'Lenz’s law',
+    'electric motor',
+    'transformer',
+    'eddy currents',
+    'Maxwell’s equations',
     'electromagnetic waves',
-    'Gauss law',
-    'Faraday law',
-    'mathematics education',
+    'polarisation',
+    'antenna',
+    'phased array',
+    'Poynting vector',
+    'magnetism and relativity',
   ],
   ...moduleShareMetadata('electromagnetism'),
 };
 
 export default function ElectromagnetismOverview() {
-  const totalDemos = getTotalElectromagnetismDemos();
-
   return (
     <ModuleOverviewLayout
       name="Electromagnetism"
@@ -38,24 +54,16 @@ export default function ElectromagnetismOverview() {
       pages={ELECTROMAGNETISM_PAGES}
     >
       <p className="text-lg text-foreground/80">
-        {metadata.description}
-        <strong className="mt-2 block text-base text-module">{totalDemos} interactive demos</strong>
+        How do charges that never touch push one another? The answer is a field that fills the space between them, and it has a life of its own: it carries energy, it takes time to change, and shaken hard enough it breaks away and travels off as light. This module follows that field from rubbed amber to radio, through{' '}
+        <strong>{demoCount(getModule('electromagnetism'))} interactive demonstrations</strong>.
       </p>
-      <p className="text-sm text-muted-foreground mt-3">
-        See also:{' '}
-        <ModuleLink href="/fourier">
-          Fourier Analysis
-        </ModuleLink>
-        {' '}for plane-wave solutions and spectral methods,{' '}
-        <Link href="/differential-geometry" className="text-teal-600 dark:text-teal-400 hover:underline">
-          Differential Geometry
-        </Link>
-        {' '}for Maxwell&apos;s equations on curved spacetime,{' '}
-        <ModuleLink href="/waves-and-optics">Waves and Optics</ModuleLink> for what light does as a wave, and{' '}
-        <Link href="/relativity" className="text-amber-600 dark:text-amber-400 hover:underline">
-          Relativity
-        </Link>
-        {' '}for the unification of electric and magnetic fields under Lorentz transformations.
+      <p className="mt-3 text-lg text-foreground/80">
+        Lay charge on a table with your finger. Bend a wire in space and see its magnetism bend with it. Build a circuit, drop a magnet down a copper pipe, crank a generator until the lamps glow. Then fill a tank with waves, paint mirrors in it, and steer a beam from aerials that never move. Every field on these pages is worked out as you watch.
+      </p>
+      <p className="mt-3 text-sm text-muted-foreground">
+        See also: <ModuleLink href="/vector-calculus">Vector Calculus</ModuleLink> for flux, circulation, div and curl, <ModuleLink href="/classical-mechanics">Classical Mechanics</ModuleLink> for forces and motion,{' '}
+        <ModuleLink href="/waves-and-optics">Waves and Optics</ModuleLink> for what light does as a wave, <ModuleLink href="/relativity">Relativity</ModuleLink> for the theory that grew out of these equations,{' '}
+        <ModuleLink href="/quantum-mechanics">Quantum Mechanics</ModuleLink> for charges inside atoms, <ModuleLink href="/yang-mills">Yang–Mills Theory</ModuleLink> for the fields that were modelled on this one, and <ModuleLink href="/fourier">Fourier Analysis</ModuleLink> for taking signals and waves apart.
       </p>
     </ModuleOverviewLayout>
   );
