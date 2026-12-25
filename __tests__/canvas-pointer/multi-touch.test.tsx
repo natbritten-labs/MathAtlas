@@ -2,7 +2,6 @@ import React from 'react';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
-import { PlanarityTester } from '@/components/GraphTheory/PlanarityTester';
 import { GameOfLife } from '@/components/Fractals/CellularAutomata/GameOfLife';
 
 // Multi-touch on a drag canvas that keeps pinch-zoom: only a lone first finger
@@ -108,27 +107,5 @@ describe('multi-touch on the demos', () => {
     fireEvent.pointerDown(canvas, touch(63, 123, 3, false));
     fireEvent.pointerMove(canvas, touch(123, 123, 3, false));
     expect(screen.getByText(/Population:/).textContent).toBe('Population: 0');
-  });
-
-  it('Planarity: a pinch starting off the canvas moves no vertex', () => {
-    render(<PlanarityTester />);
-    const canvas = screen.getByLabelText('Planarity tester - drag vertices');
-    const crossings = () => screen.getByText('Edge Crossings').previousElementSibling!.textContent;
-    // A second finger on vertex A, which would remove the crossing if dragged to (200, 180).
-    fireEvent.pointerDown(canvas, touch(200, 50, 2, false));
-    fireEvent.pointerMove(canvas, touch(200, 180, 2, false));
-    fireEvent.pointerUp(canvas, touch(200, 180, 2, false));
-    expect(crossings()).toBe('1');
-  });
-
-  it('Planarity: a third finger after the cancel moves no vertex', () => {
-    render(<PlanarityTester />);
-    const canvas = screen.getByLabelText('Planarity tester - drag vertices');
-    const crossings = () => screen.getByText('Edge Crossings').previousElementSibling!.textContent;
-    fireEvent.pointerDown(canvas, touch(320, 150, 1, true)); // vertex B
-    fireEvent.pointerDown(canvas, touch(10, 10, 2, false)); // pinch
-    fireEvent.pointerDown(canvas, touch(200, 50, 3, false)); // third finger on vertex A
-    fireEvent.pointerMove(canvas, touch(200, 180, 3, false));
-    expect(crossings()).toBe('1');
   });
 });

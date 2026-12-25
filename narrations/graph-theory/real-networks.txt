@@ -1,0 +1,9 @@
+Here are three real networks. One spans the planet, one fits inside a worm a millimetre long, and one you can walk across in an hour.
+
+The first is a map without a map. Every dot is an airport, every faint line a direct route, as they were a little over ten years ago. You can make out Europe, the coasts of America, Japan. Now close airports. If you close them at random, hardly anything happens, because most airports are small. But close the best connected ones first, and look at the rose curve. After a while the network breaks up, and amber islands appear that can no longer be reached. The same hubs that make travel so easy are the weak spot.
+
+The second network is inside a tiny worm. Here you see the part around its throat that serves as a brain, with fewer than two hundred cells. A simple method sorts the cells into groups, using nothing but the wiring. Then something lovely happens. Nearly all the cells with which the worm smells and tastes usually end up together in one group. The method had never heard of a smell. But be careful. Shuffle the wiring, and the method will still show you groups. They just hold together less well, and that difference is what counts.
+
+The third network is Venice. Take every pair of street corners and find the shortest walk between them. The thicker the amber line, the more of these walks go along it. You can see how the whole city squeezes through a few narrow places. One of them is the Rialto bridge. Close it, and watch the walks look for another way. Close all four bridges over the Grand Canal, and the city comes apart.
+
+A bridge does not have many links. It has two ends, like any other. What makes it important is everything that has to pass over it.

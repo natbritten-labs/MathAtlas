@@ -2,8 +2,6 @@ import React from 'react';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
-import { KuratowskiTheorem } from '@/components/GraphTheory/KuratowskiTheorem';
-import { PlanarityTester } from '@/components/GraphTheory/PlanarityTester';
 import { GameOfLife } from '@/components/Fractals/CellularAutomata/GameOfLife';
 import { MandelbrotExplorer } from '@/components/Fractals/Mandelbrot/MandelbrotExplorer';
 
@@ -104,8 +102,6 @@ describe('useSinglePointerDrag', () => {
 
 describe('drag canvases keep pinch-zoom', () => {
   it.each([
-    ['Kuratowski', () => render(<KuratowskiTheorem />)],
-    ['Planarity', () => render(<PlanarityTester />)],
     ['Game of Life', () => render(<GameOfLife initialPattern="clear" />)],
   ])('%s', (_name, mount) => {
     const { container } = mount();
@@ -122,35 +118,6 @@ describe('drag canvases keep pinch-zoom', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Move the picture with one finger' }));
     expect(canvas.style.touchAction).toBe('none');
     vi.unstubAllGlobals();
-  });
-});
-
-describe('Planarity tester drag', () => {
-  // Preset K4 draws A–C across B–D: one crossing. Moving A to (200, 180) removes it.
-  const crossings = () => screen.getByText('Edge Crossings').previousElementSibling!.textContent;
-
-  it.each([1, 0.75])('a pinch mid-drag puts the vertex back (display scale %s)', (scale) => {
-    displayScale = scale;
-    render(<PlanarityTester />);
-    const canvas = screen.getByLabelText('Planarity tester - drag vertices');
-    expect(crossings()).toBe('1');
-    fireEvent.pointerDown(canvas, at(200, 50));
-    fireEvent.pointerMove(canvas, at(200, 180));
-    expect(crossings()).toBe('0');
-    fireEvent.pointerCancel(canvas, at(200, 180));
-    expect(crossings()).toBe('1');
-    fireEvent.pointerMove(canvas, at(200, 180)); // no stale drag
-    expect(crossings()).toBe('1');
-  });
-
-  it('a normal release keeps the move', () => {
-    render(<PlanarityTester />);
-    const canvas = screen.getByLabelText('Planarity tester - drag vertices');
-    fireEvent.pointerDown(canvas, at(200, 50));
-    fireEvent.pointerMove(canvas, at(200, 180));
-    fireEvent.pointerUp(canvas, at(200, 180));
-    fireEvent.lostPointerCapture(canvas, at(200, 180));
-    expect(crossings()).toBe('0');
   });
 });
 

@@ -3,38 +3,22 @@
 import React from 'react';
 import { ModulePageLayout, ModuleConfig } from '@/components/shared/ModulePageLayout';
 import { GraphTheoryIcon } from '@/components/shared/ModuleIcons';
-import {
-  getGraphTheoryPageInfo,
-  getPreviousGraphTheoryPage,
-  getNextGraphTheoryPage,
-} from '@/lib/graph-theory-config';
+import { GRAPH_THEORY_PAGES } from '@/lib/graph-theory-config';
+import { lessonNavigation } from '@/lib/lesson-navigation';
 
-const GRAPH_THEORY_CONFIG: ModuleConfig = {
+const CONFIG: ModuleConfig = {
   name: 'Graph Theory',
   route: '/graph-theory',
   accentColor: 'teal',
   icon: <GraphTheoryIcon />,
 };
 
-interface GraphTheoryPageLayoutProps {
-  slug: string;
-  children: React.ReactNode;
-}
+const navigation = lessonNavigation(GRAPH_THEORY_PAGES);
 
-/**
- * Layout wrapper for Graph Theory learning pages
- * Provides consistent structure, navigation, and progress tracking
- */
-export function GraphTheoryPageLayout({ slug, children }: GraphTheoryPageLayoutProps) {
+export function GraphTheoryPageLayout({ slug, children }: { slug: string; children: React.ReactNode }) {
   return (
-    <ModulePageLayout
-      slug={slug}
-      moduleConfig={GRAPH_THEORY_CONFIG}
-      getPageInfo={getGraphTheoryPageInfo}
-      getPreviousPage={getPreviousGraphTheoryPage}
-      getNextPage={getNextGraphTheoryPage}
-    >
-      {children}
+    <ModulePageLayout slug={slug} moduleConfig={CONFIG} {...navigation}>
+      <div className="space-y-12">{children}</div>
     </ModulePageLayout>
   );
 }

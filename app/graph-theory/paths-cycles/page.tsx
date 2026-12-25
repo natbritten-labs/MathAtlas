@@ -1,111 +1,71 @@
-import type { Metadata } from 'next';
+import React from 'react';
+import { PageHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { TheoremProof } from '@/components/ProofTechniques/shared/Proof';
 import { GraphTheoryPageLayout } from '@/components/GraphTheory/GraphTheoryPageLayout';
-import { DeepDive } from '@/components/shared/DeepDive';
-import { EulerianPathFinder } from '@/components/GraphTheory/EulerianPathFinder';
-import { HamiltonianPathExplorer } from '@/components/GraphTheory/HamiltonianPathExplorer';
-import { DijkstraShortestPath } from '@/components/GraphTheory/DijkstraShortestPath';
-
-export const metadata: Metadata = {
-  title: 'Paths & Cycles | Graph Theory',
-  description:
-    'Explore paths and cycles through interactive demos: Königsberg bridges, Eulerian paths, Hamiltonian paths, and Dijkstra\'s shortest path algorithm.',
-};
+import { DemoSection, LessonLink, Prose } from '@/components/GraphTheory/shared/DemoSection';
+import { EulerianPathFinder } from '@/components/GraphTheory/Paths/EulerianPathFinder';
+import { OneStroke } from '@/components/GraphTheory/Paths/OneStroke';
+import { DijkstraShortestPath } from '@/components/GraphTheory/lazyDemos';
 
 export default function PathsCyclesPage() {
   return (
     <GraphTheoryPageLayout slug="paths-cycles">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Paths and Cycles
-        </h2>
-        <p className="text-foreground/80">
-          Can you trace every edge of a graph without lifting your pen? Can you visit every vertex
-          exactly once? The questions sound alike, but one is easy and the other is famously hard.
+      <PageHeader title="Paths and Cycles" theme="teal">
+        <p>
+          Graph theory began with a stroll. The people of Königsberg wondered whether they could cross each of their seven bridges once and only once. In 1735 Leonhard Euler explained to the academy in Saint Petersburg why they could not. What struck him was that lengths and angles had nothing to do with
+          it. Only the connections counted.
         </p>
-      </section>
+      </PageHeader>
 
-      {/* Demo 1: Eulerian Path Finder */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Eulerian Path Finder
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Click two vertices to toggle an edge, or load an example, then press Find Path. Red
-          vertices have odd degree: their count decides whether a path or circuit exists.
-        </p>
-        <EulerianPathFinder />
-        <DeepDive title="Eulerian Path Finder" accentColor="teal">
+      <DemoSection title="The Bridges of Königsberg" try="Tap a bridge to cross it. Then try the city as it is today, or build a bridge of your own." demo={<EulerianPathFinder />} minHeight={820}>
+        <Prose>
+          Two of the seven bridges were destroyed in the Second World War, and a motorway bridge replaced two others at the same places. The city is now called Kaliningrad. Counting only crossings at Euler’s seven sites, five are left, and the walk has become possible. Other bridges have been built since, which this map leaves out.
+        </Prose>
+        <TheoremProof
+          kind="Theorem"
+          name="Euler 1736, Hierholzer 1873"
+          statement="A connected graph has a closed walk that uses every edge exactly once if and only if every degree is even. It has an open one if and only if exactly two degrees are odd, and the walk then runs between those two vertices."
+        >
+          <p>Each time a walk passes through a vertex it uses two edges there. So every vertex has even degree, except the two ends of an open walk. That is why the condition is necessary, and it is the part that Euler proved.</p>
           <p>
-            A <strong>path</strong> is a sequence of vertices connected by edges, while a{' '}
-            <strong>cycle</strong> is a path that returns to its starting vertex. These concepts are
-            fundamental to graph theory and lead to deep questions about traversing graphs
-            efficiently.
+            For the converse, let all degrees be even. Start anywhere and walk along unused edges. You can only get stuck at your starting vertex, since on entering any other an odd number of its edges has been used and one is left. If some edges are still unused, one of them touches your loop, because the graph is connected. Take a
+            detour from there along unused edges, which must come back to the same place, and splice it in. Repeat until nothing is left. If two degrees are odd, join those vertices by an extra edge, find the closed walk, and take the edge out again.
           </p>
-          <p>
-            An Eulerian path visits every edge exactly once. In a connected graph, an Eulerian
-            circuit exists when all vertices have even degree. An Eulerian path exists when exactly
-            two vertices have odd degree -- those two vertices become the start and end of the path.
-          </p>
-        </DeepDive>
-      </section>
+        </TheoremProof>
+      </DemoSection>
 
-      {/* Demo 2: Hamiltonian Path Explorer */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Hamiltonian Path Explorer
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Click vertices to build a path that visits each one exactly once, then press Run
-          Backtracking and watch the search try ordering after ordering.
-        </p>
-        <HamiltonianPathExplorer />
-        <DeepDive title="Hamiltonian Path Explorer" accentColor="teal">
-          <p>
-            A Hamiltonian path visits every vertex exactly once. Unlike Eulerian paths, no simple
-            existence criterion is known. Deciding whether a Hamiltonian path exists is NP-complete.
-            The backtracking algorithm must potentially explore an exponential number of orderings,
-            making the contrast with the efficiently-solvable Eulerian case especially striking.
-          </p>
-          <p>
-            <strong>Complexity contrast</strong> -- Eulerian path existence is O(V + E) to check,
-            while Hamiltonian path existence requires exponential search in the worst case
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="Every Street Once" try="Tap from corner to corner and cover the whole town. Then compare with the shortest round." demo={<OneStroke />} minHeight={860}>
+        <Prose>
+          A person who delivers post, clears snow or reads meters has to go along every street. If all corners were even, no step need be wasted. Real towns have odd corners, and some streets must be walked twice. The question is which. Kwan Mei-Ko posed and studied it in 1960, and it has been called the Chinese postman problem since.
+        </Prose>
+        <Prose>
+          The walk made longer by repeats is a closed walk in a graph with doubled edges, so in that graph every corner is even. The repeated streets must therefore form routes that join the odd corners in pairs. Finding the shortest round comes down to pairing them off so that the routes are as short as possible in total. That is a{' '}
+          <LessonLink slug="matchings">matching problem</LessonLink>, and it can be solved quickly even for large towns.
+        </Prose>
+      </DemoSection>
 
-      {/* Demo 3: Dijkstra's Shortest Path */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Dijkstra&apos;s Shortest Path
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Choose a source and a target vertex, then press Run Dijkstra. Watch it settle the closest
-          unvisited vertex at every step.
-        </p>
-        <DijkstraShortestPath />
-        <DeepDive title="Dijkstra's Shortest Path" accentColor="teal">
-          <p>
-            Dijkstra&apos;s algorithm finds the shortest path between two vertices in a weighted
-            graph. It greedily expands from the source, always processing the closest unvisited
-            vertex. Dijkstra&apos;s algorithm runs in O(V&sup2;) time with a simple array, or O((V +
-            E) log V) with a priority queue. It requires all edge weights to be non-negative.
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="Across Venice on Foot" try="Raise the price of a bridge and watch the route change. Tap the map to go somewhere else." demo={<DijkstraShortestPath />} minHeight={1000}>
+        <Prose>
+          Here is a city as a graph. The vertices are corners and bends, the edges are stretches of street with a length, and the rose edges are bridges. Edsger Dijkstra’s method, published in 1959, finds the shortest way by spreading out from the start like water on a floor. The next place it reaches is always the nearest one not yet
+          reached, and once reached, its distance is settled. Colours from amber to violet show the order.
+        </Prose>
+        <Prose>
+          Nothing forces the numbers on the edges to be metres. They can be minutes, money or effort, as long as none is negative. Set a price on bridges and the same method finds the way that is best for tired legs. How the method works step by step, and what happens when costs may be negative, is shown in <ModuleLink href="/algorithms/shortest-paths">Shortest Paths</ModuleLink>.
+        </Prose>
+      </DemoSection>
 
-      {/* Summary */}
-      <section className="bg-gradient-to-r from-teal-50 to-cyan-50 dark:from-teal-900/20 dark:to-cyan-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>Eulerian: every edge once; count the odd-degree vertices (0 or 2).</li>
-          <li>Hamiltonian: every vertex once; NP-complete, with no simple test.</li>
-          <li>Dijkstra finds shortest paths by always settling the closest vertex.</li>
-          <li>Checking Eulerian paths is fast; Hamiltonian ones can need exponential search.</li>
+      <SummaryCard title="Key Takeaways" theme="teal">
+        <ul className="space-y-2 text-sm">
+          <li>Whether every edge can be walked exactly once depends only on how many vertices have odd degree: none or two.</li>
+          <li>When more are odd, the shortest round repeats the cheapest set of routes that pairs them off.</li>
+          <li>With a cost on every edge, the cheapest routes from one place are found by always settling the nearest place next.</li>
         </ul>
-      </section>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also: <LessonLink slug="tours">Tours</LessonLink> for visiting every vertex, which is far harder than using every edge, <LessonLink slug="real-networks">Real Networks</LessonLink> for the bridges that Venice depends on, and <ModuleLink href="/topology/basics">Topology</ModuleLink>, which also traces its beginnings to
+          Königsberg.
+        </p>
+      </SummaryCard>
     </GraphTheoryPageLayout>
   );
 }

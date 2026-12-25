@@ -1,132 +1,78 @@
-import type { Metadata } from 'next';
-import { GraphTheoryPageLayout } from '@/components/GraphTheory/GraphTheoryPageLayout';
+import React from 'react';
+import { PageHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
-import { ErdosRenyiGenerator } from '@/components/GraphTheory/ErdosRenyiGenerator';
-import { SmallWorldDemo } from '@/components/GraphTheory/SmallWorldDemo';
-import { ScaleFreeDemo } from '@/components/GraphTheory/ScaleFreeDemo';
-import { NetworkProperties } from '@/components/GraphTheory/NetworkProperties';
-
-export const metadata: Metadata = {
-  title: 'Random Graphs & Networks | Graph Theory',
-  description:
-    'Explore random graph models through interactive demos: Erdos-Renyi random graphs, Watts-Strogatz small-world networks, and Barabasi-Albert scale-free networks.',
-};
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Theorem, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
+import { GraphTheoryPageLayout } from '@/components/GraphTheory/GraphTheoryPageLayout';
+import { DemoSection, LessonLink, Prose } from '@/components/GraphTheory/shared/DemoSection';
+import { SmallWorldDemo } from '@/components/GraphTheory/SmallWorlds/SmallWorldDemo';
+import { ScaleFreeDemo } from '@/components/GraphTheory/SmallWorlds/ScaleFreeDemo';
+import { PassTheLetter } from '@/components/GraphTheory/SmallWorlds/PassTheLetter';
 
 export default function RandomNetworksPage() {
   return (
     <GraphTheoryPageLayout slug="random-networks">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Random Graphs and Networks
-        </h2>
-        <p className="text-foreground/80">
-          Flip a coin for every possible edge, rewire a ring, or let the rich get richer. Each
-          simple rule grows a network with its own character.
+      <PageHeader title="Small Worlds and Hubs" theme="teal">
+        <p>
+          You meet a stranger far from home, and it turns out that you have a friend in common. Networks of people, computers and cells often share two features: any two members are only a few steps apart, and a few members have far more links than the rest. Simple rules are enough to bring each of these about.
         </p>
-      </section>
+      </PageHeader>
 
-      {/* Demo 1: Erdos-Renyi Generator */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Erdos-Renyi Random Graphs
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Move the vertex and probability sliders and generate new graphs. Watch the graph snap to
-          connected near the threshold p = ln(n)/n.
-        </p>
-        <ErdosRenyiGenerator />
-        <DeepDive title="Erdos-Renyi Random Graphs" accentColor="teal">
+      <DemoSection title="A Few Shortcuts" try="Start with no moved links and raise the chance slowly. Tap round the ring to see how far the others are." demo={<SmallWorldDemo />} minHeight={1110}>
+        <Prose>
+          In the ring everyone knows only their nearest neighbours. Friends of a person are then mostly friends with each other, but the far side is a long way off. Move every link to a random place and it is the other way round. In 1998 Duncan Watts and Steven Strogatz looked at what lies between, and found that the two do not change together. Moving one link in a hundred is enough to shrink the distances, while the neighbourhoods hardly notice.
+        </Prose>
+        <Prose>
+          The teal vertices are close to the white one and the rose ones are far. The scale of the colours stays the same, so you can watch the rose disappear.
+        </Prose>
+      </DemoSection>
+
+      <DemoSection title="The Rich Get Richer" try="Watch the network grow under both rules. Pull on a hub, and find out when it arrived." demo={<ScaleFreeDemo />} minHeight={1130}>
+        <Prose>
+          Many networks grow. Suppose that newcomers prefer those who already have many links, as a new web page is likelier to point to a famous one. Derek de Solla Price described this for scientific papers in 1976, and Albert-László Barabási and Réka Albert for networks in general in 1999.
+        </Prose>
+        <Theorem name="Bollobás, Riordan, Spencer and Tusnády, 2001">
+          Let each newcomer make m links, each to a vertex picked in proportion to its links. As the network grows, the share of vertices with exactly k links tends to 2m(m + 1)/(k(k + 1)(k + 2)), for every k from m on.
+        </Theorem>
+        <Prose>
+          For large k that falls off like 1/k<sup>3</sup>, a power of k, and very large numbers of links do occur. If newcomers choose evenly, the share falls off exponentially, and hubs do not form.
+        </Prose>
+        <DeepDive title="How common are such networks?" accentColor="teal">
           <p>
-            <strong>Random graphs</strong> are fundamental models for understanding complex networks
-            in the real world. From social networks to the internet, random graph theory helps us
-            understand how networks form and what properties emerge from simple generative rules.
-          </p>
-          <p>
-            The Erdos-Renyi model G(n,p) creates a random graph on n vertices where each possible
-            edge exists independently with probability p. There is a sharp phase transition at p =
-            ln(n)/n where the graph almost surely becomes connected &mdash; below this threshold it
-            is almost surely disconnected.
+            Networks whose numbers of links follow a power law are called scale-free, and for some years they were reported everywhere. In 2019 Anna Broido and Aaron Clauset tested nearly a thousand networks with strict statistics. They found strong evidence for a power law in only about 4% of them, and another curve fitted most as well or better. Others hold that the tests were too strict for networks of limited size. That many networks have
+            hubs is not in dispute. What is disputed is whether one simple law describes them.
           </p>
         </DeepDive>
-      </section>
+      </DemoSection>
 
-      {/* Demo 2: Small-World Networks */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Small-World Networks
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Slide the rewiring probability up from 0 and watch average path length fall much faster
-          than clustering.
-        </p>
-        <SmallWorldDemo />
-        <DeepDive title="Small-World Networks" accentColor="teal">
+      <DemoSection title="Passing a Letter On" try="Tap someone in the town to send the letter there. Then change how quickly acquaintances thin out with distance." demo={<PassTheLetter />} minHeight={1130}>
+        <Prose>
+          In the 1960s Stanley Milgram and Jeffrey Travers asked 296 people to get a letter to a stranger near Boston, by handing it only to someone they knew personally. 64 letters arrived, with about five people in between on average. In 2011 the average distance between two users of Facebook was measured at 4.74 steps.
+        </Prose>
+        <Prose>
+          Short chains exist, then. But how do people find them, knowing only their own acquaintances? In the demo everyone knows the people next door and one person further off. Whoever has the letter gives it to the acquaintance nearest the goal.
+        </Prose>
+        <TheoremProof kind="Theorem" name="Kleinberg, 2000" statement={<>In a square town of side n, let the chance to know someone at distance d fall off like 1/d<sup>2</sup>. Then the expected number of steps is at most a constant times (ln n)<sup>2</sup>. For every other power of d it grows at least like some fixed power of n.</>}>
           <p>
-            The Watts-Strogatz model demonstrates how adding a few random shortcut edges to a
-            regular lattice dramatically reduces average path length while maintaining high
-            clustering. This explains the &ldquo;six degrees of separation&rdquo; phenomenon. Even a
-            small rewiring probability creates short paths across the network while preserving local
-            structure &mdash; the defining property of small-world networks found in social, neural,
-            and power systems.
+            Here is the first part. Let the holder be at distance d from the goal, and ask for the chance to know someone within d/2 of it. There are at least a constant times d<sup>2</sup> such people, each at most 3d/2 from the holder. Each of them is the distant acquaintance with a chance of at least a constant times 1/(d<sup>2</sup> ln n), because the chances for all distances together must add up to 1. So the chance is at least a constant
+            divided by ln n, whatever d is, and on average a constant times ln n steps are enough to halve the distance. After about ln n/ln 2 halvings the goal is next door.
           </p>
-        </DeepDive>
-      </section>
+        </TheoremProof>
+        <Prose>
+          So it is not enough that shortcuts exist. They must come in all lengths, evenly over the scales, for anyone to find the way without a map. In towns as small as these the best power is still below 2.
+        </Prose>
+      </DemoSection>
 
-      {/* Demo 3: Scale-Free Networks */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Scale-Free Networks
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Press Play or Step to add vertices one at a time. Watch new vertices favor the hubs, so
-          the biggest ones keep growing.
-        </p>
-        <ScaleFreeDemo />
-        <DeepDive title="Scale-Free Networks" accentColor="teal">
-          <p>
-            The Barabasi-Albert model demonstrates preferential attachment: new vertices connect to
-            existing vertices with probability proportional to their degree. This &ldquo;rich get
-            richer&rdquo; mechanism produces hub vertices and power-law degree distributions.
-            Preferential attachment creates a power-law degree distribution P(k) ~ k<sup>−γ</sup>,
-            making the network robust to random failures but vulnerable to targeted attacks on hub
-            vertices.
-          </p>
-        </DeepDive>
-      </section>
-
-      {/* Demo 4: Network Properties */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Network Properties Comparison
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Press Generate All Networks and compare clustering, average path length, and degree range
-          across the four models.
-        </p>
-        <NetworkProperties />
-        <DeepDive title="Network Properties Comparison" accentColor="teal">
-          <p>
-            Different network models have characteristic clustering coefficients, average path
-            lengths, and degree distributions. Watts-Strogatz achieves the small-world sweet spot
-            with both high clustering (like regular lattices) and short paths (like random graphs),
-            while Barabasi-Albert stands out for its wide degree range.
-          </p>
-        </DeepDive>
-      </section>
-
-      {/* Summary */}
-      <section className="bg-gradient-to-r from-teal-50 to-cyan-50 dark:from-teal-900/20 dark:to-cyan-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>Erdos-Renyi graphs snap to connected near p = ln(n)/n.</li>
-          <li>A few random shortcuts turn a lattice into a small world.</li>
-          <li>Preferential attachment grows hubs and power-law degrees.</li>
-          <li>Clustering, path length, and degree spread tell the models apart.</li>
+      <SummaryCard title="Key Takeaways" theme="teal">
+        <ul className="space-y-2 text-sm">
+          <li>A few random shortcuts make a large network small, and leave its neighbourhoods as they are.</li>
+          <li>When newcomers prefer the well connected, hubs form and the numbers of links follow a power law.</li>
+          <li>Short ways can be found without a map only if acquaintances are spread over all distances in the right way.</li>
         </ul>
-      </section>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also: <LessonLink slug="random-graphs">Random Graphs</LessonLink>, <LessonLink slug="real-networks">Real Networks</LessonLink>, <LessonLink slug="properties">Degrees and Connections</LessonLink>, on why your friends have more friends than you, and <ModuleLink href="/probability">Probability</ModuleLink>.
+        </p>
+      </SummaryCard>
     </GraphTheoryPageLayout>
   );
 }

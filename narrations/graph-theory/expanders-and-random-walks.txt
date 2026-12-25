@@ -1,0 +1,9 @@
+Imagine you are lost in a city, and at every corner you toss a coin to decide where to go. How long until your friends have no idea which corner you started from?
+
+The first demo answers this for five small cities with the same number of corners. Nobody actually walks there. Each dot shows the chance that the walker is at that place: large and amber where it is likely to be, dark where it can't be yet. Let it run. In the city built by chance, everything has evened out after a few dozen steps. On the ring it takes far longer. And then look at the two crowds. Inside the first crowd everything mixes at once. But there is a single link to the second crowd, and the walker needs an age to stumble on it.
+
+That link is a bottleneck. In the second demo you look for one yourself. Tap the vertices to split the graph into an amber side and a blue side, and try to cut few lines while keeping both sides large. When you are done, ask the vibration. It lines up the vertices as they stand in the slowest swing of the graph, and only tries to cut that line in two. That is a small number of cuts out of thousands, and it does remarkably well.
+
+Now turn the question round. Can a graph have very few links and still no bottleneck at all? In the third demo everyone has just three links. In the honeycomb, the number of places you can reach grows slowly. In the graph made by chance it nearly doubles with each step, and soon you can reach everyone. Such graphs are called expanders.
+
+The strangest one is made by a rule. Its dots are numbers, and each number is joined to its two neighbours and to its inverse, counted round a prime. It looks like pure chaos. There is no chance in it at all.

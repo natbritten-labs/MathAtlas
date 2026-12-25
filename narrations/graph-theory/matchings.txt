@@ -1,0 +1,9 @@
+Seven people are looking for work, and there are seven jobs. Lines show who can do what. Can everyone be placed?
+
+Try it in the first demo. Tap a line and it turns amber, and that person has that job. At some point you will find that the only job left for somebody is already taken. That need not be the end, since the person who has it may be able to move to something else, and so on down a chain. But sometimes no amount of moving helps. Press the button for the reason, and a few people light up in rose, together with the jobs they can do. There are more people than jobs in that little group, so one of them must go without. Philip Hall proved in nineteen thirty-five that this is the only thing that can ever go wrong. If no such group exists, everybody can be placed.
+
+In the second demo there are no longer two sides. Anyone can pair with anyone they are joined to. To gain a pair, look for a path from one lonely vertex to another in which every second edge is already a pair. Swap the edges along it, and there is one pair more. Rings with an odd number of vertices used to spoil this search. Jack Edmonds simply shrank each ring to a point and carried on. He called them blossoms, and you can see them shaded in the picture.
+
+The third demo is a board covered with dominoes. Each domino pairs two squares. Saw out two opposite corners, and it can no longer be done, because both had the same colour, and every domino needs one square of each.
+
+Then switch to the diamond. Every covering is equally likely, chosen by tossing coins. And yet, as it grows, the corners freeze into perfect order, while the middle stays wild. The border between them becomes a circle. Nobody put a circle in. It comes out of the counting.

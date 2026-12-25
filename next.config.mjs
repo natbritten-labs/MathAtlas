@@ -119,6 +119,28 @@ const nextConfig = {
       { source: '/embed/combinatorics--partitions--young-tableaux-demo', destination: '/embed/combinatorics--young-tableaux-and-growing-shapes--hook-lengths', permanent: true },
       { source: '/embed/combinatorics--permutations--permutation-animator-demo', destination: '/embed/combinatorics--permutations--cycle-decomposition-demo', permanent: true },
       { source: '/embed/combinatorics--permutations--derangement-explorer-demo', destination: '/embed/combinatorics--inclusion-exclusion--forbidden-squares', permanent: true },
+      // Graph Theory demos that were replaced when the module was rebuilt.
+      ...[
+        ['foundations--graph-terminology-explorer', 'foundations--interactive-graph-builder'],
+        ['foundations--directed-vs-undirected', 'foundations--interactive-graph-builder'],
+        ['properties--handshaking-lemma', 'properties--degree-calculator'],
+        ['properties--special-graph-types', 'properties--degree-calculator'],
+        ['trees--tree-properties-explorer', 'trees--spanning-tree-finder'],
+        ['trees--tree-traversal-demo', 'trees--prufer-code'],
+        ['trees--binary-tree-explorer', 'trees--prufer-code'],
+        ['paths-cycles--hamiltonian-path-explorer', 'tours--hamiltonian-path-explorer'],
+        ['coloring--map-coloring-demo', 'coloring--chromatic-number-explorer'],
+        ['coloring--coloring-applications', 'coloring--sudoku-graph'],
+        ['planar--faces-explorer', 'planar--euler-formula-demo'],
+        ['flow--flow-network-basics', 'flow--ford-fulkerson-demo'],
+        ['flow--max-flow-min-cut-demo', 'flow--ford-fulkerson-demo'],
+        ['flow--flow-applications', 'flow--out-of-the-race'],
+        ['spectral--graph-matrices-explorer', 'spectral--drawn-by-vibrations'],
+        ['spectral--eigenvalue-properties', 'spectral--hear-the-graph'],
+        ['spectral--spectral-clustering', 'expanders-and-random-walks--find-the-bottleneck'],
+        ['random-networks--erdos-renyi-generator', 'random-graphs--one-edge-at-a-time'],
+        ['random-networks--network-properties', 'real-networks--close-the-airports'],
+      ].map(([from, to]) => ({ source: `/embed/graph-theory--${from}`, destination: `/embed/graph-theory--${to}`, permanent: true })),
       // Machine Learning's Bayesian inference lesson was folded into its generalisation lesson.
       { source: '/machine-learning/bayesian-inference', destination: '/machine-learning/overfitting-and-generalisation', permanent: true },
       // Relativity's black hole lesson is now the Black Holes module; its other demos moved between lessons.

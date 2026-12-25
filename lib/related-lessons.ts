@@ -133,6 +133,12 @@ const groups: readonly (readonly `/${ModuleId}/${string}`[])[] = [
   ['/combinatorics/designs-and-finite-planes', '/statistics/designing-experiments'],
   ['/graph-theory/trees', '/algorithms/minimum-spanning-trees', '/data-structures/union-find'],
   ['/graph-theory/paths-cycles', '/algorithms/graph-search', '/data-structures/graphs-as-data'],
+  ['/graph-theory/tours', '/algorithms/hard-problems'],
+  ['/graph-theory/matchings', '/auctions-and-market-design/stable-matching'],
+  ['/graph-theory/flow', '/optimization/linear-programming'],
+  ['/graph-theory/graphs-on-surfaces', '/topology/surfaces'],
+  ['/graph-theory/expanders-and-random-walks', '/probability/markov-chains', '/linear-algebra/markov-and-pagerank'],
+  ['/graph-theory/spreading', '/fractals/random-fractals'],
   ['/information-theory/shannon-entropy', '/algorithms/information-theory'],
 ];
 

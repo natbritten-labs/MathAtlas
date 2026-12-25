@@ -1,129 +1,79 @@
-import type { Metadata } from 'next';
-import { GraphTheoryPageLayout } from '@/components/GraphTheory/GraphTheoryPageLayout';
+import React from 'react';
+import { PageHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
-import { InteractiveGraphBuilder } from '@/components/GraphTheory/InteractiveGraphBuilder';
-import { GraphTerminologyExplorer } from '@/components/GraphTheory/GraphTerminologyExplorer';
-import { DirectedVsUndirected } from '@/components/GraphTheory/DirectedVsUndirected';
-import { AdjacencyMatrixDemo } from '@/components/GraphTheory/AdjacencyMatrixDemo';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { TheoremProof } from '@/components/ProofTechniques/shared/Proof';
+import { GraphTheoryPageLayout } from '@/components/GraphTheory/GraphTheoryPageLayout';
+import { DemoSection, LessonLink, Prose } from '@/components/GraphTheory/shared/DemoSection';
+import { InteractiveGraphBuilder } from '@/components/GraphTheory/Foundations/InteractiveGraphBuilder';
+import { ShapeFromLinks } from '@/components/GraphTheory/Foundations/ShapeFromLinks';
+import { AdjacencyMatrixDemo } from '@/components/GraphTheory/Foundations/AdjacencyMatrixDemo';
 
-export const metadata: Metadata = {
-  title: 'Graph Foundations | Graph Theory',
-  description:
-    'Learn the fundamentals of graph theory through interactive demos: vertices, edges, notation, and graph representations.',
-};
-
-export default function GraphFoundationsPage() {
+export default function FoundationsPage() {
   return (
     <GraphTheoryPageLayout slug="foundations">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          The Language of Connections
-        </h2>
-        <p className="text-foreground/80">
-          A graph is just dots joined by lines, yet the same idea maps friendships, roads,
-          molecules, and the internet. Start by building a few of your own.
+      <PageHeader title="Dots and Lines" theme="teal">
+        <p>
+          Take a railway map and forget the distances, the bends and the place names. What is left is a set of dots, some of them joined by lines. That is a <strong>graph</strong>. James Joseph Sylvester gave it the name in 1878, after the diagrams of molecules that chemists were drawing. It
+          seems too little to be worth studying, and yet a surprising amount can be known about a thing from its connections alone.
         </p>
-      </section>
+      </PageHeader>
 
-      {/* Demo 1: Interactive Graph Builder */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Interactive Graph Builder
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Click the canvas to add vertices, then drag from one vertex to another to draw an edge.
-          Switch to Delete Mode to remove a vertex and its edges, and watch the V and E counts
-          change.
-        </p>
-        <InteractiveGraphBuilder />
-        <DeepDive title="Interactive Graph Builder" accentColor="teal">
+      <DemoSection title="The Graph Studio" try="Drag the vertices about, then switch to Draw and add something of your own." demo={<InteractiveGraphBuilder />} minHeight={1100}>
+        <Prose>
+          The dots are called <strong>vertices</strong> and the lines <strong>edges</strong>. A graph is only the list of who is joined to whom. Move the dots as you please: the numbers below the picture stay as they are, except for the crossings, which belong to the drawing. Everything else belongs to
+          the graph.
+        </Prose>
+        <TheoremProof kind="Theorem" name="the handshake lemma, Euler 1736" statement="In every graph the degrees add up to twice the number of edges. So the number of vertices of odd degree is even.">
+          <p>The degree of a vertex is the number of edge ends at it. Count all the edge ends in the graph. Vertex by vertex, you get the sum of the degrees. Edge by edge, you get two for each edge. It is the same count.</p>
+          <p>The sum is therefore even. The even degrees contribute an even amount, so the odd ones must too, and that takes an even number of them.</p>
+        </TheoremProof>
+        <Prose>
+          The first graph here is named after Julius Petersen, who drew it in 1898 as an exception to a rule that others had thought obvious. It has been an exception to a good many rules since. Three colours are needed for it, though it has no triangle. It cannot be drawn without a crossing. It looks the
+          same from each of its ten vertices, and 120 different relabellings leave it unchanged.
+        </Prose>
+      </DemoSection>
+
+      <DemoSection title="Shape From Links Alone" try="Let the cloth unfold, then take hold of a corner and pull." demo={<ShapeFromLinks />} minHeight={960}>
+        <Prose>
+          Nobody told these vertices where to go. All the program has is a list of pairs, and at first the vertices lie in a heap. Then those that are linked pull together, all of them push one another away, and the shape that was hidden in the list comes out. Corners, holes and hubs are facts about
+          connections, and a picture made this way shows them.
+        </Prose>
+        <DeepDive title="How thousands of vertices can push one another at once" accentColor="teal">
           <p>
-            A <strong>graph</strong> is one of the most versatile structures in mathematics and
-            computer science. At its core, a graph is simply a collection of{' '}
-            <strong>vertices</strong> (also called nodes) connected by <strong>edges</strong> (also
-            called links). This simple idea models an incredible variety of real-world systems --
-            social networks, road maps, molecular structures, and the internet itself.
+            With 3,000 vertices there are about four and a half million pairs, too many to add up for every picture on a slow phone. Josh Barnes and Piet Hut found the remedy in 1986 for stars in a galaxy. Divide the plane into four squares, each of those into four more, and go on until every square holds at
+            most one vertex. For the push on a given vertex, a square that is small compared with its distance is treated as one heavy point. Far crowds then cost no more than single vertices, and the work for each picture grows only a little faster than the number of vertices.
           </p>
-          <p>
-            A graph is written as G = (V, E) where V is the set of vertices and E is the set of
-            edges. This compact notation captures every relationship in the structure.
-          </p>
+          <p>Pushes and pulls alone would leave a big cloth crumpled, because every vertex feels only its own surroundings. So at the start the program also counts the steps from every vertex to a few landmarks far apart from one another, and moves the vertices towards places that agree with the counts. The result is a good picture and not a unique one: throw the links down again and they may settle differently.</p>
         </DeepDive>
-      </section>
+      </DemoSection>
 
-      {/* Demo 2: Graph Terminology Explorer */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Graph Terminology Explorer
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Hover over vertices and edges to see their names. Notice which neighbors and incident
-          edges light up, and check that each degree matches the edges touching that vertex.
-        </p>
-        <GraphTerminologyExplorer />
-        <DeepDive title="Graph Terminology Explorer" accentColor="teal">
-          <p>
-            The degree of a vertex counts its incident edges. Neighbors are vertices connected by an
-            edge, and adjacent vertices share an edge. These terms form the basic vocabulary of
-            graph theory.
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="The Same Graph as a Table" try="Press Sort the rows, and watch the blocks come together." demo={<AdjacencyMatrixDemo />} minHeight={860}>
+        <Prose>
+          A computer cannot look at a picture. It can store a table with a row and a column for every vertex, and a filled square where two are joined. This is the <strong>adjacency matrix</strong>. It is symmetric, since an edge joins both ways, and its diagonal is empty, since nobody is joined to
+          themselves.
+        </Prose>
+        <TheoremProof kind="Theorem" name="powers count walks" statement={<>Let A be the adjacency matrix of a graph. The entry of A<sup>k</sup> in row u and column v is the number of walks of k steps from u to v.</>}>
+          <p>For k = 1 this is what the table says. A walk of k + 1 steps from u to v is a walk of k steps from u to some vertex w, followed by an edge from w to v. So the number of them is the sum, over all w, of the entry of A<sup>k</sup> at (u, w) times the entry of A at (w, v).</p>
+          <p>That sum is exactly how the product of A<sup>k</sup> and A is defined, so if the claim holds for k it holds for k + 1.</p>
+        </TheoremProof>
+        <Prose>
+          So arithmetic on the table answers questions about the graph. How a computer stores graphs with millions of vertices, most of whose squares would be empty, is told in <ModuleLink href="/data-structures/graphs-as-data">Graphs as Data</ModuleLink>.
+        </Prose>
+      </DemoSection>
 
-      {/* Demo 3: Directed vs Undirected */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Directed vs Undirected Graphs
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Click a vertex, then another, to add an edge to either graph. Compare the two: the
-          directed graph counts in-degree and out-degree separately.
-        </p>
-        <DirectedVsUndirected />
-        <DeepDive title="Directed vs Undirected Graphs" accentColor="teal">
-          <p>
-            Graphs can be undirected (edges have no direction, like friendships) or directed (edges
-            point from source to target, like web links). In undirected graphs each vertex has one
-            degree, while directed graphs split this into in-degree (edges arriving) and out-degree
-            (edges leaving). The choice of directed vs undirected depends on whether the
-            relationship you are modeling is symmetric.
-          </p>
-        </DeepDive>
-      </section>
-
-      {/* Demo 4: Adjacency Matrix */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Adjacency Matrix Visualizer
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Click cells of the matrix to toggle edges and watch the graph redraw. Notice that each
-          click fills a mirror-image pair of cells.
-        </p>
-        <AdjacencyMatrixDemo />
-        <DeepDive title="Adjacency Matrix Visualizer" accentColor="teal">
-          <p>
-            An adjacency matrix represents a graph as a 2D array. Adjacency matrices are ideal for
-            dense graphs and O(1) edge lookups. For undirected graphs the matrix is symmetric.
-            Matrix powers reveal walk counts between vertices, connecting graph theory to linear
-            algebra.
-          </p>
-        </DeepDive>
-      </section>
-
-      {/* Summary */}
-      <section className="bg-gradient-to-r from-teal-50 to-cyan-50 dark:from-teal-900/20 dark:to-cyan-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>A graph G = (V, E) is a set of vertices plus the edges joining them.</li>
-          <li>The degree of a vertex counts its incident edges.</li>
-          <li>Directed edges split degree into in-degree and out-degree.</li>
-          <li>An adjacency matrix stores a graph as a V x V grid of 0s and 1s.</li>
+      <SummaryCard title="Key Takeaways" theme="teal">
+        <ul className="space-y-2 text-sm">
+          <li>A graph is a set of vertices and a list of which pairs are joined. Where the dots are drawn does not matter.</li>
+          <li>The degrees add up to twice the number of edges, so the vertices of odd degree always come in an even number.</li>
+          <li>Links by themselves carry a shape, and simple forces can bring it out.</li>
+          <li>Written as a table, a graph can be multiplied by itself, and the powers count its walks.</li>
         </ul>
-      </section>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also: <LessonLink slug="properties">Degrees and Connections</LessonLink> for how firmly a graph holds together, <LessonLink slug="when-are-two-graphs-the-same">When Are Two Graphs the Same?</LessonLink> for seeing through different drawings, and <LessonLink slug="spectral">The Spectrum of a
+          Graph</LessonLink> for what else the table knows.
+        </p>
+      </SummaryCard>
     </GraphTheoryPageLayout>
   );
 }

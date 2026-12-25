@@ -1,0 +1,11 @@
+A hundred thousand strangers are standing in a field. Every so often two of them, picked at random, are introduced. At what point can news travel from almost anyone to almost anyone else?
+
+The first demo shows the whole field. Each dot is a person, and people who are linked through others lie together. At the start everything is dark, because everyone is alone. Then small blue groups appear, and they stay small for a surprisingly long time. When people have about one acquaintance each, something changes. A teal disc grows in the middle, and within a short while it holds most of the field. The white line is what the theory predicts, and the teal line follows it closely.
+
+Why only one giant? Suppose there were two large groups. The next introductions would almost surely link somebody in one with somebody in the other. Two giants can't live side by side for long.
+
+The second demo tells the same story with eighty dots, slowly enough to follow. Each new line is amber for a moment. The list below notes the events. The first loop. The first triangle. The moment when the drawing can no longer do without crossings. And usually, at the very end, a few lonely dots that nobody has been introduced to.
+
+Those lonely dots matter. In the third demo hundreds of random graphs are drawn, and we ask how many are in one piece. For small graphs the curve rises gently. For larger ones it gets steeper and steeper, like water that freezes at one exact temperature. And in nearly every large graph, the line that connects everything is the very line that reached the last lonely dot.
+
+Now ask instead for a triangle. This time the curves for small and large graphs lie nearly on top of each other. The change stays gentle, no matter how large the graph is. So chance has two ways of bringing something about: little by little, or all at once.

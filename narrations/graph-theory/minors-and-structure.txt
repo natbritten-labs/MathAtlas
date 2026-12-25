@@ -1,0 +1,11 @@
+Take a graph and shrink one of its edges, until the two ends melt into a single dot. Then shrink another. What can you turn it into?
+
+In the first demo you have the Petersen graph: ten dots, each with three neighbours. Somewhere in it hide five dots that are all linked with one another. Not directly, but after some shrinking. Tap an edge and it closes up. If you want a hint, the computer paints the groups that have to be pulled together, each in its own colour. What you make this way is called a minor.
+
+Minors tell you a great deal. A graph can be drawn flat unless it has one of just two minors. And in two thousand and four Neil Robertson and Paul Seymour finished a proof that something like this is always true. Any property that survives shrinking can be described by a finite list of forbidden graphs. Their proof fills twenty papers. It doesn't tell you what the list is.
+
+The second demo is a chase. The rose robber runs as fast as they like, but only along the edges, and never past a blue cop. The cops come by helicopter, and the robber hears them coming. Start with three cops on the grid, and you will not manage. That's not bad luck. The computer knows a safe reply to every move. With four cops you can win.
+
+The number of cops you need says how much a graph is like a tree. The last demo shows the tree itself. The graph is cut into small amber bags, and the bags hang together like branches. Tap one, and you see where it sits. You can also find the bags yourself by taking vertices out one at a time. Try to take out only those with few neighbours left.
+
+Once a graph has been cut into small bags, many problems that are normally hopeless become easy. You solve them bag by bag, and forget what lies behind you.
