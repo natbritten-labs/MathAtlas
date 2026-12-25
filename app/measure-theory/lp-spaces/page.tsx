@@ -4,7 +4,7 @@ import { DeepDive } from '@/components/shared/DeepDive';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { Formula, Theorem, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
 import { MeasureTheoryPageLayout } from '@/components/MeasureTheory/MeasureTheoryPageLayout';
-import { DemoSection, LessonLink, Prose } from '@/components/MeasureTheory/shared/DemoSection';
+import { DemoSection, Prose } from '@/components/MeasureTheory/shared/DemoSection';
 import { LpNormDemo } from '@/components/MeasureTheory/Lp/LpNormDemo';
 import { InequalitiesDemo } from '@/components/MeasureTheory/Lp/InequalitiesDemo';
 import { BallsInSpace } from '@/components/MeasureTheory/Lp/BallsInSpace';
@@ -13,7 +13,7 @@ import { DropAShadow } from '@/components/MeasureTheory/Lp/DropAShadow';
 export default function LpSpacesPage() {
   return (
     <MeasureTheoryPageLayout slug="lp-spaces">
-      <PageHeader title={<>L<sup>p</sup> Spaces</>} theme="rose">
+      <PageHeader title="Lᵖ Spaces" theme="rose">
         <p>
           How far apart are two functions? You could take the largest gap between them, or the area between them, or the root of the mean square. Each choice turns functions into points of a space with its own geometry. Frigyes Riesz studied the whole family in 1910.
         </p>

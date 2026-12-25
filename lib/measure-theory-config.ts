@@ -114,8 +114,8 @@ export const MEASURE_THEORY_PAGES: LessonInfo[] = [
   },
   {
     slug: 'lp-spaces',
-    title: 'L^p Spaces',
-    shortTitle: 'L^p Spaces',
+    title: 'Lᵖ Spaces',
+    shortTitle: 'Lᵖ Spaces',
     description:
       'Morph a diamond into a circle and a square, feel Hölder’s inequality with a supporting line, turn unit balls in space, and drop a function onto a subspace',
     demoCount: 4,
