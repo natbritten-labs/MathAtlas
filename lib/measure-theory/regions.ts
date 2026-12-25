@@ -5,7 +5,7 @@ import { meetsCantor, meetsFat } from './cantor';
  * wholly outside, or neither. "Neither" is always a safe answer, so the areas squeezed out of these
  * answers are true lower and upper bounds, not estimates.
  */
-export type Verdict = -1 | 0 | 1;
+type Verdict = -1 | 0 | 1;
 export interface Region {
   /** The box [x, x + s] × [y, y + s]. */
   classify(x: number, y: number, s: number): Verdict;
@@ -15,7 +15,7 @@ export interface Region {
 export type Point = readonly [number, number];
 
 /** Whether a segment meets a closed axis-parallel box (Liang–Barsky). */
-export function segmentMeetsBox(ax: number, ay: number, bx: number, by: number, x0: number, y0: number, x1: number, y1: number): boolean {
+function segmentMeetsBox(ax: number, ay: number, bx: number, by: number, x0: number, y0: number, x1: number, y1: number): boolean {
   let [t0, t1] = [0, 1];
   const dx = bx - ax;
   const dy = by - ay;
@@ -29,7 +29,7 @@ export function segmentMeetsBox(ax: number, ay: number, bx: number, by: number, 
   return true;
 }
 
-export function insidePolygon(pts: readonly Point[], x: number, y: number): boolean {
+function insidePolygon(pts: readonly Point[], x: number, y: number): boolean {
   let inside = false;
   for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
     const [ax, ay] = pts[i];
@@ -146,15 +146,15 @@ export interface Tiling {
   full: boolean;
 }
 
-export const MAX_BOXES = 60000;
+const MAX_BOXES = 60000;
 
-export function startTiling(region: Region): Tiling {
+function startTiling(region: Region): Tiling {
   const v = region.classify(0, 0, 1);
   return { level: 0, inside: v === 1 ? [0, 0, 1] : [], edge: v === 0 ? [0, 0] : [], lower: v === 1 ? 1 : 0, upper: v === -1 ? 0 : 1, full: false };
 }
 
 /** Cut every undecided box in four and ask again. */
-export function refineTiling(region: Region, t: Tiling): Tiling {
+function refineTiling(region: Region, t: Tiling): Tiling {
   if (t.full || !t.edge.length) return t;
   if (t.edge.length * 2 > MAX_BOXES || t.level >= 14) return { ...t, full: true };
   const s = 2 ** -(t.level + 1);

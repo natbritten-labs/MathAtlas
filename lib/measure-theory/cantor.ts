@@ -63,12 +63,6 @@ export function staircase(x: Fraction): Fraction | null {
   return frac(n * period + c, period << BigInt(t.head.length));
 }
 
-export interface Window3 {
-  /** The window is [left / 3^depth, (left + width) / 3^depth]. */
-  left: bigint;
-  depth: number;
-}
-
 export interface CantorPiece {
   /** Ends as shares of the window. */
   a: number;
@@ -229,7 +223,6 @@ export function meetsFat(m: number, a: number, b: number): boolean {
   }
   return true;
 }
-
 
 /** The staircase over a fraction from 0 to 1, rounded down to `digits` binary places, as a whole number of units 2^−digits. */
 export function staircaseUnits(x: Fraction, digits: number): bigint {

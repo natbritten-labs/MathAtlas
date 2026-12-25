@@ -5,7 +5,7 @@ import { shoelace, type Point } from './regions';
  * square (the theorem of Wallace, Bolyai and Gerwien). Every triangle becomes a rectangle, every
  * rectangle one of the square's width, and the rectangles are stacked.
  */
-export interface Motion {
+interface Motion {
   angle: number;
   x: number;
   y: number;

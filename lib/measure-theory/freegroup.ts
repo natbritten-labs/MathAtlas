@@ -7,8 +7,7 @@
 export type Letter = 0 | 1 | 2 | 3;
 export const inverse = (l: Letter) => (l ^ 1) as Letter;
 export const LETTERS: readonly Letter[] = [0, 1, 2, 3];
-export const LETTER_NAMES = ['a', 'a⁻¹', 'b', 'b⁻¹'] as const;
-export const ANGLE = Math.acos(3 / 5);
+const ANGLE = Math.acos(3 / 5);
 
 /** Words are read as maps: the last letter acts first, the first letter last. */
 export type Word = readonly Letter[];

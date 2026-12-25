@@ -47,7 +47,7 @@ interface Margin {
 const NO_MARGIN: Margin = { left: 0, right: 0, top: 0, bottom: 0 };
 
 /** Pixel positions for a view; `even` gives both directions the same scale and centres the result. */
-export function scales(width: number, height: number, [x0, x1, y0, y1]: View, m: Margin, even: boolean) {
+function scales(width: number, height: number, [x0, x1, y0, y1]: View, m: Margin, even: boolean) {
   let [ux, uy] = [Math.max(1, width - m.left - m.right) / (x1 - x0), Math.max(1, height - m.top - m.bottom) / (y1 - y0)];
   if (even) ux = uy = Math.min(ux, uy);
   const [cx, cy] = [(m.left + width - m.right) / 2, (m.top + height - m.bottom) / 2];

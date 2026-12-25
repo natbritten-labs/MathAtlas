@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import type { Vec } from '@/lib/measure-theory/freegroup';
 
 /** What the ball demos share: the globe, its scale, and a colour for each of the four letters. */
-export const R = 1.5;
+const R = 1.5;
 export const LETTER = ['a', 'a⁻¹', 'b', 'b⁻¹'] as const;
 export const LETTER_INK = ['#fb7185', '#a78bfa', '#38bdf8', '#fbbf24'] as const;
 

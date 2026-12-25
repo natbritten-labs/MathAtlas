@@ -11,7 +11,7 @@ export const MODE_NAMES: Record<Mode, string> = {
   square: 'in L^2',
 };
 /** A block: height on [from, from + width). All but two of the sequences are single blocks. */
-export interface Block {
+interface Block {
   from: number;
   width: number;
   height: number;

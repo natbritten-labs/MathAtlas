@@ -23,10 +23,6 @@ export function frac(n: bigint | number, d: bigint | number = BigInt(1)): Fracti
 export const plus = (a: Fraction, b: Fraction) => frac(a.n * b.d + b.n * a.d, a.d * b.d);
 export const minus = (a: Fraction, b: Fraction) => frac(a.n * b.d - b.n * a.d, a.d * b.d);
 export const times = (a: Fraction, b: Fraction) => frac(a.n * b.n, a.d * b.d);
-export const compare = (a: Fraction, b: Fraction) => {
-  const v = a.n * b.d - b.n * a.d;
-  return v < BigInt(0) ? -1 : v > BigInt(0) ? 1 : 0;
-};
 
 /** The nearest double, right even when both numbers are far too long for one. */
 export function toNumber({ n, d }: Fraction): number {

@@ -3,8 +3,8 @@
 import React from 'react';
 import { several } from '@/components/Fractals/shared/kit';
 
-export { DemoCallout, Key, Legend, clamp, count, disc, label, percent, pixels, polyline, line, rgb, several, tick, ticks, useSimLoop, useStill } from '@/components/Fractals/shared/kit';
-export { ActionButton, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
+export { DemoCallout, Key, Legend, clamp, count, disc, label, percent, pixels, line, rgb, several, tick, ticks, useSimLoop, useStill } from '@/components/Fractals/shared/kit';
+export { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
 
 /**
  * Colours for the Measure Theory demos, the same in every lesson:
