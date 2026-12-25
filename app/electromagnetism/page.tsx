@@ -63,7 +63,7 @@ export default function ElectromagnetismOverview() {
       <p className="mt-3 text-sm text-muted-foreground">
         See also: <ModuleLink href="/vector-calculus">Vector Calculus</ModuleLink> for flux, circulation, div and curl, <ModuleLink href="/classical-mechanics">Classical Mechanics</ModuleLink> for forces and motion,{' '}
         <ModuleLink href="/waves-and-optics">Waves and Optics</ModuleLink> for what light does as a wave, <ModuleLink href="/relativity">Relativity</ModuleLink> for the theory that grew out of these equations,{' '}
-        <ModuleLink href="/quantum-mechanics">Quantum Mechanics</ModuleLink> for charges inside atoms, <ModuleLink href="/yang-mills">Yang–Mills Theory</ModuleLink> for the fields that were modelled on this one, and <ModuleLink href="/fourier">Fourier Analysis</ModuleLink> for taking signals and waves apart.
+        <ModuleLink href="/quantum-mechanics">Quantum Mechanics</ModuleLink> for charges inside atoms, <ModuleLink href="/yang-mills">Yang–Mills and the Mass Gap</ModuleLink> for the fields that were modelled on this one, and <ModuleLink href="/fourier">Fourier Analysis</ModuleLink> for taking signals and waves apart.
       </p>
     </ModuleOverviewLayout>
   );
