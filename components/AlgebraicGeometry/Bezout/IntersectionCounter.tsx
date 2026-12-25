@@ -25,7 +25,11 @@ const LOOK: Record<Meeting['kind'], { shape: MarkShape; colour: string; name: st
   infinite: { shape: 'square', colour: INK.infinite, name: 'at infinity', glyph: '■' },
   'complex-infinite': { shape: 'square', colour: '#c084fc', name: 'complex, at infinity', glyph: '□' },
 };
-const cplx = (z: { re: number; im: number }) => (Math.abs(z.im) < 1e-9 ? fmt(z.re) : `${Math.abs(z.re) < 5e-3 ? '' : `${fmt(z.re)} `}${z.im < 0 ? '−' : Math.abs(z.re) < 5e-3 ? '' : '+'}${Math.abs(z.re) < 5e-3 ? '' : ' '}${fmt(Math.abs(z.im))}i`);
+/** A coordinate to two decimals. A part that would be written as 0.00 is left out. */
+const place = ({ re, im }: { re: number; im: number }) => {
+  const [a, b] = [re, im].map((v) => (Math.abs(v) < 5e-3 ? 0 : v));
+  return b ? `${a ? `${fmt(a)} ` : ''}${b < 0 ? '−' : a ? '+' : ''}${a ? ' ' : ''}${fmt(Math.abs(b))}i` : fmt(a);
+};
 const STEP = 20;
 
 export function IntersectionCounter() {
@@ -117,7 +121,7 @@ export function IntersectionCounter() {
                   {r.meetings.map((v, i) => (
                     <li key={i}>
                       <span style={{ color: LOOK[v.kind].colour }}>{LOOK[v.kind].glyph}</span>{' '}
-                      {v.x && v.y ? `(${cplx(v.x)}, ${cplx(v.y)})` : `(${v.at.map(cplx).join(' : ')})`}
+                      {v.x && v.y ? `(${place(v.x)}, ${place(v.y)})` : `(${v.at.map(place).join(' : ')})`}
                       {v.multiplicity > 1 ? ` ×${v.multiplicity}` : ''}
                     </li>
                   ))}

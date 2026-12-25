@@ -7,7 +7,7 @@ import { multiplicity } from '@/lib/algebraic-geometry/blowup';
 import { degree } from '@/lib/algebraic-geometry/poly';
 import { DemoCallout, Examples, INK, Key, label, Legend, PIECES, PolyInput, usePoly, useSimLoop, words } from '../shared/kit';
 import { paintSorted, Space, tube, type Item, type P3 } from '../shared/Space';
-import { useCurve } from '../shared/curves';
+import { hasRepeats, REPEATED, useCurve } from '../shared/curves';
 
 const LIST = [
   { name: 'Cusp', value: 'y^2 - x^3', knot: 'This one is the trefoil, the simplest knot of all.' },
@@ -106,6 +106,7 @@ export function KnotAtThePoint() {
               </p>
             </>
           )}
+          {hasRepeats(state.poly, c) && <p className="mt-2">{REPEATED}</p>}
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

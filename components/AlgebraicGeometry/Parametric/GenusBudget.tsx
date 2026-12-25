@@ -28,7 +28,8 @@ export function GenusBudget() {
   const report = useMemo(() => (reduced && degree(reduced) > 0 ? genusReport(reduced) : null), [reduced]);
   const d = reduced ? degree(reduced) : 0;
   const budget = ((d - 1) * (d - 2)) / 2;
-  const genus = report?.pieces.length === 1 && !report.vertical ? report.pieces[0].genus : undefined;
+  // a single upright line has no value of y to follow, but it is a line all the same
+  const genus = !report ? undefined : report.pieces.length === 1 && !report.vertical ? report.pieces[0].genus : !report.pieces.length && report.vertical === 1 ? 0 : undefined;
   const spent = genus === undefined ? 0 : budget - genus;
   return (
     <DemoFrame>
@@ -76,7 +77,7 @@ export function GenusBudget() {
             )
           ) : genus === 0 ? (
             <p>
-              <strong>All spent, so it can be parametrised.</strong> A curve that cannot be factorised and has genus 0 is traced out by two rational functions of one variable t, if complex coefficients are allowed.{spentWhere(c, spent)}
+              <strong>{spent ? 'All spent, so it can be parametrised.' : 'Nothing to spend, so it can be parametrised.'}</strong> A curve that cannot be factorised and has genus 0 is traced out by two rational functions of one variable t, if complex coefficients are allowed.{spentWhere(c, spent)}
             </p>
           ) : (
             <p>

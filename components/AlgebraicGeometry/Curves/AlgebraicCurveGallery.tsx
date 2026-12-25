@@ -81,7 +81,7 @@ export function AlgebraicCurveGallery() {
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <DemoStat value={d} label="degree" />
           <DemoStat value={c ? c.closed : '—'} label="closed loops" />
-          <DemoStat value={c ? c.unbounded : '—'} label="branches going to infinity" />
+          <DemoStat value={c ? c.unbounded : '—'} label="pieces going to infinity" />
           <DemoStat value={c ? c.singular.length : '—'} label="singular points" />
         </div>
         <Legend>

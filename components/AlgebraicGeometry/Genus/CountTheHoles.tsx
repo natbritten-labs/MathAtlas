@@ -127,7 +127,7 @@ export function CountTheHoles() {
           </div>
         )}
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <DemoStat value={r ? n + lines : '—'} label="complex pieces" />
+          <DemoStat value={r ? n + lines : '—'} label={r && n + lines === 1 ? 'complex piece' : 'complex pieces'} />
           <DemoStat value={p ? `${2 * p.sheets} − ${2 * p.sheets - p.euler}` : '—'} label={n > 1 ? 'Euler number of the first piece' : 'Euler number'} />
           <DemoStat value={r ? total : '—'} label={n > 1 ? 'holes in all' : 'holes: the genus'} />
           <DemoStat value={most} label={`most for degree ${d}: (d − 1)(d − 2)/2`} />
@@ -142,11 +142,11 @@ export function CountTheHoles() {
           ) : (
             <>
               <p>
-                <strong>{n > 1 ? `${capital(words(n, 'separate surface'))}.` : `${capital(words(p.genus, 'hole'))}.`}</strong> {plural(p.sheets, 'sheet')} would give {plural(p.sheets, 'sphere')}, with Euler number {2 * p.sheets}. {p.euler === 2 * p.sheets ? 'Nothing is missing.' : `Wherever sheets join, points are missing, ${2 * p.sheets - p.euler} in all.`} That leaves {`${p.euler}`.replace('-', '−')}, and a closed surface with g holes has Euler number 2 − 2g.
+                <strong>{n + lines > 1 ? `${capital(words(n + lines, 'closed surface'))}, one for each piece.` : `${capital(words(p.genus, 'hole'))}.`}</strong>{n + lines > 1 ? ` For the first ${n > 1 ? 'one' : 'of them'}:` : ''} {plural(p.sheets, 'sheet')} would give {plural(p.sheets, 'sphere')}, with Euler number {2 * p.sheets}. {p.euler === 2 * p.sheets ? 'Nothing is missing.' : `Wherever sheets join, points are missing, ${2 * p.sheets - p.euler} in all.`} That leaves {`${p.euler}`.replace('-', '−')}, and a closed surface with g holes has Euler number 2 − 2g.{lines ? ` The ${words(lines, 'upright line')} of this curve ${lines === 1 ? 'is a sphere' : 'are spheres'} and ${lines === 1 ? 'is' : 'are'} not drawn.` : ''}
               </p>
               <p className="mt-2">
-                {n === 1 && total === most ? 'This is the most that the degree allows, so the curve is smooth everywhere, also at infinity.' : n === 1 ? `The degree would allow ${most}. The missing ${most - total} ${most - total === 1 ? 'was' : 'were'} used up by singular points, some of them perhaps complex or at infinity.` : ''}
-                {n === 1 && c.closed > 0 && ` Real curves obey a rule too: no more than g + 1 = ${total + 1} separate pieces. This one has ${plural(c.closed, 'closed loop')} in the plane.`}
+                {n + lines === 1 && total === most ? 'This is the most that the degree allows, so the curve is smooth everywhere, also at infinity.' : n + lines === 1 ? `The degree would allow ${most}. The missing ${most - total} ${most - total === 1 ? 'was' : 'were'} used up by singular points, some of them perhaps complex or at infinity.` : ''}
+                {n + lines === 1 && c.closed > 0 && ` Real curves obey a rule too: no more than g + 1 = ${total + 1} separate pieces. This one has ${plural(c.closed, 'closed loop')} in the plane.`}
               </p>
             </>
           )}

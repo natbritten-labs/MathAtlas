@@ -65,7 +65,7 @@ export function LineHunter() {
           ) : hunt.lost > 6 ? (
             <p><strong>Not a smooth cubic.</strong> {hunt.lost} of the 27 lines never settled, which happens when a surface holds infinitely many lines, as a cone does, or has a bad singular point.</p>
           ) : (
-            <p><strong>Not a smooth cubic.</strong> The 27 lines have run together into {hunt.lines.length}, so this surface has a singular point, perhaps a complex one or one at infinity. Lines that swallowed others are drawn in red.</p>
+            <p><strong>Not a smooth cubic.</strong> The 27 lines have run together into {hunt.lines.length}, so this surface has a singular point, perhaps a complex one or one at infinity. A few such surfaces hold infinitely many lines, more than any list can show. Lines that swallowed others are drawn in red.</p>
           )}
         </DemoCallout>
       </DemoControls>

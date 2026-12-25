@@ -27,16 +27,18 @@ export function CertificateOfNothing() {
   const c = usePoly('x - y', 'xy', { maxDegree: 3 });
   const [reach, setReach] = useState(1);
   const [win, setWin] = useState<Window>({ cx: 0, cy: 0, span: 2.6 });
-  const fs = useMemo(() => [a.poly, b.poly, c.poly].filter((p) => !isZero(p)), [a.poly, b.poly, c.poly]);
+  const all = useMemo(() => [a.poly, b.poly, c.poly], [a.poly, b.poly, c.poly]);
+  // 0 = 0 asks for nothing
+  const fs = useMemo(() => all.filter((p) => !isZero(p)), [all]);
   const curves = [useCurve(a.poly).c, useCurve(b.poly).c, useCurve(c.poly).c];
   const least = Math.max(1, ...fs.map((p) => degree(p)));
   const D = Math.max(reach, 1);
-  const r = useMemo(() => certificate(fs, D), [fs, D]);
+  const r = useMemo(() => certificate(all, D), [all, D]);
   const none = useMemo(() => isOne(groebner(fs, 'grevlex', { pairs: 300 }).basis), [fs]);
   const common = useMemo(() => picture(fs).points, [fs]);
-  const ok = r.multipliers ? checks(fs, r.multipliers) : false;
+  const ok = r.multipliers ? checks(all, r.multipliers) : false;
   const find = () => {
-    for (let d = 1; d <= MOST; d++) if (certificate(fs, d).multipliers) {
+    for (let d = 1; d <= MOST; d++) if (certificate(all, d).multipliers) {
       setReach(d);
       return;
     }
@@ -73,8 +75,8 @@ export function CertificateOfNothing() {
             <>
               <p><strong>Certified: no solution, real or complex.</strong> Multiply the three polynomials by these and add. Everything cancels except 1. At a common solution the left side would be 0, and 0 is not 1.</p>
               <ul className="mt-2 space-y-1 overflow-x-auto font-mono text-xs">
-                {fs.map((f, i) => (
-                  <li key={i} className="whitespace-nowrap"><span aria-hidden style={{ color: COLOURS[i] }}>■</span> <MathText>{`(${text(r.multipliers![i], 'xy', { max: 12 })}) · (${text(f, 'xy')})${i < fs.length - 1 ? ' +' : ' = 1'}`}</MathText></li>
+                {all.map((f, i) => (
+                  <li key={i} className="whitespace-nowrap"><span aria-hidden style={{ color: COLOURS[i] }}>■</span> <MathText>{`(${text(r.multipliers![i], 'xy', { max: 12 })}) · (${text(f, 'xy')})${i < all.length - 1 ? ' +' : ' = 1'}`}</MathText></li>
                 ))}
               </ul>
             </>

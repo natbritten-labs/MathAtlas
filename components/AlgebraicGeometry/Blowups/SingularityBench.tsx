@@ -10,7 +10,7 @@ import { coefficient, degree, text, type Poly } from '@/lib/algebraic-geometry/p
 import { q, qnum, qtext, qzero, type Q } from '@/lib/algebraic-geometry/rational';
 import { DemoCallout, Examples, INK, Key, Legend, PolyInput, plural, usePoly, words } from '../shared/kit';
 import { inkCurve, mark, Plane, throughLine } from '../shared/Plane';
-import { useCurve } from '../shared/curves';
+import { hasRepeats, REPEATED, useCurve } from '../shared/curves';
 
 const LIST = [
   { name: 'Clover', value: '(x^2 + y^2)^3 - 4x^2*y^2' },
@@ -119,6 +119,7 @@ export function SingularityBench() {
               {hidden > 0 && <p className="mt-2">The curve also has {words(hidden, 'singular point')} whose coordinates are not simple fractions.</p>}
             </>
           )}
+          {hasRepeats(state.poly, whole.c) && <p className="mt-2">{REPEATED}</p>}
         </DemoCallout>
       </DemoControls>
     </DemoFrame>
