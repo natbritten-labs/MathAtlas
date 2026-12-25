@@ -42,7 +42,7 @@ export default function PropositionalLogicPage() {
         </Fact>
         <Drawer title="One sign is enough">
           <p>Take “not both”, written ↑. Then ¬p is p ↑ p, and p ∧ q is (p ↑ q) ↑ (p ↑ q). With “not” and “and” you can write any table: describe each true row, and join the descriptions with “or”, which is itself ¬(¬p ∧ ¬q).</p>
-          <p>Charles Sanders Peirce knew this around 1880 but did not publish it. Henry Sheffer published it in 1913, and the sign is often called the Sheffer stroke. Chips use the same fact: a memory chip or a processor can be built from NAND gates alone. See <ModuleLink href="/how-computers-work/logic-gates">Logic Gates</ModuleLink>.</p>
+          <p>Charles Sanders Peirce knew in 1880 that one sign can be enough, but did not publish it. Henry Sheffer’s paper of 1913 made the fact famous, and signs like this one are often called Sheffer strokes. Chips use the same fact: a memory chip or a processor can be built from NAND gates alone. See <ModuleLink href="/how-computers-work/logic-gates">Logic Gates</ModuleLink>.</p>
         </Drawer>
       </Part>
 

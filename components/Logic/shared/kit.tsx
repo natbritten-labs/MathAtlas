@@ -90,14 +90,14 @@ export function Presets({ items, onPick, label = 'Try' }: { items: readonly (rea
 }
 
 /** A formula in the logician's notation. Each sign knows the subformula it belongs to, so it can be colored or pressed. */
-export function FormulaText({ f, ink, onPick, pick, className = '', describe }: { f: Formula; ink?: (path: Path) => string | undefined; onPick?: (path: Path) => void; pick?: Path | null; className?: string; describe?: (path: Path) => string }) {
+export function FormulaText({ f, ink, onPick, can, pick, className = '', describe }: { f: Formula; /** Which parts may be pressed; all of them if left out. */ can?: (path: Path) => boolean; ink?: (path: Path) => string | undefined; onPick?: (path: Path) => void; pick?: Path | null; className?: string; describe?: (path: Path) => string }) {
   const ps = useMemo(() => pieces(f), [f]);
   return (
     <span className={`font-mono [overflow-wrap:anywhere] ${className}`}>
       {ps.map((p, i) => {
         const inside = pick !== undefined && pick !== null && p.path.startsWith(pick);
         const style = { color: ink?.(p.path), background: inside ? 'rgba(253,224,71,0.16)' : undefined };
-        if (!onPick || p.text === '(' || p.text === ')') return <span key={i} style={style} className="whitespace-pre-wrap">{p.text}</span>;
+        if (!onPick || p.text === '(' || p.text === ')' || (can && !can(p.path))) return <span key={i} style={style} className="whitespace-pre-wrap">{p.text}</span>;
         return (
           <button key={i} type="button" style={style} className="whitespace-pre-wrap rounded-sm underline decoration-dotted decoration-1 underline-offset-4 hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-yellow-300" aria-label={describe?.(p.path) ?? `Pick the part with ${p.text.trim()}`} onClick={() => onPick(p.path)}>
             {p.text}

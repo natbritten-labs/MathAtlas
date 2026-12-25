@@ -1,119 +1,72 @@
-'use client';
-
+import React from 'react';
+import type { Metadata } from 'next';
 import { LogicPageLayout } from '@/components/Logic/LogicPageLayout';
-import { DeepDive } from '@/components/shared/DeepDive';
+import { Closing, Drawer, Fact, Opening, Part, Prose } from '@/components/Logic/shared/Part';
 import { ModuleLink } from '@/components/shared/ModuleLink';
-import { CNFDNFConverterDemo } from '@/components/Logic/CNFDNFConverterDemo';
-import { LogicGateDemo } from '@/components/Logic/LogicGateDemo';
-import { KarnaughMapDemo } from '@/components/Logic/KarnaughMapDemo';
+import { CNFDNFConverterDemo } from '@/components/Logic/NormalForms/CNFDNFConverterDemo';
+import { KarnaughMapDemo } from '@/components/Logic/NormalForms/KarnaughMapDemo';
+import { DecisionDiagramDemo } from '@/components/Logic/NormalForms/DecisionDiagramDemo';
+
+export const metadata: Metadata = {
+  title: 'Normal Forms, Karnaugh Maps and Decision Diagrams | Mathematical Logic | MathAtlas',
+  description: 'Rewrite formulas into conjunctive or disjunctive form by hand, minimize them on a 3D doughnut, and drag the variable order of a decision diagram.',
+};
 
 export default function NormalFormsPage() {
   return (
     <LogicPageLayout slug="normal-forms">
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Boolean Algebra and Normal Forms
-        </h2>
-        <p className="text-foreground/80">
-          Any formula can be rewritten into a standard shape, wired up as a
-          circuit, or simplified on a grid. Here you do all three.
-        </p>
-      </section>
+      <Opening title="Normal Forms and Decision Diagrams">
+        One truth table can be written in endless ways. Machines prefer a few standard shapes. Choosing the shape well can be the difference between eight steps and a million.
+      </Opening>
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          CNF/DNF Converter
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a formula and press Next Step to watch it become CNF and DNF side
-          by side, one named rule at a time.
-        </p>
-        <CNFDNFConverterDemo />
-        <DeepDive title="From formula to normal form" accentColor="blue">
-          <p>
-            Every propositional formula can be rewritten into a standard shape.{' '}
-            <strong>Conjunctive Normal Form</strong> (CNF) is a conjunction of disjunctions
-            -- an AND of ORs. <strong>Disjunctive Normal Form</strong> (DNF) is the dual: an
-            OR of ANDs. These normal forms are essential for SAT solving, circuit design, and
-            automated reasoning.
-          </p>
-          <p>
-            Converting to normal form is a mechanical process: first eliminate implications
-            and biconditionals, then push negations inward using De Morgan&apos;s laws, and
-            finally distribute to reach the target form. Watch each transformation step.
-          </p>
-          <p>
-            <strong>Key insight:</strong> CNF is the input format for SAT solvers, making
-            it central to computational logic. DNF makes satisfiability obvious (any true
-            conjunction works) but can be exponentially larger than CNF.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="Rewriting, One Law at a Time"
+        intro={<>Every formula can be turned into a list of demands, each an “or” of letters and negated letters. Or into a list of cases. Get there by pressing its signs.</>}
+        demo={<CNFDNFConverterDemo />}
+        minHeight={980}
+      >
+        <Fact>
+          Every formula of propositional logic is equivalent to one in conjunctive normal form (CNF) and to one in disjunctive normal form (DNF).
+        </Fact>
+        <Drawer title="Why spreading explodes, and the trick that avoids it">
+          <p>Take <em>n</em> pairs joined by “or”: (<em>a</em><sub>1</sub> ∧ <em>b</em><sub>1</sub>) ∨ … ∨ (<em>a</em><sub>n</sub> ∧ <em>b</em><sub>n</sub>). Its CNF needs one clause for each way to pick a letter from every pair, which makes 2<sup>n</sup> clauses, and no cleverer CNF on the same letters is shorter.</p>
+          <p>In 1968 G. S. Tseitin gave each part of the formula a new letter of its own, with a few clauses saying what it stands for. The list then grows only in step with the formula. This is how problems are handed to <ModuleLink href="/logic/sat-solvers">SAT solvers</ModuleLink>, and it is the heart of the proof that <ModuleLink href="/p-versus-np/cook-levin">satisfiability is NP-complete</ModuleLink>.</p>
+        </Drawer>
+      </Part>
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Logic Gate Simulator
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Choose a circuit and click the input switches to toggle them. Watch the
-          signals flow through the gates to the output.
-        </p>
-        <LogicGateDemo />
-        <DeepDive title="Formulas as circuits" accentColor="blue">
-          <p>
-            Boolean formulas have a direct physical realization as <strong>logic circuits</strong>.
-            AND, OR, and NOT gates are the building blocks of every digital computer. Toggle
-            the input switches and watch signals propagate through the circuit. Every circuit
-            computes a boolean function.
-          </p>
-          <p>
-            <strong>Key insight:</strong> NAND gates alone are functionally complete -- any
-            boolean function can be built using only NAND gates. This is why NAND flash
-            memory and NAND-based circuits dominate hardware design.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="The Shortest Formula, on a Doughnut"
+        intro={<>Four letters make 16 cases. Lay them out so that neighbors differ in one letter only, and the edges join up: the natural shape for the table is a ring.</>}
+        demo={<KarnaughMapDemo />}
+        minHeight={900}
+      >
+        <Prose>Maurice Karnaugh published this kind of map in 1953 for people who designed switching circuits, improving on a chart by Edward Veitch from the year before. Merging two neighbors uses one law: (<em>x</em> ∧ <em>s</em>) ∨ (<em>x</em> ∧ ¬<em>s</em>) is just <em>x</em>.</Prose>
+      </Part>
 
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Karnaugh Maps
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Click cells to set them to 1 and watch the minimal expression update.
-          Neighboring cells differ in one variable, so each group of 1s collapses
-          into a shorter term.
-        </p>
-        <KarnaughMapDemo />
-        <DeepDive title="Karnaugh maps" accentColor="blue">
-          <p>
-            A <strong>Karnaugh map</strong> is a visual method for simplifying boolean
-            expressions with 2-4 variables. The grid uses Gray code ordering so that adjacent
-            cells differ in exactly one variable. Groups of adjacent 1s correspond to simplified
-            product terms. Click cells to set values and watch the minimal expression emerge.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Karnaugh maps exploit the geometry of the Boolean
-            hypercube. Each group of 2&#x1D4F; adjacent cells eliminates k variables from
-            the corresponding product term, producing a minimal formula.
-          </p>
-        </DeepDive>
-      </section>
+      <Part
+        title="A Diagram You Can Reorder"
+        intro={<>Instead of listing rows, ask about one letter at a time and share every part that repeats. The order in which you ask makes all the difference.</>}
+        demo={<DecisionDiagramDemo />}
+        minHeight={1050}
+      >
+        <Fact name="Randal Bryant, 1986">
+          Fix an order of the letters. Then every truth function has exactly one reduced decision diagram.
+        </Fact>
+        <Drawer title="What such a diagram makes easy">
+          <p>Once the diagram is built, hard questions become simple. Is the formula always true? Look whether the diagram is just the end marked “true”. Are two formulas equivalent? Compare diagrams. How many rows are true? Add up from the bottom.</p>
+          <p>There is no free lunch. For some functions, such as the middle digit of a product of two numbers, the diagram is huge in every order. And finding the best order is itself a hard problem: deciding whether an order can be improved is NP-complete, as Beate Bollig and Ingo Wegener showed in 1996.</p>
+        </Drawer>
+      </Part>
 
-      <section className="bg-gradient-to-r from-blue-50 to-sky-50 dark:from-blue-900/20 dark:to-sky-900/20 rounded-lg p-6">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>Every formula has equivalent CNF and DNF representations, obtained by mechanical transformation.</li>
-          <li>Logic gates are the physical realization of boolean algebra -- the bridge from math to hardware.</li>
-          <li>Karnaugh maps provide a visual method for finding minimal boolean expressions.</li>
-          <li>CNF is the standard input for SAT solvers, the workhorses of automated reasoning.</li>
-        </ul>
-        <p className="mt-3 text-sm text-muted-foreground">
-          See also: <ModuleLink href="/how-computers-work/designing-circuits">How Computers Work: Designing Circuits</ModuleLink> for sums of products and Karnaugh maps
-          turned into gates, and the processor those gates add up to.
-        </p>
-      </section>
+      <Closing
+        points={[
+          <>CNF is a list of demands, DNF a list of cases. Every formula has both.</>,
+          <>Spreading out can grow exponentially. Naming the parts keeps the size in check.</>,
+          <>A decision diagram shares repeated work, and its size depends on the order of the questions.</>,
+        ]}
+      >
+        <ModuleLink href="/how-computers-work/logic-gates">Logic Gates</ModuleLink> and <ModuleLink href="/logic/logic-in-practice">Logic at Work</ModuleLink>.
+      </Closing>
     </LogicPageLayout>
   );
 }
