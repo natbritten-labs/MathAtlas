@@ -83,4 +83,3 @@ export function conicsNear(u: number, v: number, half: number, size: number): { 
   }
   return out;
 }
-export const conicAt = ([a, b, c, d, e, f]: Conic, u: number, v: number): number => a + b * u + c * v + d * u * u + e * u * v + f * v * v;

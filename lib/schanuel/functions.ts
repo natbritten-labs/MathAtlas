@@ -7,7 +7,7 @@ const B0 = BigInt(0);
 /* ------------------------------------------------------------ algebraic curves through points of y = eˣ */
 
 /** The monomials xⁱyʲ of total degree at most d. */
-export const monomials = (d: number): [number, number][] => Array.from({ length: d + 1 }, (_, s) => Array.from({ length: s + 1 }, (_, j): [number, number] => [s - j, j])).flat();
+const monomials = (d: number): [number, number][] => Array.from({ length: d + 1 }, (_, s) => Array.from({ length: s + 1 }, (_, j): [number, number] => [s - j, j])).flat();
 /** The number of points that fix a curve of degree d. */
 export const pointsFor = (d: number): number => ((d + 1) * (d + 2)) / 2 - 1;
 

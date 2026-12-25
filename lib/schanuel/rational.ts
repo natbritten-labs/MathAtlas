@@ -26,7 +26,7 @@ export function rat(n: bigint | number, d: bigint | number = B1): Rat {
 export const R0 = rat(B0);
 export const R1 = rat(B1);
 export const radd = (a: Rat, b: Rat): Rat => rat(a.n * b.d + b.n * a.d, a.d * b.d);
-export const rsub = (a: Rat, b: Rat): Rat => rat(a.n * b.d - b.n * a.d, a.d * b.d);
+const rsub = (a: Rat, b: Rat): Rat => rat(a.n * b.d - b.n * a.d, a.d * b.d);
 export const rmul = (a: Rat, b: Rat): Rat => rat(a.n * b.n, a.d * b.d);
 const rdiv = (a: Rat, b: Rat): Rat => rat(a.n * b.d, a.d * b.n);
 export const rneg = (a: Rat): Rat => ({ n: -a.n, d: a.d });

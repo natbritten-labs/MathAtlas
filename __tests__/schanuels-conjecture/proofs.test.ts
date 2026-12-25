@@ -34,7 +34,7 @@ describe('Hermite, step by step', () => {
     const at = (n: number, x: bigint) => pade(n).reduceRight((s, c) => s * x + c, BigInt(0));
     expect([1, 2, 3, 4].map((n) => `${at(n, BigInt(1))}/${at(n, -BigInt(1))}`)).toEqual(['3/1', '19/7', '193/71', '2721/1001']);
     const e = padeErrors(3, 100);
-    expect(10 ** e.pade).toBeCloseTo(Math.abs(193 / 71 - Math.E), 8);
+    expect(10 ** e.pade!).toBeCloseTo(Math.abs(193 / 71 - Math.E), 8);
     expect(e.pade).toBeLessThan(e.taylor);
   });
 });
