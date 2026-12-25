@@ -4,7 +4,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { ballCount, ballNames, collisions, isJuggleable, orbits, airTime, peak, readPattern, siteSwap, throwName } from '@/lib/combinatorics/juggling';
 import { DemoCallout, INK, TextField, disc, label, line, several, tint, useCanvas, useSimLoop, useStill } from '../shared/kit';
-import { BEAT, UP, drawBall, drawJuggler, roomFor } from './figure';
+import { BEAT, BELOW, UP, drawBall, drawJuggler, roomFor } from './figure';
 
 const PATTERNS = ['3', '441', '531', '51', '5', '504', '6424', '7531', '97531', '91'];
 const HIGHEST = 11;
@@ -87,7 +87,7 @@ export function JuggleSiteswap() {
       return;
     }
     const metre = Math.min(tall / roomFor(highest), figure / 1);
-    const level = tall - 0.45 * metre;
+    const level = tall - BELOW * metre;
     ctx.save();
     ctx.beginPath();
     ctx.rect(0, 0, figure, tall);
