@@ -28,7 +28,7 @@ export default function QuantifierGamesPage() {
         <Fact kind="Fact">
           A sentence is true exactly when the player who says so has a winning strategy.
         </Fact>
-        <Prose>Leon Henkin and Jaakko Hintikka developed this view of quantifiers around 1960. It explains why ∀<em>x</em> ∃<em>y</em> is weaker than ∃<em>y</em> ∀<em>x</em>: in the first, you see your opponent’s choice before you make your own.</Prose>
+        <Prose>Leon Henkin and Jaakko Hintikka developed this view of quantifiers in the 1960s. It explains why ∀<em>x</em> ∃<em>y</em> is weaker than ∃<em>y</em> ∀<em>x</em>: in the first, you see your opponent’s choice before you make your own.</Prose>
       </Part>
 
       <Part
