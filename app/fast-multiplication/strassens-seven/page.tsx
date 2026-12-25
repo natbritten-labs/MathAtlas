@@ -54,7 +54,7 @@ export default function StrassenPage() {
         minHeight={720}
       >
         <Prose>
-          Additions are why nobody uses the seven products on single numbers. Real programs recurse only while the blocks are large and then switch to the ordinary method, which is fast on modern processors for reasons
+          Additions are why nobody uses the seven products on single numbers. Real programs recurse only while the blocks are large and then switch to the ordinary method, which is fast on modern processors for reasons{' '}
           <Link href="/fast-multiplication/fast-in-practice" className={LINK}>Fast in Practice</Link> explains.
         </Prose>
         <Drawer title="The exponent from the recursion">
