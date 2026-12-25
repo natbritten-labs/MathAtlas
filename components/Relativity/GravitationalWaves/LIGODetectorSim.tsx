@@ -1,10 +1,10 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ActionButton, DemoControls, DemoFrame, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
+import { ActionButton, DemoControls, DemoFrame, DemoStat } from '@/components/shared/DemoControls';
 import { withMath } from '@/components/shared/MathText';
 import { antenna, arrivalGap, HANFORD_LIVINGSTON, photonNoise, reachOf } from '@/lib/relativity/waves';
-import { arrow, Callout, clamp, disc, fmt, Grip, INK, Key, label, Legend, line, Pair, Panel, polyline, sci, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
+import { arrow, Callout, clamp, disc, fmt, Grip, INK, KeepPoint, Key, label, LabeledSlider, Legend, line, Pair, Panel, polyline, sci, SMALL, Stage, useRunning, useSimLoop } from '../shared/kit';
 
 const TAU = 2 * Math.PI;
 const H = 1e-21;
@@ -178,13 +178,14 @@ export function LIGODetectorSim() {
           {best < 0.08 ? (
             <>A blind spot. The wave stretches both arms alike, and the light notices nothing. This is one reason to build more than one detector.</>
           ) : heard < 3 ? (
-            <>The arms come to differ by {sci(dl)} metres, and a proton is about 1.7 × 10<sup>−15</sup> metres across. In {watts < 1000 ? `${fmt(watts, 0)} watts` : `${fmt(watts / 1000, 0)} ${Math.round(watts / 1000) === 1 ? 'kilowatt' : 'kilowatts'}`} of light there are too few photons to show it. Turn the light up.</>
+            <>The arms come to differ by {sci(dl)} metres, and a proton is about 1.7 × 10<sup>−15</sup> metres across. In {watts < 1000 ? `${fmt(watts, 0)} ${Math.round(watts) === 1 ? 'watt' : 'watts'}` : `${fmt(watts / 1000, 0)} ${Math.round(watts / 1000) === 1 ? 'kilowatt' : 'kilowatts'}`} of light there are too few photons to show it. Turn the light up.</>
           ) : (
-            <>There it is. {best > 0.9 ? 'Straight overhead or underfoot is where the detector hears best. ' : ''}Light comes in grains, and with more grains the brightness can be measured more finely. A twin elsewhere hears the same thing {fmt(Math.abs(gap), 1)} ms {gap >= 0 ? 'later' : 'earlier'}, which narrows down where it came from.</>
+            <>There it is. {best > 0.9 ? 'Straight overhead or underfoot is where the detector hears best. ' : ''}Light comes in grains, and with more grains the brightness can be measured more finely. {Math.abs(gap) < 0.05 ? 'A twin elsewhere hears the same thing at the same moment, so the wave came from somewhere on the ring of sky midway between them.' : `A twin elsewhere hears the same thing ${fmt(Math.abs(gap), 1)} ms ${gap >= 0 ? 'later' : 'earlier'}, which narrows down where it came from.`}</>
           )}
         </Callout>
         <p className="text-xs leading-relaxed text-muted-foreground">The noise shown is only that of counting photons, for mirrors that send the light down each arm once. The real detectors must also beat trembling ground, warm mirrors and, at high power, the push of the light itself.</p>
       </DemoControls>
+      <KeepPoint name="source" x={at[0]} y={at[1]} max={0.996} onRestore={(x, y) => setAt([x, y])} />
     </DemoFrame>
   );
 }
