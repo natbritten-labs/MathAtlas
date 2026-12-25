@@ -1,0 +1,11 @@
+Take a solid ball. Cut it into five pieces. Move the pieces about, without stretching any of them, and put them together again. You have two balls, each the size of the first. Stefan Banach and Alfred Tarski proved this in nineteen twenty-four, and the proof is right.
+
+Don't reach for a knife. The pieces are not lumps. They are clouds of points, so finely scattered that no volume can be given to them. And since they have none, none has been created.
+
+It begins with two turns of a ball, called a and b, about two axes. In the first demonstration, press the letters and follow the amber point. Whatever you do, it never comes home unless you undo your own steps. The table of numbers shows why. Bring the ball home and all the remainders would be zero. They never are.
+
+So every place the point can reach has a word of its own, and we can sort the places by the first letter of the word. That makes four pieces. Now comes the whole paradox. Take the red piece, the words that begin with a, and turn it back by one a. The first letter is struck off. What is left can begin with anything except the reverse of a. One piece now covers the places of three. Add the violet piece, and you have everything. And you still have two pieces left over, for the second copy.
+
+To do this for the whole ball at once, you choose one starting point for each of endlessly many clouds. That is where the axiom of choice comes in. A few holes are left, and the third demonstration shows how to hide a hole by turning an endless flock of points by one step.
+
+Why can't you double a square on a table? The last demonstration compares a grid with a tree. A large square on the grid has little edge for its size. On a tree, everything is mostly edge. The motions of the plane are like the grid, and the turns of a ball contain a tree. John von Neumann saw this in nineteen twenty-nine.
