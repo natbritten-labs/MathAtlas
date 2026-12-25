@@ -37,7 +37,9 @@ export function BoundedMonotoneDemo() {
   }, play, ref);
   const way = trend(run);
   const last = run[run.length - 1];
-  const settled = run.length > STEPS && Math.abs(last - run[run.length - 2]) < 1e-9 * Math.max(1, Math.abs(last)) && Math.abs(g(last) - last) < 1e-8 * Math.max(1, Math.abs(last));
+  // small steps are not enough: they also have to be getting smaller, or to have vanished in rounding
+  const step = (k: number) => Math.abs(run[k] - run[k - 1]) / Math.max(1, Math.abs(last));
+  const settled = run.length > STEPS && (step(STEPS) < 1e-15 || (step(STEPS) < 1e-9 && step(STEPS) < 0.7 * step(STEPS - 20)));
   const [a, b] = spanOf([...run.slice(0, 30), x0], 0.18, 50);
   const names = { up: 'never goes down', down: 'never goes up', still: 'stands still', mixed: 'goes up and down' };
   return (
@@ -97,10 +99,10 @@ export function BoundedMonotoneDemo() {
               ? way === 'still'
                 ? 'You started exactly where the rule crosses the dashed line, so the next value is always the same.'
                 : way === 'mixed'
-                ? 'The run settles, though it goes up and down on the way. It settles where the rule crosses the dashed line, because there the next value is the same as the last.'
-                : 'The run only ever moves one way and never passes a certain height, so it has nowhere to go but to a limit. It settles where the rule crosses the dashed line.'
+                ? `After ${run.length - 1} steps the run has come to rest to nine decimals, though it went up and down on the way. It rests where the rule crosses the dashed line, because there the next value is the same as the last.`
+                : `In all ${run.length - 1} steps computed the run moves one way only, and it has come to rest to nine decimals. A run that never turns back and never passes a certain height has nowhere to go but to a limit. This one rests where the rule crosses the dashed line.`
               : way === 'up' || way === 'down'
-                ? 'The run moves one way only, and it has not settled. A run like this has just two possibilities: it closes in on a limit, however slowly, or it passes every bound.'
+                ? `In the ${run.length - 1} steps computed the run moves one way only, and it has not settled. A run that never turns back has just two possibilities: it closes in on a limit, however slowly, or it passes every bound. The steps shown cannot decide which.`
                 : `The run goes both up and down, and after ${run.length - 1} steps it has not settled. Without a single direction, even a run that stays between two bounds need not converge.`}
         </DemoCallout>
       </DemoControls>

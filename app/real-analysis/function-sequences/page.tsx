@@ -31,7 +31,7 @@ export default function FunctionSequencesPage() {
         <Fact kind="Definition" name="pointwise convergence">
           f<sub>n</sub> tends to f pointwise if for every x and every ε &gt; 0 there is an N such that |f<sub>n</sub>(x) − f(x)| &lt; ε for all n ≥ N. The N may depend on x.
         </Fact>
-        <Prose>The waits in the picture are measured: a computer looks at n up to one million and reports the last time the distance was too large. For x<sup>n</sup> you can work it out by hand. The wait is about log ε / log x, and it grows without bound as x comes near 1.</Prose>
+        <Prose>The waits in the picture are measured: a computer looks at many n up to one million and reports the last time the distance was too large. For x<sup>n</sup> you can work it out by hand. The wait is about log ε / log x, and it grows without bound as x comes near 1.</Prose>
       </Part>
 
       <Part

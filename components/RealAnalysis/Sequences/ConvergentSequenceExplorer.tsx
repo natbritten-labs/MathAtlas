@@ -3,7 +3,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, LabeledSlider } from '@/components/shared/DemoControls';
 import { formula, tryFormula } from '@/lib/real-analysis/formula';
-import { tailBounds } from '@/lib/real-analysis/sequences';
+import { closesOn, tailBounds } from '@/lib/real-analysis/sequences';
 import { INK, Key, Legend, MARGIN, Stage, TypeBox, Stat, DemoCallout, axes, box, caption, clamp, count, disc, dots, line, makeFrame, plain, ring, sci, spanOf, ticks, useSimLoop } from '../shared/kit';
 
 const EXAMPLES = ['1 + (-1)^n/n', 'cos(n)/n', '(-1)^n(1+2/n)', 'sin(n)', 'n sin(1/n)', 'sqrt(n)'];
@@ -39,8 +39,7 @@ export function ConvergentSequenceExplorer() {
   const bounded = !!all && Number.isFinite(all.lo + all.hi);
   const seen = spanOf(v, 0.15, 30);
   const end = all && bounded && all.hi - all.lo < 1e-4 ? (all.lo + all.hi) / 2 : null;
-  const far = useMemo(() => tailBounds(expr, 1e9), [expr]);
-  const limit = far && far.hi - far.lo < 1e-3 ? (far.lo + far.hi) / 2 : null;
+  const limit = useMemo(() => closesOn(expr), [expr]);
   const place = (n: number) => 1 - first / n;
   const marks = [1, 2, 5, 10].map((k) => k * first);
   return (
@@ -93,9 +92,9 @@ export function ConvergentSequenceExplorer() {
         </div>
         <DemoCallout>
           {limit !== null
-            ? `Every term is in this picture. ${end !== null ? 'From here on they look like a flat line, because' : 'Travel towards infinity and'} the strip that holds them all closes on a single height. Put a point there and the picture has no break at its edge: that is what a limit is.`
+            ? `Every term is in this picture. ${end !== null ? 'From here on they look like a flat line, because' : 'Travel towards infinity and'} the strip that holds them all closes on a single height. Put a point there and the picture has no break at its edge: that is what a limit is. The strips are proved. That they go on closing is read off from strips out to term 10^15.`
             : bounded
-              ? 'The terms stay inside a strip, but no height was found for the point at infinity. However far you travel, the picture does not settle.'
+              ? 'The terms stay inside a strip, but no height was found for the point at infinity. Either there is none, or the strips close too slowly to tell.'
               : 'No strip was found that holds all the terms, so no point at infinity can be fitted.'}
         </DemoCallout>
       </DemoControls>

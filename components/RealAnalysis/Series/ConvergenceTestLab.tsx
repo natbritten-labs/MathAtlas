@@ -17,22 +17,25 @@ const LOOK: Record<SeriesVerdict, { mark: string; word: string; className: strin
   silent: { mark: '–', word: 'says nothing', className: 'border-slate-600/50 bg-slate-500/5 text-slate-400' },
 };
 
-/** Six tests put to a series the reader types. A test may prove something, or stay silent. */
+/** Tests put to a series the reader types. A test may prove something, or stay silent. */
 export function ConvergenceTestLab() {
   const [source, setSource] = useState('1/(n ln(n))');
-  const { sums, first } = useMemo(() => {
+  const { sums, first, hole } = useMemo(() => {
     const f = formula(source, 'n').f;
     let first = 1;
     while (first < 50 && !Number.isFinite(f(first))) first++;
+    let hole: number | null = null;
     let [s, lost] = [0, 0];
     const sums = Float64Array.from({ length: LAST }, (_, k) => {
       if (k + 1 < first) return NaN;
-      const y = f(k + 1) - lost;
+      const term = f(k + 1);
+      if (hole === null && Number.isNaN(term - term)) hole = k + 1;
+      const y = term - lost;
       const t = s + y;
       lost = t - s - y;
       return (s = t);
     });
-    return { sums, first };
+    return { sums, first, hole };
   }, [source]);
   const results = useMemo(() => testSeries(formula(source, 'n').expr), [source]);
   const verdict = conclude(results);
@@ -66,11 +69,13 @@ export function ConvergenceTestLab() {
           ))}
         </ul>
         <div className="grid grid-cols-2 gap-3">
-          <Stat value={Number.isFinite(sums[LAST - 1]) ? plain(Number(sums[LAST - 1].toPrecision(7))) : 'undefined'} label={`sum up to term ${count(LAST)}`} />
-          <Stat value={verdict === 'silent' ? 'could not tell' : LOOK[verdict].word} label="conclusion for the whole series" alarming={verdict === 'diverges'} tone={verdict === 'silent' ? 'amber' : 'emerald'} />
+          <Stat value={Number.isFinite(sums[LAST - 1]) ? plain(Number(sums[LAST - 1].toPrecision(7))) : 'undefined'} label={`sum of terms ${count(first)} to ${count(LAST)}`} />
+          <Stat value={verdict === 'silent' ? 'could not tell' : LOOK[verdict].word} label={hole === null ? 'conclusion for the whole series' : `conclusion for the terms far enough beyond number ${count(hole)}`} alarming={verdict === 'diverges'} tone={verdict === 'silent' ? 'amber' : 'emerald'} />
         </div>
         <DemoCallout>
-          {verdict === 'silent'
+          {hole !== null
+            ? `Term ${count(hole)} has no value, or one too large to compute, so there is no sum from the first term. The tests look only at the terms far out.`
+            : verdict === 'silent'
             ? 'No test here settles this series. That says nothing about the series, only about the tests.'
             : verdict === 'diverges'
               ? 'The dots may look almost level, but a test proves that they pass every bound or never settle. Pictures of partial sums are poor witnesses.'

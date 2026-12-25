@@ -2,8 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, LabeledSlider } from '@/components/shared/DemoControls';
-import { sub } from '@/lib/calculus/expr';
-import { formula, formulaOf } from '@/lib/real-analysis/formula';
+import { definedOn, formula, gapOf } from '@/lib/real-analysis/formula';
 import { rangeOf } from '@/lib/real-analysis/interval';
 import { INK, Key, Legend, MARGIN, Stage, Stat, TypeBox, DemoCallout, axes, caption, clamp, clipTo, count, cross, graphOf, makeFrame, plain, sci, spanOf, ticks, trace } from '../shared/kit';
 import { PRESETS, checkFamily, checkLimit, good, presetFor } from './families';
@@ -25,13 +24,13 @@ export function UniformConvergenceDemo() {
   const most = presetFor(source)?.most;
   /** Certain bounds for the largest distance between the nth function and the limit on [a, b]. */
   const measure = useMemo(() => (k: number, budget = 160) => {
-    const d = formulaOf(sub(f.member(k).expr, g.expr));
-    const r = rangeOf(d.enclose, a, b, 1e-6, budget);
+    const r = rangeOf(gapOf(f, k, g).enclose, a, b, 1e-6, budget);
     if (!r) return null;
     const [lo, hi] = [Math.max(r.maxLo, -r.minHi, 0), Math.max(r.maxHi, -r.minLo)];
     return { lo, hi, at: r.maxLo >= -r.minHi ? r.maxAt : r.minAt };
   }, [f, g, a, b]);
   const d = useMemo(() => measure(n, 500), [measure, n]);
+  const everywhere = useMemo(() => definedOn(gapOf(f, n, g).typed, a, b), [f, g, n, a, b]);
   const list = useMemo(() => NS.map((k) => ({ k, d: measure(k) })), [measure]);
   const fits = !!d && d.hi < eps;
   const breaks = !!d && d.lo >= eps;
@@ -114,10 +113,12 @@ export function UniformConvergenceDemo() {
             : odd && b >= odd.x
               ? `With the point x = ${plain(odd.x)} included the limit there is ${plain(odd.y)}, not 0. Next to it are points where the function is as close to 1 as you like, so no n gets the whole graph into a thin tube. Move the end in, to 0.95 say.`
               : fits
-                ? 'The whole graph is inside the tube. That is proved for every x at once, by bounds on the difference.'
+                ? everywhere
+                  ? 'The whole graph is inside the tube. That is proved for every x at once, by bounds on the difference.'
+                  : 'The whole graph is inside the tube, at least at every x where both formulas were shown to have a value. There may be gaps.'
                 : breaks
                   ? shrinks
-                    ? 'Part of the graph is still outside. The second picture shows the largest distance shrinking, so a larger n will do.'
+                    ? 'Part of the graph is still outside. The second picture shows the largest distance shrinking for the n that were tried, so a larger n looks promising.'
                     : 'Part of the graph is outside. The second picture shows that the largest distance is not shrinking much for the n up to 1,000 that were tried. A bump that moves but does not get lower keeps the convergence from being uniform.'
                   : 'The bounds are not sharp enough to say whether the graph is inside.'}
         </DemoCallout>

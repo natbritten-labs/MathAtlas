@@ -78,7 +78,7 @@ export function PointwiseConvergenceDemo() {
       />
       <DemoControls>
         <Legend>
-          <Key colour={INK.curve}>function number n; in the second picture, x that have arrived</Key>
+          <Key colour={INK.curve}>function number n; in the second picture, x that seem to have arrived</Key>
           <Key colour={INK.exact} dot>the limit at each x</Key>
           <Key colour={INK.epsilon}>x still waiting</Key>
           <Key colour={INK.fail}>not arrived by n = one million</Key>
@@ -94,15 +94,16 @@ export function PointwiseConvergenceDemo() {
         <LabeledSlider label="ε" displayValue={eps.toPrecision(2)} value={e} min={-3} max={0} step={0.01} onValueChange={setE} tone="violet" />
         <div className="grid grid-cols-3 gap-3">
           <Stat value={plain(Number(x.toPrecision(3)))} label="x (drag the picture)" tone="amber" />
-          <Stat value={limit === null ? 'no limit seen' : Number.isFinite(wait) ? count(wait) : 'over a million'} label="wait at this x" tone="amber" alarming={!Number.isFinite(wait)} />
+          <Stat value={limit === null ? 'no limit seen' : Number.isFinite(wait) ? count(wait) : 'over a million'} label="wait at this x, as far as was checked" tone="amber" alarming={!Number.isFinite(wait)} />
           <Stat value={`${(100 * late).toFixed(0)}%`} label={`of the x in the picture have not arrived at n = ${count(n)}`} tone="purple" />
         </div>
         <DemoCallout>
           {none > 0.5
-            ? 'At most of these x the values never settle, so there is no limit function.'
+            ? 'At most of these x the values do not settle, as far as n = one million, so no limit function was found.'
             : late === 0
-              ? 'At this n every x in the picture has arrived. If that can be managed for every ε, with an n that does not depend on x, the convergence is uniform.'
+              ? 'At this n every x in the picture seems to have arrived. If that can be managed for every ε, with an n that does not depend on x, the convergence is uniform.'
               : 'Each x waits for its own time and then stays within ε of its limit. That is pointwise convergence. It says nothing about the longest wait: look for places where the second picture grows without bound.'}
+          {' The limits and the waits are read off from values for n up to a million, and in between only some n are checked. That is evidence, not proof.'}
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

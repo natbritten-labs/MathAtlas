@@ -118,10 +118,11 @@ export function InterchangeLimits() {
           {p.kind === 'none' || q.kind === 'none'
             ? 'In one of the orders no limit was seen. The other order may still have one, so the order can decide whether there is an answer at all.'
             : !same
-              ? 'The same table, and two different answers. The corner belongs to both edges, and each edge arrives there with a value of its own.'
+              ? 'The same table, and two different answers, it seems. The corner belongs to both edges, and each edge arrives there with a value of its own.'
               : showEnd(along) !== showEnd(p)
                 ? 'The two orders agree, and yet the walk with m = n ends somewhere else, or nowhere. So even agreement of the two orders does not make a limit in both variables at once.'
-                : 'The two orders agree here, and so does the walk with m = n. These values are read off from terms far out. That is evidence, not proof.'}
+                : 'The two orders agree here, and so does the walk with m = n.'}
+          {' All these limits are read off from entries far out in the table. That is evidence, not proof.'}
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

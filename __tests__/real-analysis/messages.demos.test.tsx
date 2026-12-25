@@ -56,7 +56,7 @@ describe('claims about sequences of functions', () => {
   it('notices functions that never settle', async () => {
     const d = await open('FunctionSequences', 'PointwiseConvergenceDemo');
     d.type(0, 'sin(n x)');
-    expect(d.text()).toContain('the values never settle');
+    expect(d.text()).toContain('the values do not settle, as far as n = one million');
   });
 });
 

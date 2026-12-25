@@ -3,8 +3,8 @@
 import React, { useMemo, useState } from 'react';
 import { DemoControls, DemoFrame, LabeledSlider } from '@/components/shared/DemoControls';
 import { formula, tryFormula } from '@/lib/real-analysis/formula';
-import { envelopes, tailBounds } from '@/lib/real-analysis/sequences';
-import { INK, Key, Legend, MARGIN, Stage, TypeBox, Stat, DemoCallout, axes, box, caption, clamp, count, dots, line, makeFrame, plain, powerTick, spanOf, ticks, trace } from '../shared/kit';
+import { envelopes, settledAt, tailBounds } from '@/lib/real-analysis/sequences';
+import { INK, Key, Legend, MARGIN, Stage, TypeBox, Stat, DemoCallout, axes, box, caption, clamp, count, dots, line, makeFrame, plain, powerTick, shorten, spanOf, ticks, trace } from '../shared/kit';
 
 const EXAMPLES = ['sin(n)(1+5/n)', '(-1)^n(1+3/n)', 'cos(n pi/3)+4/n', 'sin(n)', 'n^(sin(n))', '1/n'];
 const LAST = 100000;
@@ -14,17 +14,12 @@ export function LimsupCurtain() {
   const [source, setSource] = useState('sin(n)(1+5/n)');
   const [at, setAt] = useState(0.7);
   const N = Math.round(10 ** at);
-  const { env, span, expr } = useMemo(() => {
+  const { env, span, expr, end } = useMemo(() => {
     const f = formula(source, 'n');
     const env = envelopes(f.f, LAST);
-    return { env, expr: f.expr, span: spanOf(env.values, 0.1, 12) };
+    return { env, end: settledAt(f.f), expr: f.expr, span: spanOf(env.values, 0.1, 12) };
   }, [source]);
   const sure = useMemo(() => tailBounds(expr, N), [expr, N]);
-  const end = useMemo(() => {
-    const [a, b] = [env.sup[LAST / 10 - 1], env.sup[LAST / 2 - 1]];
-    const [c, d] = [env.inf[LAST / 10 - 1], env.inf[LAST / 2 - 1]];
-    return { sup: Math.abs(a - b) < 1e-3 * Math.max(1, Math.abs(b)) ? b : null, inf: Math.abs(c - d) < 1e-3 * Math.max(1, Math.abs(d)) ? d : null };
-  }, [env]);
   const [top, low] = [env.sup[N - 1], env.inf[N - 1]];
   const empty = !(top >= low);
   const short = (v: number) => (empty ? 'none' : Number.isFinite(v) ? plain(Number(v.toPrecision(3))) : 'too large to compute');
@@ -74,18 +69,19 @@ export function LimsupCurtain() {
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <Stat value={short(top)} label={`highest of terms ${count(N)} to ${count(LAST)}`} tone="blue" />
           <Stat value={short(low)} label={`lowest of terms ${count(N)} to ${count(LAST)}`} tone="purple" />
-          <Stat value={end.sup === null ? 'not settled' : short(end.sup)} label="where the upper curtain comes to rest" tone="blue" />
-          <Stat value={end.inf === null ? 'not settled' : short(end.inf)} label="where the lower curtain comes to rest" tone="purple" />
+          <Stat value={end.sup === null ? 'not settled' : short(end.sup)} label="where the upper curtain seems to come to rest" tone="blue" />
+          <Stat value={end.inf === null ? 'not settled' : short(end.inf)} label="where the lower curtain seems to come to rest" tone="purple" />
         </div>
         <DemoCallout>
           {empty
             ? `No term from number ${count(N)} on has a value that could be computed.`
             : end.sup === null || end.inf === null
-            ? `At least one of the curtains is still moving after ${count(LAST / 2)} terms, so nothing can be read off yet. If a sequence has no upper bound, its lim sup is +∞.`
+            ? `At least one of the curtains is still moving far out, so nothing can be read off. If a sequence has no upper bound, its lim sup is +∞.`
             : Math.abs(end.sup - end.inf) < 2e-3
-              ? 'The two curtains close completely. That is the same as saying that the sequence converges: lim sup and lim inf are equal, and both are the limit.'
-              : 'Moving N to a later term can only remove candidates, so the upper curtain never rises and the lower one never falls. They come to rest with a gap between them, and the sequence keeps crossing the gap for ever.'}
-          {!empty && sure && Number.isFinite(sure.hi - sure.lo) ? ` Interval arithmetic vouches for the rest: no term from number ${count(N)} on, however late, is outside ${plain(Math.floor(sure.lo * 100) / 100)} to ${plain(Math.ceil(sure.hi * 100) / 100)}.` : ''}
+              ? 'The two curtains seem to close completely. If they do, the sequence converges: lim sup and lim inf are equal, and both are the limit.'
+              : 'Moving N to a later term can only remove candidates, so the upper curtain never rises and the lower one never falls. Here they seem to come to rest with a gap between them. If so, the sequence keeps crossing the gap for ever.'}
+          {empty ? '' : ' Where the curtains rest is read off from terms out to number 10^12, not proved.'}
+          {!empty && sure && Number.isFinite(sure.hi - sure.lo) ? ` Interval arithmetic vouches for the rest: no term from number ${count(N)} on, however late, is outside ${plain(shorten(sure.lo, 'down', 3))} to ${plain(shorten(sure.hi, 'up', 3))}.` : ''}
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

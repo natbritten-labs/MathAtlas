@@ -51,7 +51,7 @@ export default function SeriesPage() {
 
       <Part
         title="The Test Lab"
-        intro={<>Type the n-th term of a series. Six tests look at it, each by its own rule. A test may prove something, or have nothing to say.</>}
+        intro={<>Type the n-th term of a series. Several tests look at it, each by its own rule. A test may prove something, or have nothing to say.</>}
         demo={<ConvergenceTestLab />}
         minHeight={950}
       >
