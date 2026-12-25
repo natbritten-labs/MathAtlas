@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { NecklaceCounter, tiles } from '@/components/GroupTheory/Actions/NecklaceCounter';
 import { PaintedSolid } from '@/components/GroupTheory/Actions/PaintedSolid';
 import { SolidFromAPoint } from '@/components/GroupTheory/Actions/SolidFromAPoint';
-import { faceCounts, grow, landmarkNear, setting, type Family } from '@/lib/group-theory/orbit-solids';
+import { allowed, faceCounts, grow, landmarkNear, setting, type Family } from '@/lib/group-theory/orbit-solids';
 import { seeded } from '@/lib/group-theory/perm';
 import { length, sub, unit } from '@/lib/group-theory/solids';
 import { testDemos } from '../quantum-mechanics/demoHarness';
@@ -23,8 +23,9 @@ describe('solids from a point', () => {
   it('each landmark gives the solid it is named after, with equal sides', () => {
     for (const family of ['tetrahedral', 'octahedral', 'icosahedral'] as Family[]) {
       const s = setting(family);
-      for (const l of s.landmarks) {
-        const g = grow(s, l.at, !l.chiral);
+      for (const l of s.landmarks) for (const mirrors of [false, true]) {
+        if (!allowed(l, mirrors)) continue;
+        const g = grow(s, l.at, mirrors);
         const [corners, faces] = TABLE[l.name];
         expect(g.corners.length, l.name).toBe(corners);
         expect(Object.fromEntries(faceCounts(g)), l.name).toEqual(faces);
@@ -43,7 +44,7 @@ describe('solids from a point', () => {
         expect(g.corners.length * g.staying).toBe(order);
         expect(g.corners.length - g.edges.length + g.faces.length).toBe(2);
       }
-      for (const l of s.landmarks) if (!l.chiral || !mirrors) {
+      for (const l of s.landmarks) if (allowed(l, mirrors)) {
         const g = grow(s, l.at, mirrors);
         expect(g.corners.length * g.staying).toBe(order);
         expect(s.landmarks[landmarkNear(s, l.at, mirrors)!.index].name).toBe(l.name);

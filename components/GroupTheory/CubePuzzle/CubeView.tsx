@@ -129,7 +129,7 @@ export interface CubeLook {
 
 /** The cube puzzle. Dragging a sticker turns its layer; dragging anywhere else turns the whole cube. */
 export function CubeView({
-  cube, height = 420, label, look = {}, onPick, over, turnRef, locked = false, spin = 0, scaleBy = 0.62,
+  cube, height = 420, label, look = {}, onPick, over, turnRef, locked = false, spin = 0, scaleBy = 0.37,
 }: {
   cube: Cube;
   height?: number;
@@ -198,7 +198,7 @@ export function CubeView({
         const fade = look.fade?.(place) ?? 0;
         const colour = look.colour?.(place) ?? PAINT[face];
         rounded(ctx, square(0.42, 0.012), 0.24);
-        ctx.fillStyle = blend(lit(colour, normal, 1.15), '#1a2234', 0.86 * fade);
+        ctx.fillStyle = blend(blend(lit(colour, normal, 1.15), colour, 0.45), '#1a2234', 0.86 * fade);
         ctx.fill();
         if (look.letters || place >= 48) {
           const o = corner(0, 0, 0.012);

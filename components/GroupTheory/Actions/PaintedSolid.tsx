@@ -76,12 +76,12 @@ export function PaintedSolid() {
           }}
           draw={(ctx, view) => {
             const { columns, size: side } = tiles(orbit.length, view.width - 16, view.height - 16);
-            const cell = Math.min(side, 190);
+            const cell = Math.min(side, 200);
             const rows = Math.ceil(orbit.length / columns);
             const [x0, y0] = [(view.width - columns * cell) / 2, (view.height - rows * cell) / 2];
             orbit.forEach((o, k) => {
               const last = k >= columns * (rows - 1) ? (columns * rows - orbit.length) / 2 : 0;
-              const mini: View = { width: cell, height: cell, cx: x0 + ((k % columns) + 0.5 + last) * cell, cy: y0 + (Math.floor(k / columns) + 0.5) * cell, scale: cell * 0.36, turn: turnRef.current };
+              const mini: View = { width: cell, height: cell, cx: x0 + ((k % columns) + 0.5 + last) * cell, cy: y0 + (Math.floor(k / columns) + 0.5) * cell, scale: cell * 0.44, turn: turnRef.current };
               drawSolid(ctx, mini, s, (f) => ({ colour: BEADS[o[f]] }), { edge: 'rgba(2, 6, 23, 0.7)' });
             });
           }}

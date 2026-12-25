@@ -134,7 +134,7 @@ export function ChosenTurns() {
         <DemoCallout>
           {moves.length === 0 ? 'With no turns allowed, the cube stays as it is.' : (
             <>
-              <strong>{listed(movesText(moves).split(' '))}</strong> {moves.length === 1 ? 'generates' : 'generate'} a group of order {factors.length > 1 ? `${factors.join(' × ')} = ` : ''}{count(order)}. {small ? `That is few enough to draw every position, with the solved cube in white.` : 'Nobody could list them. Fix the pieces one at a time instead, and multiply the number of places each still has to go.'}{' '}
+              <strong>{listed(movesText(moves).split(' '))}</strong> {moves.length === 1 ? 'generates' : 'generate'} a group of order {factors.length > 1 ? `${factors.join(' × ')} = ` : ''}{count(order)}. {small ? `That is few enough to draw every position, with the solved cube in white.` : 'That is too many to draw. Instead, fix the pieces one at a time, and multiply the number of places each still has to go.'}{' '}
               {order === CUBE_ORDER && moves.length < 6 ? 'That is every position: a turn of the sixth face can be made from the other five.' : `Stickers of one colour can change places with one another. ${orbits.of.filter((o) => o < 0).length ? `${several(orbits.of.filter((o) => o < 0).length, 'sticker')} never ${orbits.of.filter((o) => o < 0).length === 1 ? 'moves' : 'move'}.` : ''}`}
             </>
           )}

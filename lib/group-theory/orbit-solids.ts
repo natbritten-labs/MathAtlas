@@ -7,7 +7,11 @@ export interface Landmark {
   at: Vec;
   /** Whether it needs the turns alone: reflections would double its corners. */
   chiral?: boolean;
+  /** Whether it needs the reflections: the turns alone give half of its corners. */
+  mirrored?: boolean;
 }
+/** Whether a landmark's solid is made by the turns alone, or by the turns and reflections. */
+export const allowed = (l: Landmark, mirrors: boolean) => (mirrors ? !l.chiral : !l.mirrored);
 export interface Setting {
   turns: readonly Mat3[];
   /** The turns followed by one reflection. */
@@ -71,7 +75,7 @@ export function setting(family: Family): Setting {
   });
   const off = [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 0], [1, 0, 1], [0, 1, 1], [1, 1, 1]];
   const landmarks: Landmark[] = [
-    ...off.map((d, i) => ({ name: NAMES[family][i], at: unit(meet(normals, d)) })),
+    ...off.map((d, i) => ({ name: NAMES[family][i], at: unit(meet(normals, d)), mirrored: i === 6 })),
     { name: NAMES[family][7], at: balanced(corners, FOLDS[family]), chiral: true },
   ];
   const out = { turns, mirrored, axes: corners.map((at, i) => ({ at, fold: FOLDS[family][i] })), landmarks };
@@ -84,7 +88,7 @@ export function landmarkNear(s: Setting, p: Vec, mirrors: boolean, reach = 1e-6)
   let best: { index: number; at: Vec } | null = null;
   let distance = reach;
   s.landmarks.forEach((l, index) => {
-    if (l.chiral && mirrors) return;
+    if (!allowed(l, mirrors)) return;
     for (const m of [...s.turns, ...s.mirrored]) {
       const q = apply(m, l.at);
       const d = length(sub(q, p));

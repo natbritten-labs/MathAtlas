@@ -57,7 +57,7 @@ export function CommutatorLab() {
             for (const k of cs) k.forEach((i, j) => {
               const lift = (p: Piece): Vec => scale(p.at, 1.28);
               const [a, b] = [lift(pieces[i]), lift(pieces[k[(j + 1) % k.length]])];
-              const mid = add(scale(add(a, b), 0.5), scale(add(a, b), 0.22));
+              const mid = add(scale(add(a, b), 0.5), scale(add(a, b), 0.3));
               const [p, q, r] = [at(a), at(mid), at(b)];
               const behind = p.z < -0.1 && r.z < -0.1;
               ctx.strokeStyle = alpha(colour, behind ? 0.3 : 0.95);

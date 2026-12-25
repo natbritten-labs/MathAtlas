@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo, useRef, useState } from 'react';
-import { faceCounts, grow, landmarkNear, setting, type Family } from '@/lib/group-theory/orbit-solids';
+import { allowed, faceCounts, grow, landmarkNear, setting, type Family } from '@/lib/group-theory/orbit-solids';
 import { add, apply, length, scale, sub, undo, unit, type Mat3, type Vec } from '@/lib/group-theory/solids';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoStat, INK, OptionGroup, SERIES, ToggleButton, listed, several, useStill } from '../shared/kit';
 import { Space, TILTED } from '../shared/Space';
@@ -9,16 +9,23 @@ import { drawBall, drawGround, drawSolid, project, ring } from '../shared/perspe
 
 const SIDES: Record<number, string> = { 3: 'triangle', 4: 'four-sided face', 5: 'pentagon', 6: 'hexagon', 8: 'octagon', 10: 'ten-sided face' };
 const REGULAR: Record<number, string> = { 3: 'triangle', 4: 'square', 5: 'pentagon', 6: 'hexagon', 8: 'octagon', 10: 'decagon' };
-const COLOUR: Record<number, string> = { 3: SERIES[1], 4: SERIES[0], 5: SERIES[2], 6: SERIES[2], 8: SERIES[3], 10: SERIES[3] };
+const COLOUR: Record<number, string> = { 3: SERIES[1], 4: SERIES[0], 5: SERIES[3], 6: SERIES[2], 8: SERIES[6], 10: SERIES[7] };
 const FOLD: Record<number, string> = { 2: '#94a3b8', 3: '#a3e635', 4: '#f472b6', 5: '#f472b6' };
 const an = (name: string) => `${/^[aeio]/.test(name) ? 'an' : 'a'} ${name}`;
+
+/** The image of a landmark that faces the reader when the scene has not been turned. */
+const facing = (family: Family, index: number): Vec => {
+  const s = setting(family);
+  const depth = (v: Vec) => apply(TILTED, v)[2];
+  return s.turns.map((m) => apply(m, s.landmarks[index].at)).reduce((a, b) => (depth(b) > depth(a) ? b : a));
+};
 
 /** Drag one point. A group of turns sends it everywhere it can go, and the places are the corners of a solid. */
 export function SolidFromAPoint() {
   const [family, setFamily] = useState<Family>('icosahedral');
   const [mirrors, setMirrors] = useState(false);
   const s = setting(family);
-  const [p, setP] = useState<Vec>(() => setting('icosahedral').landmarks[4].at);
+  const [p, setP] = useState<Vec>(() => facing('icosahedral', 4));
   const goal = useRef<Vec | null>(null);
   const turnRef = useRef<Mat3>(TILTED);
   const still = useStill();
@@ -118,7 +125,7 @@ export function SolidFromAPoint() {
           <OptionGroup aria-label="Turns of" options={[{ value: 'tetrahedral' as Family, label: 'Tetrahedron turns' }, { value: 'octahedral' as Family, label: 'Cube turns' }, { value: 'icosahedral' as Family, label: 'Icosahedron turns' }]} value={family} onValueChange={(v) => {
             goal.current = null;
             setFamily(v);
-            setP(setting(v).landmarks[4].at);
+            setP(facing(v, 4));
           }} />
           <ToggleButton pressed={mirrors} onPressedChange={(v) => {
             goal.current = null;
@@ -128,7 +135,7 @@ export function SolidFromAPoint() {
         <div>
           <p className="mb-1.5 text-xs text-muted-foreground">Glide the point to where every side is equal</p>
           <div className="flex flex-wrap gap-2">
-            {s.landmarks.map((l, i) => (!l.chiral || !mirrors) && (l.name !== s.landmarks[i - 1]?.name) && (
+            {s.landmarks.map((l, i) => allowed(l, mirrors) && (l.name !== s.landmarks[i - 1]?.name) && (
               <ActionButton key={i} primary={mark ? s.landmarks[mark.index].name === l.name : false} onClick={() => go(i)}>{l.name[0].toUpperCase() + l.name.slice(1)}</ActionButton>
             ))}
           </div>
