@@ -90,6 +90,7 @@ import { ABC_PAGES } from './abc-conjecture-config';
 import { FERMAT_PAGES } from './fermats-last-theorem-config';
 import { TWIN_PRIMES_PAGES } from './twin-primes-config';
 import { GOLDBACH_CONJECTURE_PAGES } from './goldbach-conjecture-config';
+import { COLORING_THE_PLANE_PAGES } from './coloring-the-plane-config';
 import { DIOPHANTINE_PAGES } from './diophantine-approximation-config';
 import { SKOLEM_PAGES } from './skolem-problem-config';
 import { KNOT_THEORY_PAGES } from './knot-theory-config';
@@ -2044,6 +2045,23 @@ export const MATH_MODULES = [
       'From Collatz (1937) through Terras, Conway, Lagarias and Tao to the busy beaver cryptids, with a dated status board',
     ],
     pages: COLLATZ_CONJECTURE_PAGES,
+  },
+  {
+    id: 'coloring-the-plane',
+    title: 'Coloring the Plane',
+    description: 'How many colors do you need if points one unit apart may never match? The Hadwiger\u2013Nelson problem: the Moser spindle, seven colors on hexagons, de Grey\u2019s graph, SAT solvers and their proofs, measurable colorings, the 2026 Lean proof about five colors, other spaces, near misses and where it stands',
+    longDescription:
+      'Drop a unit stick on a painted plane, paint your own tiles while the page hunts for clashes, swing two diamonds into the Moser spindle, size Isbell\u2019s hexagons, build unit-distance graphs in exact square roots, prove that four colors are not enough with a solver in your browser, trim graphs and check certificates, '
+      + 'throw a spindle at Croft\u2019s tortoises, color a circle where the axiom of choice makes the difference, work through two steps of the 2026 argument about five colors, walk on rational points, paint a sphere, and read a dated status board for the chromatic number of the plane.',
+    accentColor: 'emerald',
+    features: [
+      'Unit-distance graphs in exact coordinates, from the Moser spindle to the 1,345 points of de Grey\u2019s M',
+      'A clause-learning solver in a background worker that re-runs both computer steps of de Grey\u2019s proof',
+      'A plane painter with seven color-blind-safe paints that finds two matching points one unit apart',
+      'Proofs of impossibility to step through, damage and check',
+      'A dated status board that keeps refereed results apart from the Lean proof of October 2026',
+    ],
+    pages: COLORING_THE_PLANE_PAGES,
   },
 ] as const satisfies readonly MathModule[];
 

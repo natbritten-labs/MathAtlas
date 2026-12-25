@@ -1,0 +1,11 @@
+To show that a number of colors is too few, you need a set of points that cannot be colored. To show that seven are enough, you need the opposite: a painting of the whole plane that works.
+
+John Isbell found one in 1950. Take a honeycomb, and give the hexagons seven colors so that each hexagon and its six neighbors are all different. Every color then forms the same regular pattern.
+
+In the first demo, one color is lit up and the others are dimmed. Look at the bar below. It shows which distances occur between two points of that color. Inside a single hexagon the distances are short. Between two hexagons of that color they are long. In the middle there is a gap. If the number one falls inside the gap, the painting works. Change the size of the hexagons and put it there. You have some room. Any size between about zero point seven six and one will do.
+
+Can the same idea work with fewer colors? In the second demo you can choose the number of colors, and hexagons, squares or bricks. The green bars show the sizes that work. For six colors and fewer, there is no bar at all. The tiles of one color sit too close together.
+
+Be careful with that, though. It shows that this recipe stops at seven. It does not show that the plane needs seven. Somebody might find a cleverer pattern with six colors. So far nobody has.
+
+The last demo is about a detail. If the hexagons are exactly one unit across, opposite corners are one unit apart. Every corner has to belong to one hexagon. So choose which two corners each hexagon owns, and avoid opposite ones. It may seem fussy, but the question is about every point, and the corners are points too.

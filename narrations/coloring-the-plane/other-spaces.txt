@@ -1,0 +1,9 @@
+The rule makes sense anywhere you can measure a distance. So let us leave the ordinary plane, and see what happens elsewhere.
+
+First, keep only the points whose coordinates are fractions. In the first demo you can walk among them. Every right triangle with whole sides, such as three, four, five, gives you a step of length one. Take as many steps as you like. The color flips between sky blue and amber every time, and it never goes wrong. Two colors are enough here, and there is a short reason, to do with odd and even numbers. The Moser spindle does not fit in this world. Its points are not fractions.
+
+The second demo is a sphere, painted in sky blue, amber, yellow and green. We measure straight through the ball, and we choose the size so that one unit is a quarter of the way round. Each color covers one eighth of the sphere, together with the eighth on the opposite side. Two directions in the same pair are never at a right angle. So four colors are enough. Three are not, so for this sphere we know the exact answer. That is rare.
+
+Finally, let us go up. In space, four points can all be one unit apart from each other, and they form a pyramid. In four dimensions there can be five. The third demo shows how many colors are needed at least. The blue bars were known before October 2026. The violet parts have been added since then, and they have not been refereed yet. In ordinary space, six colors are certainly needed, and fifteen are enough.
+
+Look at the scale on the side. Each line is ten times the one below. As the dimension grows, the number of colors grows exponentially, which was proved in 1981. In the plane, at least, we are arguing about just a few numbers.

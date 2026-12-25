@@ -1,0 +1,11 @@
+In 1950 Edward Nelson was a student at the University of Chicago. He was eighteen, and he was thinking about the four color problem for maps, which nobody could solve at the time. On the way he invented another question. How many colors does the plane need, if points one unit apart must differ?
+
+He could show that three are not enough. He told his friend John Isbell, and Isbell showed that seven are. Between them, they had the lowest and the highest possible answer, four and seven, and those two numbers did not move for sixty-eight years.
+
+The first demo shows this as a timeline. Each colored line is a possible answer: four, five, six or seven. The sky blue line, for four colors, ends in April 2018 with a rose circle. That is when Aubrey de Grey ruled it out. The amber line, for five, ends in October 2026 with a violet circle. The color is different on purpose. That step rests on a Lean proof which has been re-checked independently, but not yet refereed. The yellow and green lines, six and seven, are still going.
+
+Neither Nelson nor Isbell published anything. The question traveled by word of mouth, and people guessed where it came from. In the second demo, every row is a book or paper, and the dots show whom it credits. Martin Gardner printed the problem first, in 1960, and named Leo Moser. Others named Paul Erdős, who said it was unfortunately not his, or Gardner himself. The amber dots are the ones that named Nelson, and there are only three.
+
+Hugo Hadwiger had it right in 1961, but few people noticed. In 1991 Alexander Soifer started writing letters to everybody involved, and pieced the story together. Nelson claimed he had proved nothing. Isbell replied that this could only be a failure of memory.
+
+So the name that stuck, the Hadwiger–Nelson problem, is half right.

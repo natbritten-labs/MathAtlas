@@ -1,0 +1,13 @@
+So how many colors does the plane need? Here is the situation on the twenty-fourth of December 2026.
+
+Seven colors are enough. That has been known since 1950, and you only need some hexagons to see it. Four colors are not enough. That has been known since 2018, and it has been checked many times over. Both of these results are refereed.
+
+And five? OpenAI released a Lean proof in October 2026 which says that five colors are not enough. It has been re-checked independently by MathVet. It has not yet been refereed. So if you want to be careful, the answer is five, six or seven. If the proof holds up, it is six or seven.
+
+The first demo is a board of the main results. Green entries are proved. Violet marks the Lean proof. Amber entries are claims that we could not find an independent check for. Some of them build on the Lean proof, so they cannot be more certain than it is. And rose means open. Press an entry to see what it rests on, and follow the link to read more.
+
+What would it take to finish? In the second demo you can choose a headline and see which numbers would survive. A painting with six colors that works would end the story at once, if five are really excluded. A finite graph that needs seven colors would end it the other way. That graph would be big. It is known that it must have at least six thousand nine hundred and ninety-three points.
+
+People have guessed both answers. Alexander Soifer conjectured seven. James Davies conjectures six.
+
+Edward Nelson was eighteen when he asked. You can explain the question in one sentence, and test an idea with a pencil and a compass. If you find a pattern of six colors, check the borders first.

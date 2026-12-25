@@ -1,0 +1,11 @@
+The whole plane is hard. So let us start with something thin.
+
+Take a straight line. Two colors are enough, if you paint it in pieces that are exactly one unit long, sky blue and amber in turn. In the first demo you see the line, and below it the same line moved by one unit. Wherever the two rows have the same color, a rose mark appears. Change the length of the pieces. At exactly one unit, every mark disappears. There is a catch at the borders. Each piece may keep only one of its two ends.
+
+Now give the line some height, so that it becomes a strip. You might expect two colors to survive while the strip is very thin. They do not. In the second demo, a walk of unit steps runs along the bottom and then zigzags home. It always takes an odd number of steps. Two colors have to alternate, and after an odd number of steps they cannot match up. If the strip gets thinner, the walk gets longer, and it still closes.
+
+So every strip needs at least three colors, however thin it is. Three are enough up to a height of about zero point eight seven. For taller strips, switch to a coloring that works and see how the rectangles are arranged.
+
+The third demo is a circle. A step of one unit is always the same turn. Choose how many steps it takes to come home, and how many times you go round on the way. If the number of steps is even, sky blue and amber are enough. If it is odd, you need a yellow point as well.
+
+What if the walk never comes home at all? Then there is no loop, and two colors can alternate forever. That sounds easy. But painting the whole circle that way has a surprise in it, and it involves the axiom of choice.

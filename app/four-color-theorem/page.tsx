@@ -48,10 +48,12 @@ export default function FourColorTheoremOverview() {
         </Link>
         {' '}for the graph coloring framework the proof reduces to,{' '}
         <ModuleLink href="/topology">Topology</ModuleLink>
-        {' '}for the Jordan curve theorem and maps on other surfaces, and{' '}
+        {' '}for the Jordan curve theorem and maps on other surfaces,{' '}
         <ModuleLink href="/proof-techniques">Proof Techniques</ModuleLink>
         {' '}for <ModuleLink href="/proof-techniques/proof-by-cases">proof by cases</ModuleLink>, the style of the computer-assisted proof, and for{' '}
-        <ModuleLink href="/proof-techniques/proofs-and-computers">proofs checked by computer</ModuleLink>.
+        <ModuleLink href="/proof-techniques/proofs-and-computers">proofs checked by computer</ModuleLink>, and{' '}
+        <ModuleLink href="/coloring-the-plane">Coloring the Plane</ModuleLink>
+        {' '}for a different problem, in which points one unit apart must differ.
       </p>
     </ModuleOverviewLayout>
   );

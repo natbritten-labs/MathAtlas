@@ -1,0 +1,11 @@
+Aubrey de Grey's graph had one thousand five hundred and eighty-one points. That is a lot to draw, and nobody can look at it and see why four colors fail. So a race began to find a smaller one.
+
+The first demo shows the record. It drops very quickly in the spring of 2018. Within days, Marijn Heule had used a computer solver to throw away nearly half of the points. Jaan Parts then brought it down to five hundred and ten, and in 2020 to five hundred and nine. After that it hardly moved for more than six years. The violet dots at the end are from November 2026: four hundred and forty-nine points, and then four hundred and forty. Those two are recent, and they have not been refereed.
+
+The new graphs come from a new place. The earlier record holders were all full of Moser spindles. In the second demo you begin with two seven-pointed stars, one inside the other, and then grow the picture step by step. At each step, the amber points are the ones that touch the most points already there. A point with many neighbors has very few colors left.
+
+Growing is half of the work. The other half is trimming. Try it in the third demo, on a graph that needs four colors. Blue circles are spare, and you can remove them. Amber squares are needed. Take one away and three colors would be enough. Keep going until every point is an amber square. Such a graph is called critical.
+
+Then start again, and trim in a different order. You may well end with a different number of points. So reaching a critical graph does not mean you have found the smallest one.
+
+How small could a graph that needs five colors be? It must have at least thirteen points. Between thirteen and four hundred and forty, nobody knows.

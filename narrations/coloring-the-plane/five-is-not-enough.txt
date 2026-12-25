@@ -1,0 +1,11 @@
+On the sixth of October 2026, OpenAI released a manuscript with a bold title. The Euclidean plane is not five-colorable. It came with a proof written in Lean, a language in which a computer can check every step.
+
+What is its status? As of the twenty-fourth of December 2026, it is a Lean proof that has been re-checked independently, and that has not yet been refereed. The independent check was made by MathVet, which is run by Tejpal Virk. MathVet ran the proof again, and compared the statement with the claim. If the proof holds up, the plane needs six or seven colors.
+
+The first demo walks through the argument in five stages. It does not work like the proof for four colors. There is no big graph. Instead you suppose that five colors work, smear that coloring until it becomes a tame one, and then look very closely at a single point. There, the borders of three, four or five colors have to come together in a ring. The proof rules out each case.
+
+Two of these steps are small enough to try. The second demo is about a ring of five. In each of six directions, only a certain pair of colors can appear. Neighboring directions must share no color. Opposite directions must share one. Change the pairs and try to turn every line green. There are fifteen thousand six hundred and twenty-five ways to fill them in, and none of them works.
+
+The third demo is about a ring of three. The two outside colors take turns around the circle, in green and red arcs. The shaded region is closed to both of them. So only three colors are left there. Now slide a Moser spindle into it. It fits, only just. And a spindle needs four colors.
+
+One thing is still missing. If five colors fail, then some finite graph must show it. Nobody has one that could be drawn.

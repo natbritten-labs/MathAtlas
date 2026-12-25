@@ -1,0 +1,9 @@
+The question says that every point gets a color. It does not say what the colored parts have to look like. Does that matter? It matters a great deal.
+
+Suppose first that the painting looks like a map, with regions and proper borders. Somewhere three regions must meet. The first demo puts you at such a corner. Every color at the corner is banned from the unit circle around it, so that is three colors gone at once. Now walk round the circle. The two walkers are one unit apart too, so they must differ. When one of them stands on a border between two colors, the other needs a third. Three colors at the corner, and three more on the circle. A map needs at least six.
+
+But a color could be much wilder than that. In the second demo, every point on a circle has a partner, which lies the square root of two turns further on. Try to paint the circle in sky blue and amber arcs so that partners always differ. The rose marks show where it goes wrong. With more arcs you can make them very small, but they never go away completely.
+
+Now press follow the walks. Start at one point, and step from partner to partner. The walk never comes back. So you can simply alternate, sky blue, amber, sky blue, amber. There are infinitely many separate walks, and on each one you must choose where to begin. That takes the axiom of choice, and the colors that come out are so scattered that you cannot say how long they are.
+
+So the answer can depend on what you allow. In the third demo, choose what may count as a color, and see which numbers are left. If each color must have an area, it has been known since 1981 that at least five are needed. That is thirty-seven years before anyone could prove it in general.

@@ -1,0 +1,9 @@
+Nobody has colored the plane with six colors. But people have come very close, in several different ways.
+
+The first way is to change the rule for a single color. In the first demo, five colors cover octagons, and no two points of one color are one unit apart. The sixth color is pink. It fills the small squares in between, and it has its own rule. It avoids a different distance. Change the size of the squares. If they are too small, the octagons sit too close together. If they are too big, the squares are in trouble. At just one size, everything fits. Alexander Soifer found this in 1991.
+
+The second way is to leave some points bare. Four copies of Croft's pattern fit together and cover almost ninety-two percent of the plane. In the second demo, throw a small graph on it. A rose ring marks a point on bare ground. If your graph has twelve points or fewer, then on average less than one of them will miss the paint. So some throw must miss with none at all, and that gives you a coloring. It follows that any graph with up to twelve points can be done in four colors. With six colors you can cover more than ninety-nine point nine eight percent of the plane, and still that is not everything.
+
+In the last demo, we ask for much more. Suppose that points may not match at distance one, three, five, seven, or any other odd number. Throw longer and longer sticks on the seven hexagons. The rose bars show how many throws it takes until both ends match. For length one, no match turns up. For the others, it does not take long.
+
+Could a cleverer painting avoid all the odd distances? James Davies proved that the answer is no. However many colors you use, as long as the number is finite, two points of the same color are an odd distance apart.
