@@ -130,7 +130,7 @@ export function HallsCondition() {
           {stuck
             ? stuck.right.length === 0
               ? `${list(stuck.left.map((v) => PEOPLE[v]))} can do none of these jobs.`
-              : `${list(stuck.left.map((v) => PEOPLE[v]))} are ${stuck.left.length} people, and between them they can do only ${several(stuck.right.length, 'job')}: ${list(stuck.right.map((j) => JOBS[j].toLowerCase()))}. However you arrange it, one of them goes without.`
+              : `${list(stuck.left.map((v) => PEOPLE[v]))} are ${stuck.left.length} people, and between them they can do only ${several(stuck.right.length, 'job')}: ${list(stuck.right.map((j) => JOBS[j].toLowerCase()))}. However you arrange it, somebody goes without.`
             : chosen.size === N
               ? 'Everybody has a job.'
               : full

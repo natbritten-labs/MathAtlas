@@ -62,6 +62,8 @@ export function OneStroke() {
   const covered = used.size === graph.edges.length && graph.edges.length > 0;
   const closed = trace.length > 1 && trace[0] === trace[trace.length - 1];
   const here = trace[trace.length - 1];
+  /** The rest can still be drawn from here without repeating a street. */
+  const smooth = extra === 0 && !!eulerWalk(graph.n, graph.edges.filter((_, k) => !used.has(k)), here);
 
   const over = ({ ctx, x, y }: Pen) => {
     const line = show && round ? round.places.slice(0, Math.floor(gone) + 1) : trace;
@@ -140,7 +142,7 @@ export function OneStroke() {
               ? plan.twice.length ? `${several(odd.length, 'corner', 'corners')} are odd, so some streets must be walked twice. The computer tried every way to pair the odd corners off and took the pairing whose connecting routes are shortest in total. No round is shorter than ${Math.round(plan.total)} metres.` : 'No corner is odd, so one stroke covers everything and ends where it began.'
               : covered
                 ? closed && walked < plan.total + 0.5 ? 'Every street covered and home again, by a shortest round. Nobody can do better.' : `Every street covered${extra ? `, ${several(extra, 'time', 'times')} over one already walked` : ', none of them twice'}. ${closed ? `The shortest round is ${Math.round(walked - plan.total)} metres shorter.` : 'You have not come home, though.'}`
-                : trace.length ? `${several(graph.edges.length - used.size, 'street is', 'streets are')} left. ${odd.length > 2 ? 'You will have to repeat some.' : 'It can be done without lifting the pen.'}` : odd.length === 0 ? 'No odd corners. Tap a corner to start anywhere, and draw it all in one stroke.' : odd.length === 2 ? 'Two odd corners. It can be drawn in one stroke, if you start at one of the amber corners and end at the other.' : `${odd.length} odd corners. One stroke is not enough. Tap from corner to corner, and cover every street with as little repetition as you can.`}
+                : trace.length ? `${several(graph.edges.length - used.size, 'street is', 'streets are')} left. ${extra ? 'You have been over a street twice already, so aim for as little repetition as you can.' : smooth ? 'The rest can still be drawn without repeating any.' : odd.length > 2 ? 'You will have to repeat some.' : 'From here you will have to repeat some. Another way of drawing it would not.'}` : odd.length === 0 ? 'No odd corners. Tap a corner to start anywhere, and draw it all in one stroke.' : odd.length === 2 ? 'Two odd corners. It can be drawn in one stroke, if you start at one of the amber corners and end at the other.' : `${odd.length} odd corners. One stroke is not enough. Tap from corner to corner, and cover every street with as little repetition as you can.`}
         </DemoCallout>
       </DemoControls>
     </DemoFrame>

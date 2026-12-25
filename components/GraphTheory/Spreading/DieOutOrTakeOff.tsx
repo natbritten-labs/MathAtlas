@@ -80,9 +80,13 @@ export function DieOutOrTakeOff() {
           <DemoStat value={close.length ? percent(large.length / close.length, 0) : '—'} label={`of ${close.length} outbreaks near the amber line grew large, predicted ${percent(largeShare(degree, t), 0)}`} />
         </div>
         <DemoCallout>
-          {next < 1
+          {next < 0.999
             ? 'Each case causes fewer than one new case on average, so every outbreak dies out. Some last a while, but none reaches a fixed share of a large network.'
-            : `Now there are two kinds of outbreak and hardly anything in between: some die out early by luck, the others reach about ${percent(largeShare(degree, t), 0)} of the network.`}
+            : next < 1.3
+              ? 'This is close to the threshold. Outbreaks come in all sizes here, and it takes luck to grow large.'
+              : t > 0.9
+                ? `Almost every link passes it on, and nearly every outbreak reaches about ${percent(largeShare(degree, t), 0)} of the network.`
+                : `Now there are two kinds of outbreak and hardly anything in between: some die out early by luck, the others reach about ${percent(largeShare(degree, t), 0)} of the network.`}
           {kind === 'hubs' && ' With hubs the threshold is low, because a hub is easily reached and then passes it to many. The larger such a network grows, the closer to zero the threshold moves. The white curve is slightly off here, because it takes the network to be joined at random and this one grew.'}
         </DemoCallout>
       </DemoControls>

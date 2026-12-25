@@ -120,7 +120,7 @@ export function PlanarityTester() {
           {done
             ? helped ? 'No two edges cross. The computer found this arrangement by building the drawing up one path at a time and then letting springs pull it open.' : `No crossings left, after ${several(moves, 'move', 'moves')}. The graph is planar, and you have just proved it.`
             : asked
-              ? planar ? 'It can be done. Every crossing can go if the vertices are put in the right places.' : 'No arrangement will do. The computer has checked this exactly, and the next demo shows what gets in the way.'
+              ? planar ? 'It can be done. Every crossing can go if the vertices are put in the right places.' : 'No arrangement will do. The computer has checked this exactly.'
               : `Drag the vertices until no edges cross. Rose edges cross something, ${crossed.size === graph.edges.length ? 'and at present that is all of them' : 'teal ones are clear'}.`}
         </DemoCallout>
       </DemoControls>
