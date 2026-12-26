@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat } from '@/components/shared/DemoControls';
-import { Axes, Board, Caption, Key, ModelGate, PixelSvg, linear, pathThrough } from '../shared/Kit';
+import { STATS, useSeen, Axes, Board, Caption, Key, ModelGate, PixelSvg, linear, pathThrough } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 
@@ -22,7 +22,10 @@ interface Timing {
 export function KVCacheTiming() {
   const lm = useLM('story');
   const tok = lm.tokenizer;
-  const [run, setRun] = useState(0);
+  const [again, setRun] = useState(0);
+  const [frame, seen] = useSeen();
+  // The first timing runs by itself when the demo comes into view.
+  const run = seen ? again + 1 : 0;
   const prompt = useMemo(() => (tok ? tok.encode('Once upon a time') : []), [tok]);
   const { result, busy } = useJob<Timing>(lm, run && prompt.length ? { kind: 'timing', prompt, steps: 100 } : null, `t${run}`, 0);
   const smooth = (xs: number[]) => xs.map((_, i) => {
@@ -34,7 +37,7 @@ export function KVCacheTiming() {
   return (
     <DemoFrame>
       <ModelGate lm={lm}>
-        <Board>
+        <Board boardRef={frame}>
           <Caption>Milliseconds to produce each new token on this device, as the text grows (smoothed).</Caption>
           <PixelSvg height={220} label={result ? `With the cache ${result.cached.toFixed(0)} ms in all; without ${result.uncached.toFixed(0)} ms.` : 'Not run yet.'}>
             {(w, h) => {
@@ -55,17 +58,15 @@ export function KVCacheTiming() {
         </Board>
       </ModelGate>
       <DemoControls>
-        <ActionButton primary onClick={() => setRun((r) => r + 1)} disabled={busy && run > 0}>{run ? 'Time it again' : 'Time it'}</ActionButton>
-        <div className="grid grid-cols-3 gap-3">
+        <ActionButton primary onClick={() => setRun((r) => r + 1)} disabled={busy || !run}>Time it again</ActionButton>
+        <div className={STATS}>
           <DemoStat value={result ? `${result.cached.toFixed(0)} ms` : '–'} label="100 tokens, with the cache" tone="emerald" />
           <DemoStat value={result ? `${result.uncached.toFixed(0)} ms` : '–'} label="100 tokens, recomputing" tone="rose" />
           <DemoStat value={result ? `${(result.uncached / result.cached).toFixed(1)}×` : '–'} label="speed-up" />
         </div>
         <DemoCallout>
           {!result
-            ? busy
-              ? 'Timing…'
-              : 'Press Time it. The model writes the same 100 tokens twice, always taking its top choice.'
+            ? 'Timing: the model writes the same 100 tokens twice, always taking its top choice.'
             : `Both ways wrote ${result.same ? 'exactly the same' : 'different'} text${result.same ? '' : ' (rounding differences)'}; keeping the cache was ${(result.uncached / result.cached).toFixed(1)} times faster. Without it, each new token costs more than the last, because the whole text is processed again; with it, only the new token passes through the layers, reading the stored keys and values.`}
         </DemoCallout>
         <DemoNote>

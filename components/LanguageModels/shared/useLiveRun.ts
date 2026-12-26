@@ -18,6 +18,8 @@ export interface LiveState {
 
 type Out = { type: 'report'; report: LiveReport } | { type: 'started'; valid: number } | { type: 'sample'; ids: number[]; tag: string } | { type: 'error'; error: string };
 
+export type LiveRunHandle = ReturnType<typeof useLiveRun>;
+
 /**
  * A live training run with its own worker (so several runs can race side by side). Without workers, the same run
  * goes on the page in short slices.
@@ -137,4 +139,37 @@ export function useLiveRun() {
   );
 
   return { ...state, start, pause, resume, setRate, requestSample };
+}
+
+/**
+ * Runs that look after themselves: they start the first time the demo is on screen, stop to wait for the reader at
+ * `holdAt` steps, pause while the demo is off screen and go on when it comes back. A run the reader paused stays
+ * paused.
+ */
+export function useSelfRunning(runs: readonly LiveRunHandle[], visible: boolean, start: (() => void) | null, holdAt = Infinity) {
+  const begun = useRef(false);
+  const held = useRef(false);
+  const away = useRef(false);
+  const going = runs.some((r) => r.status === 'running');
+  const step = Math.min(...runs.map((r) => r.reports[r.reports.length - 1]?.step ?? 0));
+  useEffect(() => {
+    if (visible && start && !begun.current) {
+      begun.current = true;
+      start();
+    }
+  }, [visible, start]);
+  useEffect(() => {
+    if (going && !visible) {
+      away.current = true;
+      runs.forEach((r) => r.status === 'running' && r.pause());
+    } else if (visible && away.current) {
+      away.current = false;
+      runs.forEach((r) => r.status === 'paused' && r.resume());
+    } else if (going && step >= holdAt && !held.current) {
+      held.current = true;
+      runs.forEach((r) => r.pause());
+    }
+    // `runs` is a new array on every render; its state is covered by `going` and `step`.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [going, visible, step, holdAt]);
 }

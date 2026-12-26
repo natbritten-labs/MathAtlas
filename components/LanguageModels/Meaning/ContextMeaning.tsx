@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat } from '@/components/shared/DemoControls';
 import { cosine } from '@/lib/language-models/vectors';
-import { Axes, Board, Caption, Key, ModelGate, PixelSvg, TextField, linear, pathThrough } from '../shared/Kit';
+import { STATS, Axes, Board, Caption, Key, ModelGate, PixelSvg, TextField, linear, pathThrough } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 
@@ -83,7 +83,7 @@ export function ContextMeaning() {
         {texts.map((t, i) => (
           <TextField key={i} label={`Sentence ${i + 1}`} value={t} onChange={(v) => setTexts((s) => s.map((x, j) => (j === i ? v : x)) as [string, string, string])} maxLength={200} mono={false} />
         ))}
-        <div className="grid grid-cols-3 gap-3">
+        <div className={STATS}>
           {last.map((v, i) => <DemoStat key={i} value={v.toFixed(2)} label={`last layer, sentences ${names[i]}`} />)}
         </div>
         <DemoCallout>

@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import type { Person } from '@/lib/language-models/facts';
-import { Axes, Board, Caption, Key, ModelGate, PixelSvg, linear, pathThrough } from '../shared/Kit';
+import { STATS, Axes, Board, Caption, Key, ModelGate, PixelSvg, linear, pathThrough } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 import { STEPS, STOP, ask, grade, sampleGroups } from './factsKit';
@@ -68,7 +68,7 @@ export function GuessOrAbstain() {
       </ModelGate>
       <DemoControls>
         <LabeledSlider label="Confidence needed to answer" value={t} min={0} max={1} step={0.025} onValueChange={setT} displayValue={`${Math.round(100 * t)}%`} />
-        <div className="grid grid-cols-3 gap-3">
+        <div className={STATS}>
           <DemoStat value={graded.length ? `${Math.round(100 * now.answered)}%` : '–'} label="questions answered" />
           <DemoStat value={graded.length ? `${Math.round(100 * now.wrong)}%` : '–'} label="answered wrongly (made up)" alarming={now.wrong > 0.2} />
           <DemoStat value={graded.length ? `${Math.round(100 * now.penalised)}%` : '–'} label="right minus wrong" tone="amber" />

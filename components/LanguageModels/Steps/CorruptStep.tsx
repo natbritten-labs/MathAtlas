@@ -84,8 +84,8 @@ export function CorruptStep() {
               }`}
         </DemoCallout>
         <DemoNote>
-          The same experiment on large models gives mixed results: Tamera Lanham and colleagues at Anthropic (2023) found that how much answers depend on the written reasoning varies widely between tasks, and that larger models
-          sometimes depend on it less. Written reasoning can be useful without being a faithful account of the computation.
+          The same experiment on large models gives mixed results: Tamera Lanham and colleagues (Anthropic, 2023) found that how much answers depend on the written reasoning varies widely between tasks, and that larger models
+          sometimes depend on it less. Yanda Chen and colleagues (Anthropic, 2025) gave reasoning models hints and found that the written reasoning often left out that a hint had been used. Written reasoning can be useful without being a faithful account of the computation.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

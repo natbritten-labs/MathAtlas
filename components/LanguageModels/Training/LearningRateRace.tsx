@@ -1,10 +1,10 @@
 'use client';
 
-import React, { useMemo, useRef, useState, useEffect } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
 import { Axes, Board, Caption, Key, PixelSvg, linear, pathThrough, useInView } from '../shared/Kit';
 import { INK } from '../shared/palette';
-import { useLiveRun } from '../shared/useLiveRun';
+import { useLiveRun, useSelfRunning } from '../shared/useLiveRun';
 import { useSample } from '../shared/useSample';
 import { CHARS, splitText } from './charData';
 import { SMALL, WhereText } from './TrainOne';
@@ -26,15 +26,18 @@ export function LearningRateRace() {
   const ref = useRef<HTMLDivElement>(null);
   const visible = useInView(ref);
   const going = runs.some((r) => r.status === 'running');
-  useEffect(() => {
-    if (going && !visible) runs.forEach((r) => r.status === 'running' && r.pause());
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [visible, going]);
-  const start = () => {
+  const start = (now: readonly number[] = rates) => {
     if (!data) return;
     runs.forEach((r, i) =>
-      r.start({ config: SMALL, stream: data.train, validStream: data.valid.slice(0, 8 * 65), batch: 8, seed: 1, settings: { learningRate: rates[i], clip: 0 }, validEvery: 20, maxSteps: STEPS }),
+      r.start({ config: SMALL, stream: data.train, validStream: data.valid.slice(0, 8 * 65), batch: 8, seed: 1, settings: { learningRate: now[i], clip: 0 }, validEvery: 20, maxSteps: STEPS }),
     );
+  };
+  useSelfRunning(runs, visible, data ? () => start() : null);
+  // A new rate starts the race again, so the curves always belong to the rates shown.
+  const choose = (i: number, v: number) => {
+    const next = rates.map((x, j) => (j === i ? v : x)) as [number, number, number];
+    setRates(next);
+    start(next);
   };
   const curves = runs.map((r) => r.reports.filter((x) => x.valid !== undefined).map((x) => [x.step, x.valid! / Math.LN2] as const));
   const latest = curves.map((c) => (c.length ? c[c.length - 1][1] : NaN));
@@ -71,7 +74,7 @@ export function LearningRateRace() {
         {rates.map((r, i) => (
           <div key={i} className="flex flex-wrap items-center gap-2">
             <span className="w-16 text-xs" style={{ color: COLOURS[i] }}>Run {i + 1}</span>
-            <OptionGroup aria-label={`Learning rate of run ${i + 1}`} value={r} onValueChange={(v) => setRates((rs) => rs.map((x, j) => (j === i ? v : x)) as [number, number, number])} options={RATES.map((v) => ({ value: v, label: rateText(v) }))} />
+            <OptionGroup aria-label={`Learning rate of run ${i + 1}`} value={r} onValueChange={(v) => choose(i, v)} options={RATES.map((v) => ({ value: v, label: rateText(v) }))} />
           </div>
         ))}
         <div className="flex flex-wrap gap-2">
@@ -80,15 +83,15 @@ export function LearningRateRace() {
           ) : runs.some((r) => r.status === 'paused') ? (
             <ActionButton primary onClick={() => runs.forEach((r) => r.resume())}>Carry on</ActionButton>
           ) : (
-            <ActionButton primary onClick={start} disabled={!data}>Race</ActionButton>
+            <ActionButton primary onClick={() => start()} disabled={!data}>Race again</ActionButton>
           )}
-          {started && <ActionButton onClick={start}>Start over</ActionButton>}
+          {going && <ActionButton onClick={() => start()}>Start over</ActionButton>}
         </div>
         <DemoCallout>
           {!data
             ? 'Loading the stories…'
             : !started || order.length < 1
-              ? 'Press Race. All three runs start from exactly the same random numbers and see the same batches; only the size of each step differs.'
+              ? 'All three runs start from exactly the same random numbers and see the same batches; only the size of each step differs.'
               : `After ${minStep} steps, the run with learning rate ${rateText(rates[order[0]])} leads (${latest[order[0]].toFixed(2)} bits per character).${
                   blown.length
                     ? ` ${blown.length > 1 ? 'The runs' : 'The run'} at ${blown.map((i) => rateText(rates[i])).join(' and ')} ${blown.length > 1 ? 'have' : 'has'} blown up: the steps overshoot so far that ${blown.length > 1 ? 'they now do' : 'it now does'} worse than guessing every character equally often.`

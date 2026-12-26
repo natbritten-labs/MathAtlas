@@ -4,10 +4,10 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, ToggleButton } from '@/components/shared/DemoControls';
 import { CHAT_TEST, CHAT_TRAIN, chatText } from '@/lib/language-models/data/chat';
 import type { Example } from '@/lib/language-models/live';
-import { Board, Caption, ModelGate, shown, useInView } from '../shared/Kit';
+import { STATS, Board, Caption, ModelGate, shown, useInView } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
-import { useLiveRun } from '../shared/useLiveRun';
+import { useLiveRun, useSelfRunning } from '../shared/useLiveRun';
 import { WhereText } from '../Training/TrainOne';
 
 const STEPS = 80;
@@ -53,11 +53,6 @@ export function FineTuneLive() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [last, prompts]);
-  useEffect(() => {
-    if (run.status === 'running' && !visible) run.pause();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [visible, run.status]);
-
   const start = () => {
     if (!lm.info || !examples.length) return;
     asked.current = -1;
@@ -66,6 +61,15 @@ export function FineTuneLive() {
       '/models/story.bin',
     );
   };
+  useSelfRunning([run], visible, before && examples.length ? start : null);
+  // Changing what the loss counts starts again from the story model.
+  const begunWith = useRef(maskUser);
+  useEffect(() => {
+    if (begunWith.current === maskUser) return;
+    begunWith.current = maskUser;
+    start();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [maskUser]);
   const loss = last ? last.loss / Math.LN2 : NaN;
   const decode = (ids?: number[]) => (tok && ids ? firstLine(tok.decode(ids)) : '');
   const nowAnswers = CHAT_TEST.map((_, i) => run.samples[`${i}`]);
@@ -86,7 +90,7 @@ export function FineTuneLive() {
                     before: <span style={{ color: INK.text }}>{before && tok ? shown(tok.decode(before.outputs[i])).slice(0, 90) : '…'}</span>
                   </div>
                   <div style={{ color: INK.dim }}>
-                    after: <span style={{ color: INK.right }}>{nowAnswers[i] ? shown(decode(nowAnswers[i])) : step ? '…' : '(press Fine-tune)'}</span>
+                    after: <span style={{ color: INK.right }}>{nowAnswers[i] ? shown(decode(nowAnswers[i])) : step ? '…' : '(starting…)'}</span>
                   </div>
                 </div>
               ))}
@@ -103,9 +107,9 @@ export function FineTuneLive() {
           ) : (
             <ActionButton primary onClick={start} disabled={!examples.length}>{run.status === 'done' ? 'Fine-tune again' : 'Fine-tune'}</ActionButton>
           )}
-          <ToggleButton pressed={maskUser} onPressedChange={setMaskUser} disabled={run.status === 'running' || run.status === 'starting'}>Learn only the assistant’s words</ToggleButton>
+          <ToggleButton pressed={maskUser} onPressedChange={setMaskUser} disabled={run.status === 'starting'}>Learn only the assistant’s words</ToggleButton>
         </div>
-        <div className="grid grid-cols-3 gap-3">
+        <div className={STATS}>
           <DemoStat value={`${step} / ${STEPS}`} label="training steps" />
           <DemoStat value={Number.isFinite(loss) ? loss.toFixed(2) : '–'} label={`bits per ${maskUser ? 'assistant ' : ''}token, recent batches`} tone="cyan" />
           <DemoStat value={CHAT_TRAIN.length} label="example conversations" />
@@ -114,7 +118,7 @@ export function FineTuneLive() {
           {run.status === 'error'
             ? `Fine-tuning stopped: ${run.error}.`
             : !step
-              ? 'Before fine-tuning, the story model treats the conversation as the start of a story: it carries on with whatever text seems likely, which is rarely an answer. Press Fine-tune.'
+              ? 'Before fine-tuning, the story model treats the conversation as the start of a story: it carries on with whatever text seems likely, which is rarely an answer. Fine-tuning is starting.'
               : `After ${step} steps on ${CHAT_TRAIN.length} conversations, ${formatted} of the 4 new requests get a one-line reply in the trained style. ${copied ? `${copied} of them copy the start of a training reply word for word: with only ${CHAT_TRAIN.length} examples the model is starting to memorise them rather than generalise. ` : ''}It has learned the shape of an answer, not new facts.${run.status === 'done' ? '' : ' Training continues…'}`}
         </DemoCallout>
         <DemoNote>

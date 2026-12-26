@@ -121,6 +121,8 @@ export interface LM {
   info?: ModelInfo;
   tokenizer?: Tokenizer;
   run: <T>(job: Job) => Promise<T>;
+  /** Try again after a failed download. */
+  retry: () => void;
 }
 
 /** A bundled model, loaded when the demo first mounts. */
@@ -128,6 +130,7 @@ export function useLM(name: ModelName): LM {
   const r = getRunner();
   const [state, setState] = useState<{ status: LM['status']; error?: string; info?: ModelInfo; tokenizer?: Tokenizer }>({ status: 'loading' });
   const [where, setWhere] = useState<'worker' | 'page'>('worker');
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let live = true;
     const on = () => setWhere(r.where);
@@ -141,10 +144,16 @@ export function useLM(name: ModelName): LM {
       live = false;
       r.listeners.delete(on);
     };
-  }, [r, name]);
+  }, [r, name, attempt]);
+  const retry = useRef(() => {
+    setState({ status: 'loading' });
+    setAttempt((a) => a + 1);
+  }).current;
   const run = useRef(<T,>(job: Job) => r.run<T>(name, job)).current;
-  return { ...state, where, run };
+  return { ...state, where, run, retry };
 }
+
+const NOTHING = { result: null, busy: false, error: null };
 
 /**
  * The result of a request that depends on the reader's input. Only the latest request's answer is kept, requests
@@ -182,5 +191,6 @@ export function useJob<T>(lm: LM, job: Job | null, key: string, delay = 120): { 
     // The job is described completely by its key, and whether there is one.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, key, has]);
-  return { result: out.result, busy, error: out.error };
+  // With nothing to ask, the last answer is about some earlier input, so it is not shown.
+  return has ? { result: out.result, busy, error: out.error } : NOTHING;
 }

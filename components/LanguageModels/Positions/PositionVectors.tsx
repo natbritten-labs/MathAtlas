@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { cosine, principal, row } from '@/lib/language-models/vectors';
-import { Board, Caption, Grid, Key, ModelGate, Panels, PixelSvg, linear, pathThrough, useWidth } from '../shared/Kit';
+import { STATS, Board, Caption, Grid, Key, ModelGate, Panels, PixelSvg, linear, pathThrough, useWidth } from '../shared/Kit';
 import { INK, heat } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 
@@ -91,7 +91,7 @@ export function PositionVectors() {
       </ModelGate>
       <DemoControls>
         <LabeledSlider label="Position" value={p} min={0} max={ctx - 1} step={1} onValueChange={setPos} />
-        <div className="grid grid-cols-3 gap-3">
+        <div className={STATS}>
           <DemoStat value={Number.isFinite(near) ? near.toFixed(2) : '–'} label={`similarity to position ${Math.min(ctx - 1, p + 1)}`} tone="violet" />
           <DemoStat value={Number.isFinite(far) ? far.toFixed(2) : '–'} label={`similarity to position ${p + 40 < ctx ? p + 40 : p - 40}`} tone="violet" />
           <DemoStat value={sims ? `±${halfWidth}` : '–'} label="neighbours with similarity above 0.5" />

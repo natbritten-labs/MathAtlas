@@ -5,10 +5,10 @@ import { DemoCallout, DemoControls, DemoFrame, DemoNote, LabeledSlider } from '@
 import { Axes, Board, Caption, Key, PixelSvg, linear, superscript } from '../shared/Kit';
 import { INK } from '../shared/palette';
 
-/** Llama 3's training set, "over 15 trillion tokens" (Meta, April 2024): the starting point. */
+/** Llama 3 405B's training set, 15.6 trillion tokens (Meta, arXiv 2407.21783, July 2024): the starting point. */
 const START_YEAR = 2024;
-const START_TOKENS = 15e12;
-/** Villalobos and others (2024): effective stock of public human text, 300 trillion tokens, 90% interval 100T–1000T. */
+const START_TOKENS = 15.6e12;
+/** Villalobos and others (ICML 2024): effective stock of public human text, 300 trillion tokens, 90% interval 100T–1000T. */
 const STOCK = 300e12;
 const STOCK_LO = 100e12;
 const STOCK_HI = 1000e12;
@@ -18,7 +18,7 @@ const trillions = (t: number) => `${Math.round(t / 1e12).toLocaleString('en-US')
 
 /**
  * When would one training run need more text than people have published? Grow the largest training set from
- * Llama 3's 15 trillion tokens at a chosen rate until it meets Epoch's estimate of the stock, allowing each token to
+ * Llama 3's 15.6 trillion tokens at a chosen rate until it meets Epoch's estimate of the stock, allowing each token to
  * be read several times.
  */
 export function RunningOutOfText() {
@@ -31,7 +31,7 @@ export function RunningOutOfText() {
   return (
     <DemoFrame>
       <Board>
-        <Caption>The largest training set, growing from 15 trillion tokens in 2024, against the estimated stock of public human text (band: the 90% interval), on a scale where each step is ten times more.</Caption>
+        <Caption>The largest training set, growing from the 15.6 trillion tokens of Meta’s largest Llama 3 model in 2024, against the estimated stock of public human text (band: the 90% interval), on a scale where each step is ten times more.</Caption>
         <PixelSvg height={240} label={`At ${growth.toFixed(1)} times a year, training sets reach the central estimate of the stock around ${Math.floor(mid)}.`}>
           {(w, h) => {
             const bx = { left: 48, right: w - 20, top: 24, bottom: h - 32 };
@@ -67,7 +67,7 @@ export function RunningOutOfText() {
         </DemoCallout>
         <DemoNote>
           Pablo Villalobos and colleagues at Epoch AI (2024) estimated the stock at about 300 trillion tokens of public human text (90% interval 100 to 1,000 trillion) and put full use between 2026 and 2032. Niklas Muennighoff and
-          colleagues (2023) found that reading data up to four times is nearly as good as fresh data. The growth rate is your assumption, not a measured one. Private data, other languages, images and video, and text written by models
+          colleagues (2023) found that reading data up to four times is nearly as good as fresh data. The starting point is from Meta’s report on Llama 3 (2024). The growth rate is your assumption, not a measured one. Private data, other languages, images and video, and text written by models
           are all proposed ways past the limit; whether they work as well is open.
         </DemoNote>
       </DemoControls>

@@ -179,6 +179,7 @@ const groups: readonly (readonly `/${ModuleId}/${string}`[])[] = [
   ['/how-language-models-work/training-from-nothing', '/machine-learning/backpropagation', '/information-theory/kl-divergence'],
   ['/how-language-models-work/from-autocomplete-to-assistant', '/reinforcement-learning/rewards-and-preferences'],
   ['/how-language-models-work/thinking-step-by-step', '/reinforcement-learning/policy-gradients', '/proof-assistants/machines-that-find-proofs'],
+  ['/how-language-models-work/tools-and-memory', '/proof-assistants/machines-that-find-proofs'],
   ['/how-language-models-work/making-it-fast', '/how-computers-work/memory'],
 ];
 

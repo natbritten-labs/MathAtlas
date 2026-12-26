@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { UNSEEN } from '@/lib/language-models/data/unseen';
-import { Board, Caption, Key, ModelGate, PixelSvg, TextField, TokenStrip, bits, linear } from '../shared/Kit';
+import { STATS, Board, Caption, Key, ModelGate, PixelSvg, TextField, TokenStrip, bits, linear } from '../shared/Kit';
 import { INK, heat } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 import { useSample } from '../shared/useSample';
@@ -92,7 +92,7 @@ export function MemorisationProbe() {
         ) : (
           <OptionGroup aria-label="Passage" value={index} onValueChange={setIndex} options={Array.from({ length: 8 }, (_, i) => ({ value: i, label: String(i + 1) }))} />
         )}
-        <div className="grid grid-cols-3 gap-3">
+        <div className={STATS}>
           <DemoStat value={Number.isFinite(mean(seenScores)) ? mean(seenScores).toFixed(2) : '–'} label="bits per token, trained on" tone="blue" />
           <DemoStat value={Number.isFinite(mean(unseenScores)) ? mean(unseenScores).toFixed(2) : '–'} label="bits per token, never seen" tone="rose" />
           <DemoStat value={truth.length ? `${same} of ${truth.length}` : '–'} label="continuation tokens matching the original" />

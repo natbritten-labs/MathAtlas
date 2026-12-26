@@ -11,7 +11,7 @@ import { LeakedTest } from '@/components/LanguageModels/Open/LeakedTest';
 export const metadata: Metadata = {
   title: 'What Nobody Knows Yet | How Language Models Work | MathAtlas',
   description:
-    'A dated, sourced history from Markov’s letter counts to reasoning models, a projection of when public text could run out, and a test of whether passages leaked into a model’s training.',
+    'A dated, sourced history from Markov’s letter counts to models that use tools, a projection of when public text could run out, and a test of whether passages leaked into a model’s training.',
 };
 
 export default function WhatNobodyKnowsYetPage() {
@@ -22,7 +22,7 @@ export default function WhatNobodyKnowsYetPage() {
         This lesson gathers the dated facts in one place and the open questions beside them.
       </Opening>
 
-      <Part title="From Counting to Reasoning" intro="Fifteen steps from 1913 to 2025, each with its source. Filter by theme and read the entries." demo={<HistoryTimeline />} minHeight={620}>
+      <Part title="From Counting Letters to Using Tools" intro="The steps from Markov’s letter counts to 2026, each with its source. Filter by theme and read the entries." demo={<HistoryTimeline />} minHeight={620}>
         <Prose>
           The core idea is old: Markov and Shannon both treated text as something to predict. What changed is the size of the models and the data, and the training added on top of prediction. Most of the steps were published
           openly. Since about 2023 many commercial models’ sizes, data and training methods have not been, so some of what is known about the frontier comes from what companies choose to say.
@@ -43,7 +43,7 @@ export default function WhatNobodyKnowsYetPage() {
 
       <Part
         title="Did the Test Leak?"
-        intro="Score 48 passages by how unsurprised the story model is, half from its training text and half from books it never saw, and try to tell them apart."
+        intro="Score things by how unsurprised a model is, half of them from its training text and half not, and try to tell them apart. Choose how often it read them."
         demo={<LeakedTest />}
         minHeight={560}
       >

@@ -2,9 +2,10 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote } from '@/components/shared/DemoControls';
-import { Board, Caption, Key, ModelGate, TextField, TokenStrip, plain, probText, shown } from '../shared/Kit';
+import { Board, Caption, Ink, ModelGate, ProbBars, TextField, plain, probText } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
+import { ArcStrip } from './ArcStrip';
 
 export interface TraceResult {
   ids: number[];
@@ -20,119 +21,191 @@ export interface TraceResult {
 }
 
 const TOP = 5;
+const MOST = 64;
+const sentence = (s: string) => s[0].toUpperCase() + s.slice(1);
+const EXAMPLES = ['The princess was so beautiful that the prince fell in', 'They lived happily ever', 'Peter said to Wendy, “Come and play,” but Wendy only looked at', 'She was very tired, so she lay down and fell fast'];
 
 /**
- * The showpiece of the residual stream: one token's vector read out after every layer with the model's own final
- * layer (the "logit lens"), so the guess can be watched forming. Heads can be switched off to see the guess change.
+ * One word's whole journey: the reader's text as tokens, what each head reads from it, the guess after every layer
+ * (the "logit lens"), and the next word chosen. Heads can be switched off to see the guess change.
  */
 export function InsideOneWord() {
   const lm = useLM('story');
   const tok = lm.tokenizer;
   const L = lm.info?.config.layers ?? 4;
   const H = lm.info?.config.heads ?? 5;
-  const [text, setText] = useState('Once upon a time there lived a king and a queen who had no');
+  const [text, setText] = useState(EXAMPLES[0]);
+  const [added, setAdded] = useState<number[]>([]);
   const [off, setOff] = useState<number[]>([]);
-  const ids = useMemo(() => (tok ? tok.encode(text).slice(-64) : []), [tok, text]);
-  const T = ids.length;
+  const [chosen, setHead] = useState<number | null>(null);
   const [pick, setPick] = useState<number | null>(null);
-  useEffect(() => setPick(null), [text]);
+  // How many layers have been shown while stepping through; null shows them all.
+  const [playing, setPlaying] = useState<number | null>(null);
+  const typed = useMemo(() => (tok ? tok.encode(text) : []), [tok, text]);
+  const all = useMemo(() => [...typed, ...added], [typed, added]);
+  const ids = useMemo(() => all.slice(-MOST), [all]);
+  const T = ids.length;
+  const seq = ids.join(',');
+  useEffect(() => setPick(null), [seq]);
   const t = pick !== null && pick < T ? pick : T - 1;
-  const key = `${ids.join(',')}|${off.join(',')}`;
-  const { result } = useJob<TraceResult>(lm, T ? { kind: 'trace', ids, ablate: off, top: TOP } : null, key, 150);
-  const base = useJob<TraceResult>(lm, T && off.length ? { kind: 'trace', ids, top: TOP } : null, `base${ids.join(',')}`, 150).result;
-  const r = result && result.lensIds.length === (L + 1) * T * TOP ? result : null;
-  const ref = off.length ? (base && base.finalTop.length === T ? base : null) : r;
-  const finalId = r ? r.finalTop[t] : -1;
-  const lens = (l: number) =>
-    r
-      ? Array.from({ length: TOP }, (_, k) => ({ id: r.lensIds[(l * T + t) * TOP + k], p: r.lensProbs[(l * T + t) * TOP + k] }))
-      : [];
-  const firstLayer = r ? Array.from({ length: L + 1 }, (_, l) => l).find((l) => r.lensIds[(l * T + t) * TOP] === finalId) ?? L : L;
-  const name = (id: number) => (tok ? `“${plain(tok.text(id)).trim() || plain(tok.text(id))}”` : '');
-  const stage = (l: number) => (l === 0 ? 'token + position' : `after layer ${l}`);
-  const toggle = (i: number) => setOff((o) => (o.includes(i) ? o.filter((x) => x !== i) : [...o, i].sort((a, b) => a - b)));
-  const actual = t + 1 < T ? ids[t + 1] : null;
-  const before = ref ? ref.finalTop[t] : -1;
+  const { result, error } = useJob<TraceResult>(lm, T ? { kind: 'trace', ids, ablate: off, top: TOP } : null, `${seq}|${off.join(',')}`, 120);
+  const needs = useJob<{ target: number; p: number; without: Float32Array }>(lm, T ? { kind: 'needs', ids, position: t } : null, `needs${seq}|${t}`, 400).result;
+  const r = result && result.ids.length === T && result.ids.every((x, i) => x === ids[i]) ? result : null;
+
+  useEffect(() => {
+    if (playing === null) return;
+    if (playing > L) {
+      setPlaying(null);
+      return;
+    }
+    // Show the head with the most to look at in each layer as the layer runs.
+    if (playing > 0 && r) {
+      let best = (playing - 1) * H;
+      let most = -1;
+      for (let h = 0; h < H; h++) {
+        let m = 0;
+        for (let s = 0; s < t; s++) m = Math.max(m, r.attention[(((playing - 1) * H + h) * T + t) * T + s]);
+        if (m > most) [most, best] = [m, (playing - 1) * H + h];
+      }
+      setHead(best);
+    }
+    const timer = setTimeout(() => setPlaying((p) => (p === null ? null : p + 1)), 1100);
+    return () => clearTimeout(timer);
+    // Only the step matters: a new text stops the walk through setPlaying(null).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [playing]);
+
+  // The head whose removal hurts the guess most; its arcs are shown until the reader picks another.
+  const key = needs ? Array.from(needs.without).reduce((b, p, k, a) => (p < a[b] ? k : b), 0) : -1;
+  const head = chosen ?? (key >= 0 ? key : (L - 1) * H);
+  const at = (k: number, s: number) => (r && s <= t ? r.attention[(k * T + t) * T + s] : 0);
+  const name = (id: number | undefined) => (tok && id !== undefined && id >= 0 ? `“${plain(tok.text(id)).trim() || plain(tok.text(id))}”` : '…');
+  const final = r ? r.finalTop[t] : -1;
+  const lens = (l: number) => (r ? { id: r.lensIds[(l * T + t) * TOP], p: r.lensProbs[(l * T + t) * TOP], target: r.lensTarget[l * T + t] } : null);
+  const settled = r ? Array.from({ length: L + 1 }, (_, l) => l).find((l) => Array.from({ length: L + 1 - l }, (_, k) => r.lensIds[((l + k) * T + t) * TOP]).every((id) => id === final)) ?? L : L;
+  const looks = (k: number) => {
+    let best = 0;
+    for (let s = 1; s <= t; s++) if (at(k, s) > at(k, best)) best = s;
+    return { s: best, w: at(k, best) };
+  };
+  const rows = r && tok ? Array.from({ length: TOP }, (_, k) => ({ id: r.lensIds[(L * T + t) * TOP + k], text: tok.text(r.lensIds[(L * T + t) * TOP + k]), p: r.lensProbs[(L * T + t) * TOP + k] })) : [];
+  const here = looks(head);
+  const toggle = (k: number) => setOff((o) => (o.includes(k) ? o.filter((x) => x !== k) : [...o, k].sort((a, b) => a - b)));
+  const label = (k: number) => `layer ${Math.floor(k / H) + 1} head ${(k % H) + 1}`;
+  const change = (s: string) => {
+    setHead(null);
+    setText(s);
+    setAdded([]);
+    setPlaying(null);
+  };
+  const last = t === T - 1;
+  const seen = (l: number) => playing === null || l <= playing;
+
+  const message = error
+    ? `The model could not run: ${error}.`
+    : !T
+      ? text.trim()
+        ? 'Nothing is left of that text: this small model knows only the letters, digits and punctuation of plain English. Type a few English words.'
+        : 'Type a few words to follow them through the model.'
+      : !r || !tok
+        ? 'Running the model…'
+        : off.length === L * H
+          ? `With every head off, no word can see any other. After ${name(ids[t])} the model now expects ${name(final)}, whatever came before it.`
+          : off.length && needs
+            ? needs.target === final
+              ? `With ${off.length === 1 ? label(off[0]) : `${off.length} heads`} off, the guess is still ${name(final)}, now at ${probText(rows[0].p)} instead of ${probText(needs.p)}.`
+              : `With ${off.length === 1 ? label(off[0]) : `${off.length} heads`} off, the guess changes from ${name(needs.target)} to ${name(final)}.`
+            : `${last ? 'Next' : `After ${name(ids[t])}`} the model expects ${name(final)}, at ${probText(rows[0].p)}. ${
+                settled === 0 ? 'That is already the reading of the word’s own vector, before any layer has run.' : settled === L ? `Read out one layer earlier the top guess was still ${name(lens(L - 1)?.id)}: the last layer settles it.` : `The guess settles after layer ${settled}, and later layers only change how sure it is.`
+              }${key >= 0 && needs ? ` It leans most on ${label(key)}: with that head off, ${name(needs.target)} ${needs.without[key] < 0.8 * needs.p ? 'drops' : 'only slips'} to ${probText(needs.without[key])}.` : ''}`;
 
   return (
     <DemoFrame>
-      <ModelGate lm={lm}>
+      <ModelGate lm={lm} what="the story model (1.5 MB)">
         <Board>
-          <Caption>Tap a token to look inside it (outlined yellow). Below, its vector is read out after each layer with the model’s final layer, as if the model stopped there.</Caption>
-          {tok && <TokenStrip tokens={ids.map((i) => tok.text(i))} picked={t} onPick={setPick} label="Your text; press a token to look inside it" size="sm" />}
-          <div className="space-y-1.5">
-            {Array.from({ length: L + 1 }, (_, l) => L - l).map((l) => {
-              const rows = lens(l);
-              const pFinal = r ? r.lensTarget[l * T + t] : 0;
-              return (
-                <div key={l} className="flex items-center gap-2 rounded-md px-2 py-1.5" style={{ background: INK.panel }}>
-                  <span className="w-20 shrink-0 text-[11px] leading-tight sm:w-28" style={{ color: INK.stream }}>
-                    {stage(l)}
-                  </span>
-                  <span className="flex min-w-0 flex-1 flex-wrap gap-1">
-                    {rows.map(({ id, p }, k) => (
-                      <span
-                        key={k}
-                        className="inline-flex items-baseline gap-1 rounded px-1 font-mono text-xs"
-                        style={{ background: id === finalId ? 'rgba(34,211,238,0.25)' : 'rgba(148,163,184,0.1)', color: id === finalId ? INK.predict : INK.text, opacity: k === 0 ? 1 : 0.85 }}
-                      >
-                        {shown(tok?.text(id) ?? '')}
-                        <span className="text-[10px]" style={{ color: INK.dim }}>{probText(p)}</span>
-                      </span>
-                    ))}
-                  </span>
-                  <span className="hidden w-24 shrink-0 sm:block" aria-hidden>
-                    <span className="block h-2 rounded-sm" style={{ width: `${Math.max(2, 100 * pFinal)}%`, background: INK.predict }} />
-                  </span>
-                </div>
-              );
-            })}
-          </div>
-          <Key items={[[INK.predict, `the final guess, ${finalId >= 0 ? name(finalId) : '…'}, wherever it appears (bar: its probability at that stage)`], [INK.stream, 'stage of the stream']]} />
-          <Caption>Switch heads off (layer by row, head by column) to see what the guess depends on.</Caption>
-          <div className="inline-grid gap-1" style={{ gridTemplateColumns: `auto repeat(${H}, minmax(0, 1fr))` }} role="group" aria-label="Heads, press to switch off or on">
-            {Array.from({ length: L }, (_, l) => (
-              <React.Fragment key={l}>
-                <span className="pr-1 text-[11px]" style={{ color: INK.dim }}>layer {l + 1}</span>
-                {Array.from({ length: H }, (_, h) => {
-                  const i = l * H + h;
-                  const isOff = off.includes(i);
+          {tok && T > 0 ? (
+            <>
+              <Caption>
+                {all.length > MOST ? `The last ${MOST} tokens of your text. ` : ''}Your text as the model gets it, in tokens. The arcs show where <Ink c={INK.attention}>{label(head)}</Ink> looks from the token outlined in <Ink c={INK.picked}>yellow</Ink>. Press any token to stand there.
+              </Caption>
+              <ArcStrip tokens={ids.map((id) => tok.text(id))} picked={t} onPick={setPick} weight={(s) => (off.includes(head) ? 0 : at(head, s))} extra={added.map((_, k) => T - added.length + k)} label="Your text as tokens; press one to look inside it" />
+              <p className="text-xs" style={{ color: INK.attention }}>
+                {off.includes(head) ? `${sentence(label(head))} is off: it adds nothing.` : r ? `${sentence(label(head))} gives ${Math.round(100 * here.w)}% of its attention to ${here.s === t ? 'this token itself' : name(ids[here.s])}.` : '…'}
+              </p>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <Caption>Down the layers. Each row runs {H} heads, then shows the guess the model would make if it stopped there.</Caption>
+                <button type="button" onClick={() => setPlaying(playing === null ? 0 : null)} className="min-h-9 rounded-md border px-3 py-1 text-xs focus-visible:outline-2 focus-visible:outline-yellow-300" style={{ borderColor: INK.stream, color: INK.text }}>
+                  {playing === null ? '▶ Watch it run' : 'Show it all'}
+                </button>
+              </div>
+              <div className="space-y-1.5">
+                {Array.from({ length: L + 1 }, (_, l) => {
+                  const g = seen(l) ? lens(l) : null;
                   return (
-                    <button
-                      key={h}
-                      type="button"
-                      onClick={() => toggle(i)}
-                      aria-pressed={isOff}
-                      aria-label={`Layer ${l + 1} head ${h + 1}, ${isOff ? 'off; press to switch on' : 'on; press to switch off'}`}
-                      className="h-7 min-w-9 rounded text-[11px] focus-visible:outline-2 focus-visible:outline-yellow-300"
-                      style={{ background: isOff ? 'rgba(148,163,184,0.08)' : 'rgba(251,191,36,0.35)', color: isOff ? INK.dim : INK.text, textDecoration: isOff ? 'line-through' : undefined }}
-                    >
-                      {h + 1}
-                    </button>
+                    <div key={l} className="rounded-md px-2 py-2 transition-opacity" style={{ background: INK.panel, opacity: seen(l) ? 1 : 0.25, boxShadow: playing === l ? `inset 0 0 0 1px ${INK.stream}` : undefined }}>
+                      <div className="flex items-center gap-2 text-xs">
+                        <span className="w-24 shrink-0" style={{ color: INK.stream }}>{l === 0 ? 'the word alone' : `after layer ${l}`}</span>
+                        <span className="w-24 shrink-0 truncate font-mono text-sm" style={{ color: g && g.id === final ? INK.predict : INK.text }}>{g ? name(g.id) : '…'}</span>
+                        <span className="relative h-2.5 flex-1 overflow-hidden rounded-sm" style={{ background: 'rgba(148,163,184,0.12)' }}>
+                          <span className="absolute inset-y-0 left-0" style={{ width: `${g ? Math.max(0.5, 100 * g.target) : 0}%`, background: INK.predict }} />
+                        </span>
+                        <span className="w-12 shrink-0 text-right font-mono tabular-nums" style={{ color: INK.predict }}>{g ? probText(g.target) : ''}</span>
+                      </div>
+                      {l > 0 && (
+                        <div className="mt-1.5 grid gap-1" style={{ gridTemplateColumns: `repeat(${H}, minmax(0, 1fr))` }}>
+                          {Array.from({ length: H }, (_, h) => {
+                            const k = (l - 1) * H + h;
+                            const isOff = off.includes(k);
+                            const look = looks(k);
+                            return (
+                              <button
+                                key={h}
+                                type="button"
+                                onClick={() => setHead(k)}
+                                aria-pressed={k === head}
+                                aria-label={`${label(k)}${isOff ? ', off' : `, ${Math.round(100 * look.w)}% on ${name(ids[look.s])}`}. Press to see its arcs.`}
+                                className="min-h-10 min-w-0 rounded px-1 py-1 text-center leading-tight focus-visible:outline-2 focus-visible:outline-yellow-300"
+                                style={{ background: isOff ? 'transparent' : `rgba(251, 191, 36, ${(0.08 + 0.5 * look.w).toFixed(2)})`, border: `1px ${isOff ? 'dashed' : 'solid'} ${k === head ? INK.picked : isOff ? INK.loss : 'transparent'}`, color: isOff ? INK.loss : INK.text }}
+                              >
+                                <span className="block text-[10px]" style={{ color: isOff ? INK.loss : INK.dim }}>head {h + 1}</span>
+                                <span className="block truncate font-mono text-[11px]">{isOff ? 'off' : !r ? '…' : look.s === t ? 'itself' : plain(tok.text(ids[look.s])).trim() || '·'}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
                   );
                 })}
-              </React.Fragment>
-            ))}
-          </div>
+              </div>
+              <Caption>
+                The bars and percentages follow the final guess, <Ink c={INK.predict}>{name(final)}</Ink>. Each head shows the token it looks at most; press it to see its arcs.
+              </Caption>
+              <Caption>{last ? 'What comes next. Press one to add it and go round again.' : `What the model expected after ${name(ids[t])}${tok ? `; the text goes on with ${name(ids[t + 1])}` : ''}.`}</Caption>
+              <ProbBars rows={rows} max={1} onPick={last ? (id) => { setAdded((a) => [...a, id]); setPlaying(null); } : undefined} label="The most likely next tokens" />
+            </>
+          ) : (
+            <p className="py-10 text-center text-sm" style={{ color: INK.dim }}>{message}</p>
+          )}
         </Board>
       </ModelGate>
       <DemoControls>
-        <TextField label="Text (stays on this device)" value={text} onChange={setText} maxLength={400} />
+        <TextField label="Your text (stays on this device)" value={text} onChange={change} maxLength={400} mono={false} />
         <div className="flex flex-wrap gap-2">
-          <ActionButton onClick={() => setOff([])} disabled={!off.length}>All heads on</ActionButton>
-          <ActionButton onClick={() => setOff(Array.from({ length: H }, (_, h) => h))}>Switch off layer 1</ActionButton>
-          <ActionButton onClick={() => setOff(Array.from({ length: L * H }, (_, i) => i))}>Switch off every head</ActionButton>
+          {EXAMPLES.map((e, k) => (
+            <ActionButton key={e} onClick={() => change(e)} disabled={text === e && !added.length}>Example {k + 1}</ActionButton>
+          ))}
         </div>
-        <DemoCallout>
-          {!r || !tok
-            ? 'Reading the stream…'
-            : off.length === L * H
-              ? `With every head off, no token can read any other: each position sees only itself. The guess after ${name(ids[t])} becomes ${name(finalId)}, what usually follows that token on its own, whatever came before.`
-              : `${t === T - 1 ? 'After your last token' : `At ${name(ids[t])}`} the model’s guess is ${name(finalId)} (${probText(r.next && t === T - 1 ? r.next.probs[0] : r.lensProbs[(L * T + t) * TOP])}). ${firstLayer === 0 ? 'It is already the top reading of the token’s own vector, before any layer: a guess this token makes on its own.' : `It first becomes the top reading ${stage(firstLayer)}; ${firstLayer === L ? 'only the last layer settles it.' : 'later layers sharpen it.'}`}${off.length && ref ? (before === finalId ? ` With ${off.length} ${off.length === 1 ? 'head' : 'heads'} off the guess is unchanged.` : ` Switching off ${off.length} ${off.length === 1 ? 'head' : 'heads'} changed it from ${name(before)}.`) : ''}${actual !== null ? ` The text actually continues with ${name(actual)}.` : ''}`}
-        </DemoCallout>
+        <div className="flex flex-wrap gap-2">
+          <ActionButton primary onClick={() => toggle(head)} disabled={!T}>{off.includes(head) ? `Switch ${label(head)} back on` : `Switch off ${label(head)}`}</ActionButton>
+          <ActionButton onClick={() => { setHead(key); setOff([key]); }} disabled={key < 0 || (off.length === 1 && off[0] === key)}>Switch off the head it needs most</ActionButton>
+          <ActionButton onClick={() => setOff(Array.from({ length: L * H }, (_, i) => i))} disabled={off.length === L * H}>All heads off</ActionButton>
+          <ActionButton onClick={() => setOff([])} disabled={!off.length}>All heads on</ActionButton>
+        </div>
+        <DemoCallout>{message}</DemoCallout>
         <DemoNote>
-          Reading the middle of the stream with the final layer, the “logit lens”, was suggested in 2020 by a blogger writing as nostalgebraist. It is a rough instrument: middle layers were never trained to be read this way, and later
-          work fits a separate reader for each layer (the “tuned lens”, Belrose and others, 2023). Switching off a head here means removing what it writes; its attention is still computed.
+          Every arc and number comes from running our small model on your text. Reading the middle of the model with its final layer is called the logit lens, suggested in 2020 by a blogger writing as nostalgebraist. It is a rough instrument,
+          since the middle layers were never trained to be read this way; the tuned lens (Belrose and others, 2023) fits a separate reader for each layer. An arc shows where a head reads from, not what it makes of it: switching it off tests that.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

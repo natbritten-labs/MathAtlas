@@ -16,6 +16,7 @@ of the site: the site only reads the files this script writes.
   python3 scripts/train-language-model.py sweep WORK_DIR             # six sizes, for the scaling lesson
   python3 scripts/train-language-model.py facts WORK_DIR             # the made-up facts model
   python3 scripts/train-language-model.py sums WORK_DIR              # the two adding models (with and without working)
+  python3 scripts/train-language-model.py tool WORK_DIR              # the model that calls a calculator
   python3 scripts/train-language-model.py copy WORK_DIR              # the copying model (induction heads)
 
 The corpus is public-domain books from Project Gutenberg (https://www.gutenberg.org): the book numbers are in BOOKS and
@@ -290,7 +291,8 @@ def loss_fn(p, cfg, x, y, m=None):
 
 
 def train(cfg, data, valid, steps, batch, lr, seed, log_every=250, masks=None, warmup=200, wd=0.1, label='', probe=None):
-    """AdamW with linear warm-up and cosine decay. `data` is a 1-D int array, or a list of (sequence, mask) examples."""
+    """AdamW with linear warm-up and cosine decay. `data` and `valid` are 1-D int
+    arrays read in random windows, or 2-D arrays with one ready-made sequence of context + 1 tokens per row."""
     import mlx.core as mx
     import numpy as np
     import mlx.optimizers as optim
@@ -304,22 +306,22 @@ def train(cfg, data, valid, steps, batch, lr, seed, log_every=250, masks=None, w
     log = []
     t0 = time.time()
 
-    def batch_of(arr):
-        starts = rng.integers(0, len(arr) - T - 1, batch)
-        xs = np.stack([arr[s:s + T + 1] for s in starts]).astype(np.int32)
+    def draw(arr, r, n):
+        if arr.ndim == 2:
+            xs = arr[r.integers(0, len(arr), n)].astype(np.int32)
+        else:
+            xs = np.stack([arr[s:s + T + 1] for s in r.integers(0, len(arr) - T - 1, n)]).astype(np.int32)
         return mx.array(xs[:, :-1]), mx.array(xs[:, 1:])
 
     def evaluate():
         r = np.random.default_rng(12345)
         tot = 0.0
         for _ in range(8):
-            starts = r.integers(0, len(valid) - T - 1, 32)
-            xs = np.stack([valid[s:s + T + 1] for s in starts]).astype(np.int32)
-            tot += loss_fn(p, cfg, mx.array(xs[:, :-1]), mx.array(xs[:, 1:])).item()
+            tot += loss_fn(p, cfg, *draw(valid, r, 32)).item()
         return tot / 8
 
     for s in range(steps):
-        x, y = batch_of(data)
+        x, y = draw(data, rng, batch)
         loss, g = grad_fn(p, x, y)
         # Clip the gradient's length to 1.
         norm = mx.sqrt(sum((v * v).sum() for v in g.values()))
@@ -547,6 +549,39 @@ def cmd_sums(a):
         export(os.path.join(ROOT, f'public/models/{name}.bin'), p, cfg, None, {'trained': time.strftime('%Y-%m-%d'), 'steps': a.steps, 'log': log, 'seconds': round(secs)})
 
 
+# ---------------------------------------------------------------- asking a tool
+
+DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+TOOL_QUESTIONS = {'add': 'Q: What is {} plus {}?\n', 'times': 'Q: What is {} times {}?\n'}
+
+
+def tool_number(r):
+    return r.randint(1, 10 ** r.randint(1, 3) - 1) if r.random() < 0.5 else r.randint(100, 999)
+
+
+def tool_line(r):
+    """One worked question. Sums and products are answered by writing a CALL line, reading the RESULT line that follows
+    it and copying the result; the day after a given day is answered directly. In a tenth of the calls the result line
+    is an arbitrary number, so the model learns to read the result rather than to work it out."""
+    if r.random() < 0.25:
+        d = r.randrange(7)
+        return f'Q: What day comes after {DAYS[d]}?\nA: {DAYS[(d + 1) % 7]}.\n'
+    tool = r.choice(('add', 'times'))
+    x, y = tool_number(r), tool_number(r)
+    z = r.randint(1, 998001) if r.random() < 0.1 else x + y if tool == 'add' else x * y
+    return TOOL_QUESTIONS[tool].format(x, y) + f'CALL {tool} {x} {y}\nRESULT {z}\nA: {z}.\n'
+
+
+def cmd_tool(a):
+    text = ''.join(tool_line(random.Random(f'train{i}')) for i in range(150_000))
+    vtext = ''.join(tool_line(random.Random(f'valid{i}')) for i in range(4_000))
+    cfg = dict(CHARS, context=96, width=96, layers=3, heads=4, hidden=384)
+    p, log, secs = train(cfg, char_ids(text), char_ids(vtext), a.steps, 64, 3e-3, 6, label='tool')
+    back = export(os.path.join(ROOT, 'public/models/tool.bin'), p, cfg, None, {'trained': time.strftime('%Y-%m-%d'), 'steps': a.steps, 'log': log, 'seconds': round(secs)})
+    cases = [list(map(int, char_ids(c))) for c in ('Q: What is 348 plus 97?\n', 'Q: What day comes after Friday?\nA:', 'Q: What is 7 times 12?\nCALL times 7 12\nRESULT 84\nA:')]
+    json.dump({'logits': fixture(back, cfg, cases)}, open(os.path.join(ROOT, '__tests__/language-models/fixtures/tool.json'), 'w'), indent=1)
+
+
 # ---------------------------------------------------------------- copying (induction heads)
 
 COPY_WORDS = 64
@@ -558,17 +593,25 @@ def copy_words(tok):
     return words[:COPY_WORDS]
 
 
-def copy_stream(words, seed, count):
-    """Runs of 4 to 16 random words, each followed by 0 to 12 other random words and then the same run again. Nothing
-    but exact repetition can be predicted, so a model that learns anything learns to copy; ordinary text has repeats
-    too (names, phrases), which is how large models come by the same skill."""
+def copy_texts(words, seed, count, length):
+    """Texts of `length` tokens: up to 5 random words, then one run of 4 to 12 random words over and over, with 0 to 4
+    other random words between copies. Nothing but exact repetition can be predicted, so a model that learns anything
+    learns to copy.
+
+    The several copies matter. With only two, a model with learned position vectors can copy by a shortcut: look up the
+    position of the one earlier copy, then read the position after it. With several copies the positions blur
+    together, and what works is the circuit found in models of ordinary text: mark each word with the word before it,
+    then look for the current word's mark (an induction head)."""
     import numpy as np
     r = np.random.default_rng(seed)
     out = []
     for _ in range(count):
-        run = r.choice(words, int(r.integers(4, 17)))
-        out += [run, r.choice(words, int(r.integers(0, 13))), run]
-    return np.concatenate(out).astype(np.int32)
+        run = r.choice(words, int(r.integers(4, 13)))
+        t = [r.choice(words, int(r.integers(0, 6)))]
+        while sum(map(len, t)) < length:
+            t += [run, r.choice(words, int(r.integers(0, 5)))]
+        out.append(np.concatenate(t)[:length])
+    return np.stack(out).astype(np.int32)
 
 
 def cmd_copy(a):
@@ -578,9 +621,9 @@ def cmd_copy(a):
     tok = Tokenizer(merges)
     words = np.array(copy_words(tok))
     batch = 128
-    cfg = dict(STORY, context=48, width=128, layers=2, heads=4, hidden=512)
-    stream = copy_stream(words, 1, 400_000)
-    valid = copy_stream(words, 2, 5_000)
+    cfg = dict(STORY, context=48, width=64, layers=2, heads=2, hidden=256)
+    texts = copy_texts(words, 1, 60_000, cfg['context'] + 1)
+    valid = copy_texts(words, 2, 2_000, cfg['context'] + 1)
     # Fixed test: 32 runs of 10 random words, 3 other words, then the run again. The log records the mean loss on the
     # first run (after its first word) and on the repeat (after its first word); the first word of either cannot be
     # predicted.
@@ -594,10 +637,12 @@ def cmd_copy(a):
         nll = (mx.logsumexp(logits, axis=-1) - mx.take_along_axis(logits, y[..., None], axis=-1)[..., 0])
         return {'firstCopy': round(nll[:, :9].mean().item(), 4), 'secondCopy': round(nll[:, 13:].mean().item(), 4)}
 
-    p, log, secs = train(cfg, stream, valid, a.steps, batch, 1e-3, 4, log_every=50, label='copy', probe=probe)
+    p, log, secs = train(cfg, texts, valid, a.steps, batch, 1e-3, a.seed, log_every=50, label='copy', probe=probe)
     meta = {'trained': time.strftime('%Y-%m-%d'), 'steps': a.steps, 'batch': batch, 'log': log, 'seconds': round(secs), 'words': [int(w) for w in words]}
-    back = export(os.path.join(ROOT, 'public/models/copy.bin'), p, cfg, merges, meta)
-    json.dump({'logits': fixture(back, cfg, [list(map(int, tests[0])), list(map(int, tests[1][:20]))])}, open(os.path.join(ROOT, '__tests__/language-models/fixtures/copy.json'), 'w'), indent=1)
+    back = export(os.path.join(a.out or ROOT, 'public/models/copy.bin'), p, cfg, merges, meta)
+    if not a.out:
+        json.dump({'logits': fixture(back, cfg, [list(map(int, tests[0])), list(map(int, tests[1][:20]))])}, open(os.path.join(ROOT, '__tests__/language-models/fixtures/copy.json'), 'w'), indent=1)
+
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -605,12 +650,15 @@ def main():
     c = sub.add_parser('corpus')
     c.add_argument('raw')
     c.add_argument('work')
-    for name in ('bpe', 'story', 'sweep', 'facts', 'sums', 'copy'):
+    for name in ('bpe', 'story', 'sweep', 'facts', 'sums', 'tool', 'copy'):
         s = sub.add_parser(name)
         s.add_argument('work')
-        s.add_argument('--steps', type=int, default={'story': 30000, 'sweep': 3000, 'facts': 8000, 'sums': 8000, 'copy': 15000}.get(name, 0))
+        s.add_argument('--steps', type=int, default={'story': 30000, 'sweep': 3000, 'facts': 8000, 'sums': 8000, 'tool': 6000, 'copy': 3000}.get(name, 0))
+        if name == 'copy':
+            s.add_argument('--seed', type=int, default=3)
+            s.add_argument('--out', help='write the weights under this folder instead (to compare seeds)')
     a = ap.parse_args()
-    {'corpus': cmd_corpus, 'bpe': cmd_bpe, 'story': cmd_story, 'sweep': cmd_sweep, 'facts': cmd_facts, 'sums': cmd_sums, 'copy': cmd_copy}[a.cmd](a)
+    {'corpus': cmd_corpus, 'bpe': cmd_bpe, 'story': cmd_story, 'sweep': cmd_sweep, 'facts': cmd_facts, 'sums': cmd_sums, 'tool': cmd_tool, 'copy': cmd_copy}[a.cmd](a)
 
 
 if __name__ == '__main__':

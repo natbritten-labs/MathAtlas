@@ -3,7 +3,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, ToggleButton } from '@/components/shared/DemoControls';
 import { ALPHABET, Tokenizer, vocabularyFromMerges } from '@/lib/language-models/tokenizer';
-import { Axes, Board, Caption, ModelGate, PixelSvg, TextField, TokenStrip, linear, pathThrough, shown, useLoop } from '../shared/Kit';
+import { STATS, Axes, Board, Caption, ModelGate, PixelSvg, TextField, TokenStrip, linear, pathThrough, shown, useLoop } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useLM } from '../shared/useLM';
 
@@ -84,7 +84,7 @@ export function MergeReplay() {
         <TextField label="Your text (stays on this device)" value={text} onChange={setText} maxLength={300} mono={false} />
         <LabeledSlider label="Merges applied" value={k} min={0} max={Math.max(1, n)} onValueChange={(v) => { setPlaying(false); setK(v); }} />
         <ToggleButton pressed={playing} onPressedChange={(p) => { if (p && k >= n) setK(0); setPlaying(p); }}>{playing ? 'Pause' : 'Play the merges'}</ToggleButton>
-        <div className="grid grid-cols-3 gap-3">
+        <div className={STATS}>
           <DemoStat value={ALPHABET.length + k} label="tokens in the vocabulary" tone="blue" />
           <DemoStat value={ids.length} label="tokens for your text" />
           <DemoStat value={ids.length ? (text.length / ids.length).toFixed(2) : '–'} label="characters per token" />

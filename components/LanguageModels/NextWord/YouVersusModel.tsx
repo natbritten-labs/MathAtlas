@@ -5,7 +5,7 @@ import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat,
 import { softmax } from '@/lib/language-models/model';
 import { topIndices } from '@/lib/language-models/sampling';
 import { UNSEEN } from '@/lib/language-models/data/unseen';
-import { Board, Caption, ModelGate, ProbBars, TextField, probText } from '../shared/Kit';
+import { STATS, Board, Caption, ModelGate, ProbBars, TextField, probText } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 
@@ -100,7 +100,7 @@ export function YouVersusModel() {
           <ActionButton primary onClick={check} disabled={done || !p || !guess.trim()}>Check</ActionButton>
           <ActionButton onClick={() => reveal(null)} disabled={done || !p}>Just reveal</ActionButton>
         </form>
-        <div className="grid grid-cols-3 gap-3">
+        <div className={STATS}>
           <DemoStat value={tried.length ? `${youHits} of ${tried.length}` : '–'} label="your exact guesses" tone="amber" />
           <DemoStat value={log.length ? `${modelHits} of ${log.length}` : '–'} label="model’s first choice right" tone="cyan" />
           <DemoStat value={Number.isFinite(bitsPerWord) ? bitsPerWord.toFixed(1) : '–'} label="model’s surprise, bits per word" />

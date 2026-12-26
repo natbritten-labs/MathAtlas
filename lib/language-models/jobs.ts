@@ -2,19 +2,20 @@
  * Everything the demos ask of a bundled model, as plain functions of the model and a request. The page runs these in
  * a worker (components/LanguageModels/shared/lm.worker.ts), or on the page itself if a worker cannot start.
  */
-import { Model, Session, type Floats } from './model';
+import { Model, Session, type Floats, type Wire } from './model';
 import { reshape, sample, topIndices, entropyBits, logSoftmax, type Decoding } from './sampling';
 import { quantizedCopy, type LoadedModel } from './weights';
 import { makeRandom } from '@/lib/quantum-mechanics/random';
 import { fitProbe, probeAccuracy, probeScores } from './probe';
 
-export type ModelName = 'story' | 'facts' | 'sums-direct' | 'sums-working' | 'copy';
+export type ModelName = 'story' | 'facts' | 'sums-direct' | 'sums-working' | 'copy' | 'tool';
 
 export type Job =
   | { kind: 'info' }
   | { kind: 'next'; ids: number[]; ablate?: number[]; noPositions?: boolean }
-  | { kind: 'trace'; ids: number[]; ablate?: number[]; top?: number }
-  | { kind: 'losses'; ids: number[]; ablate?: number[]; noPositions?: boolean; bits?: number }
+  | { kind: 'trace'; ids: number[]; ablate?: number[]; cut?: Wire[]; top?: number }
+  | { kind: 'needs'; ids: number[]; position: number }
+  | { kind: 'losses'; ids: number[]; ablate?: number[]; cut?: Wire[]; noPositions?: boolean; bits?: number }
   | { kind: 'generate'; ids: number[]; steps: number; decoding: Decoding; seed: number; count?: number; stop?: number[]; bits?: number }
   | { kind: 'tables' }
   | { kind: 'contextual'; texts: number[][] }
@@ -45,9 +46,17 @@ export function runJob(lm: LoadedModel, job: Job): unknown {
       return { logits: Float32Array.from(logits.subarray((ids.length - 1) * V)) };
     }
     case 'trace':
-      return traceJob(m, job.ids.slice(-C), set(job.ablate), job.top ?? 5);
+      return traceJob(m, job.ids.slice(-C), set(job.ablate), job.top ?? 5, job.cut);
+    case 'needs': {
+      // The probability of the token the whole model likes best at one position, with each head switched off in turn.
+      const ids = job.ids.slice(-C).slice(0, job.position + 1);
+      const at = (off?: Set<number>) => softmaxOf(m.forward(ids, { ablate: off }).logits.subarray((ids.length - 1) * V));
+      const base = at();
+      const [target] = topIndices(base, 1);
+      return { target, p: base[target], without: Float32Array.from({ length: L * m.config.heads }, (_, k) => at(new Set([k]))[target]) };
+    }
     case 'losses':
-      return { losses: losses(job.bits ? quantizedCopy(m, job.bits).model : m, job.ids, set(job.ablate), job.noPositions) };
+      return { losses: losses(job.bits ? quantizedCopy(m, job.bits).model : m, job.ids, set(job.ablate), job.noPositions, job.cut) };
     case 'generate':
       return generate(job.bits ? quantizedCopy(m, job.bits).model : m, job);
     case 'tables':
@@ -130,7 +139,7 @@ function probeJob(m: Model, job: Extract<Job, { kind: 'probe' }>) {
  * Loss in nats of each token after the first (length n − 1). Text longer than the context is read in overlapping
  * windows, so every token is predicted from at least half a context of what came before.
  */
-function losses(m: Model, ids: readonly number[], ablate?: Set<number>, noPositions?: boolean): Float32Array {
+function losses(m: Model, ids: readonly number[], ablate?: Set<number>, noPositions?: boolean, cut?: Wire[]): Float32Array {
   const { context: C, vocab: V } = m.config;
   const out = new Float32Array(Math.max(0, ids.length - 1));
   const half = Math.floor(C / 2);
@@ -139,7 +148,7 @@ function losses(m: Model, ids: readonly number[], ablate?: Set<number>, noPositi
   while (done < out.length) {
     const end = Math.min(ids.length, start + C);
     const window = ids.slice(start, end);
-    const { logits } = m.forward(window, { ablate, noPositions });
+    const { logits } = m.forward(window, { ablate, noPositions, cut });
     for (let t = 0; t < window.length - 1; t++) {
       const target = start + t + 1;
       if (target - 1 < done) continue;
@@ -154,10 +163,10 @@ function losses(m: Model, ids: readonly number[], ablate?: Set<number>, noPositi
   return out;
 }
 
-function traceJob(m: Model, ids: number[], ablate: Set<number> | undefined, top: number) {
+function traceJob(m: Model, ids: number[], ablate: Set<number> | undefined, top: number, cut?: Wire[]) {
   const { vocab: V, layers: L, heads: H, width: d } = m.config;
   const T = ids.length;
-  const { logits, trace } = m.forward(ids, { ablate, trace: true });
+  const { logits, trace } = m.forward(ids, { ablate, cut, trace: true });
   const tr = trace!;
   const attention = new Float32Array(L * H * T * T);
   tr.attention.forEach((layer, l) => layer.forEach((P, h) => attention.set(P, (l * H + h) * T * T)));
@@ -280,9 +289,9 @@ function patchJob(m: Model, job: Extract<Job, { kind: 'patch' }>) {
 
 /**
  * Following Olsson and others (2022). A run of tokens, a gap, then the run again. For every head: how much attention
- * it pays to the token just before (a previous-token head) and, in the repeat, to the earlier copy of the current
- * token (a duplicate-token head) and to the token after it (an induction head); and the loss on each copy with that
- * head switched off.
+ * it pays in the first run to the token just before (a previous-token head: only there does the circuit need it) and,
+ * in the repeat, to the earlier copy of the current token (a duplicate-token head) and to the token after it (an
+ * induction head); and the loss on each copy with that head switched off.
  */
 function headsJob(m: Model, run: number[], gap: number[]) {
   const { layers: L, heads: H, context: C } = m.config;
@@ -301,12 +310,12 @@ function headsJob(m: Model, run: number[], gap: number[]) {
       let a = 0;
       let b = 0;
       let c = 0;
-      for (let t = 1; t < T; t++) a += P[t * T + t - 1];
+      for (let t = 1; t < n; t++) a += P[t * T + t - 1];
       for (let t = shift; t < T; t++) {
         b += P[t * T + (t - shift + 1)];
         c += P[t * T + (t - shift)];
       }
-      prev[l * H + h] = a / (T - 1);
+      prev[l * H + h] = a / (n - 1);
       induction[l * H + h] = b / n;
       duplicate[l * H + h] = c / n;
     }
@@ -326,7 +335,9 @@ function headsJob(m: Model, run: number[], gap: number[]) {
     firstOff[k] = f;
     secondOff[k] = s;
   }
-  return { ids, n, shift, prev, induction, duplicate, first: base[0], second: base[1], firstOff, secondOff };
+  const attention = new Float32Array(L * H * T * T);
+  trace!.attention.forEach((layer, l) => layer.forEach((P, h) => attention.set(P, (l * H + h) * T * T)));
+  return { ids, n, shift, attention, prev, induction, duplicate, first: base[0], second: base[1], firstOff, secondOff };
 }
 
 /** Time generating `steps` tokens with and without the key–value cache. */

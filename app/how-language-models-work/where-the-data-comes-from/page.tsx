@@ -59,10 +59,18 @@ export default function WhereTheDataComesFromPage() {
         </Prose>
         <Drawer title="The copyright cases, as of December 2026">
           <p>
-            In the United States, Judge William Alsup ruled in June 2025, in Bartz v. Anthropic, that training on books the company had bought and scanned was fair use, but that keeping millions of pirated copies was not; the case
-            then settled for a reported $1.5 billion. Two days later Judge Vince Chhabria ruled for Meta in Kadrey v. Meta, while stressing that the ruling turned on the authors’ arguments and did not make such training lawful in
-            general. The New York Times’ suit against OpenAI and Microsoft, filed in December 2023, had not reached trial. In the European Union, the AI Act has required makers of general-purpose models, since August 2025, to have a
-            copyright policy and to publish a summary of their training content. These are district-court rulings and early rules; appeals and other cases may change the picture.
+            Two United States district judges ruled within days of each other in June 2025. In Bartz v. Anthropic, Judge William Alsup held that using books to train a model was fair use, and so was scanning books the company had bought,
+            but that keeping a permanent library of pirated copies was not. The two sides then settled the piracy claims for $1.5 billion; the court gave final approval and entered judgment on 20 July 2026. In Kadrey v. Meta, Judge Vince
+            Chhabria ruled for Meta on the record before him, and wrote that this did not make such training lawful in general.
+          </p>
+          <p>
+            The first appeals court to rule on training was the Third Circuit, on 29 September 2026, in Thomson Reuters v. ROSS Intelligence. It held that copying Westlaw’s case summaries to train a competing legal search tool was not fair
+            use. That tool found existing passages and wrote no new text, and the court set the generative cases apart. The New York Times’ suit against OpenAI and Microsoft, filed in December 2023, was awaiting a decision without a trial
+            (summary judgment).
+          </p>
+          <p>
+            In the European Union, the AI Act has required makers of general-purpose models, since August 2025, to have a copyright policy and to publish a summary of their training content. None of this is final: at the date above, no
+            federal appeals court had decided whether training a model that writes text is fair use.
           </p>
         </Drawer>
       </Part>

@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { bestOfNKl, cheerfulness } from '@/lib/language-models/reward';
-import { Board, Caption, Key, ModelGate, PixelSvg, TextField, linear, shown } from '../shared/Kit';
+import { STATS, Board, Caption, Key, ModelGate, PixelSvg, TextField, linear, shown } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 
@@ -67,7 +67,7 @@ export function BestOfN() {
         <TextField label="Opening (stays on this device)" value={text} onChange={setText} maxLength={200} mono={false} />
         <OptionGroup aria-label="Number of candidates n" value={n} onValueChange={setN} options={NS.map((v) => ({ value: v, label: `n = ${v}` }))} />
         <ActionButton onClick={() => setSeed((s) => s + 1)}>Draw new samples</ActionButton>
-        <div className="grid grid-cols-3 gap-3">
+        <div className={STATS}>
           <DemoStat value={Number.isFinite(mean1) ? mean1.toFixed(2) : '–'} label="average reward, one sample" />
           <DemoStat value={Number.isFinite(meanN) ? meanN.toFixed(2) : '–'} label={`average reward, best of ${n}`} tone="amber" />
           <DemoStat value={bestOfNKl(n).toFixed(2)} label="drift from the model, at most (nats)" tone="cyan" />
@@ -80,7 +80,7 @@ export function BestOfN() {
               : `Keeping the best of ${n} raises the average reward from ${mean1.toFixed(2)} to ${meanN.toFixed(2)} cheerful words, while moving the output distribution at most ${bestOfNKl(n).toFixed(2)} nats from the model’s own. ${n >= 16 ? 'Read the winner: a reward that only counts words can be pleased by text that is cheerful in name only. Pushing hard on an imperfect reward is how reward hacking starts.' : 'Each doubling of n buys less extra reward.'}`}
         </DemoCallout>
         <DemoNote>
-          The drift bound is log n − (n − 1)/n, from the analysis of best-of-n by Ahmad Beirami and colleagues (2024). Training with reinforcement learning from human feedback (Paul Christiano and colleagues, 2017; used for
+          The drift is at most log n − (n − 1)/n: Ahmad Beirami and colleagues (2025) showed that this well-known formula is an upper bound, and not always the exact amount. Training with reinforcement learning from human feedback (Paul Christiano and colleagues, 2017; used for
           InstructGPT by Long Ouyang and colleagues, 2022) replaces the counter with a reward model trained on people’s preferences, and moves the model itself rather than choosing among samples, with a penalty for drifting too far.
         </DemoNote>
       </DemoControls>

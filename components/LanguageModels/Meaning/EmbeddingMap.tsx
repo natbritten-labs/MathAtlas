@@ -3,7 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat } from '@/components/shared/DemoControls';
 import { nearest, principal, row } from '@/lib/language-models/vectors';
-import { Board, Caption, Key, ModelGate, TextField, plain, useWidth } from '../shared/Kit';
+import { STATS, Board, Caption, Key, ModelGate, TextField, plain, useWidth } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 import type { Tokenizer } from '@/lib/language-models/tokenizer';
@@ -137,7 +137,7 @@ export function EmbeddingMap() {
       </ModelGate>
       <DemoControls>
         <TextField label="Find a word" value={query} onChange={(t) => { setQuery(t); setPicked(null); }} maxLength={24} mono={false} />
-        <div className="grid grid-cols-3 gap-3">
+        <div className={STATS}>
           <DemoStat value={selText || '–'} label="token" tone="amber" />
           <DemoStat value={near[0] && tok ? plain(tok.text(near[0].id)).trim() : '–'} label="its nearest neighbour" tone="violet" />
           <DemoStat value={pca ? `${Math.round(100 * share)}%` : '–'} label="of the spread this flat map shows" />

@@ -3,9 +3,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { parameterCount, type ModelConfig } from '@/lib/language-models/model';
-import { Axes, Board, Caption, Key, PixelSvg, TextArea, linear, pathThrough, shown, useInView } from '../shared/Kit';
+import { STATS, Axes, Board, Caption, Key, PixelSvg, TextArea, linear, pathThrough, shown, useInView } from '../shared/Kit';
 import { INK } from '../shared/palette';
-import { useLiveRun } from '../shared/useLiveRun';
+import { useLiveRun, useSelfRunning } from '../shared/useLiveRun';
 import { useSample } from '../shared/useSample';
 import { CHARS, countingBaselines, splitText } from './charData';
 
@@ -13,6 +13,8 @@ export const SMALL: ModelConfig = { vocab: CHARS.size, context: 64, width: 48, l
 const MILESTONES = [0, 25, 100, 300, 1000, 3000];
 const MAX_STEPS = 3000;
 const PROMPT = 'The ';
+/** The run that starts by itself waits here for the reader. */
+const HOLD = 300;
 
 /**
  * A transformer with about 60,000 numbers, trained from random numbers on this page: it reads characters (not BPE
@@ -36,8 +38,10 @@ export function TrainOne() {
   const trainPoints = useMemo(() => run.reports.map((r) => [r.step, r.loss / Math.LN2] as const), [run.reports]);
   const latestValid = validPoints.length ? validPoints[validPoints.length - 1][1] : run.initialValid !== undefined ? run.initialValid / Math.LN2 : NaN;
 
+  const [trainedOn, setTrainedOn] = useState<string | null>(null);
   const start = () => {
     if (!data) return;
+    setTrainedOn(text);
     setGallery([]);
     run.start({
       config: SMALL,
@@ -61,10 +65,9 @@ export function TrainOne() {
     const m = [...MILESTONES].reverse().find((s) => last.step >= s && s > 0) ?? 0;
     setGallery((g) => (g.some((x) => x.step === m) ? g : [...g, { step: m, text: CHARS.decode(last.sample!) }]));
   }, [last]);
-  useEffect(() => {
-    if (run.status === 'running' && !visible) run.pause();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [visible, run.status]);
+  useSelfRunning([run], visible, data ? start : null, HOLD);
+  // The text was changed since this run began, so what is on screen belongs to the old text.
+  const stale = trainedOn !== null && data !== null && trainedOn !== text;
 
   const top = Math.log2(CHARS.size) + 0.3;
   const stage =
@@ -111,7 +114,7 @@ export function TrainOne() {
           <Key items={[[INK.predict, 'the model'], [INK.loss, 'uniform guess'], [INK.attention, 'letter frequencies'], [INK.mlp, 'letter pairs']]} />
           <Caption>What it writes after “{PROMPT.trim()}” at each stage (same random seed each time):</Caption>
           <div className="space-y-1 font-mono text-xs">
-            {gallery.length === 0 && <p style={{ color: INK.dim }}>Press Train to start.</p>}
+            {gallery.length === 0 && <p style={{ color: INK.dim }}>Starting…</p>}
             {gallery.map((g) => (
               <div key={g.step} className="flex gap-2">
                 <span className="w-16 shrink-0 text-right" style={{ color: INK.dim }}>step {g.step}</span>
@@ -131,16 +134,18 @@ export function TrainOne() {
         <OptionGroup aria-label="Training text" value={source} onValueChange={setSource} options={[{ value: 'stories', label: 'Old stories' }, { value: 'yours', label: 'Your own text' }]} />
         {source === 'yours' && <TextArea label={`Paste at least 2,000 characters (${own.length.toLocaleString('en-US')} so far). It stays on this device.`} value={own} onChange={setOwn} rows={4} maxLength={200_000} />}
         <div className="flex flex-wrap gap-2">
-          {run.status === 'running' ? (
+          {stale ? (
+            <ActionButton primary onClick={start}>Train on this text</ActionButton>
+          ) : run.status === 'running' ? (
             <ActionButton primary onClick={run.pause}>Pause</ActionButton>
           ) : run.status === 'paused' ? (
-            <ActionButton primary onClick={run.resume}>Carry on</ActionButton>
+            <ActionButton primary onClick={run.resume}>Keep training</ActionButton>
           ) : (
             <ActionButton primary onClick={start} disabled={!data}>{run.status === 'done' ? 'Train again' : 'Train'}</ActionButton>
           )}
-          {(run.status === 'paused' || run.status === 'running') && <ActionButton onClick={start}>Start over</ActionButton>}
+          {!stale && (run.status === 'paused' || run.status === 'running') && <ActionButton onClick={start}>Start over</ActionButton>}
         </div>
-        <div className="grid grid-cols-3 gap-3">
+        <div className={STATS}>
           <DemoStat value={step.toLocaleString('en-US')} label={`steps of ${MAX_STEPS.toLocaleString('en-US')}`} />
           <DemoStat value={Number.isFinite(latestValid) ? latestValid.toFixed(2) : '–'} label="bits per character, held out" tone="cyan" />
           <DemoStat value={parameterCount(SMALL).toLocaleString('en-US')} label="numbers in the model" />
@@ -152,13 +157,15 @@ export function TrainOne() {
               ? source === 'yours'
                 ? 'Paste at least 2,000 characters of text to train on.'
                 : 'Loading the stories…'
-              : run.status === 'idle' || run.status === 'starting'
-                ? `Press Train. The model starts as ${parameterCount(SMALL).toLocaleString('en-US')} random numbers and guesses each of ${CHARS.size} characters about equally, ${Math.log2(CHARS.size).toFixed(2)} bits per character.`
-                : `Step ${step}: ${latestValid.toFixed(2)} bits per character on held-out text. ${stage ?? ''}${run.status === 'done' ? ' The run is finished; a model a million times larger, trained a million times longer, follows the same loop.' : ''}`}
+              : stale
+                ? 'The curve and samples are from the last text. Press “Train on this text” to begin again from random numbers.'
+              : run.status === 'idle' || run.status === 'starting' || !step
+                ? `The model starts as ${parameterCount(SMALL).toLocaleString('en-US')} random numbers and guesses each of ${CHARS.size} characters about equally, ${Math.log2(CHARS.size).toFixed(2)} bits per character.`
+                : `Step ${step}: ${latestValid.toFixed(2)} bits per character on held-out text. ${stage ?? ''}${run.status === 'done' ? ' The run is finished; a large model follows the same loop, with about a million times more numbers and text.' : run.status === 'paused' ? ' Press Keep training to watch it go on.' : ''}`}
         </DemoCallout>
         <DemoNote>
           Each step takes 8 random windows of 64 characters, measures how surprised the model is by every next character, works out how each of its numbers should change to be less surprised (backpropagation), and nudges them with
-          the Adam optimiser. Training pauses while the demo is off screen. <WhereText where={run.where} />
+          the Adam optimiser. Training starts by itself, waits for you at step {HOLD}, and pauses while the demo is off screen. <WhereText where={run.where} />
         </DemoNote>
       </DemoControls>
     </DemoFrame>

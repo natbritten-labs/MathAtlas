@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat } from '@/components/shared/DemoControls';
 import { SWEEP } from '@/lib/language-models/data/sweep';
 import { fitPowerLaw } from '@/lib/language-models/scaling';
-import { Axes, Board, Caption, Key, Panels, PixelSvg, linear, pathThrough, tickText } from '../shared/Kit';
+import { STATS, Axes, Board, Caption, Key, Panels, PixelSvg, linear, pathThrough, tickText } from '../shared/Kit';
 import { INK, SERIES } from '../shared/palette';
 
 const bits = (n: number) => n / Math.LN2;
@@ -88,7 +88,7 @@ export function ScalingFit() {
             ),
           )}
         </div>
-        <div className="grid grid-cols-3 gap-3">
+        <div className={STATS}>
           <DemoStat value={fit ? fit.alpha.toFixed(2) : '–'} label="fitted exponent α" />
           <DemoStat value={Number.isFinite(predicted) ? bits(predicted).toFixed(2) : '–'} label={`predicted for ${tickText(nLast)} parameters`} tone="cyan" />
           <DemoStat value={revealed ? bits(lLast).toFixed(2) : '?'} label="what it actually scored" />

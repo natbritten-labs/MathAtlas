@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { makeRandom, gaussian } from '@/lib/quantum-mechanics/random';
 import { frequencies, rotaryScore, rotate } from '@/lib/language-models/rope';
-import { Axes, Board, Caption, Key, Panels, PixelSvg, linear, pathThrough } from '../shared/Kit';
+import { STATS, Axes, Board, Caption, Key, Panels, PixelSvg, linear, pathThrough } from '../shared/Kit';
 import { INK } from '../shared/palette';
 
 const D = 16;
@@ -94,7 +94,7 @@ export function RotaryPositions() {
           <ActionButton primary disabled={slide === 0} onClick={() => { setM(m + slide); setN(n + slide); }}>{slide === 0 ? 'No room to slide both' : `Slide both by ${slide > 0 ? '+' : '−'}${Math.abs(slide)}`}</ActionButton>
           <ActionButton onClick={() => setSeed((s) => s + 1)}>New query and key</ActionButton>
         </div>
-        <div className="grid grid-cols-3 gap-3">
+        <div className={STATS}>
           <DemoStat value={offset} label="offset m − n" />
           <DemoStat value={score.toFixed(3)} label="score" tone="amber" />
           <DemoStat value={theta[D / 2 - 1].toFixed(3)} label={`turn per position of the slowest pair, in radians (the fastest turns ${theta[0].toFixed(0)})`} />

@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { PUBLISHED } from '@/lib/language-models/costs';
-import { Board, Caption, Key, ModelGate } from '../shared/Kit';
+import { STATS, Board, Caption, Key, ModelGate } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useLM } from '../shared/useLM';
 
@@ -80,7 +80,7 @@ export function Bookshelf() {
       </ModelGate>
       <DemoControls>
         <OptionGroup aria-label="Order" value={order} onValueChange={setOrder} options={[{ value: 'size', label: 'Longest first' }, { value: 'author', label: 'By author' }]} />
-        <div className="grid grid-cols-3 gap-3">
+        <div className={STATS}>
           <DemoStat value={train.length ? `${train.length} books` : '–'} label={`by ${authors} authors`} />
           <DemoStat value={Number.isFinite(tokens) ? `${(tokens / 1e6).toFixed(1)}M` : '–'} label="tokens of training text" tone="blue" />
           <DemoStat value={Number.isFinite(seen) ? `${(seen / tokens).toFixed(1)}×` : '–'} label="times it read the library over" />

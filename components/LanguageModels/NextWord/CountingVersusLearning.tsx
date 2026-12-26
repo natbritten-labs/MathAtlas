@@ -6,7 +6,7 @@ import { NGramModel, bitsPerChar, generate as generateChars } from '@/lib/machin
 import { ALPHABET } from '@/lib/language-models/tokenizer';
 import { UNSEEN } from '@/lib/language-models/data/unseen';
 import { makeRandom } from '@/lib/quantum-mechanics/random';
-import { Axes, Board, Caption, Key, ModelGate, PixelSvg, linear } from '../shared/Kit';
+import { STATS, Axes, Board, Caption, Key, ModelGate, PixelSvg, linear } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 import { useSample } from '../shared/useSample';
@@ -98,7 +98,7 @@ export function CountingVersusLearning() {
       <DemoControls>
         <LabeledSlider label="Order n: characters of context, plus one" value={order} min={1} max={MAX_ORDER} onValueChange={setOrder} />
         <ActionButton onClick={() => setSeed((s) => s + 1)}>Draw new samples</ActionButton>
-        <div className="grid grid-cols-3 gap-3">
+        <div className={STATS}>
           <DemoStat value={Number.isFinite(score) ? score.toFixed(2) : '…'} label={`counting, order ${order}`} tone="blue" />
           <DemoStat value={Number.isFinite(transformer) ? transformer.toFixed(2) : '…'} label="transformer" tone="cyan" />
           <DemoStat value={counted ? counted.size.toLocaleString('en-US') : '…'} label="contexts counted" />
@@ -117,7 +117,7 @@ export function CountingVersusLearning() {
                     : `Order ${order} scores ${score.toFixed(2)} bits per character${Number.isFinite(transformer) ? `; the transformer, which shares what it learns between similar contexts, scores ${transformer.toFixed(2)}` : ''}.`}
         </DemoCallout>
         <DemoNote>
-          Counting models are built from about 250,000 characters of the training text with Witten–Bell smoothing; the transformer learned from all of it, about 28 million characters, so the comparison flatters it a little. Both are scored on the same
+          Counting models are built from about 250,000 characters of the training text with Witten–Bell smoothing; the transformer learned from all of it, about 28 million characters, so the comparison flatters it a little. Both are scored on the same{' '}
           {TEST.length.toLocaleString('en-US')} characters from the three books held out of training.
         </DemoNote>
       </DemoControls>

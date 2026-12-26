@@ -5,7 +5,7 @@ import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider
 import { ALPHABET, Tokenizer, vocabularyFromMerges } from '@/lib/language-models/tokenizer';
 import { UNSEEN } from '@/lib/language-models/data/unseen';
 import { vocabularyCost } from '@/lib/language-models/costs';
-import { Axes, Board, Caption, Key, ModelGate, PixelSvg, linear, pathThrough } from '../shared/Kit';
+import { STATS, Axes, Board, Caption, Key, ModelGate, PixelSvg, linear, pathThrough } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useLM } from '../shared/useLM';
 
@@ -64,7 +64,7 @@ export function VocabularySize() {
       </ModelGate>
       <DemoControls>
         <LabeledSlider label="Tokens in the vocabulary" value={size} min={ALPHABET.length} max={1024} step={1} onValueChange={setSize} />
-        <div className="grid grid-cols-3 gap-3">
+        <div className={STATS}>
           <DemoStat value={at.tokens ? (TEXT.length / at.tokens).toFixed(2) : '–'} label="characters per token" tone="blue" />
           <DemoStat value={at.table ? at.table.toLocaleString('en-US') : '–'} label="numbers in the token table" />
           <DemoStat value={at.perChar ? `${(at.perChar / 1e6).toFixed(2)}M` : '–'} label="operations per character" tone="cyan" />

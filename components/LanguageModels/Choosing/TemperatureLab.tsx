@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { entropyBits, reshape, topIndices } from '@/lib/language-models/sampling';
 import { softmax } from '@/lib/language-models/model';
-import { Board, Caption, Key, ModelGate, Panels, ProbBars, TextField, shown } from '../shared/Kit';
+import { STATS, Board, Caption, Key, ModelGate, Panels, ProbBars, TextField, shown } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 
@@ -62,7 +62,7 @@ export function TemperatureLab() {
         <LabeledSlider label="Temperature" value={temperature} min={0} max={2} step={0.1} onValueChange={setTemperature} displayValue={temperature === 0 ? '0 (greedy)' : temperature.toFixed(1)} />
         <LabeledSlider label="Top-p" value={topP} min={0.05} max={1} step={0.05} onValueChange={setTopP} displayValue={topP >= 1 ? '1 (off)' : topP.toFixed(2)} />
         <ActionButton onClick={() => setSeed((s) => s + 1)}>Draw again</ActionButton>
-        <div className="grid grid-cols-3 gap-3">
+        <div className={STATS}>
           <DemoStat value={Number.isFinite(hRaw) ? hRaw.toFixed(2) : '–'} label="bits of uncertainty, model" tone="cyan" />
           <DemoStat value={Number.isFinite(hShaped) ? hShaped.toFixed(2) : '–'} label="bits of uncertainty, sampled" tone="amber" />
           <DemoStat value={kept.toLocaleString('en-US')} label="tokens that can be chosen" />

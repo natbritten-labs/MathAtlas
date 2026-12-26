@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { normalize } from '@/lib/language-models/tokenizer';
-import { Board, Caption, ModelGate, TextArea, TokenStrip, plain } from '../shared/Kit';
+import { STATS, Board, Caption, ModelGate, TextArea, TokenStrip, plain } from '../shared/Kit';
 import { useLM } from '../shared/useLM';
 
 const EXAMPLES = [
@@ -50,7 +50,7 @@ export function TokenizerView() {
             <ActionButton key={i} onClick={() => setText(e)}>Example {i + 1}</ActionButton>
           ))}
         </div>
-        <div className="grid grid-cols-3 gap-3">
+        <div className={STATS}>
           <DemoStat value={clean.length} label="characters" />
           <DemoStat value={ids.length} label="tokens" tone="blue" />
           <DemoStat value={perToken ? perToken.toFixed(2) : '–'} label="characters per token" />

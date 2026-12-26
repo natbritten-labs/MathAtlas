@@ -11,7 +11,7 @@ import { LinearProbe } from '@/components/LanguageModels/Inside/LinearProbe';
 export const metadata: Metadata = {
   title: 'Looking Inside | How Language Models Work | MathAtlas',
   description:
-    'Find the attention heads a model needs to copy by switching them off, trace where a word’s influence flows with activation patching, and read whether a token is inside a quotation off the residual stream with a linear probe.',
+    'Take apart the circuit a model uses to copy, head by head and wire by wire, trace where a word’s influence flows with activation patching, and read whether a token is inside a quotation off the residual stream with a linear probe.',
 };
 
 export default function LookingInsidePage() {
@@ -23,20 +23,24 @@ export default function LookingInsidePage() {
       </Opening>
 
       <Part
-        title="Finding the Copying Heads"
-        intro="A small model trained only on runs of random words that repeat. Score its attention heads, then switch them off one at a time and see which ones the copying needs."
+        title="A Circuit You Can Take Apart"
+        intro="A small model that has learned to copy. Follow one word through its two layers, then switch off heads and cut the wires between them until you find what the copying depends on."
         demo={<InductionHunt />}
         minHeight={820}
       >
         <Prose>
-          Copying what came before is one of the first things language models learn, because text repeats: names, phrases, whole lines of code. Catherine Olsson and colleagues at Anthropic (2022) traced it to induction heads, which
-          look back to an earlier copy of the current token and predict whatever followed it then, and linked their appearance to a sudden drop in loss during training, the step in the second chart. This small model copies just as
-          well, but switching heads off shows it does so by a somewhat different route: the same skill can be built more than one way.
+          Copying what came before is one of the first things language models learn, because text repeats: names, phrases, whole lines of code. The trick takes two steps. A head in an early layer marks every word with the word before it. A
+          head in a later layer then looks for the word whose mark matches the word being read now, and predicts that word. Catherine Olsson and colleagues at Anthropic (2022) found such pairs, which they called induction heads, in models
+          of ordinary text, and linked their appearance to a sudden drop in the loss during training. The same drop is in the second chart.
+        </Prose>
+        <Prose>
+          Our copying model saw each run several times over in training. An earlier version that only ever saw a run twice learned to copy just as well by a different route, looking straight at the earlier copy, probably because one fixed
+          repeat can be found by its position. The same behaviour can come from different circuits, so what a model does never settles how it does it.
         </Prose>
         <Drawer title="Why switching off beats looking at attention">
           <p>
             An attention pattern says where a head reads from, not what it does with what it reads or whether later layers use it. A head can attend strongly and matter little, or attend diffusely and matter a great deal. Ablation
-            tests the effect directly, though it has its own catch: removing a head can let others compensate, and a head that is never normally zero can make a model behave unlike its normal self when zeroed.
+            tests the effect directly, and cutting a single wire tests one route between two parts (path patching). Both have a catch: removing a head can let others compensate, and a head that is never normally zero can make a model behave unlike its normal self when zeroed.
           </p>
         </Drawer>
       </Part>
@@ -76,10 +80,11 @@ export default function LookingInsidePage() {
       <Closing
         points={[
           'Every number in a model can be read; interpretability tries to explain them, mostly by intervening.',
-          'Switching heads off shows which ones a behaviour needs. Attention patterns alone do not explain the output.',
+          'Switching off heads and cutting the wires between them shows which parts a behaviour needs. Attention patterns alone do not.',
+          'Copying needs two layers: one marks each word with the word before it, the next searches for the mark.',
           'Activation patching copies one vector between runs to map where information flows.',
           'A linear probe shows a property can be read from the stream at some layer, not that the model uses it.',
-          'Findings in small models can guide work on large ones, but do not show how large models work.',
+          'The same behaviour can come from different circuits, so findings in a small model suggest what to look for in a large one and prove nothing about it.',
         ]}
       >
         <Link href="/how-language-models-work/paying-attention" className={LINK}>Paying Attention</Link> and <Link href="/how-language-models-work/the-residual-stream" className={LINK}>The Residual Stream</Link> for the parts

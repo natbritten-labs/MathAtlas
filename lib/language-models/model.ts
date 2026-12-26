@@ -161,6 +161,13 @@ function layerNormBack(dOut: Floats, xhat: Floats, rstd: Floats, g: Floats, dx: 
   }
 }
 
+/** What one head passes to a later one through the stream; heads are numbered layer × heads + head. */
+export interface Wire {
+  from: number;
+  to: number;
+  input: 'q' | 'k' | 'v';
+}
+
 /** Options that change a forward pass, for experiments. */
 export interface ForwardOptions {
   /** Heads to switch off, as layer × heads + head: their output is replaced by zeros. */
@@ -171,6 +178,14 @@ export interface ForwardOptions {
   trace?: boolean;
   /** Replace the residual stream entering layer `layer` at position `position` by `vector` (activation patching). */
   patch?: { layer: number; position: number; vector: ArrayLike<number> };
+  /**
+   * Cut wires between heads (path patching): head `to` forms its queries, keys or values from the stream as it would be
+   * if head `from`, in an earlier layer, wrote only its average over the text. That includes what the MLPs between
+   * them make of the write. Everything else still sees the real write.
+   */
+  cut?: readonly Wire[];
+  /** Heads (layer × heads + head) whose output is replaced by its average over the positions of the text. */
+  flatten?: ReadonlySet<number>;
   /** Replace head outputs (layer × heads + head) at every position by these T × headSize values. */
   headPatch?: ReadonlyMap<number, Floats>;
 }
@@ -320,6 +335,7 @@ export class Model {
     const trace: Trace | undefined = opts.trace
       ? { residual: [], attention: [], headWrite: [], headOut: [], mlpWrite: [], neurons: [], finalRstd: this.alloc(T) }
       : undefined;
+    const streams = new Map<string, Floats>();
     for (let l = 0; l < L; l++) {
       const b = this.blocks[l];
       if (opts.patch && opts.patch.layer === l) {
@@ -348,6 +364,7 @@ export class Model {
       matmul(c.a, b.wq, c.q, T, d, d);
       matmul(c.a, b.wk, c.k, T, d, d);
       matmul(c.a, b.wv, c.v, T, d, d);
+      if (opts.cut?.length) this.cutWires(l, tokens, c, opts, streams);
       const headWrites: Floats[] = [];
       const headOuts: Floats[] = [];
       const atts: Floats[] = [];
@@ -380,21 +397,18 @@ export class Model {
         }
         const patched = opts.headPatch?.get(off2);
         if (patched) for (let t = 0; t < T; t++) for (let j = 0; j < hs; j++) c.o[t * d + off + j] = patched[t * hs + j];
+        if (opts.flatten?.has(off2))
+          for (let j = off; j < off + hs; j++) {
+            let mean = 0;
+            for (let t = 0; t < T; t++) mean += c.o[t * d + j] / T;
+            for (let t = 0; t < T; t++) c.o[t * d + j] = mean;
+          }
         if (trace) {
           atts.push(P.slice());
           const ho = this.alloc(T * hs);
           for (let t = 0; t < T; t++) for (let j = 0; j < hs; j++) ho[t * hs + j] = c.o[t * d + off + j];
           headOuts.push(ho);
-          // This head's write: its slice of o times its rows of the output map.
-          const w = this.alloc(T * d);
-          for (let t = 0; t < T; t++)
-            for (let j = 0; j < hs; j++) {
-              const ov = c.o[t * d + off + j];
-              if (ov === 0) continue;
-              const row = (off + j) * d;
-              for (let m = 0; m < d; m++) w[t * d + m] += ov * b.wo[row + m];
-            }
-          headWrites.push(w);
+          headWrites.push(this.headWrite(c.o, b, h, T));
         }
       }
       if (trace) {
@@ -431,6 +445,47 @@ export class Model {
         logits[t * V + v] = s;
       }
     return { logits, trace, caches, final: { xhat: fhat, rstd: frstd, x: fin } };
+  }
+
+  /** What head h writes into the stream: its slice of the mixed values times its rows of the output map. */
+  private headWrite(o: Floats, b: Block, h: number, T: number): Floats {
+    const d = this.config.width;
+    const hs = this.headSize;
+    const w = this.alloc(T * d);
+    for (let t = 0; t < T; t++)
+      for (let j = h * hs; j < (h + 1) * hs; j++) {
+        const ov = o[t * d + j];
+        if (ov === 0) continue;
+        for (let m = 0; m < d; m++) w[t * d + m] += ov * b.wo[j * d + m];
+      }
+    return w;
+  }
+
+  /**
+   * Recompute the queries, keys or values of layer l's heads whose wires from earlier heads are cut, by reading them
+   * off the stream of a second run in which those earlier heads write only their average.
+   */
+  private cutWires(l: number, ids: ArrayLike<number>, c: LayerCache, opts: ForwardOptions, streams: Map<string, Floats>): void {
+    const { width: d, heads: H } = this.config;
+    const hs = this.headSize;
+    const T = ids.length;
+    const b = this.blocks[l];
+    for (let h = 0; h < H; h++)
+      for (const input of ['q', 'k', 'v'] as const) {
+        const from = [...new Set(opts.cut!.filter((e) => e.to === l * H + h && e.input === input && e.from < l * H).map((e) => e.from))].sort((x, y) => x - y);
+        if (!from.length) continue;
+        const key = `${l}:${from.join()}`;
+        let seen = streams.get(key);
+        if (!seen) {
+          seen = this.forward(ids, { ...opts, cut: undefined, trace: true, flatten: new Set(from) }).trace!.residual[l];
+          streams.set(key, seen);
+        }
+        const a = this.alloc(T * d);
+        layerNorm(seen, b.ln1g, b.ln1b, a, this.alloc(T * d), this.alloc(T), T, d);
+        const all = this.alloc(T * d);
+        matmul(a, input === 'q' ? b.wq : input === 'k' ? b.wk : b.wv, all, T, d, d);
+        for (let t = 0; t < T; t++) for (let j = h * hs; j < (h + 1) * hs; j++) c[input][t * d + j] = all[t * d + j];
+      }
   }
 
   /** Logits for one residual vector, through the final normalisation and the unembedding (the "logit lens"). */

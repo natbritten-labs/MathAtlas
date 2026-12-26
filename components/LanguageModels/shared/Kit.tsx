@@ -4,7 +4,7 @@ import React from 'react';
 import { INK } from './palette';
 import type { LM } from './useLM';
 
-export { Axes, Board, Caption, Key, Panels, PixelSvg, TextField, linear, pathThrough, superscript, useLoop, useWidth } from '@/components/Codes/shared/Kit';
+export { Axes, Board, Caption, Ink, Key, Panels, PixelSvg, TextField, linear, pathThrough, superscript, useLoop, useWidth } from '@/components/Codes/shared/Kit';
 export { useInView, tickText } from '@/components/CollatzConjecture/shared/chart';
 
 /** How a token's text is shown: spaces as a raised dot, newlines as a return arrow. */
@@ -137,8 +137,11 @@ export function probText(p: number): string {
 export function ModelGate({ lm, children, what = 'the model' }: { lm: LM; children: React.ReactNode; what?: string }) {
   if (lm.status === 'error')
     return (
-      <div className="p-4 text-sm" style={{ background: INK.background, color: INK.loss }}>
-        Could not load {what}: {lm.error}. Reload the page to try again.
+      <div role="alert" className="p-4 text-sm" style={{ background: INK.background, color: INK.loss }}>
+        <p>Could not load {what}: {lm.error}. The rest of the page still works.</p>
+        <button type="button" onClick={lm.retry} className="mt-3 min-h-9 rounded-md border px-3 py-1.5 text-sm focus-visible:outline-2 focus-visible:outline-yellow-300" style={{ borderColor: INK.faint, color: INK.text }}>
+          Try again
+        </button>
       </div>
     );
   if (lm.status === 'loading')
@@ -240,6 +243,9 @@ export function TextArea({ label, value, onChange, rows = 3, maxLength = 2000, e
     </label>
   );
 }
+
+/** A row of figures: three across on a wide screen; two on a phone, where an odd last one takes the whole row. */
+export const STATS = 'grid grid-cols-2 gap-3 [&>:last-child:nth-child(odd)]:col-span-2 sm:grid-cols-3 sm:[&>:last-child:nth-child(odd)]:col-span-1';
 
 /** Nats to bits. */
 export const bits = (nats: number): number => nats / Math.LN2;

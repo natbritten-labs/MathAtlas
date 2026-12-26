@@ -5,7 +5,7 @@ import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat 
 import { softmax } from '@/lib/language-models/model';
 import { entropyBits, sample, topIndices } from '@/lib/language-models/sampling';
 import { makeRandom } from '@/lib/quantum-mechanics/random';
-import { Board, Caption, ModelGate, ProbBars, TextField, TokenStrip, WhereNote, plain, probText, seedOf } from '../shared/Kit';
+import { STATS, Board, Caption, ModelGate, ProbBars, TextField, TokenStrip, WhereNote, plain, probText, seedOf } from '../shared/Kit';
 import { useJob, useLM } from '../shared/useLM';
 
 const START = 'Once upon a time there was a';
@@ -62,7 +62,7 @@ export function NextWordMachine() {
           <ActionButton onClick={() => setAdded((a) => a.slice(0, -1))} disabled={!added.length}>Undo</ActionButton>
           <ActionButton onClick={() => setAdded([])} disabled={!added.length}>Clear what was added</ActionButton>
         </div>
-        <div className="grid grid-cols-3 gap-3">
+        <div className={STATS}>
           <DemoStat value={ids.length} label="tokens in the context (128 at most)" />
           <DemoStat value={lead ? probText(lead.p) : '–'} label="chance of the top choice" tone="cyan" />
           <DemoStat value={p ? `${h.toFixed(1)} bits` : '–'} label="uncertainty (entropy)" />

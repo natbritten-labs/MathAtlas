@@ -5,7 +5,7 @@ import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat } from '@/comp
 import { rankCorrelation } from '@/lib/language-models/heads';
 import { softmax } from '@/lib/language-models/model';
 import { topIndices } from '@/lib/language-models/sampling';
-import { Axes, Board, Caption, Key, ModelGate, PixelSvg, TextField, TokenStrip, linear, plain, probText } from '../shared/Kit';
+import { STATS, Axes, Board, Caption, Key, ModelGate, PixelSvg, TextField, TokenStrip, linear, plain, probText } from '../shared/Kit';
 import { INK, heat } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 
@@ -67,7 +67,7 @@ export function AttentionVersusEffect() {
       </ModelGate>
       <DemoControls>
         <TextField label="Your text (the last 40 tokens are used; stays on this device)" value={text} onChange={setText} maxLength={300} mono={false} />
-        <div className="grid grid-cols-3 gap-3">
+        <div className={STATS}>
           <DemoStat value={ok ? name(mostAtt) : '–'} label="most attended" tone="amber" />
           <DemoStat value={ok ? name(mostEff) : '–'} label="most effect when left out" tone="rose" />
           <DemoStat value={Number.isFinite(rho) ? rho.toFixed(2) : '–'} label="rank correlation" />

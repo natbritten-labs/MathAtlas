@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
-import { Board, Caption, ModelGate, TextField, TokenStrip, plain } from '../shared/Kit';
+import { STATS, Board, Caption, ModelGate, TextField, TokenStrip, plain } from '../shared/Kit';
 import { INK, heat } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 
@@ -100,7 +100,7 @@ export function OneHead() {
           <OptionGroup aria-label="Layer" value={layer} onValueChange={setLayer} options={Array.from({ length: L }, (_, i) => ({ value: i, label: `Layer ${i + 1}` }))} />
           <OptionGroup aria-label="Head" value={head} onValueChange={setHead} options={Array.from({ length: H }, (_, i) => ({ value: i, label: `Head ${i + 1}` }))} />
         </div>
-        <div className="grid grid-cols-3 gap-3">
+        <div className={STATS}>
           <DemoStat value={best ? name(best.s) : '–'} label="gets the most attention" tone="amber" />
           <DemoStat value={best ? `${(100 * best.w).toFixed(0)}%` : '–'} label="of the weight" />
           <DemoStat value={rows.length ? rows.length : '–'} label="tokens it can see" />

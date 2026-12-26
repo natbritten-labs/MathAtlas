@@ -3,7 +3,7 @@
  *
  * What happens between pressing Enter and seeing the next word, shown on one small transformer trained for this
  * module and run in the browser: tokens, vectors, attention, positions, the residual stream, training, data, scale,
- * choosing words, interpretability, fine-tuning, reasoning, made-up answers and the cost of serving.
+ * choosing words, interpretability, fine-tuning, reasoning, made-up answers, tools and the cost of serving.
  */
 import type { LessonInfo } from './lesson-navigation';
 
@@ -82,7 +82,7 @@ export const HOW_LANGUAGE_MODELS_WORK_PAGES: LessonInfo[] = [
     slug: 'looking-inside',
     title: 'Looking Inside',
     shortTitle: 'Looking Inside',
-    description: 'Find the heads a model needs to copy by switching them off, trace where a word’s influence flows with activation patching, and read a property off the residual stream with a probe',
+    description: 'Take apart the circuit a model uses to copy, head by head and wire by wire, trace where a word’s influence flows with activation patching, and read a property off the residual stream with a probe',
     demoCount: 3,
   },
   {
@@ -107,6 +107,13 @@ export const HOW_LANGUAGE_MODELS_WORK_PAGES: LessonInfo[] = [
     demoCount: 3,
   },
   {
+    slug: 'tools-and-memory',
+    title: 'Tools and Memory',
+    shortTitle: 'Tools',
+    description: 'Push a note out of a model’s window and watch it forget, search a library to answer about strangers, and connect a calculator to a model that is poor at sums, then break it',
+    demoCount: 3,
+  },
+  {
     slug: 'making-it-fast',
     title: 'Making It Fast',
     shortTitle: 'Making It Fast',
@@ -117,7 +124,7 @@ export const HOW_LANGUAGE_MODELS_WORK_PAGES: LessonInfo[] = [
     slug: 'what-nobody-knows-yet',
     title: 'What Nobody Knows Yet',
     shortTitle: 'Open Questions',
-    description: 'Follow the history from Markov to reasoning models with dates and sources, project when public text could run out, and test whether passages leaked into a model’s training',
+    description: 'Follow the history from Markov to models that use tools, with dates and sources, project when public text could run out, and test whether passages leaked into a model’s training',
     demoCount: 3,
   },
 ];
