@@ -2785,6 +2785,30 @@ export function ProofAssistantsIcon({ className = '', size = 32 }: IconProps) {
   );
 }
 
+/** Cellular automata: a glider on its grid, with the two cells it is about to switch on */
+export function CellularAutomataIcon({ className = '', size = 32 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <rect x="9.5" y="2.5" width="6" height="6" rx="1.2" className="fill-amber-400" />
+      <rect x="16.5" y="9.5" width="6" height="6" rx="1.2" className="fill-amber-400" />
+      <rect x="2.5" y="16.5" width="6" height="6" rx="1.2" className="fill-amber-400" />
+      <rect x="9.5" y="16.5" width="6" height="6" rx="1.2" className="fill-amber-400" />
+      <rect x="16.5" y="16.5" width="6" height="6" rx="1.2" className="fill-amber-400" />
+      <rect x="2.5" y="9.5" width="6" height="6" rx="1.2" className="fill-amber-500" opacity="0.28" />
+      <rect x="9.5" y="9.5" width="6" height="6" rx="1.2" className="fill-amber-500" opacity="0.28" />
+      <rect x="23.5" y="9.5" width="6" height="6" rx="1.2" className="fill-sky-400" opacity="0.75" />
+      <rect x="9.5" y="23.5" width="6" height="6" rx="1.2" className="fill-sky-400" opacity="0.75" />
+      <rect x="23.5" y="23.5" width="6" height="6" rx="1.2" className="fill-slate-500" opacity="0.45" />
+      <rect x="23.5" y="16.5" width="6" height="6" rx="1.2" className="fill-slate-500" opacity="0.45" />
+      <rect x="16.5" y="23.5" width="6" height="6" rx="1.2" className="fill-slate-500" opacity="0.45" />
+      <rect x="2.5" y="2.5" width="6" height="6" rx="1.2" className="fill-slate-500" opacity="0.45" />
+      <rect x="16.5" y="2.5" width="6" height="6" rx="1.2" className="fill-slate-500" opacity="0.45" />
+      <rect x="23.5" y="2.5" width="6" height="6" rx="1.2" className="fill-slate-500" opacity="0.45" />
+      <rect x="2.5" y="23.5" width="6" height="6" rx="1.2" className="fill-slate-500" opacity="0.45" />
+    </svg>
+  );
+}
+
 /** Goldbach's conjecture: two primes on a balance, adding up to one even number */
 export function GoldbachIcon({ className = '', size = 32 }: IconProps) {
   return (
@@ -3311,6 +3335,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'goldbach-conjecture': GoldbachIcon,
   'coloring-the-plane': ColoringPlaneIcon,
   'proof-assistants': ProofAssistantsIcon,
+  'cellular-automata': CellularAutomataIcon,
   'diophantine-approximation': DiophantineIcon,
   'skolem-problem': SkolemIcon,
   'schanuels-conjecture': SchanuelIcon,

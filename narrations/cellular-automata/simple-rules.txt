@@ -1,0 +1,9 @@
+Picture a sheet of squared paper. Every square is a cell, and it is either on or off. Now give all the cells the same instruction. Count your eight neighbours. How many are on? Look that number up in a short list, and the list tells you whether you'll be on or off next time. Then everybody switches at once.
+
+That's a cellular automaton, and the first demo lets you write one. The list has eighteen entries, and you can change each of them by pressing a number. Live cells are amber. Try one of the named rules and then change a single entry. A quiet board can turn into a storm. Another change, and the whole thing dies.
+
+It's worth seeing one step done slowly, and that's the second demo. A frame moves over the board and shows the nine cells that matter for the one in the middle. Notice that the new board is drawn beside the old one. If cells were overwritten as we went along, the answer would depend on the order in which we visited them. With two boards, there's no such problem.
+
+In the third demo cells switch on and never go off again. We begin with a single cell. Say that a cell switches on when exactly one of its four neighbours is on. You might expect a plain diamond. You get a branching figure, full of gaps, that repeats itself at every doubling. Stanisław Ulam drew shapes like this in the early nineteen sixties. Change the grid to triangles or hexagons, and you get other shapes, some of them close to snowflakes.
+
+So the rule is short, and you know every bit of it. But could you have said beforehand what it would draw? Usually the only way to find out is to let it run.

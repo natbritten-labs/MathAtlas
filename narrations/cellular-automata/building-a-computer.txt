@@ -1,0 +1,9 @@
+Can the Game of Life do arithmetic? It has no wires and no switches, just cells that count their neighbours. But it has streams of gliders, and that turns out to be enough.
+
+Let a stream of gliders mean one, and an empty lane mean zero. In the first demo two streams cross. If both are on, the gliders meet in pairs and wipe each other out, so nothing comes through. If only one is on, it passes. So behind the crossing, the first lane says "first and not second". Switch the inputs and watch the lamps. Keep one stream always on and you have "not". Add another crossing and you have "and". From those two, every logical table can be built.
+
+The second demo is a workbench. There are six lanes and nine crossings. You decide what feeds each lane and which lamp to read. The page then runs the pattern, for every combination of inputs, and fills in the truth table from what really comes out. Try to make "or", or "exclusive or".
+
+The third demo is a complete machine of about eight hundred and fifty cells. A loop of gliders holds a row of zeros and ones. Reader streams look at each cell and its two neighbours, and what they find is written back into the loop as the next row. The machine is computing another cellular automaton, called rule one hundred and ten. The rows it has worked out appear beside it, and they're checked against the ordinary calculation.
+
+We should be careful about what this shows. Rule one hundred and ten can carry out any computation, but only on a row without end, and ours is short. That Life itself can compute anything was shown in nineteen eighty-two, and that's a statement about an unlimited plane. What you see here is the real thing on a small scale: one simple world, running another.

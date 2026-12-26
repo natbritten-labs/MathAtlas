@@ -1,0 +1,9 @@
+Put grains of sand on a grid, with one simple rule. A square that has four grains or more topples, and gives one grain to each of its four neighbours. Grains that fall over the edge are gone. That's all.
+
+In the first demo sand is poured on the middle square. You might expect a dull heap. What grows is an intricate, perfectly symmetrical figure, a bit like a carpet. Blue squares have one grain, green ones two, amber ones three. All of that pattern comes from a single point and one rule.
+
+In the second demo you do the toppling yourself. Often several squares are ready at once, and you can choose. Surely it matters which one goes first? Take any order you like, and compare with the other board. The final pile is the same, square for square. Deepak Dhar proved that in nineteen ninety. Even the number of times each square topples is the same.
+
+Because of this, piles can be added. Put one on top of another, let the sand settle, and you have a sum. The third demo does it for you. And if there's addition, is there a zero? The empty table is one, but a dull one. Among the piles that keep coming back as you add sand, there's another, and it's full of patterns. Add it to such a pile, thousands of grains, and after all the avalanches the first pile is back, grain for grain.
+
+The fourth demo drops one grain at a time and measures the avalanches. Most are tiny. Some run through the entire table. On the chart they fall along a line, which means that no size is typical. Per Bak, Chao Tang and Kurt Wiesenfeld introduced this in nineteen eighty-seven, and hoped it would explain earthquakes and much more. Take that part with care. Real sand mostly doesn't behave like this. Long grains of rice did.

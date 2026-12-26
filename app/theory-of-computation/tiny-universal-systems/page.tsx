@@ -141,7 +141,7 @@ export default function TinyUniversalSystemsPage() {
           <Link href="/theory-of-computation/the-church-turing-thesis" className={LINK}>
             The Church–Turing Thesis
           </Link>{' '}
-          for why all these models agree, <ModuleLink href="/fractals/cellular-automata">Fractals: Cellular Automata</ModuleLink> for the Game of Life, and{' '}
+          for why all these models agree, <ModuleLink href="/fractals/cellular-automata">Fractals: Cellular Automata</ModuleLink> for the Game of Life, <ModuleLink href="/cellular-automata/building-a-computer">Building a Computer</ModuleLink> for rule 110 run by gliders in Life, and{' '}
           <ModuleLink href="/collatz-conjecture/fractran-and-undecidability">FRACTRAN and Undecidability</ModuleLink>.
         </p>
       </SummaryCard>

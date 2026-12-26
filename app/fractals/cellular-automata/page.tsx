@@ -73,7 +73,7 @@ export default function CellularAutomataPage() {
           <li>Rules differ in what happens to one changed cell: it is forgotten, it stays put, it moves along, or it spreads.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
-          See also: <LessonLink slug="fractal-geometry">Fractal Geometry</LessonLink> for the same triangle cut out by hand, <ModuleLink href="/emergent-economies/segregation">Segregation</ModuleLink> for neighbours that move house, and <ModuleLink href="/combinatorics">Combinatorics</ModuleLink> for Pascal’s
+          See also: <ModuleLink href="/cellular-automata">Cellular Automata</ModuleLink> for a whole module about them, <LessonLink slug="fractal-geometry">Fractal Geometry</LessonLink> for the same triangle cut out by hand, <ModuleLink href="/emergent-economies/segregation">Segregation</ModuleLink> for neighbours that move house, and <ModuleLink href="/combinatorics">Combinatorics</ModuleLink> for Pascal’s
           triangle itself.
         </p>
       </SummaryCard>
