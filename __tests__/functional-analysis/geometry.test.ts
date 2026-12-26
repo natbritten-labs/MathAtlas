@@ -210,6 +210,18 @@ describe('crowds', () => {
     seven.forEach((p, i) => expect(fits(seven.slice(0, i), ...p)).toBe(true));
     expect(roomLeft(seven)).toBeNull();
     expect(roomLeft(seven.slice(0, 5))).not.toBeNull();
+    // Six at the edge leave a single place, the middle; whatever else is there, no place is missed.
+    expect(roomLeft(seven.slice(1))).toEqual([expect.closeTo(0, 9), expect.closeTo(0, 9)]);
+    for (let t = 0; t < 200; t++) {
+      const list: [number, number][] = [];
+      for (let q = 0; q < 60; q++) {
+        const [r, a] = [Math.sqrt(rng.uniform()), 2 * Math.PI * rng.uniform()];
+        if (fits(list, r * Math.cos(a), r * Math.sin(a))) list.push([r * Math.cos(a), r * Math.sin(a)]);
+      }
+      const spot = roomLeft(list);
+      if (spot) expect(fits(list, ...spot)).toBe(true);
+      else for (let i = -20; i <= 20; i++) for (let j = -20; j <= 20; j++) expect(fits(list, i / 20, j / 20)).toBe(false);
+    }
   });
   it('has an entry within ε of every curve that obeys the slope limit', () => {
     for (const K of [1, 3, 6])

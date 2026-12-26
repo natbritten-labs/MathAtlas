@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { inner, mix, N, sample, shape, size, type Curve } from '@/lib/functional-analysis/curves';
 import { distances, drawnEnergy, harmonicMean, layered, plainMean, probe, relaxWeierstrass, walk, weierstrassCurve, weierstrassEnergy, weierstrassExact, zigzag, zigzagEnergy } from '@/lib/functional-analysis/spaces';
 import { dodge, fejer, fractions, growingBlocks, harmonicOfPower, HUMP_TOP, humpAt, humpSum, lebesgueConstant, look, dirichlet, placeHumps, runningMeans, sharedDigits, windowRange } from '@/lib/functional-analysis/theorems';
-import { almostEigen, boxLevels, farey, farFromRange, harperBands, harperRow, harperTrace, plateaus, pluck, stringTones } from '@/lib/functional-analysis/spectra';
+import { almostEigen, boxLevels, endlessSpectrum, farey, farFromRange, harperBands, harperRow, harperTrace, plateaus, pluck, stringTones } from '@/lib/functional-analysis/spectra';
 import { askDelta, askPieces, askSlope, bump, bumpSlope, commutator, momentumParts, oscillatorPair, packetIn, portion, slide, slopeAndJumps, tent, throughRule, upTo } from '@/lib/functional-analysis/calculus';
 import { coupledStep, directions, MACHINES6, outOfRound, sliceEdge, smallestRoom, splitAction, splitError } from '@/lib/functional-analysis/strange';
 
@@ -60,8 +60,11 @@ describe('weak limits', () => {
 describe('the great theorems', () => {
   it('squeezes window averages together for a repeating pattern', () => {
     const p = [1, 0, 0, 1, 0];
-    expect(windowRange(p, 1)).toEqual({ from: 0, to: 1 });
-    expect(windowRange(p, 5)).toEqual({ from: 0.4, to: 0.4 });
+    expect(windowRange(p, 1)).toEqual({ from: 0, to: 1, low: 1, high: 0 });
+    expect(windowRange(p, 5)).toMatchObject({ from: 0.4, to: 0.4 });
+    const three = windowRange(p, 3);
+    const mean = (start: number) => [0, 1, 2].reduce((s, i) => s + p[(start + i) % 5], 0) / 3;
+    expect([mean(three.low), mean(three.high)]).toEqual([three.from, three.to]);
     const far = windowRange(p, 503);
     expect(far.to - far.from).toBeLessThan(0.01);
     expect(growingBlocks(2, 7)).toEqual([0, 1, 1, 0, 0, 0, 0]);
@@ -121,6 +124,31 @@ describe('spectra', () => {
     const well = [10, 20, 40].map((L) => boxLevels('well', L, 0));
     expect(new Set(well.map((w) => w.length)).size).toBe(1);
     expect(well[1][0]).toBeCloseTo(well[2][0], 1);
+  });
+  it('keeps the levels of the well still while the walls move away', () => {
+    const { points } = endlessSpectrum('well', 8)!;
+    expect(points.length).toBe(2);
+    for (let L = 12; L <= 40; L += 0.5) {
+      const levels = boxLevels('well', L, 0);
+      expect(levels.length).toBe(2);
+      levels.forEach((e, k) => expect(Math.abs(e - points[k])).toBeLessThan(0.03));
+    }
+  });
+  it('puts the levels of long boxes in the spectrum without walls, but for the waves at the walls', () => {
+    endlessSpectrum('bowl', 8)!.points.forEach((e, k) => expect(boxLevels('bowl', 30, 8)[k]).toBeCloseTo(e, 1));
+    const { bands } = endlessSpectrum('crystal', 8)!;
+    bands.slice(1).forEach(([lo], k) => expect(lo).toBeGreaterThan(bands[k][1]));
+    const levels = boxLevels('crystal', 40, 8);
+    const outside = levels.filter((e) => !bands.some(([lo, hi]) => e > lo - 0.03 && e < hi + 0.03));
+    // At most one wave at each wall in each gap.
+    expect(outside.length).toBeLessThanOrEqual(2 * bands.length);
+    expect(levels.length).toBeGreaterThan(20);
+    for (const [lo, hi] of bands) expect(levels.some((e) => e > lo && e < hi)).toBe(true);
+    expect(endlessSpectrum('mess', 8)).toBeNull();
+  });
+  it('never misses by less than the distance to the spectrum, even at a jump', () => {
+    const stairs = sample((x) => -0.75 + 0.5 * Math.floor(4 * x));
+    for (const width of [0.32, 0.08, 0.01]) expect(almostEigen(stairs, 0, width).miss).toBeGreaterThanOrEqual(0.25 - 1e-9);
   });
   it('finds level stretches and near eigenfunctions of a multiplier', () => {
     const m = sample((x) => (x < 0.25 ? 0.2 : x));

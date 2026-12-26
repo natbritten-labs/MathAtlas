@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
-import { eigenvaluesOf, symbolAt, truncation, windingAbout, type Symbol } from '@/lib/functional-analysis/matrices';
+import { cornerEigenvalues, symbolAt, windingAbout, type Symbol } from '@/lib/functional-analysis/matrices';
 import { Callout, clamp, disc, fmt, Grip, INK, KeepPoint, Key, label, LabeledSlider, Legend, paste, picture, planeAxes, planeOf, region, SMALL, Stage } from '../shared/kit';
 
 /** Numbers on the diagonals, from the highest above the main one to the lowest below. */
@@ -21,7 +21,7 @@ export function TruncationDemo() {
   const [z, setZ] = useState<[number, number]>([0.6, 0.35]);
   const { s, half } = SYMBOLS[id];
   const n = SIZES[k];
-  const own = useMemo(() => eigenvaluesOf(truncation(s, n)), [s, n]);
+  const own = useMemo(() => cornerEigenvalues(s, n), [s, n]);
   const curve = useMemo(() => Array.from({ length: 361 }, (_, i) => symbolAt(s, (i * Math.PI) / 180)), [s]);
   const inside = useMemo(() => picture(CELLS, CELLS, (d) => {
     for (let j = 0; j < CELLS; j++)
@@ -36,6 +36,7 @@ export function TruncationDemo() {
   const wind = windingAbout(s, ...z);
   const least = Math.min(...curve.map(([x, y]) => Math.hypot(x - z[0], y - z[1])));
   const onCurve = least < 0.02;
+  const allAtZero = own.every(([x, y]) => x === 0 && y === 0);
   return (
     <DemoFrame>
       <Stage
@@ -47,7 +48,7 @@ export function TruncationDemo() {
           paste(ctx, inside, v.X(-half), v.Y(half), 2 * half * v.unit, 2 * half * v.unit, true);
           region(ctx, curve.map(([x, y]) => [v.X(x), v.Y(y)] as const), null, INK.out, 2.4);
           for (const [x, y] of own) disc(ctx, v.X(x), v.Y(y), 4, INK.one);
-          label(ctx, `${n} eigenvalues of the ${n} × ${n} corner`, 10, 14, INK.one, 'left', SMALL);
+          label(ctx, `${n} eigenvalues of the ${n} × ${n} corner${allAtZero ? ', all at 0' : ''}`, 10, 14, INK.one, 'left', SMALL);
         }}
         overlay={(w, h) => {
           const v = planeOf(w, h, half);
@@ -71,9 +72,9 @@ export function TruncationDemo() {
         <Callout tone={id === 'even' ? 'teal' : undefined}>
           {id === 'even'
             ? <>With equal numbers above and below the diagonal the matrix is symmetric. The curve is flat, folded onto the stretch from −2 to 2, and here the corners do tell the truth: their eigenvalues fill it.</>
-            : <>The endless matrix has a whole region as its spectrum. A corner of it, however large, has eigenvalues that gather somewhere quite different{id === 'shift' ? ': all of them sit at 0' : ', along a thin line inside'}. Cutting an infinite problem down to a finite one can change the answer completely.</>}
+            : <>The endless matrix has a whole region as its spectrum. A corner of it, however large, has eigenvalues that gather somewhere quite different{allAtZero ? ': all of them sit at 0' : id === 'fish' ? ', along a few thin lines inside' : ', along a thin line inside'}. Cutting an infinite problem down to a finite one can change the answer completely.</>}
         </Callout>
-        <DemoNote>These matrices have the same number all along each diagonal and are named after Otto Toeplitz. A point off the curve belongs to the one-way spectrum exactly when the curve winds round it at least once. Eigenvalues of large corners are very sensitive to rounding, so the corner stops at {SIZES[SIZES.length - 1]} rows.</DemoNote>
+        <DemoNote>These matrices have the same number all along each diagonal and are named after Otto Toeplitz. A point off the curve belongs to the one-way spectrum exactly when the curve winds round it at least once. Where a matrix has numbers on one side of the main diagonal only, the eigenvalues of a corner are the numbers on that diagonal. Otherwise they are computed; in large corners they are very sensitive to rounding, so the corner stops at {SIZES[SIZES.length - 1]} rows.</DemoNote>
         <KeepPoint name="z" x={z[0]} y={z[1]} max={4} onRestore={(x, y) => setZ([x, y])} />
       </DemoControls>
     </DemoFrame>

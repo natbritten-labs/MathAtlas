@@ -5,7 +5,7 @@ import { makeRng } from '@/lib/mechanics/numerics';
 import { GRID, inner, mix, N, sample, shape, size } from '@/lib/functional-analysis/curves';
 import { blur, blurFactor, board, cosineParts, fredholm, fromCosines, fromSines, KERNELS, machine, MACHINES, mostStretched, rebuild, run, sineParts, takeApart, unblur, type KernelId, type MachineId } from '@/lib/functional-analysis/operators';
 import { fitThrough, halves, KINDS, slopeDot, slopeRepresenter, weightOf, windowWeight, type KindId } from '@/lib/functional-analysis/functionals';
-import { cmatrix, eigenvaluesOf, flow2, norm2by2, resolventProbe, symbolAt, toHessenberg, truncation, windingAbout } from '@/lib/functional-analysis/matrices';
+import { cmatrix, cornerEigenvalues, eigenvaluesOf, flow2, norm2by2, resolventProbe, symbolAt, toHessenberg, truncation, windingAbout } from '@/lib/functional-analysis/matrices';
 
 const rng = makeRng(11);
 describe('machines', () => {
@@ -178,6 +178,13 @@ describe('matrices that are not normal', () => {
       const near = Math.min(...Array.from({ length: n }, (_, m) => Math.hypot(x - Math.cos((2 * Math.PI * m) / n), y - Math.sin((2 * Math.PI * m) / n))));
       expect(Math.abs(Math.log10(probe(x, y, 14) / near))).toBeLessThan(0.05);
     }
+  });
+  it('reads the eigenvalues of a triangular corner off its diagonal, where rounding would scatter them', () => {
+    expect(cornerEigenvalues({ c: [0, 0, 0, 0.8, 0.8] }, 48)).toEqual(Array.from({ length: 48 }, () => [0, 0]));
+    expect(cornerEigenvalues({ c: [0.3, 2, 0] }, 3)).toEqual([[2, 0], [2, 0], [2, 0]]);
+    // Unequal neighbours: 2√(ab)·cos(kπ⁄(n+1)).
+    const own = cornerEigenvalues({ c: [0.5, 0, 1.5] }, 12).map(([x]) => x).sort((a, b) => b - a);
+    own.forEach((x, k) => expect(x).toBeCloseTo(2 * Math.sqrt(0.75) * Math.cos(((k + 1) * Math.PI) / 13), 8));
   });
   it('winds the right number of times', () => {
     const s = { c: [0, 0, 0, 1, 1] };

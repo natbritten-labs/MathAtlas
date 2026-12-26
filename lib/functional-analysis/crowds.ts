@@ -2,7 +2,11 @@
 import { makeRng } from '@/lib/mechanics/numerics';
 import type { Curve } from './curves';
 
-/** Points spread evenly in the unit ball of n dimensions: their distance from the middle and first coordinate. */
+const NEIGHBOURS = 12;
+/**
+ * Points spread evenly in the unit ball of n dimensions: their distances from the middle, their first coordinates, and the
+ * distances of pairs. Each point is paired with a dozen others, which gives a smooth picture from a small crowd.
+ */
 export function ballCrowd(n: number, count: number, seed = 1): { radius: Float64Array; first: Float64Array; apart: Float64Array } {
   const rng = makeRng(seed);
   const points = Array.from({ length: count }, () => {
@@ -14,7 +18,12 @@ export function ballCrowd(n: number, count: number, seed = 1): { radius: Float64
   return {
     radius: Float64Array.from(points, (p) => Math.sqrt(p.reduce((s, x) => s + x * x, 0))),
     first: Float64Array.from(points, (p) => p[0]),
-    apart: Float64Array.from({ length: count >> 1 }, (_, i) => Math.sqrt(points[2 * i].reduce((s, x, k) => s + (x - points[2 * i + 1][k]) ** 2, 0))),
+    apart: Float64Array.from({ length: count * NEIGHBOURS }, (_, i) => {
+      const [p, q] = [points[i % count], points[((i % count) + 1 + Math.floor(i / count)) % count]];
+      let s = 0;
+      for (let k = 0; k < n; k++) s += (p[k] - q[k]) ** 2;
+      return Math.sqrt(s);
+    }),
   };
 }
 /** Volume of the unit ball in n dimensions, and its share of the cube around it. */
@@ -26,13 +35,25 @@ export function ballVolume(n: number): number {
 
 /** True if a pebble at (x, y) lies in the unit disc and at least 1 from every other pebble. */
 export const fits = (list: readonly (readonly [number, number])[], x: number, y: number) => x * x + y * y <= 1 + 1e-9 && list.every(([a, b]) => Math.hypot(a - x, b - y) >= 1 - 1e-9);
-/** Is there any room left in the disc? Looks on a fine grid of places, and round the edge. */
+/**
+ * Is there any room left in the disc? The places still allowed are bounded by arcs of circles of radius 1, round the
+ * pebbles and round the disc. If there are any at all, one of them is where two of these circles cross.
+ */
 export function roomLeft(list: readonly (readonly [number, number])[]): [number, number] | null {
-  for (let i = 0; i < 720; i++) {
-    const t = (i * Math.PI) / 360;
-    if (fits(list, Math.cos(t), Math.sin(t))) return [Math.cos(t), Math.sin(t)];
-  }
-  for (let i = -50; i <= 50; i++) for (let j = -50; j <= 50; j++) if (fits(list, i / 50, j / 50)) return [i / 50, j / 50];
+  if (!list.length) return [0, 0];
+  const circles: (readonly [number, number])[] = [[0, 0], ...list];
+  for (let i = 0; i < circles.length; i++)
+    for (let j = i + 1; j < circles.length; j++) {
+      const [[a, b], [c, d]] = [circles[i], circles[j]];
+      const apart = Math.hypot(c - a, d - b);
+      if (apart > 2) continue;
+      const along = apart > 1e-12 ? [(c - a) / apart, (d - b) / apart] : [1, 0];
+      const rise = Math.sqrt(1 - (apart / 2) ** 2);
+      for (const side of [-1, 1]) {
+        const at: [number, number] = [(a + c) / 2 - side * rise * along[1], (b + d) / 2 + side * rise * along[0]];
+        if (fits(list, ...at)) return at;
+      }
+    }
   return null;
 }
 

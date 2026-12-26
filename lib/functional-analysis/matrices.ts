@@ -263,6 +263,15 @@ export interface Symbol {
 }
 const reach = (s: Symbol) => (s.c.length - 1) / 2;
 export const truncation = (s: Symbol, n: number): CMatrix => cmatrix(n, (i, j) => s.c[i - j + reach(s)] ?? 0);
+/**
+ * Eigenvalues of the n × n corner. With numbers on one side of the main diagonal only, the corner is triangular and
+ * they are exactly its diagonal entries; a general method would return the rounding noise of a very sensitive matrix.
+ */
+export function cornerEigenvalues(s: Symbol, n: number): [number, number][] {
+  const middle = reach(s);
+  const oneSided = [s.c.slice(0, middle), s.c.slice(middle + 1)].some((side) => side.every((c) => c === 0));
+  return oneSided ? Array.from({ length: n }, () => [s.c[middle], 0] as [number, number]) : eigenvaluesOf(truncation(s, n));
+}
 export function symbolAt(s: Symbol, t: number): [number, number] {
   let [x, y] = [0, 0];
   s.c.forEach((c, k) => {

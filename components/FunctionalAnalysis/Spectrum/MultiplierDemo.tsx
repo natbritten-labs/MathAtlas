@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoNote, DemoStat } from '@/components/shared/DemoControls';
 import { sample, type Curve } from '@/lib/functional-analysis/curves';
-import { almostEigen, farFromRange, plateaus } from '@/lib/functional-analysis/spectra';
+import { almostEigen, farFromRange, JUMP, plateaus } from '@/lib/functional-analysis/spectra';
 import { Callout, clamp, disc, fmt, Grip, INK, Key, label, LabeledSlider, layout, Legend, line, region, SketchPad, SMALL } from '../shared/kit';
 
 const PRESETS = {
@@ -13,8 +13,6 @@ const PRESETS = {
   wave: { name: 'A wave', at: (x: number) => 0.8 * Math.sin(2 * Math.PI * x) },
 } as const;
 const PAD = { y: [-1.2, 1.2] as const, x: [0, 1] as const, left: 34, right: 78, top: 24, bottom: 30 };
-/** A step between neighbours bigger than this is a jump, and what it skips is not in the spectrum. */
-const JUMP = 0.2;
 export function MultiplierDemo() {
   const [m, setM] = useState<Curve>(() => sample(PRESETS.terrace.at));
   const [height, setHeight] = useState(0.45);

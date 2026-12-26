@@ -1,17 +1,17 @@
 /** Limits for every sequence, humps that pile up, and a game that proves Baire's theorem. */
 
-/** The least and greatest average over any window of n neighbours, for a pattern of 0s and 1s that repeats for ever. */
-export function windowRange(pattern: readonly number[], n: number): { from: number; to: number } {
+/** The least and greatest average over any window of n neighbours, for a pattern that repeats for ever, and where such windows start. */
+export function windowRange(pattern: readonly number[], n: number): { from: number; to: number; low: number; high: number } {
   const L = pattern.length;
   const whole = Math.floor(n / L) * pattern.reduce((a, b) => a + b, 0);
-  let [from, to] = [Infinity, -Infinity];
+  let [from, to, low, high] = [Infinity, -Infinity, 0, 0];
   for (let s = 0; s < L; s++) {
     let t = whole;
     for (let i = 0; i < n % L; i++) t += pattern[(s + i) % L];
-    from = Math.min(from, t / n);
-    to = Math.max(to, t / n);
+    if (t / n < from) [from, low] = [t / n, s];
+    if (t / n > to) [to, high] = [t / n, s];
   }
-  return { from, to };
+  return { from, to, low, high };
 }
 /** Blocks of 0s and 1s of lengths growth⁰, growth¹, growth² …: the windows never agree. */
 export function growingBlocks(growth: number, length: number): number[] {

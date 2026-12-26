@@ -44,11 +44,16 @@ export const POTENTIALS = {
   mess: { name: 'Uneven ground', at: (x: number) => 3 + 1.7 * Math.sin(1.3 * x + 1) + 1.3 * Math.sin(2.17 * x + 4) + 1.1 * Math.cos(3.3 * x) },
 } as const;
 export type PotentialId = keyof typeof POTENTIALS;
+/** The ground about x, averaged over a cell of width h where it jumps, so that levels don't depend on where the grid falls. */
+function ground(id: PotentialId, x: number, h: number): number {
+  if (id !== 'well') return POTENTIALS[id].at(x);
+  return (-4 * Math.max(0, Math.min(1.5, x + h / 2) - Math.max(-1.5, x - h / 2))) / h;
+}
 /** Every level below `top` of −u″ + Vu in a box of length L with walls at its ends. */
 export function boxLevels(id: PotentialId, L: number, top: number, cap = 200): number[] {
   const n = Math.max(24, Math.round(L / 0.1));
   const h = L / (n + 1);
-  const diag = Float64Array.from({ length: n }, (_, i) => 2 / (h * h) + POTENTIALS[id].at(-L / 2 + (i + 1) * h));
+  const diag = Float64Array.from({ length: n }, (_, i) => 2 / (h * h) + ground(id, -L / 2 + (i + 1) * h, h));
   const out: number[] = [];
   for (let k = 0; k < Math.min(cap, n); k++) {
     const e = eigenvalue(diag, -1 / (h * h), k);
@@ -58,6 +63,52 @@ export function boxLevels(id: PotentialId, L: number, top: number, cap = 200): n
   return out;
 }
 
+/**
+ * The spectrum below `top` of the same operator on the whole line, without walls: its unbroken stretches, and its
+ * eigenvalues. For the uneven ground nobody hands us an answer, so there is none here.
+ */
+export function endlessSpectrum(id: PotentialId, top: number): { bands: [number, number][]; points: number[] } | null {
+  if (id === 'mess') return null;
+  if (id === 'empty') return { bands: [[0, top]], points: [] };
+  if (id === 'bowl') {
+    const w = Math.sqrt(0.35);
+    return { bands: [], points: Array.from({ length: Math.floor((top / w + 1) / 2) }, (_, k) => (2 * k + 1) * w) };
+  }
+  if (id === 'well') {
+    // Inside the well a wave cos(kx) or sin(kx), outside e^(−κ|x|), joined smoothly at 1.5, with k² + κ² = 4.
+    const join = (k: number, odd: boolean) => {
+      const kappa = Math.sqrt(4 - k * k);
+      return odd ? k * Math.cos(1.5 * k) + kappa * Math.sin(1.5 * k) : k * Math.sin(1.5 * k) - kappa * Math.cos(1.5 * k);
+    };
+    const solve = (odd: boolean, from: number, to: number) => {
+      let [a, b] = [from, to];
+      for (let i = 0; i < 60; i++) {
+        const mid = (a + b) / 2;
+        if (join(a, odd) * join(mid, odd) <= 0) b = mid;
+        else a = mid;
+      }
+      return ((a + b) / 2) ** 2 - 4;
+    };
+    return { bands: [[0, top]], points: [solve(false, 0.01, Math.PI / 3), solve(true, Math.PI / 3, 2)] };
+  }
+  // One period of the row: waves that repeat from cell to cell, and waves that change sign, are the edges of the bands.
+  const n = 25;
+  const h = 2.5 / n;
+  const ends = [1, -1].map((wrap) => {
+    const H = Array.from({ length: n }, () => Array<number>(n).fill(0));
+    for (let i = 0; i < n; i++) {
+      H[i][i] = 2 / (h * h) + POTENTIALS.crystal.at((i + 0.5) * h);
+      const next = (i + 1) % n;
+      H[i][next] = H[next][i] = (next ? -1 : -wrap) / (h * h);
+    }
+    return symmetricEigen(H).values.slice().sort((a, b) => a - b);
+  });
+  const bands = ends[0].map((e, k): [number, number] => [Math.min(e, ends[1][k]), Math.min(top, Math.max(e, ends[1][k]))]);
+  return { bands: bands.filter(([lo]) => lo < top), points: [] };
+}
+
+/** A step between neighbouring samples bigger than this is a jump, and what it skips is not in the spectrum. */
+export const JUMP = 0.2;
 /** Stretches of the grid where a curve stays level: each makes its height an eigenvalue of multiplication by it. */
 export function plateaus(m: Curve, least = 4): { height: number; from: number; to: number }[] {
   const out: { height: number; from: number; to: number }[] = [];
@@ -70,12 +121,13 @@ export function plateaus(m: Curve, least = 4): { height: number; from: number; t
   }
   return out;
 }
-/** For multiplication by m, joined up between samples: the best test function near height λ. */
+/** For multiplication by m, joined up between samples except across jumps: the best test function near height λ. */
 export function almostEigen(m: Curve, height: number, width: number): { centre: number; miss: number } {
   // Look for the place where m comes nearest, then take a box of the given width there.
   const at = (x: number) => {
     const t = Math.max(0, Math.min(N - 1, x * N - 0.5));
     const i = Math.min(N - 2, Math.floor(t));
+    if (Math.abs(m[i + 1] - m[i]) > JUMP) return m[Math.round(t)];
     return m[i] + (m[i + 1] - m[i]) * (t - i);
   };
   const missAt = (c: number) => {
@@ -87,7 +139,7 @@ export function almostEigen(m: Curve, height: number, width: number): { centre: 
   const consider = new Set<number>();
   for (let i = 0; i < N; i++) {
     consider.add((i + 0.5) / N);
-    if (i < N - 1 && (m[i] - height) * (m[i + 1] - height) < 0) consider.add((i + 0.5 + (height - m[i]) / (m[i + 1] - m[i])) / N);
+    if (i < N - 1 && (m[i] - height) * (m[i + 1] - height) < 0 && Math.abs(m[i + 1] - m[i]) <= JUMP) consider.add((i + 0.5 + (height - m[i]) / (m[i + 1] - m[i])) / N);
   }
   let best = { centre: 0.5, miss: Infinity };
   for (const c of consider) {
