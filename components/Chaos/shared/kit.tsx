@@ -177,6 +177,43 @@ export function paste(ctx: CanvasRenderingContext2D, image: HTMLCanvasElement | 
   ctx.restore();
 }
 
+export type Layer = { canvas: HTMLCanvasElement; image: ImageData } | null;
+type Colour = readonly [number, number, number];
+/** Puts a square speck at a place of the picture, in place of whatever is fainter there. `alpha` runs to 255. */
+type Put = (x: number, y: number, colour: Colour, alpha: number, size: number) => void;
+/**
+ * Thousands of specks, written straight into the pixels of a layer that is kept in a ref from one picture to
+ * the next. That many squares or lines a frame are too much for a slow graphics card; one image is not.
+ */
+export function pasteSpecks(ctx: CanvasRenderingContext2D, layer: { current: Layer }, w: number, h: number, paint: (put: Put, k: number) => void) {
+  const k = Math.min(2, window.devicePixelRatio || 1, 1600 / w);
+  const [wide, tall] = [Math.round(w * k), Math.round(h * k)];
+  if (layer.current?.canvas.width !== wide || layer.current.canvas.height !== tall) {
+    const canvas = picture(wide, tall, () => {});
+    const image = canvas?.getContext('2d')?.createImageData(wide, tall);
+    layer.current = canvas && image ? { canvas, image } : null;
+  }
+  const l = layer.current;
+  if (!l) return;
+  const d = l.image.data;
+  d.fill(0);
+  paint((x, y, colour, alpha, size) => {
+    const n = Math.max(1, Math.round(size * k));
+    const [px, py] = [Math.round(k * x - n / 2), Math.round(k * y - n / 2)];
+    for (let b = Math.max(0, py); b < Math.min(tall, py + n); b++)
+      for (let a = Math.max(0, px); a < Math.min(wide, px + n); a++) {
+        const o = 4 * (b * wide + a);
+        if (d[o + 3] > alpha) continue;
+        d[o] = colour[0];
+        d[o + 1] = colour[1];
+        d[o + 2] = colour[2];
+        d[o + 3] = alpha;
+      }
+  }, k);
+  l.canvas.getContext('2d')!.putImageData(l.image, 0, 0);
+  paste(ctx, l.canvas, 0, 0, w, h, true);
+}
+
 /** The class of a text box: large enough on a phone that the page does not zoom in on it. */
 const FIELD = 'w-full min-w-0 rounded-md border bg-background px-3 py-2 text-base outline-none focus-visible:ring-2 focus-visible:ring-primary sm:text-sm';
 export function TextField({ label: name, value, onChange, problem, max = 40, mono = false }: { label: string; value: string; onChange: (v: string) => void; problem?: string | null; max?: number; mono?: boolean }) {

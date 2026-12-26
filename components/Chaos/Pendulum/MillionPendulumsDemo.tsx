@@ -16,7 +16,7 @@ export function MillionPendulumsDemo() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const engine = useRef<Engine | null>(null);
   const box = useRef<HTMLDivElement>(null);
-  const [side, setSide] = useState(0);
+  const [{ side, card }, setKind] = useState({ side: 0, card: false });
   const [view, setView] = useState<PlaneView>(WHOLE_PLANE);
   const [t, setT] = useState(0);
   const [aim, setAim] = useState(4);
@@ -50,16 +50,24 @@ export function MillionPendulumsDemo() {
   }, []);
   useEffect(() => {
     if (!canvas.current) return;
-    const e = makeEngine(canvas.current);
-    engine.current = e;
-    if (!e) return;
-    setSide(e.side);
-    e.release(WHOLE_PLANE);
-    return () => {
-      engine.current = null;
-      e.dispose();
+    let live = true;
+    const start = (allowed?: boolean) => {
+      const e = makeEngine(canvas.current!, () => live && start(false), allowed);
+      engine.current = e;
+      if (!e) return;
+      setKind({ side: e.side, card: e.card });
+      setView(WHOLE_PLANE);
+      restart(WHOLE_PLANE);
     };
-  }, []);
+    // The page is shown first; trying out the card may take a moment.
+    const timer = setTimeout(start, 40);
+    return () => {
+      live = false;
+      clearTimeout(timer);
+      engine.current?.dispose();
+      engine.current = null;
+    };
+  }, [restart]);
   const place = (x: number, y: number) => {
     trails.current = [[], []];
     setPick([clamp(x, 0, 0.998), clamp(y, 0, 0.999)]);
@@ -70,7 +78,7 @@ export function MillionPendulumsDemo() {
     const e = engine.current;
     if (!e) return;
     const goal = playing ? Math.min(CROWD_LIMIT, clock.current + dt) : target.current;
-    const steps = Math.min(e.side > 200 ? 16 : 6, Math.round((goal - clock.current) / CROWD_STEP));
+    const steps = Math.min(e.most, Math.round((goal - clock.current) / CROWD_STEP));
     if (steps < 1) {
       if (playing && clock.current >= CROWD_LIMIT - CROWD_STEP) setPlaying(false);
       return;
@@ -108,7 +116,7 @@ export function MillionPendulumsDemo() {
     <DemoFrame>
       <div ref={box}>
         <Pair>
-          <Panel title={side ? `${(side * side).toLocaleString('en-GB')} pendulums, let go ${fmt(t, 1)} s ago` : 'Pendulums'}>
+          <Panel title={side ? `${(side * side).toLocaleString('en-GB')} pendulums, let go ${fmt(t, 1)} s ago` : 'Finding out how many pendulums this device can manage …'}>
             <div className="p-3 pt-1">
               <div className="relative mx-auto aspect-square w-full max-w-[460px]">
                 <canvas
@@ -174,11 +182,11 @@ export function MillionPendulumsDemo() {
           {t < 0.3
             ? 'At the moment of release the picture is smooth: neighbours do nearly the same thing.'
             : parted > 0.5
-              ? `These two were let go almost alike, and after ${fmt(t, 1)} seconds they are ${fmt(parted, 1)} m apart. Where the colours are ground to dust, this happens between every pair of neighbours.`
+              ? `These two were let go almost alike, and after ${fmt(t, 1)} seconds they are ${fmt(parted, 1)} m apart. Where the colours are ground to dust, this happens between nearly all neighbours.`
               : `At ${fmt(t, 1)} seconds the lower weights of these two are ${fmt(100 * parted, 1)} cm apart. In the smooth regions neighbours stay together for a long time; in the dust they soon part for good.`}
           {t > 15 ? ' By now the dusty parts have used up the seven digits of the arithmetic, so there the picture shows what kind of thing happens and not the true colour of each point.' : ''}
         </Callout>
-        <DemoNote>{side > 200 ? 'Every point is computed on your graphics card in single precision.' : side ? 'This browser gives no access to a suitable graphics card, so the processor follows 16,384 pendulums instead of a million.' : 'Preparing the pendulums.'} Two arms of one metre with equal weights at the joints, no friction. Hue shows the lower arm, lightness the upper one.</DemoNote>
+        <DemoNote>{card ? `Every point is computed on your graphics card in single precision.${side < 1000 ? ' There are fewer than a million, because this card would be too slow for that.' : ''}` : side ? 'This browser gives no access to a suitable graphics card, so the processor follows 16,384 pendulums instead of a million.' : 'Preparing the pendulums.'} Two arms of one metre with equal weights at the joints, no friction. Hue shows the lower arm, lightness the upper one.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

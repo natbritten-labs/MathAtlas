@@ -12,24 +12,6 @@ export const ROD_AT = 0.5;
 /** A rod is not a point: within this distance the fluid turns with it. */
 const CORE = 0.08;
 export type Schedule = 'both' | 'turns';
-/** Speed of the fluid when the rods spin with strengths a (first) and b (second). The dish wall is a streamline. */
-function swirl(x: number, y: number, a: number, b: number): Place {
-  let [u, v] = [0, 0];
-  const add = (cx: number, s: number) => {
-    const d = (x - cx) ** 2 + y * y + CORE * CORE;
-    u -= (s * y) / d;
-    v += (s * (x - cx)) / d;
-  };
-  if (a) {
-    add(-ROD_AT, a);
-    add(-1 / ROD_AT, -a);
-  }
-  if (b) {
-    add(ROD_AT, b);
-    add(1 / ROD_AT, -b);
-  }
-  return [u, v];
-}
 export interface Dye {
   x: Float64Array;
   y: Float64Array;
@@ -48,21 +30,40 @@ export function pour(count: number, rng: Rng, dyed: (x: number, y: number) => bo
   }
   return d;
 }
+/**
+ * Moves every speck by one Runge–Kutta step while the rods spin with strengths a (first) and b (second). Each rod
+ * has a mirror image outside the dish, which makes the wall a streamline. Written out in plain numbers, without
+ * small arrays, because it runs some hundred thousand times a frame.
+ */
 function carry(d: Dye, h: number, a: number, b: number): void {
   const { x, y } = d;
+  const soft = CORE * CORE;
+  const out = 1 / ROD_AT;
   for (let i = 0; i < x.length; i++) {
     const [x0, y0] = [x[i], y[i]];
-    const k1 = swirl(x0, y0, a, b);
-    const k2 = swirl(x0 + (h / 2) * k1[0], y0 + (h / 2) * k1[1], a, b);
-    const k3 = swirl(x0 + (h / 2) * k2[0], y0 + (h / 2) * k2[1], a, b);
-    const k4 = swirl(x0 + h * k3[0], y0 + h * k3[1], a, b);
-    x[i] = x0 + (h / 6) * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]);
-    y[i] = y0 + (h / 6) * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]);
-    const r = Math.hypot(x[i], y[i]);
-    if (r > 0.9995) {
-      x[i] *= 0.9995 / r;
-      y[i] *= 0.9995 / r;
+    let [px, py, dx, dy] = [x0, y0, 0, 0];
+    for (let k = 0; k < 4; k++) {
+      const yy = py * py + soft;
+      // Turning rate about each rod and its image.
+      const p = a ? a / ((px + ROD_AT) * (px + ROD_AT) + yy) : 0;
+      const p2 = a ? a / ((px + out) * (px + out) + yy) : 0;
+      const q = b ? b / ((px - ROD_AT) * (px - ROD_AT) + yy) : 0;
+      const q2 = b ? b / ((px - out) * (px - out) + yy) : 0;
+      const u = -py * (p - p2 + q - q2);
+      const v = p * (px + ROD_AT) - p2 * (px + out) + q * (px - ROD_AT) - q2 * (px - out);
+      const weight = k === 0 || k === 3 ? 1 : 2;
+      dx += weight * u;
+      dy += weight * v;
+      const next = k === 2 ? h : h / 2;
+      px = x0 + next * u;
+      py = y0 + next * v;
     }
+    const nx = x0 + (h / 6) * dx;
+    const ny = y0 + (h / 6) * dy;
+    const r2 = nx * nx + ny * ny;
+    const pull = r2 > 0.9995 * 0.9995 ? 0.9995 / Math.sqrt(r2) : 1;
+    x[i] = nx * pull;
+    y[i] = ny * pull;
   }
 }
 const STIR_STEP = 0.01;
@@ -112,34 +113,42 @@ export function unmixed(d: Dye, cells = 16): number {
 // ---------------------------------------------------------------------------
 
 const REACH = 0.28;
+/** Where `drag` leaves its answer: one shared pair, so that the inner loops make no garbage. */
+const pushed = { u: 0, v: 0 };
 /** Push given to the fluid at (x, y) by a rod at (px, py) moving by (dx, dy): a simple swirl pair that keeps area and dies out at the wall. */
-function drag(x: number, y: number, px: number, py: number, dx: number, dy: number, reach = REACH): Place {
+function drag(x: number, y: number, px: number, py: number, dx: number, dy: number, reach = REACH): void {
   // Stream function s = (dx·(y − py) − dy·(x − px)) · g · w, with g a bell about the rod and w zero at the wall.
-  const [u, v] = [x - px, y - py];
-  const g = Math.exp(-(u * u + v * v) / (2 * reach * reach));
+  const u = x - px;
+  const v = y - py;
   const e = 1 - x * x - y * y;
-  if (e <= 0) return [0, 0];
-  const w = e * e;
+  if (e <= 0) {
+    pushed.u = pushed.v = 0;
+    return;
+  }
+  const r2 = reach * reach;
+  const g = Math.exp(-(u * u + v * v) / (2 * r2)) * e;
   const c = dx * v - dy * u;
-  const sy = dx * g * w + c * g * (-v / (reach * reach)) * w + c * g * -4 * y * e;
-  const sx = -dy * g * w + c * g * (-u / (reach * reach)) * w + c * g * -4 * x * e;
-  return [sy, -sx];
+  pushed.u = g * (dx * e - (c * v * e) / r2 - 4 * c * y);
+  pushed.v = g * (dy * e + (c * u * e) / r2 + 4 * c * x);
 }
 /** Moves everything as the rod goes from a to b. `jitter` adds the wandering of molecules. */
 export function stroke(d: Dye, a: Place, b: Place, jitter = 0, rng?: Rng): void {
   const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.02));
   const [dx, dy] = [(b[0] - a[0]) / n, (b[1] - a[1]) / n];
   for (let k = 0; k < n; k++) {
-    const at = (s: number): Place => [a[0] + dx * (k + s), a[1] + dy * (k + s)];
-    const [p0, pm, p1] = [at(0), at(0.5), at(1)];
     for (let i = 0; i < d.x.length; i++) {
       const [x, y] = [d.x[i], d.y[i]];
-      const k1 = drag(x, y, ...p0, dx, dy);
-      const k2 = drag(x + k1[0] / 2, y + k1[1] / 2, ...pm, dx, dy);
-      const k3 = drag(x + k2[0] / 2, y + k2[1] / 2, ...pm, dx, dy);
-      const k4 = drag(x + k3[0], y + k3[1], ...p1, dx, dy);
-      d.x[i] = x + (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]) / 6;
-      d.y[i] = y + (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]) / 6;
+      let [u, v] = [0, 0];
+      // Runge–Kutta: at the start, twice half-way, at the end.
+      for (let j = 0; j < 4; j++) {
+        const s = j === 0 ? 0 : j === 3 ? 1 : 0.5;
+        drag(x + s * pushed.u, y + s * pushed.v, a[0] + dx * (k + s), a[1] + dy * (k + s), dx, dy);
+        const weight = s === 0.5 ? 2 : 1;
+        u += weight * pushed.u;
+        v += weight * pushed.v;
+      }
+      d.x[i] = x + u / 6;
+      d.y[i] = y + v / 6;
       if (jitter && rng) {
         const [x1, y1] = [d.x[i] + jitter * rng.gaussian(), d.y[i] + jitter * rng.gaussian()];
         if (x1 * x1 + y1 * y1 < 0.998) [d.x[i], d.y[i]] = [x1, y1];
@@ -204,7 +213,10 @@ function pushes(move: Swap, t: number): { at: Place[]; push: number[] } {
   const want = at.flatMap((_, i) => [(q[i][0] - p[i][0]) / (2 * d), (q[i][1] - p[i][1]) / (2 * d)]);
   const A = want.map((w, row) => {
     const [x, y] = at[row >> 1];
-    return [...want.map((_, col) => drag(x, y, ...at[col >> 1], col % 2 ? 0 : 1, col % 2 ? 1 : 0, BRAID_REACH)[row % 2]), w];
+    return [...want.map((_, col) => {
+      drag(x, y, at[col >> 1][0], at[col >> 1][1], col % 2 ? 0 : 1, col % 2 ? 1 : 0, BRAID_REACH);
+      return row % 2 ? pushed.v : pushed.u;
+    }), w];
   });
   for (let i = 0; i < 6; i++) {
     let k = i;
@@ -218,37 +230,41 @@ function pushes(move: Swap, t: number): { at: Place[]; push: number[] } {
   }
   return { at, push: A.map((r, i) => r[6] / r[i]) };
 }
-const saved = new Map<string, { at: Place[]; push: number[] }>();
-const pushesAt = (move: Swap, half: number) => {
-  const key = `${move}${half}`;
-  let v = saved.get(key);
-  if (!v) saved.set(key, (v = pushes(move, half / (2 * SWAP_STEPS))));
+const saved = new Map<string, { at: Place[]; push: number[] }[]>();
+/** The pushes at every half step of a swap. */
+const pushesOf = (move: Swap) => {
+  let v = saved.get(move);
+  if (!v) saved.set(move, (v = Array.from({ length: 2 * SWAP_STEPS + 1 }, (_, half) => pushes(move, half / (2 * SWAP_STEPS)))));
   return v;
 };
 /** Moves a speck through step k of a swap. */
 export function swapStep(p: Place, move: Swap, k: number): Place {
   const h = 1 / SWAP_STEPS;
-  const v = (x: number, y: number, half: number): Place => {
-    const { at, push } = pushesAt(move, half);
-    let [u, w] = [0, 0];
-    for (let i = 0; i < 3; i++) {
-      const d = drag(x, y, at[i][0], at[i][1], push[2 * i], push[2 * i + 1], BRAID_REACH);
-      u += d[0];
-      w += d[1];
-    }
-    return [u, w];
-  };
+  const table = pushesOf(move);
   const [x, y] = p;
-  const k1 = v(x, y, 2 * k);
-  const k2 = v(x + (h / 2) * k1[0], y + (h / 2) * k1[1], 2 * k + 1);
-  const k3 = v(x + (h / 2) * k2[0], y + (h / 2) * k2[1], 2 * k + 1);
-  const k4 = v(x + h * k3[0], y + h * k3[1], 2 * k + 2);
-  return [x + (h / 6) * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]), y + (h / 6) * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1])];
+  let [u, w, du, dw] = [0, 0, 0, 0];
+  for (let j = 0; j < 4; j++) {
+    const s = j === 0 ? 0 : j === 3 ? 1 : 0.5;
+    const { at, push } = table[2 * k + 2 * s];
+    const [px, py] = [x + s * h * u, y + s * h * w];
+    u = 0;
+    w = 0;
+    for (let i = 0; i < 3; i++) {
+      drag(px, py, at[i][0], at[i][1], push[2 * i], push[2 * i + 1], BRAID_REACH);
+      u += pushed.u;
+      w += pushed.v;
+    }
+    const weight = s === 0.5 ? 2 : 1;
+    du += weight * u;
+    dw += weight * w;
+  }
+  return [x + (h / 6) * du, y + (h / 6) * dw];
 }
 /** A line of dye, refilled with points wherever it is stretched. */
 export function carryLine(line: Place[], map: (p: Place) => Place, gap = 0.02, limit = 60000): { line: Place[]; full: boolean } {
   const out: Place[] = [];
   let full = false;
+  let before = line[0];
   for (let i = 0; i < line.length; i++) {
     const p = map(line[i]);
     if (i) {
@@ -260,8 +276,9 @@ export function carryLine(line: Place[], map: (p: Place) => Place, gap = 0.02, l
         out.push(fm);
         add(m, b, fm, fb, depth + 1);
       };
-      add(line[i - 1], line[i], map(line[i - 1]), p, 0);
+      add(line[i - 1], line[i], before, p, 0);
     }
+    before = p;
     out.push(p);
     if (out.length > limit) {
       full = true;
