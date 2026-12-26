@@ -8,9 +8,11 @@ import { inside, type P2 } from '@/lib/pdes/mesh';
 import { colourAt, SWING } from '../shared/colours';
 import { paintMesh, ShapePad } from '../shared/ShapePad';
 import { Surface3D, type Model } from '../shared/Surface3D';
-import { ActionButton, Callout, chart, clamp, DemoControls, DemoFrame, DemoNote, fmt, Grip, INK, Keep, Key, LabeledSlider, Legend, OptionGroup, Pair, Panel, Row, Stage } from '../shared/kit';
+import { ActionButton, Callout, chart, clamp, DemoControls, DemoFrame, DemoNote, fmt, Grip, INK, Keep, Key, LabeledSlider, Legend, OptionGroup, Pair, Panel, PlayButtons, Row, Stage, useRunning } from '../shared/kit';
 
 const COUNT = 40;
+/** Seconds after which the film of one blow starts over. */
+const REPEAT = 9;
 /** A drum of any outline: draw it, strike it anywhere, watch it move and hear it. */
 export function AnyDrumDemo() {
   const [shape, setShape] = useState<P2[]>(() => SHAPES.find((s) => s.id === 'bean')!.shape(SPACING));
@@ -27,13 +29,16 @@ export function AnyDrumDemo() {
     drum.mesh.x.forEach((v, i) => points.set([v, drum.mesh.y[i], 0], 3 * i));
     return { points, triangles: drum.mesh.triangles.flat() };
   }, [drum]);
-  const clock = useRef(0);
-  useEffect(() => void (clock.current = 0), [amounts]);
+  const [running, setRunning] = useRunning();
+  const clock = useRef(0.5);
+  useEffect(() => void (clock.current = 0.5), [amounts]);
   // The tallest that the skin can get, for a fair scale.
-  const tall = useMemo(() => 0.42 / Math.max(1e-6, Math.sqrt(amounts.reduce((s, a) => s + a * a, 0)) * 1.5), [amounts]);
+  const tall = useMemo(() => 0.65 / Math.max(1e-6, Math.sqrt(amounts.reduce((s, a) => s + a * a, 0)) * 1.5), [amounts]);
   const heights = useRef(new Float64Array(0));
   const move = (points: Float32Array, colours: Float32Array, dt: number) => {
-    clock.current += dt;
+    if (running) clock.current += dt;
+    // The skin has come to rest by then, and is struck again.
+    if (!mode && clock.current > REPEAT) clock.current = 0;
     const t = clock.current;
     const n = points.length / 3;
     if (heights.current.length !== n) heights.current = new Float64Array(n);
@@ -41,14 +46,14 @@ export function AnyDrumDemo() {
     amounts.forEach((a, j) => {
       const w = Math.sqrt(drum.values[j]);
       // The film runs about fifty times slower than the sound.
-      const now = a * tall * Math.sin(w * 1.3 * t + (mode ? Math.PI / 2 : 0)) * (mode ? 1 : Math.exp(-0.09 * fading(drum.values[j]) * t));
+      const now = a * tall * Math.sin(w * 1.3 * t + (mode ? Math.PI / 2 : 0)) * (mode ? 1 : Math.exp(-0.035 * fading(drum.values[j]) * t));
       if (Math.abs(now) < 1e-6) return;
       const m = drum.modes[j];
       for (let i = 0; i < n; i++) z[i] += now * m[i];
     });
     for (let i = 0; i < n; i++) {
       points[3 * i + 2] = z[i];
-      const [r, g, b] = colourAt(SWING, 0.5 + clamp(z[i] * 1.6, -0.42, 0.42));
+      const [r, g, b] = colourAt(SWING, 0.5 + clamp(z[i] * 2, -0.42, 0.42));
       colours[3 * i] = (0.12 + r / 255) ** 2;
       colours[3 * i + 1] = (0.12 + g / 255) ** 2;
       colours[3 * i + 2] = (0.14 + b / 255) ** 2;
@@ -58,6 +63,7 @@ export function AnyDrumDemo() {
   const play = (at: [number, number] | null) => {
     const mix = at ? strike(drum, ...at) : amounts;
     clock.current = 0;
+    setRunning(true);
     sound.play((ctx, out) => playSamples(ctx, out, drumSound(drum.values, mix, 2.4, ctx.sampleRate), ctx.sampleRate, { onEnded: sound.ended }));
   };
   const hit = (a: number, b: number) => {
@@ -102,7 +108,7 @@ export function AnyDrumDemo() {
               overlay={(p) => (tool === 'strike' && !mode ? <Grip x={p.px(x)} y={p.py(y)} colour={INK.exact} name="Where the drum is struck" value={`${fmt(x, 2)}, ${fmt(y, 2)}`} onMove={(a, b) => { const q = p.at(a, b); if (inside(shape, ...q)) setSpot([q[0], q[1]]); }} onNudge={(a, b) => inside(shape, x + 0.05 * a, y + 0.05 * b) && setSpot([x + 0.05 * a, y + 0.05 * b])} /> : null)}
             />
           </Panel>
-          <Surface3D label="The skin of the drum in motion, in slow motion and with its height enlarged" model={model} move={move} threads={() => [{ points: rim, colour: INK.start }]} onTouch={(p, phase) => phase === 'start' && hit(p.x, p.y)} height={380} distance={5} />
+          <Surface3D label="The skin of the drum in motion, in slow motion and with its height enlarged" model={model} move={move} threads={() => [{ points: rim, colour: INK.start }]} onTouch={(p, phase) => phase === 'start' && hit(p.x, p.y)} height={380} distance={4.6} shine={0} />
         </Pair>
         <Stage
           label={`The notes in this sound; the lowest is ${fmt(pitch(drum.values[0]), 0)} hertz`}
@@ -124,7 +130,8 @@ export function AnyDrumDemo() {
         </Legend>
         <Row>
           <ActionButton primary onClick={() => play(null)}>{mode ? 'Play this note' : 'Strike it'}</ActionButton>
-          <OptionGroup aria-label="Pointer" options={[{ value: 'strike', label: 'Strike' }, { value: 'draw', label: 'Draw a new drum' }]} value={tool} onValueChange={setTool} />
+          <OptionGroup aria-label="Pointer" options={[{ value: 'strike', label: 'Tap to strike' }, { value: 'draw', label: 'Draw a new drum' }]} value={tool} onValueChange={setTool} />
+          <PlayButtons running={running} onToggle={() => setRunning(!running)} />
         </Row>
         <OptionGroup aria-label="Shape" options={SHAPES.map((s) => ({ value: s.id, label: s.name }))} value={name} onValueChange={choose} />
         <LabeledSlider label="One note alone" value={mode} min={0} max={COUNT} step={1} displayValue={mode ? `number ${mode}, ${fmt(pitch(drum.values[mode - 1]), 0)} Hz` : 'off: all of them'} onValueChange={setMode} />
@@ -138,7 +145,7 @@ export function AnyDrumDemo() {
             : `This blow makes note number ${strongest + 1} the loudest. Strike elsewhere and the same ${COUNT} notes come in another mixture. Only a new rim changes the notes themselves.`}
         </Callout>
         <DemoNote>
-          The rim you see is filled with {drum.mesh.triangles.length} triangles, and the first {COUNT} modes are worked out from them. The lowest are right to within about one per cent. All shapes have the same skin, tuned so that a round drum of radius 1 has its lowest note at 110 Hz. Sound comes only when you strike.
+          The rim you see is filled with {drum.mesh.triangles.length} triangles, and the first {COUNT} modes are worked out from them. The lowest are right to within about one per cent. All shapes have the same skin, tuned so that a round drum of radius 1 has its lowest note at 110 Hz. The film of a blow starts over by itself; sound comes only when you strike.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

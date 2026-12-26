@@ -94,8 +94,8 @@ export function BreakBumpDemo() {
         </Row>
         <OptionGroup aria-label="Experiment" options={[{ value: 'hump', label: 'A hump on calm water' }, { value: 'cosine', label: 'The cosine of 1965' }]} value={ring ? 'cosine' : 'hump'} onValueChange={(v) => (v === 'cosine' ? change(COSINE, true) : change(PRESETS[0][1]))} />
         <Stats>
-          {!ring && <DemoStat value={list(hidden)} label={`heights foretold: ${hidden.length} soliton${hidden.length === 1 ? '' : 's'} hidden in the start`} />}
-          <DemoStat value={list(tops)} label="peaks in the water now, tallest first" />
+          {!ring && <DemoStat className="col-span-2 sm:col-span-1" value={list(hidden)} label={`heights foretold: ${hidden.length} soliton${hidden.length === 1 ? '' : 's'} hidden in the start`} />}
+          <DemoStat className="col-span-2 sm:col-span-1" value={list(tops)} label="peaks in the water now, tallest first" />
           <DemoStat value={fmt(time, 1)} label="time" />
         </Stats>
         <Callout>

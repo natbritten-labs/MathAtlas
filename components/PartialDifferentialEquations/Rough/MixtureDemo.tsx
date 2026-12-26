@@ -34,8 +34,8 @@ export function MixtureDemo() {
     const [a, b] = [Math.floor(((x - (w - s) / 2) / s) * N), Math.floor((y / s) * N)];
     return a >= 0 && b >= 0 && a < N && b < N ? b * N + a : -1;
   };
-  // A rod cut out of the first row, with `many` tiles between a cold and a hot end.
-  const row = k.slice(0, N);
+  // A rod cut out of the middle row, with `many` tiles between a cold and a hot end.
+  const row = k.slice((N / 2) * N, (N / 2 + 1) * N);
   const steps = Array.from({ length: many * N }, (_, i) => 1 / row[i % N]);
   const total = steps.reduce((a, b) => a + b, 0);
   let sum = 0;
@@ -107,7 +107,7 @@ export function MixtureDemo() {
           }
         }} />
       </Panel>
-      <Panel title="Temperature along a thin rod cut from the top row, one end cold and one hot">
+      <Panel title="Temperature along a thin rod cut from the middle row, one end cold and one hot">
         <Stage label="Temperature along the rod" height={() => 170} draw={(ctx, w, h) => {
           const c = chart(ctx, w, h, { x: [0, 1], y: [0, 1], left: 14, right: 14, top: 10, bottom: 22 });
           for (let i = 0; i < many * N; i++) {

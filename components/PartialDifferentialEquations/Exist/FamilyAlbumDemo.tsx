@@ -59,15 +59,16 @@ const MEMBERS: Record<string, Member> = {
       each(f, () => [k + 0.16 * (r.uniform() - 0.5), 0, 0]);
     },
   },
+  // Its average sinks until the slight pull back to 0 holds it, near −135. The start and the colours allow for that.
   flame: {
     name: 'Kuramoto–Sivashinsky', law: <>u<sub>t</sub> = −Δu − Δ<sup>2</sup>u − ½|∇u|<sup>2</sup></>, rule: FLAME, params: [0.02, 0.8, 0.0025, 0.9995], speed: 2600, most: 48, dt: 0.025,
-    look: { value: (s, at) => 0.62 + 0.055 * s[at], glsl: 'return 0.62 + 0.055 * s.x;', colours: EMBER, relief: 9 },
+    look: { value: (s, at) => 0.5 + 0.03 * (s[at] + 134), glsl: 'return 0.5 + 0.03 * (s.x + 134.0);', colours: EMBER, relief: 9 },
     scale: ['behind', 'ahead'],
     text: 'A sheet of flame seen from the front. Its cells split, merge and never come to rest. The equation holds nothing random, and still nobody can foretell the picture for long.',
     dab: (from, to) => ({ from, to, radius: 7, state: [1.5, 0, 0, 0], stateWeight: [1, 0, 0, 0], add: true }),
     setup: (f, seed) => {
       const r = makeRng(seed);
-      each(f, () => [0.4 * (r.uniform() - 0.5), 0, 0]);
+      each(f, () => [-150 + 6 * (r.uniform() - 0.5), 0, 0]);
     },
   },
 };
@@ -88,7 +89,10 @@ export function FamilyAlbumDemo() {
     const { state } = h.engine.read();
     let main = 0;
     if (who === 'quantum') for (let i = 0; i < state.length; i += 4) main += state[i] ** 2 + state[i + 1] ** 2;
-    else main = spacing(state.filter((_, i) => i % 4 === 0), NX, NY).spacing;
+    else {
+      const u = state.filter((_, i) => i % 4 === 0);
+      main = who === 'unmix' ? spacing(u, NX, NY).spacing : u.reduce((a, b) => Math.max(a, b), -Infinity) - u.reduce((a, b) => Math.min(a, b), Infinity);
+    }
     setSeen((s) => ({ time: h.steps * m.dt, main, first: s.first || main }));
   };
   const clear = () => setSeen({ time: 0, main: 0, first: 0 });
@@ -124,10 +128,10 @@ export function FamilyAlbumDemo() {
         {m.knob && <LabeledSlider label={m.knob.label} value={knob} min={m.knob.min} max={m.knob.max} step={0.05} displayValue={fmt(knob, 2)} onValueChange={(v) => { setKnob(v); clear(); }} />}
         <Stats>
           <DemoStat value={fmt(seen.time, 0)} label="time" />
-          <DemoStat value={!seen.main ? '…' : who === 'quantum' ? `${fmt((100 * seen.main) / seen.first, 1)}%` : fmt(seen.main, 1)} label={who === 'quantum' ? 'of the total chance is still there' : 'commonest spacing, in cells'} />
+          <DemoStat value={!seen.main ? '…' : who === 'quantum' ? `${fmt((100 * seen.main) / seen.first, 1)}%` : fmt(seen.main, 1)} label={who === 'quantum' ? 'of the total chance is still there' : who === 'unmix' ? 'commonest spacing, in cells' : 'from the hindmost place to the foremost'} />
         </Stats>
         <Callout>{m.text}</Callout>
-        <DemoNote>{NX} × {NY} cells whose opposite edges are joined{who === 'quantum' ? ', with a wall round the rim' : ''}. {who === 'quantum' ? 'The numbers u are complex; short waves run a little too slowly on the grid. Walls have a finite height, so a trace leaks through them.' : 'Paint on it to disturb it.'}</DemoNote>
+        <DemoNote>{NX} × {NY} cells whose opposite edges are joined{who === 'quantum' ? ', with a wall round the rim' : ''}. {who === 'quantum' ? 'The numbers u are complex; short waves run a little too slowly on the grid. Walls have a finite height, so a trace leaks through them. The method keeps the total chance to within about a per cent.' : who === 'unmix' ? 'Paint on it to disturb it.' : 'The front also moves as a whole; that motion is held back by a slight pull and not shown. Paint on it to disturb it.'}</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

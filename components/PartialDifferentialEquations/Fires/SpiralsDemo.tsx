@@ -30,7 +30,7 @@ export function SpiralsDemo() {
   const [size, setSize] = useState(5);
   const [ease, setEase] = useState(0.02);
   const [running, setRunning] = useRunning();
-  const [beat, setBeat] = useState<{ trace: number[]; period: number; active: number }>({ trace: [], period: 0, active: 1 });
+  const [beat, setBeat] = useState<{ trace: number[]; period: number; active: number }>({ trace: [], period: 0, active: -1 });
   const probe = useRef<{ trace: number[]; last: number; period: number; up: boolean; since: number }>({ trace: [], last: 0, period: 0, up: false, since: 0 });
   const setup = (f: Field) => {
     for (let y = 0; y < NY; y++)
@@ -65,7 +65,7 @@ export function SpiralsDemo() {
     if (tool === 'calm') return { from, to, radius: size + 3, state: [0, 0, 0, 0], stateWeight: [1, 0, 0, 0], material: [1, 0, 0, 0], materialWeight: [1, 0, 0, 0] };
     return { from, to, radius: size, materialWeight: [1, 0, 0, 0] };
   };
-  const quiet = beat.active < 0.0005;
+  const quiet = beat.active >= 0 && beat.active < 0.0005;
   return (
     <DemoFrame>
       <FieldView
@@ -112,7 +112,7 @@ export function SpiralsDemo() {
         <LabeledSlider label="How hard it is to excite" value={ease} min={0.005} max={0.08} step={0.005} displayValue={fmt(ease, 3)} onValueChange={setEase} />
         <Stats>
           <DemoStat value={beat.period ? fmt(beat.period, 1) : 'none'} label="time from beat to beat at the ring" />
-          <DemoStat value={`${fmt(100 * beat.active, 0)}%`} label="of the sheet is excited" />
+          <DemoStat value={beat.active < 0 ? '…' : `${fmt(100 * beat.active, 0)}%`} label="of the sheet is excited" />
         </Stats>
         <Callout>
           {quiet && scene !== 'rest'

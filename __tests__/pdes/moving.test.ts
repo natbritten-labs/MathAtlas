@@ -135,6 +135,12 @@ describe('patterns', () => {
       expect(peaks(s.u)).toBeGreaterThan(2 * first);
     }
   }, 30000);
+  it('lets the skin of the demo take steps of a useful length', () => {
+    const s = animalSkin(0.055);
+    expect(skinStep(s, m, 0.045)).toBeGreaterThan(0.003);
+    const slowed = Array.from({ length: s.start.length - 1 }, (_, i) => s.weight.slice(s.start[i], s.start[i + 1]).reduce((a, b) => a + b, 0)).filter((v) => v > 0.999 * s.stiffest);
+    expect(slowed.length / s.start.length).toBeLessThan(0.02);
+  });
   it('covers an animal with a sound skin', () => {
     const s = animalSkin(0.07);
     const n = s.positions.length / 3;

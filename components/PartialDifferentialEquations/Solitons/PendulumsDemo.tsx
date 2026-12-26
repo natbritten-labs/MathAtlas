@@ -96,7 +96,7 @@ export function PendulumsDemo() {
   return (
     <DemoFrame>
       <div ref={box}>
-        <Surface3D label="A row of pendulums on a rubber band" model={model} move={move} threads={threads} height={360} distance={6.6} view={[-1.1, 0.42]} />
+        <Surface3D label="A row of pendulums on a rubber band" model={model} move={move} threads={threads} height={360} distance={6.2} view={[-1.3, 0.3]} />
         <Panel title="How far each pendulum has turned, along the row">
           <Stage label="Angle along the row, in whole turns" height={() => 160} draw={(ctx, w, h) => {
             const ticks = Array.from({ length: Math.floor(hi) - Math.ceil(lo) + 1 }, (_, i) => Math.ceil(lo) + i).filter((_, i, a) => i % Math.ceil(a.length / 6) === 0);

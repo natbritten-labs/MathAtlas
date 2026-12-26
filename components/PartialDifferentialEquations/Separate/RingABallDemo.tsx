@@ -6,7 +6,7 @@ import { colourAt, SWING } from '../shared/colours';
 import { Surface3D, type Model } from '../shared/Surface3D';
 import { ActionButton, Callout, chart, clamp, DemoControls, DemoFrame, DemoNote, fmt, INK, LabeledSlider, Panel, PlayButtons, Row, Stage, useRunning, useSimLoop } from '../shared/kit';
 
-const [LAT, LON] = [72, 120];
+const [LAT, LON] = [110, 180];
 const STEPS = 180;
 type V = [number, number, number];
 const unit = ([x, y, z]: V): V => {
@@ -18,7 +18,7 @@ const END = 4 * Math.PI;
 /** A ball struck at a point: waves run round it, meet on the far side and come back. */
 export function RingABallDemo() {
   const profile = useMemo(() => ballProfile(STEPS), []);
-  const [hits, setHits] = useState<V[]>([unit([0.5, -0.8, 0.5])]);
+  const [hits, setHits] = useState<V[]>([unit([-0.3, -0.5, 0.8])]);
   const [time, setTime] = useState(0.7);
   const [running, setRunning] = useRunning();
   const box = useRef<HTMLDivElement>(null);

@@ -19,7 +19,7 @@ export function CoatDemo() {
   const [skin, setSkin] = useState<Skin | null>(shared);
   const [scale, setScale] = useState(0.045);
   const [running, setRunning] = useRunning();
-  const [speed, setSpeed] = useState(6);
+  const [speed, setSpeed] = useState(8);
   useEffect(() => {
     if (skin) return;
     const t = setTimeout(() => setSkin((shared ??= animalSkin(0.055))), 60);
@@ -107,9 +107,9 @@ export function CoatDemo() {
             ? 'On so small an animal no spacing fits, neither round nor along, and the coat stays plain or nearly so. The recipe is the same as for the leopard.'
             : spots < 2.6
               ? 'Now a few spacings fit, and the animal comes out in large patches, with bands where it is thin.'
-              : 'Spots cover the body. Follow them down the tail: it is too thin for two spots side by side, so there they close into rings.'}
+              : 'Many spacings fit round the body, so spots come up all over it. Follow them down the tail: it is too thin for two spots side by side, so there they close into rings.'}
         </Callout>
-        <DemoNote>The rule of the demo above, on {skin ? (skin.positions.length / 3).toLocaleString('en-GB') : 'several thousand'} points of a closed surface, worked out on the processor. Touch the skin to add pigment-maker. The figure is nobody’s portrait: whether real cats use chemicals in this way is not settled.</DemoNote>
+        <DemoNote>The rule of the demo above, on {skin ? (skin.positions.length / 3).toLocaleString('en-GB') : 'several thousand'} points of a closed surface, worked out on the processor. The spreading is slowed at the few points that sit too close together, and a small animal needs shorter steps, so its coat takes longer. Touch the skin to add pigment-maker. The figure is nobody’s portrait: whether real cats use chemicals in this way is not settled.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

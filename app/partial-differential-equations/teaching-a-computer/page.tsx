@@ -27,7 +27,7 @@ export default function TeachingAComputerPage() {
         <Prose>
           A method that asks only the next point can fetch news from one point away and no further. If the shape moves by more than that, the method cannot know what it needs. Richard Courant, Kurt Friedrichs and Hans Lewy saw this in 1928. They were not thinking of computers, which did not exist yet. They wanted to prove that solutions exist.
         </Prose>
-        <Fact kind="Theorem" name="Stable means convergent (Lax and Richtmyer, 1956)">
+        <Fact kind="Theorem" name="Lax and Richtmyer, 1956">
           Take a linear problem in time that is well-posed, and a linear scheme whose error in a single step, divided by dt, tends to 0 with dt and h. Then the computed solutions tend to the true one for every start exactly if the scheme is stable: over any fixed span of time it enlarges no start by more than a fixed factor, however fine the grid.
         </Fact>
         <Drawer title="Testing one ripple at a time">

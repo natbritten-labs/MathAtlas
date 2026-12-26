@@ -72,7 +72,7 @@ export function ManyDimensionsDemo() {
         <LabeledSlider label="How near the hot face the point is" value={x} min={-0.9} max={0.95} step={0.05} displayValue={x === 0 ? 'in the middle' : fmt(x, 2)} onValueChange={setX} />
         <PlayButtons running={running} onToggle={() => setRunning(!running)} onReset={() => { run.current.key = ''; redraw((k) => k + 1); }} resetLabel="Start again" />
         <Stats>
-          <DemoStat value={s.count ? `${fmt(mean, 4)} ± ${fmt(doubt, 4)}` : '…'} label={`from ${s.count} walkers`} />
+          <DemoStat value={s.count ? `${fmt(mean, 3)} ± ${fmt(doubt, 3)}` : '…'} label={`from ${s.count} walkers`} />
           <DemoStat value={fmt(s.truth, 4)} label={x === 0 ? `exact: one face in ${2 * d}, so 1/${2 * d}` : 'exact, as an integral'} />
           <DemoStat value={d < 7 ? String(9 ** d) : sci(9 ** d, 0)} label="unknowns on a grid with nine points along each edge" />
         </Stats>

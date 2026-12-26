@@ -130,7 +130,9 @@ export function FindTheLeakDemo() {
                 ? 'The sensors smell nothing. That is news too: the leak is not upwind of them.'
                 : left > 0.08
                   ? 'Many places fit these readings. A sensor upwind or to one side tells you more than another one beside the first.'
-                  : 'The bright patch is small. Switch to digging and tap it.'}
+                  : left > 0.015
+                    ? 'The leak lies somewhere along this bright streak. One more sensor would shorten it, or take a chance and dig.'
+                    : 'The bright patch is small. Switch to digging and tap it.'}
         </Callout>
         <DemoNote>For each sensor the equation is solved once, backwards: the wind reversed, with the sensor as the source. That one answer says what the sensor would read for a leak anywhere. Solving forwards from every possible place would take {(NX * NY - SOLID.reduce((a, b) => a + b, 0)).toLocaleString('en-US')} solutions.</DemoNote>
       </DemoControls>

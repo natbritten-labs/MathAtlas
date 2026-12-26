@@ -35,11 +35,12 @@ export function RedLightDemo() {
   const [running, setRunning] = useRunning();
   const [, tick] = useState(0);
   const world = useRef<World | null>(null);
+  const begun = useRef(false);
   world.current ??= fresh(0.18);
   const w0 = world.current;
   const stop = (t: number) => (mode === 'timer' ? (t * UNIT) % (red + green) < red : mode === 'red');
   const box = useRef<HTMLDivElement>(null);
-  const run = (span: number) => {
+  const run = (span: number, quiet = false) => {
     const w = world.current!;
     const ratio = 0.9;
     const dt = ratio / N;
@@ -73,8 +74,13 @@ export function RedLightDemo() {
       }
     }
     w.through = w.through.filter((t) => t > w.time - 1);
-    tick((n) => n + 1);
+    if (!quiet) tick((n) => n + 1);
   };
+  // The road has been busy for three minutes when the reader arrives.
+  if (!begun.current) {
+    begun.current = true;
+    run(180 / UNIT, true);
+  }
   useSimLoop((dt) => run((dt * 9) / UNIT), running, box);
   const restart = (r = inflow) => {
     world.current = fresh(r);

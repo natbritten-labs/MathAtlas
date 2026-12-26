@@ -8,10 +8,10 @@ import { ActionButton, Callout, clamp, DemoControls, DemoFrame, DemoNote, disc, 
 
 const N = 110;
 const TINT: Record<Kind, string> = { elliptic: INK.now, parabolic: INK.start, hyperbolic: INK.other };
-const SPOTS: [string, number, number][] = [['Laplace’s equation', 0, 0], ['Heat', 1, 0], ['Waves', -2, 0], ['Waves the other way', 2, 0], ['Leaning', -1, 1.2]];
+const SPOTS: [string, number, number][] = [['Laplace’s equation', 0, 0], ['Heat', 1, 0], ['Waves', 2, 0], ['Waves the other way', -2, 0], ['Leaning', -1, 1.2]];
 /** Every equation with constant second-order terms is a point in a plane, and a circle divides them. */
 export function TypeDiscDemo() {
-  const [[d, b], setPoint] = useState<[number, number]>([-2, 0.5]);
+  const [[d, b], setPoint] = useState<[number, number]>([2, 0.5]);
   const kind = kindOf(d, b, 0.04);
   const lines = characteristics(d, b);
   const values = useMemo(() => {
@@ -69,7 +69,7 @@ export function TypeDiscDemo() {
             }}
             overlay={(w, h) => {
               const s = Math.min(w, h) / 5;
-              return <Grip x={w / 2 + d * s} y={h / 2 - b * s} colour={INK.exact} name="Equation" value={`${kind}, ${fmt(d, 2)}, ${fmt(b, 2)}`} onMove={(x, y) => move((x - w / 2) / s, (h / 2 - y) / s)} onNudge={(x, y) => setPoint([clamp(d + 0.1 * x, -1.6, 1.6), clamp(b + 0.1 * y, -1.6, 1.6)])} />;
+              return <Grip x={w / 2 + d * s} y={h / 2 - b * s} colour={INK.exact} name="Equation" value={`${kind}, ${fmt(d, 2)}, ${fmt(b, 2)}`} onMove={(x, y) => move((x - w / 2) / s, (h / 2 - y) / s)} onNudge={(x, y) => setPoint([clamp(d + 0.1 * x, -2.3, 2.3), clamp(b + 0.1 * y, -2.3, 2.3)])} />;
             }}
           />
         </Panel>
@@ -118,7 +118,7 @@ export function TypeDiscDemo() {
               ? 'Two families of lines carry news. The poke is felt inside one wedge, between its two edges, and nowhere else. One direction has become time.'
               : 'On the circle the two families of lines have merged into one. Add a single slope, and you have the heat equation: it is felt at once along a whole line, and never before.'}
         </Callout>
-        <DemoNote>What counts is the sign of B<sup>2</sup> − AC, where A, 2B and C are the three coefficients. For the wedge, the later side is taken to be the upper one. The picture on the circle includes one first-order term, without which nothing would happen.</DemoNote>
+        <DemoNote>What counts is the sign of B<sup>2</sup> − AC, where A, 2B and C are the three coefficients. Two opposite wedges are possible. The one that points upwards is taken as later, or the one to the right if they lie flat. The picture on the circle includes one first-order term, without which nothing would happen.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

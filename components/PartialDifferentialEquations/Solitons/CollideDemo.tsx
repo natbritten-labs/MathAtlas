@@ -159,7 +159,7 @@ export function CollideDemo() {
         <Stats>
           <DemoStat value={fmt(top, 2)} label="highest point now" />
           <DemoStat value={known ? (off < 0.0005 ? 'under 0.001' : fmt(off, 3)) : '…'} label="largest gap between solver and formula" />
-          {w0.pair && <DemoStat value={`+${fmt(ahead, 2)} and −${fmt(-behind, 2)}`} label="jumps ahead and back that the formula predicts" />}
+          {w0.pair && <DemoStat value={`+${fmt(ahead, 2)}, −${fmt(-behind, 2)}`} label="jumps ahead and back that the formula predicts" />}
           <DemoStat value={`${fmt(now[0], 2)} and ${fmt(now[1], 2)}`} label="amount of water, and sum of squares: both stay" />
         </Stats>
         <Callout>

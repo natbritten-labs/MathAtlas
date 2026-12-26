@@ -262,17 +262,16 @@ export function animalSkin(h: number): Skin {
   const start = new Int32Array(n + 1);
   const near: number[] = [];
   const weight: number[] = [];
-  let stiffest = 0;
+  const pull = link.map((m, i) => [...m.values()].reduce((s, w) => s + Math.max(0, w), 0) / areas[i]);
+  // A few slivers would force steps ten thousand times shorter than the rest of the skin needs. Points beside them count as larger than they are.
+  const stiffest = 2.5 * Float64Array.from(pull).sort()[n >> 1];
   link.forEach((m, i) => {
-    let s = 0;
+    const area = areas[i] * Math.max(1, pull[i] / stiffest);
     for (const [j, w] of m) {
       // Obtuse corners give slightly negative weights; leaving them out keeps the steps safe.
-      const q = Math.max(0, w) / areas[i];
       near.push(j);
-      weight.push(q);
-      s += q;
+      weight.push(Math.max(0, w) / area);
     }
-    stiffest = Math.max(stiffest, s);
     start[i + 1] = near.length;
   });
   const normals = new Float32Array(3 * n);
