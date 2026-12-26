@@ -77,7 +77,7 @@ export function newReservoir(channels: number, options: ReservoirOptions, rng: R
     out: new Float64Array(2 * n * channels),
   };
 }
-export function hear(r: Reservoir, u: ArrayLike<number>, at = 0): void {
+function hear(r: Reservoir, u: ArrayLike<number>, at = 0): void {
   const n = r.state.length;
   const next = new Float64Array(n);
   for (let i = 0; i < n; i++) {
@@ -89,7 +89,7 @@ export function hear(r: Reservoir, u: ArrayLike<number>, at = 0): void {
   r.state = next;
 }
 const feature = (r: Reservoir, i: number) => (i < r.state.length ? r.state[i] : r.state[i - r.state.length] ** 2);
-export function say(r: Reservoir): Float64Array {
+function say(r: Reservoir): Float64Array {
   const m = 2 * r.state.length;
   const out = new Float64Array(r.channels);
   for (let i = 0; i < m; i++) {

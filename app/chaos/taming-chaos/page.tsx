@@ -54,7 +54,7 @@ export default function TamingChaosPage() {
           Left alone, an orbit in the chaotic sea reaches a small target only by luck, after hundreds of steps. But all the places that it could reach soon lie within a hair’s breadth of where it is now. Choose the right one, and a few steps are enough.
         </Prose>
         <Prose>
-          Space probes use this. In 1982 NASA engineers led by Robert Farquhar sent an old satellite, ISEE-3, on a path past the Moon five times. With small burns, and the Moon’s gravity doing the rest, it was on its way to a comet that it reached in 1985.
+          Space probes use this. From 1982 on, NASA engineers led by Robert Farquhar steered an old satellite, ISEE-3, out of its place and past the Moon five times. With small burns, and gravity doing the rest, it was sent to a comet, which it reached in September 1985.
         </Prose>
       </DemoSection>
 

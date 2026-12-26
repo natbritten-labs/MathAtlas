@@ -1,7 +1,7 @@
 /** Order inside chaos: the kicked rotor as a picture, its most stubborn curves, and clouds that leak. */
 import { findRoot } from '@/lib/mechanics/numerics';
 
-export const TURN = 2 * Math.PI;
+const TURN = 2 * Math.PI;
 
 // ---------------------------------------------------------------------------
 // The picture: every pixel is a start, coloured by whether its neighbours fly apart
@@ -75,7 +75,7 @@ export interface Fate {
   wild: boolean;
 }
 /** Growth over n kicks is about log(n)/n on a smooth curve; this is the line drawn between the two. */
-export const calmLimit = (n: number): number => (2.2 * Math.log(n)) / n;
+const calmLimit = (n: number): number => (2.2 * Math.log(n)) / n;
 export function fateOf(x: number, y: number, K: number, steps: number): Fate {
   let [dx, dy, grow, gain, side] = [1, 0.618, 0, 0, 0];
   x -= Math.floor(x);
@@ -100,7 +100,7 @@ export function fateOf(x: number, y: number, K: number, steps: number): Fate {
   return { rate, turn: gain / steps, side: side / steps, wild: rate > calmLimit(steps) };
 }
 /** Colours for the fallback picture, matching the shader. */
-export function fateColour({ rate, turn, side }: Fate, steps: number): [number, number, number] {
+function fateColour({ rate, turn, side }: Fate, steps: number): [number, number, number] {
   const w = turn + 0.7 * side;
   const mix = (a: number[], b: number[], t: number) => a.map((v, i) => v + (b[i] - v) * t);
   const s = 0.5 - 0.5 * Math.cos(TURN * (w - Math.floor(w)) * 5);

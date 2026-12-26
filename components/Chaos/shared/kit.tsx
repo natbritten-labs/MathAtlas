@@ -178,7 +178,7 @@ export function paste(ctx: CanvasRenderingContext2D, image: HTMLCanvasElement | 
 }
 
 /** The class of a text box: large enough on a phone that the page does not zoom in on it. */
-export const FIELD = 'w-full min-w-0 rounded-md border bg-background px-3 py-2 text-base outline-none focus-visible:ring-2 focus-visible:ring-primary sm:text-sm';
+const FIELD = 'w-full min-w-0 rounded-md border bg-background px-3 py-2 text-base outline-none focus-visible:ring-2 focus-visible:ring-primary sm:text-sm';
 export function TextField({ label: name, value, onChange, problem, max = 40, mono = false }: { label: string; value: string; onChange: (v: string) => void; problem?: string | null; max?: number; mono?: boolean }) {
   return (
     <label className="block space-y-1 text-sm">

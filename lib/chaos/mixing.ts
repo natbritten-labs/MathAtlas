@@ -13,7 +13,7 @@ export const ROD_AT = 0.5;
 const CORE = 0.08;
 export type Schedule = 'both' | 'turns';
 /** Speed of the fluid when the rods spin with strengths a (first) and b (second). The dish wall is a streamline. */
-export function swirl(x: number, y: number, a: number, b: number): Place {
+function swirl(x: number, y: number, a: number, b: number): Place {
   let [u, v] = [0, 0];
   const add = (cx: number, s: number) => {
     const d = (x - cx) ** 2 + y * y + CORE * CORE;
@@ -113,7 +113,7 @@ export function unmixed(d: Dye, cells = 16): number {
 
 const REACH = 0.28;
 /** Push given to the fluid at (x, y) by a rod at (px, py) moving by (dx, dy): a simple swirl pair that keeps area and dies out at the wall. */
-export function drag(x: number, y: number, px: number, py: number, dx: number, dy: number, reach = REACH): Place {
+function drag(x: number, y: number, px: number, py: number, dx: number, dy: number, reach = REACH): Place {
   // Stream function s = (dx·(y − py) − dy·(x − px)) · g · w, with g a bell about the rod and w zero at the wall.
   const [u, v] = [x - px, y - py];
   const g = Math.exp(-(u * u + v * v) / (2 * reach * reach));

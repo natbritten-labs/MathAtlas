@@ -62,7 +62,7 @@ export function stretchAlong(s: Sheet, start: Place, steps: number): Stretch {
 // The logistic rule with its dial switched to a word (Markus and Hess, Computers & Graphics 13, 553, 1989)
 // ---------------------------------------------------------------------------
 
-export const WORD_LIMIT = 12;
+const WORD_LIMIT = 12;
 /** Cleans typed text into a word of As and Bs, or says what is wrong. */
 export function parseWord(text: string, letters = 'AB', limit = WORD_LIMIT): string | { problem: string } {
   const w = text.toUpperCase().replace(/[\s,.]/g, '');
@@ -103,7 +103,7 @@ export function wordExponent(word: string, a: number, b: number, steps = 240, se
 
 export type Kneading = 'fold' | 'cut';
 /** Where a grain now at (x, y) was one kneading ago. */
-export const unknead = (x: number, y: number, kind: Kneading): Place => (y < 0.5 ? [x / 2, 2 * y] : kind === 'cut' ? [(x + 1) / 2, 2 * y - 1] : [1 - x / 2, 2 - 2 * y]);
+const unknead = (x: number, y: number, kind: Kneading): Place => (y < 0.5 ? [x / 2, 2 * y] : kind === 'cut' ? [(x + 1) / 2, 2 * y - 1] : [1 - x / 2, 2 - 2 * y]);
 export const knead = (x: number, y: number, kind: Kneading): Place => (x < 0.5 ? [2 * x, y / 2] : kind === 'cut' ? [2 * x - 1, (y + 1) / 2] : [2 - 2 * x, 1 - y / 2]);
 export function unkneadTimes(x: number, y: number, times: number, kind: Kneading): Place {
   for (let i = 0; i < times; i++) [x, y] = unknead(x, y, kind);
@@ -137,7 +137,7 @@ export function horseshoe(x: number, y: number): Place | null {
   return null;
 }
 /** The point whose future spells `future` and whose past, latest first, spells `past`; both are repeated for ever. */
-export function pointOf(future: string, past: string): Place {
+function pointOf(future: string, past: string): Place {
   let x = 0.5;
   let y = 0.5;
   const reps = (w: string) => Math.ceil(40 / w.length) * w.length;

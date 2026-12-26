@@ -80,7 +80,7 @@ export function agreement(phase: ArrayLike<number>, turn = 1): number {
 // ---------------------------------------------------------------------------
 
 /** Half the width of the bell of natural speeds, at half its height, in radians a second. */
-export const WIDTH = 0.5;
+const WIDTH = 0.5;
 /** For this bell (Lorentz's), agreement begins at twice that width. */
 export const CRITICAL = 2 * WIDTH;
 export const agreementFor = (pull: number): number => (pull <= CRITICAL ? 0 : Math.sqrt(1 - CRITICAL / pull));

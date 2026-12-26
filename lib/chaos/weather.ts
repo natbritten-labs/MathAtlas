@@ -102,7 +102,7 @@ export const typical = (v: ArrayLike<number>): number => {
 };
 
 /** How far one place's reading may correct another (Gaspari and Cohn 1999): 1 at home, 0 at twice `reach`. */
-export function taper(distance: number, reach: number): number {
+function taper(distance: number, reach: number): number {
   const r = distance / reach;
   if (r >= 2) return 0;
   if (r <= 1) return 1 - (5 / 3) * r ** 2 + (5 / 8) * r ** 3 + (1 / 2) * r ** 4 - (1 / 4) * r ** 5;

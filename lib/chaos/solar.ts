@@ -5,13 +5,13 @@
  */
 import { solveKepler } from '@/lib/mechanics/orbits';
 
-export const GM = 4 * Math.PI ** 2;
+const GM = 4 * Math.PI ** 2;
 
 /**
  * Moves r, v (three numbers each, at `o`) along their Kepler orbit for a time h. Returns false if the orbit
  * is not an ellipse or the solution fails.
  */
-export function drift(r: Float64Array, v: Float64Array, o: number, h: number, mu = GM): boolean {
+function drift(r: Float64Array, v: Float64Array, o: number, h: number, mu = GM): boolean {
   const [x, y, z, u, w, q] = [r[o], r[o + 1], r[o + 2], v[o], v[o + 1], v[o + 2]];
   const r0 = Math.sqrt(x * x + y * y + z * z);
   const inverse = 2 / r0 - (u * u + w * w + q * q) / mu;
@@ -79,7 +79,7 @@ export const GIANTS: readonly Giant[] = [
   { name: 'Neptune', mass: 1 / 19412.2598, a: 30.06992276, e: 0.00859048, i: 1.77004347, node: 131.78422574, peri: 44.96476227, L: -55.12002969, colour: '#818cf8' },
 ];
 const DEG = Math.PI / 180;
-export function placeOnOrbit(el: Elements, mu = GM): { r: [number, number, number]; v: [number, number, number] } {
+function placeOnOrbit(el: Elements, mu = GM): { r: [number, number, number]; v: [number, number, number] } {
   const M = (el.L - el.peri) * DEG;
   const E = solveKepler(M - 2 * Math.PI * Math.floor(M / (2 * Math.PI)), el.e);
   const b = Math.sqrt(1 - el.e * el.e);
@@ -122,7 +122,6 @@ export function newSystem(planets: readonly (Elements & { mass: number; name: st
   }
   return s;
 }
-export const copySystem = (s: System): System => ({ ...s, r: s.r.slice(), v: s.v.slice(), m: s.m.slice() });
 /** Nearer than one Hill radius counts as a close encounter, for which the method was not made. */
 const HILL = (m: number) => Math.cbrt(m / 3);
 function kickAll(s: System, h: number) {
@@ -193,7 +192,7 @@ export function orbitOf(r: ArrayLike<number>, v: ArrayLike<number>, o: number, m
 // ---------------------------------------------------------------------------
 
 const JUPITER = GIANTS[0];
-export const JUPITER_YEAR = Math.sqrt(JUPITER.a ** 3 / (1 + JUPITER.mass));
+const JUPITER_YEAR = Math.sqrt(JUPITER.a ** 3 / (1 + JUPITER.mass));
 /** Steps in a Jupiter year: about a third of an Earth year each. */
 const PER = 36;
 const H = JUPITER_YEAR / PER;

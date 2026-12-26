@@ -11,7 +11,7 @@ export interface Engine {
   read(i: number, j: number): ArrayLike<number>;
   dispose(): void;
 }
-export const GPU_SIDE = 1024;
+const GPU_SIDE = 1024;
 const CPU_SIDE = 128;
 
 function onCard(canvas: HTMLCanvasElement): Engine | null {

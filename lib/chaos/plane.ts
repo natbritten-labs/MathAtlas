@@ -37,7 +37,7 @@ export interface Rest {
   /** +1, or −1 for a saddle. */
   index: number;
 }
-export function slopes(pieces: readonly Piece[], x: number, y: number): [number, number, number, number] {
+function slopes(pieces: readonly Piece[], x: number, y: number): [number, number, number, number] {
   const h = 1e-4;
   const [a, b, c, d] = [flowAt(pieces, x + h, y), flowAt(pieces, x - h, y), flowAt(pieces, x, y + h), flowAt(pieces, x, y - h)];
   return [(a[0] - b[0]) / (2 * h), (c[0] - d[0]) / (2 * h), (a[1] - b[1]) / (2 * h), (c[1] - d[1]) / (2 * h)];
@@ -100,7 +100,7 @@ export function edgeTurns(pieces: readonly Piece[], n = 4000): number {
 // ---------------------------------------------------------------------------
 
 export type Spot = readonly [number, number];
-export function segmentsCross(a: Spot, b: Spot, c: Spot, d: Spot): boolean {
+function segmentsCross(a: Spot, b: Spot, c: Spot, d: Spot): boolean {
   const side = (p: Spot, q: Spot, r: Spot) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
   return side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0;
 }

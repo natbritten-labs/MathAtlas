@@ -148,12 +148,12 @@ function arrive(offset: number, push: number, beat: number, phase: number, path?
   return [q, p];
 }
 /** Speed at the bottom of the swing along the curve that leaves the upright state. */
-export function speedOut(push: number, beat: number, phase: number): number {
+function speedOut(push: number, beat: number, phase: number): number {
   const s = findRoot((k) => Math.max(-3, Math.min(1, arrive(Math.exp(k), push, beat, phase)[0])), -RUN - 1, -RUN + 4, 1e-13, 200);
   return arrive(Math.exp(s), push, beat, phase)[1];
 }
 /** Speed at the bottom along the curve that leads into the upright state: the same swing run backwards and seen in a mirror. */
-export const speedIn = (push: number, beat: number, phase: number): number => speedOut(push, beat, Math.PI - phase);
+const speedIn = (push: number, beat: number, phase: number): number => speedOut(push, beat, Math.PI - phase);
 /** The measured gap: speed along the way out less speed along the way in. */
 export const measuredGap = (push: number, beat: number, phase: number): number => speedOut(push, beat, phase) - speedIn(push, beat, phase);
 

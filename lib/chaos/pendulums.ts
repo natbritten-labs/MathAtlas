@@ -73,7 +73,7 @@ void main() {
   }
   o = vec4(c / 4.0, 1.0);
 }`;
-export function shade(upper: number, lower: number): [number, number, number] {
+function shade(upper: number, lower: number): [number, number, number] {
   const l = 0.62 + 0.38 * Math.cos(upper);
   const f = (p: number) => Math.round(255 * Math.min(1, (0.5 + 0.5 * Math.cos(lower - p)) ** 0.9 * l + 0.05));
   return [f(0.35), f(2.3), f(4.4)];
@@ -165,7 +165,7 @@ export function realRuns(): RealRun[] {
 export const realState = (r: RealRun, i: number): number[] => Array.from(r.rows.subarray(4 * i, 4 * i + 4));
 
 /** Friction, inertia and all: the equations its builders use, with their fitted numbers. */
-export function realDerivative(_t: number, y: ArrayLike<number>, out: number[]): void {
+function realDerivative(_t: number, y: ArrayLike<number>, out: number[]): void {
   const { m1, m2, a1, a2, l1, i1, i2, k1, k2, g } = REAL_PENDULUM_FIT;
   const c = m2 * l1 * a2 * Math.cos(y[0] - y[1]);
   const s = m2 * l1 * a2 * Math.sin(y[0] - y[1]);

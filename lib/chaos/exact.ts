@@ -89,7 +89,7 @@ export interface Suspect {
   /** True if the same start always gives the same path. */
   lawful: boolean;
 }
-export const GOLDEN = (Math.sqrt(5) - 1) / 2;
+const GOLDEN = (Math.sqrt(5) - 1) / 2;
 const wrap = (x: number) => x - Math.floor(x);
 export const SUSPECTS: readonly Suspect[] = [
   { id: 'doubling', name: 'Double and wrap', rule: 'double x, keep what is after the point', step: (x) => wrap(2 * x), lawful: true },

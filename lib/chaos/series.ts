@@ -3,7 +3,7 @@ import { fftInPlace } from '@/lib/fourier/fft';
 import type { Rng } from '@/lib/mechanics/numerics';
 
 /** Average mutual information, in bits, between readings `lag` apart: how much one tells about the other. */
-export function shared(v: ArrayLike<number>, lag: number, bins = 24): number {
+function shared(v: ArrayLike<number>, lag: number, bins = 24): number {
   const n = v.length - lag;
   // Bins hold equal shares of the readings, so that no units are needed.
   const sorted = Float64Array.from(v).sort();

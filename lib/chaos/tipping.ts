@@ -11,18 +11,18 @@ const B = 2.09;
 const CARRY = 0.649;
 /** A quarter of the sunlight that reaches the Earth, W/m². */
 const SUN = 340;
-export const BANDS = 45;
+const BANDS = 45;
 /** Ground colder than this counts as covered with ice, °C. */
-export const ICE_AT = -10;
+const ICE_AT = -10;
 const DX = 1 / BANDS;
 /** Sine of the latitude in the middle of each band, equator to pole. */
-export const SINES = Float64Array.from({ length: BANDS }, (_, i) => (i + 0.5) * DX);
+const SINES = Float64Array.from({ length: BANDS }, (_, i) => (i + 0.5) * DX);
 const P2 = SINES.map((x) => (3 * x * x - 1) / 2);
 const LIGHT = P2.map((p) => 1 - 0.477 * p);
 /** Years the sea's top layer needs to feel a change; sets the clock of the animation. */
 const MEMORY = 4;
 
-export function absorbed(T: ArrayLike<number>, i: number): number {
+function absorbed(T: ArrayLike<number>, i: number): number {
   // Bare land and sea are darker towards the equator; ice throws most of the light back.
   const open = 1 - (0.303 + 0.0779 * P2[i]);
   // Half covered at the threshold, over a degree or so.
@@ -88,8 +88,8 @@ export function sunLoop(lo: number, hi: number, steps: number): { down: [number,
 
 const LOSS = 0.58;
 const POWER = 4;
-export const lakeRate = (x: number, load: number): number => load - LOSS * x + x ** POWER / (1 + x ** POWER);
-export const lakePull = (x: number): number => LOSS - (POWER * x ** (POWER - 1)) / (1 + x ** POWER) ** 2;
+const lakeRate = (x: number, load: number): number => load - LOSS * x + x ** POWER / (1 + x ** POWER);
+const lakePull = (x: number): number => LOSS - (POWER * x ** (POWER - 1)) / (1 + x ** POWER) ** 2;
 /** Resting levels at a load, lowest first. */
 export function lakeRests(load: number, top = 3.5): number[] {
   const out: number[] = [];
@@ -125,7 +125,7 @@ export interface Lake {
   /** One value for each unit of time. */
   record: number[];
 }
-export const LAKE_NOISE = 0.016;
+const LAKE_NOISE = 0.016;
 export function makeLakeNoise(seed: number) {
   return makeRng(seed).gaussian;
 }
@@ -185,8 +185,6 @@ export function nerveRest(current: number): Nerve {
   const v = (lo + hi) / 2;
   return { v, w: (v + CELL.a) / CELL.b };
 }
-/** Positive when small disturbances of the resting point grow. */
-export const nerveGrowth = (current: number): number => (1 - nerveRest(current).v ** 2 - CELL.slow * CELL.b) / 2;
 /** The two currents between which the resting point is unstable. */
 export function nerveThresholds(): [number, number] {
   const v = Math.sqrt(1 - CELL.slow * CELL.b);
