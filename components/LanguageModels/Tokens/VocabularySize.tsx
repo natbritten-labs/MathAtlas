@@ -24,7 +24,9 @@ export function VocabularySize() {
   const rows = useMemo(() => {
     if (!merges || !cfg) return [];
     const out: { v: number; tokens: number; perChar: number; table: number }[] = [];
-    for (let v = ALPHABET.length; v <= ALPHABET.length + merges.length; v += 25) {
+    const most = ALPHABET.length + merges.length;
+    for (let v = ALPHABET.length; v < most + 25; v += 25) {
+      if (v > most) v = most;
       const t = new Tokenizer(vocabularyFromMerges(merges.slice(0, v - ALPHABET.length))).encode(TEXT).length;
       const c = vocabularyCost({ ...cfg, vocab: v }, TEXT.length / t);
       out.push({ v, tokens: t, perChar: c.perCharacter, table: c.table });
@@ -32,7 +34,9 @@ export function VocabularySize() {
     return out;
   }, [merges, cfg]);
   const at = rows.reduce((best, r) => (Math.abs(r.v - size) < Math.abs(best.v - size) ? r : best), rows[0] ?? { v: 0, tokens: 0, perChar: 0, table: 0 });
-  const cheapest = rows.reduce((b, r) => (r.perChar < b.perChar ? r : b), rows[0] ?? at);
+  // What doubling the vocabulary to this size saved, against what it added to the token table.
+  const half = rows.reduce((b, r) => (Math.abs(r.v - at.v / 2) < Math.abs(b.v - at.v / 2) ? r : b), rows[0] ?? at);
+  const saved = Math.round(100 * (1 - at.perChar / Math.max(1, half.perChar)));
   const maxWork = Math.max(1, ...rows.map((r) => r.perChar));
 
   return (
@@ -74,9 +78,9 @@ export function VocabularySize() {
             ? 'Measuring…'
             : at.v <= 100
               ? `With only single characters the text is longest, ${at.tokens.toLocaleString('en-US')} tokens, and the whole network runs once per character. That is the costliest way to read it.`
-              : at.v === cheapest.v
-                ? `Around ${cheapest.v} tokens is the cheapest vocabulary for a model of this shape: beyond it, the bigger table and final layer cost more than the shorter text saves.`
-                : `With ${at.v} tokens the text takes ${at.tokens.toLocaleString('en-US')} tokens. For this small model the cheapest size is about ${cheapest.v}; a model with a wider, deeper body spends more per token on everything else, so a large vocabulary pays off sooner.`}
+              : at.v < 150
+                ? `A few merges go a long way: with ${at.v} tokens the text already takes ${at.tokens.toLocaleString('en-US')} tokens instead of ${rows[0].tokens.toLocaleString('en-US')}, and the network runs that much less often.`
+                : `Growing the vocabulary from ${half.v} tokens to ${at.v} cut the arithmetic per character by ${saved}%, while the token table grew from ${half.table.toLocaleString('en-US')} numbers to ${at.table.toLocaleString('en-US')}. ${at.v > 700 ? 'The curve is still falling here, but it has nearly flattened: each extra token is rarer than the last and saves less, while its row costs the same.' : 'Slide on and watch the saving shrink.'}`}
         </DemoCallout>
         <DemoNote>
           Operations per character counts multiply–adds in one forward pass, two per weight used, divided by characters per token. It leaves out attention over the context, which also shrinks when text takes fewer tokens. Each smaller

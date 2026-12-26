@@ -30,6 +30,11 @@ function passages(sample: string, encode: (s: string) => number[], context: numb
   return out;
 }
 
+const START = 'She put on her red shoes and danced and danced all through the night.';
+/** The first view: one word and a neuron it sets off that fires for whose something is. */
+const START_TOKEN = ' her';
+const START_NEURON = 70;
+
 /**
  * One MLP neuron at a time: tap a token of your text to list the neurons that fire most on it, then see the places in
  * 32 passages of the training text where the chosen neuron fires hardest.
@@ -41,7 +46,7 @@ export function NeuronExplorer() {
   const C = lm.info?.config.context ?? 128;
   const sample = useSample().text;
   const [layer, setLayer] = useState(0);
-  const [text, setText] = useState('She put on her red shoes and danced and danced all through the night.');
+  const [text, setText] = useState(START);
   const ids = useMemo(() => (tok ? tok.encode(text).slice(0, 64) : []), [tok, text]);
   const [pick, setPick] = useState<number | null>(null);
   const [neuron, setNeuron] = useState<number | null>(null);
@@ -52,14 +57,15 @@ export function NeuronExplorer() {
   const N = acts?.hidden ?? 640;
   const T = ids.length;
   const ok = acts && acts.acts.length === T * N;
-  // Default to the token with the single strongest neuron, so the first view shows something sharp.
+  // Default to the token with the single strongest neuron, so any new text starts on something sharp.
   const strongest = useMemo(() => {
     if (!ok) return { t: 0, n: 0 };
     let best = { t: 0, n: 0, a: -Infinity };
     for (let t = 1; t < T; t++) for (let n = 0; n < N; n++) if (acts.acts[t * N + n] > best.a) best = { t, n, a: acts.acts[t * N + n] };
     return best;
   }, [acts, ok, T, N]);
-  const t = pick !== null && pick < T ? pick : strongest.t;
+  const opening = tok && text === START && layer === 0 ? ids.findIndex((i) => tok.text(i) === START_TOKEN) : -1;
+  const t = pick !== null && pick < T ? pick : opening >= 0 ? opening : strongest.t;
   const ranked = useMemo(() => {
     if (!ok) return [];
     return Array.from({ length: N }, (_, n) => ({ n, a: acts.acts[t * N + n] }))
@@ -67,7 +73,7 @@ export function NeuronExplorer() {
       .slice(0, 6);
   }, [acts, ok, t, N]);
   useEffect(() => setNeuron(null), [t, layer, text]);
-  const n = neuron ?? ranked[0]?.n ?? 0;
+  const n = neuron ?? (pick === null && opening >= 0 && ranked.some((x) => x.n === START_NEURON) ? START_NEURON : ranked[0]?.n) ?? 0;
   const r = top.result && top.result.hidden === N ? top.result : null;
   const contexts = useMemo(() => {
     if (!r || !corpus || !tok) return [];

@@ -19,18 +19,23 @@ interface HeadData {
  * earlier token's key (a dot product, divided by the square root of the head size), the scores go through a softmax,
  * and the weights mix the earlier tokens' values.
  */
+const START = '"Come in," said the old woman, "and sit down by the fire," said she.';
+const isQuote = (s: string) => s.trim() === '"';
+
 export function OneHead() {
   const lm = useLM('story');
   const tok = lm.tokenizer;
   const L = lm.info?.config.layers ?? 4;
   const H = lm.info?.config.heads ?? 5;
-  const [text, setText] = useState('The little mermaid swam up to the surface, and she saw the prince on the ship.');
-  const [layer, setLayer] = useState(1);
-  const [head, setHead] = useState(0);
+  const [text, setText] = useState(START);
+  const [layer, setLayer] = useState(2);
+  const [head, setHead] = useState(3);
   const ids = useMemo(() => (tok ? tok.encode(text).slice(0, 64) : []), [tok, text]);
   const [query, setQuery] = useState<number | null>(null);
   useEffect(() => setQuery(null), [text]);
-  const qi = query !== null && query < ids.length ? query : ids.length - 1;
+  // The first view asks from the quotation mark that ends the second speech; any other text starts from its last token.
+  const closing = tok && text === START ? ids.findLastIndex((i) => isQuote(tok.text(i))) : -1;
+  const qi = query !== null && query < ids.length ? query : closing >= 0 ? closing : ids.length - 1;
   const { result } = useJob<HeadData>(lm, ids.length ? { kind: 'head', ids, layer, head } : null, `${ids.join(',')}|${layer}|${head}`, 120);
   const T = ids.length;
   const rows = useMemo(() => {
@@ -109,6 +114,8 @@ export function OneHead() {
           <DemoCallout>
             {!best
               ? 'Running the model…'
+              : qi > best.s && isQuote(tok!.text(ids[qi])) && isQuote(tok!.text(ids[best.s]))
+                ? `From a quotation mark, this head looks back ${behind} tokens to an earlier one, with ${(100 * best.w).toFixed(0)}% of its weight. Whether a speech is open decides what can come next, and this is one way to keep track. Nobody programmed it: training found it useful.`
               : best.s === 0 && qi > 0 && best.w < 0.4
                 ? `This head spreads its attention over the text so far. The largest share, ${(100 * best.w).toFixed(0)}%, goes to the very first token, a common resting place when nothing stands out.`
                 : best.s === 0 && qi > 0
