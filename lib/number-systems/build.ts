@@ -123,7 +123,8 @@ export function crowd(degree: number, size: number, lo: number, hi: number): Cro
     c[d] = 1;
     for (;;) {
       equations++;
-      for (const r of realRoots(c, lo, hi)) add(r, d);
+      // A factor x, or a root that counts twice, belongs to an equation of lower degree, and would come out blurred here.
+      if (d === 1 || c[0] !== 0) for (const r of realRoots(c, lo, hi)) if (d < 3 || Math.abs(slopeAt(c, r)) > 1e-4) add(r, d);
       let k = 0;
       while (k <= d) { c[k]++; if (c[k] <= size) break; c[k] = k === d ? 1 : -size; k++; }
       if (k > d) break;
@@ -131,6 +132,7 @@ export function crowd(degree: number, size: number, lo: number, hi: number): Cro
   }
   return { x: Float64Array.from(x), degree: Uint8Array.from(deg), equations };
 }
+const slopeAt = (c: readonly number[], x: number): number => { let v = 0; for (let k = c.length - 1; k >= 1; k--) v = v * x + k * c[k]; return v; };
 /** Real roots between two bounds, from the turning points of the polynomial, found the same way. */
 export function realRoots(c: readonly number[], lo: number, hi: number): number[] {
   let n = c.length - 1;

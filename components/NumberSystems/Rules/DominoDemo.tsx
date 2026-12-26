@@ -38,14 +38,17 @@ export function DominoDemo() {
             const y = 72 + 74 * r;
             if (!c) line(ctx, 6, y, w - 6, y, INK.axis, 1.5);
             const lean = i < falls ? clamp(at - i, 0, 1) : 0;
-            const angle = lean * (i === falls - 1 || (i + 1) % per === 0 ? Math.PI / 2 : 1.08) * (i === falls - 1 && cw < 40 ? 0.7 : 1);
+            // The last one before a gap, or at the end of a row, has nothing to lean on.
+            const last = i === falls - 1 || (i + 1) % per === 0;
+            const angle = lean * (last ? Math.PI / 2 : 1.08);
+            const tall = last ? 42 + (Math.min(42, cw * 0.62) - 42) * lean : 42;
             const truth = claim.holds(n);
             const col = i < falls && at > i ? INK.good : truth ? INK.one : INK.bad;
             ctx.save();
             ctx.translate(x + cw * 0.14, y - 1);
             ctx.rotate(angle);
             ctx.fillStyle = lean ? col : fade(col, 0.85);
-            ctx.fillRect(-cw * 0.28, -42, cw * 0.28, 42);
+            ctx.fillRect(-cw * 0.28, -tall, cw * 0.28, tall);
             ctx.restore();
             // A missing step shows as a gap in the floor.
             if (i < COUNT - 1 && !claim.step(n)) { line(ctx, x + cw * 0.3, y + 3, x + cw * 0.8, y + 3, INK.bad, 5); }
@@ -54,7 +57,7 @@ export function DominoDemo() {
         }}
       />
       <Legend>
-        <Key colour={INK.good}>fallen: proved</Key>
+        <Key colour={INK.good}>fallen</Key>
         <Key colour={INK.one}>standing, though true</Key>
         <Key colour={INK.bad}>false, or a step that fails</Key>
       </Legend>

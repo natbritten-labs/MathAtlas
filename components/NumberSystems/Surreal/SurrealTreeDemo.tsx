@@ -30,7 +30,7 @@ export function SurrealTreeDemo() {
   const [centre, setCentre] = useState(0.45);
   const box = useRef<HTMLDivElement>(null);
   const spots = useRef<Spot[]>([]);
-  const drag = useRef({ x: 0, centre: 0, moved: false });
+  const drag = useRef({ x: 0, y: 0, centre: 0, moved: false });
   const z = useGlide(zoom);
   const node = walk(path);
   const name = plainS(node.value);
@@ -143,10 +143,11 @@ export function SurrealTreeDemo() {
           label={`The tree of surreal numbers. Chosen: ${name}, born on day ${dayText(node)}, between ${side(node.left)} and ${side(node.right)}.`}
           draw={draw}
           pointer={{
-            start: (x) => { drag.current = { x, centre: mid, moved: false }; return true; },
+            start: (x, y) => { drag.current = { x, y, centre: mid, moved: false }; return true; },
             move: (x, _y, _s, w) => { if (Math.abs(x - drag.current.x) > 6) drag.current.moved = true; if (drag.current.moved) setCentre(aim(drag.current.centre - (x - drag.current.x) / unit(w), zoom)); },
-            end: (x, y) => {
-              if (drag.current.moved) return;
+            end: () => {
+              const { x, y, moved } = drag.current;
+              if (moved) return;
               const hit = spots.current.map((s) => ({ ...s, d: Math.hypot(s.x - x, s.y - y) })).sort((a, b) => a.d - b.d)[0];
               if (hit && hit.d < 26) setPath(hit.path);
             },

@@ -52,15 +52,15 @@ export default function WhyItStopsAtEightPage() {
         <Result
           name="Hurwitz, 1898"
           statement={<>Suppose that numbers with n real parts can be multiplied, that the product respects sums and real multiples, that there is a 1, and that sizes multiply: |xy| = |x| |y| for the usual size. Then n is 1, 2, 4 or 8, and the system is ℝ, ℂ, ℍ or 𝕆.</>}
-        />
+        ></Result>
         <Result
           name="Frobenius, 1877"
           statement={<>Suppose that numbers with n real parts can be multiplied and divided, that the product respects sums and real multiples, that there is a 1, and that the brackets never matter. Nothing is said about sizes. Then the system is ℝ, ℂ or ℍ.</>}
-        />
+        ></Result>
         <Result
           name="Bott and Milnor, Kervaire, 1958"
           statement={<>Suppose that numbers with n real parts can be multiplied, the product respects sums and real multiples, and xy = 0 only if x or y is 0. No other law is asked for. Then n is 1, 2, 4 or 8.</>}
-        />
+        ></Result>
         <Drawer title="Why the last one needs topology">
           <p>The third theorem allows any rule of multiplication, however strange, and there are endless different systems with 2, 4 and 8 parts that satisfy it. Only the number of parts is limited.</p>
           <p>If you can divide in n parts, then you can comb the hair on a sphere in n-dimensional space smoothly in n − 1 independent directions at every point. Raoul Bott and John Milnor, and independently Michel Kervaire, showed that this is possible only for the spheres in 1, 2, 4 and 8 dimensions. Frank Adams settled a stronger question in 1960. The proofs use the topology of high-dimensional spheres. No proof of the third theorem by algebra alone is known.</p>

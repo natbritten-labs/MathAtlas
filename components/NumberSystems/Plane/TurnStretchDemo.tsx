@@ -18,7 +18,7 @@ export function TurnStretchDemo() {
   const [w0, setW0] = useState<P2>([1.4, 0.9]);
   const [mode, setMode] = useState<'flag' | 'product'>('flag');
   const [n, setN] = useState(14);
-  const [t, setT] = useState(1);
+  const [t, setT] = useState(14);
   const [running, setRunning] = useState(false);
   const box = useRef<HTMLCanvasElement>(null);
   const r = Math.hypot(...z);
