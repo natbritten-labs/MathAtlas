@@ -134,13 +134,3 @@ export function leapInCube(start: ArrayLike<number>, gauss: () => number, near =
 }
 /** Bell-shaped random numbers from even ones. */
 export const gaussian = (random: () => number) => () => Math.sqrt(-2 * Math.log(1 - random())) * Math.cos(2 * Math.PI * random());
-
-/** The chance of ever meeting a ball of radius a from distance r, before straying further than `limit`, in 1, 2 or 3 dimensions. An infinite limit is allowed. */
-export function meets(dimensions: 1 | 2 | 3, a: number, r: number, limit: number): number {
-  if (r <= a) return 1;
-  if (!Number.isFinite(limit)) return dimensions === 3 ? a / r : 1;
-  if (r >= limit) return 0;
-  if (dimensions === 1) return (limit - r) / (limit - a);
-  if (dimensions === 2) return Math.log(limit / r) / Math.log(limit / a);
-  return (1 / r - 1 / limit) / (1 / a - 1 / limit);
-}

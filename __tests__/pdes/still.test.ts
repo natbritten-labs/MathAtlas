@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { drape, gaussian, leapInCube, leaps, meets, paste, solveBoard } from '@/lib/pdes/laplace';
+import { drape, gaussian, leapInCube, leaps, paste, solveBoard } from '@/lib/pdes/laplace';
 import { harmonicSolver, meshOf } from '@/lib/pdes/mesh';
 import { SHAPES } from '@/lib/pdes/drums';
 import { allowed, images, newYard, plume, potential, pushed, suspects, type Room } from '@/lib/pdes/sources';
@@ -75,13 +75,6 @@ describe('walkers', () => {
       s += e[0] * e[0] - e[1] * e[1];
     }
     expect(Math.abs(s / 3000 - 0.32)).toBeLessThan(0.05);
-  });
-  it('come home in the plane but not in space', () => {
-    expect(meets(2, 1, 5, Infinity)).toBe(1);
-    expect(meets(3, 1, 5, Infinity)).toBe(0.2);
-    expect(meets(3, 1, 5, 1e9)).toBeCloseTo(0.2, 6);
-    expect(meets(1, 1, 5, 9)).toBe(0.5);
-    expect(meets(2, 1, 3, 9)).toBeCloseTo(0.5, 12);
   });
 });
 
