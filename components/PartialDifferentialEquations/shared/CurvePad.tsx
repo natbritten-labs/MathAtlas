@@ -19,7 +19,7 @@ export const sample = (f: (x: number) => number, n: number): Float64Array => Flo
  */
 export function CurvePad({ values, onChange, axes, height = (w) => clamp(w * 0.36, 180, 270), colour = INK.start, label, extra, pinned = false, dash }: {
   values: ArrayLike<number>;
-  onChange: (values: Float64Array) => void;
+  onChange: (values: Float64Array<ArrayBuffer>) => void;
   /** `x` spans the whole curve. */
   axes: Axes;
   height?: (w: number) => number;

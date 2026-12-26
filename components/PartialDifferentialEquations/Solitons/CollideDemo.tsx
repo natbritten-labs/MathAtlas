@@ -92,8 +92,8 @@ export function CollideDemo() {
             const p = layout(w, h, AXES);
             const i = Math.round((p.atX(x) / LONG + 0.5) * N) + shift;
             add(at(((i % N) + N) % N), clamp(p.atY(y), 0.3, 3.2));
-            return {};
-          } }}
+            return null;
+          }, move: () => {} }}
           draw={(ctx, w, h) => {
             const c = chart(ctx, w, h, AXES);
             const pts = Array.from({ length: N }, (_, i) => [at(i), seen(u, i)] as const);

@@ -10,7 +10,7 @@ const N = 128;
 const ROWS = 140;
 const make = (f: (x: number) => number) => Float64Array.from({ length: N }, (_, i) => f((i / N - 0.5) * RING));
 const BUMP = make((x) => Math.exp(-(((x + 4) / 1.3) ** 2)));
-const STARTS: Record<string, Float64Array> = {
+const STARTS: Record<string, Float64Array<ArrayBuffer>> = {
   bump: BUMP,
   tall: make((x) => 1.9 * Math.exp(-(((x + 5) / 1.6) ** 2))),
   waves: make((x) => 0.4 * Math.sin((2 * Math.PI * x) / RING) + 0.25 * Math.sin((8 * Math.PI * x) / RING + 1)),

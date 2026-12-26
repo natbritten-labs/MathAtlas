@@ -58,7 +58,7 @@ export function MeshEditorDemo() {
           <Stage
             label={`An L-shaped room cut into ${mesh.triangles.length} triangles`}
             height={(w) => Math.min(w, 420)}
-            pointer={{ start: (x, y, w, h) => { const p = plan(w, h, REACH); tap(...p.at(x, y), p.unit); return null; } }}
+            pointer={{ start: (x, y, w, h) => { const p = plan(w, h, REACH); tap(...p.at(x, y), p.unit); return null; }, move: () => {} }}
             draw={(ctx, w, h) => {
               const p = plan(w, h, REACH);
               if (view === 'answer') paintMesh(ctx, p, mesh, (i) => 1.6 * u[i] - 1, EMBER);
