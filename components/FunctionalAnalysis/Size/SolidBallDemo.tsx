@@ -93,7 +93,7 @@ export function SolidBallDemo() {
         <Callout>
           The face and the corner in yellow are the same object: that corner is the one functional equal to 1 all over the face. Stretch the ball and the dual shrinks the other way, so the product of their volumes stays at {fmt(product, 2)}. {pull > 1 ? 'Pulling at one pair of corners does change it.' : 'Pulling at one pair of corners is different: try it.'}
         </Callout>
-        <DemoNote>Any solid that is convex, symmetric about its middle and has room inside is the unit ball of some norm. The product of the volumes can’t exceed the round ball’s (Blaschke for three dimensions, Santaló for all) or fall below the cube’s (in three dimensions a theorem of Iriyeh and Shibata, published in 2020; in general Mahler’s conjecture).</DemoNote>
+        <DemoNote>Any solid that is convex, symmetric about its middle and has room inside is the unit ball of some norm. The product of the volumes can’t exceed the round ball’s (Blaschke for three dimensions, Santaló for all) or fall below the cube’s. In three dimensions that last bound is a theorem of Iriyeh and Shibata, published in 2020. In higher dimensions it is Mahler’s conjecture, for which OpenAI released a proof written in Lean in October 2026; it was re-run by MathVet, an independent reviewer, and is not yet refereed.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

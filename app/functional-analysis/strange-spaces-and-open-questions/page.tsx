@@ -36,8 +36,9 @@ export default function StrangeSpacesAndOpenQuestionsPage() {
         <Prose>That left Hilbert space itself. On 2 December 2026 a five-page paper, written by the AI model Claude and released by its maker, Anthropic, described a bounded operator on ℓ<sup>2</sup> whose only closed invariant subspaces are 0 and the whole space.</Prose>
         <Prose>The operator is built in stages. At each stage many copies of a finite block are placed side by side and coupled very slightly. The couplings are chosen so that one and the same polynomial in the new operator can act as anything you like on the first copy, as anything else on the last, and almost as 0 between. With that freedom at every stage, any vector can be moved until it overlaps with any other, and nothing can be shut out.</Prose>
         <DeepDive title="How well has it been checked? Status, 26 December 2026" accentColor="fuchsia">
-          <p>Claimed, with a Lean proof, and not yet refereed. The authors published a formal proof in the language Lean 4 with the paper and had it checked by their own systems. We found no account of an outside group running that check again.</p>
-          <p>Mathematicians have worked through the argument in public. Cătălin Badea posted a detailed account two days after the paper, and Terence Tao a complete proof written by hand on 14 December. Those are strong evidence, though a referee’s report is something else.</p>
+          <p>Lean proof, re-checked independently, not yet refereed. A formal proof in the language Lean 4 came out with the paper. Paul Pajo, an independent researcher, rebuilt it from the published files later in December and found that it rests on the three standard axioms of Lean and nothing else.</p>
+          <p>The statement has been compared as well. In August 2025, long before the paper, a statement of the problem had been written down in Lean for a public collection kept at Google DeepMind. On 12 December Mira Leung entered a Lean proof that this older statement fails in a public registry called Palomar, which ran it again with several checking programs. A week earlier Lua Viana Reis had entered a stronger version there: the vectors <em>x</em>, <em>Tx</em>, <em>T</em><sup>2</sup><em>x</em>, … alone, without mixing, already come near every point, for every <em>x</em> ≠ 0. Both build on the published proof, so they check it and don’t replace it.</p>
+          <p>Mathematicians have worked through the argument in public too. Cătălin Badea posted a detailed account two days after the paper. On 14 December Terence Tao posted an explanation of where the construction comes from, which ends with a complete proof. All this is strong evidence, though a referee’s report is something else.</p>
           <p>The claim contradicts two preprints of 2023, one by Enflo and one by Charles Neville, each of which announces that every operator on Hilbert space has an invariant subspace. Neither has been published in a journal as far as we know, and we found no public account of where they go wrong.</p>
           <p>Ideas from an earlier paper were used. In the autumn of 2026 OpenAI released a counterexample to a related question, whether some room is shared by all operators that commute with a given one. That proof is in Lean too, was re-run by MathVet, an independent reviewer, and isn’t yet refereed either.</p>
         </DeepDive>
@@ -51,7 +52,7 @@ export default function StrangeSpacesAndOpenQuestionsPage() {
           <p>Tingley’s problem, 1987: a map from the unit sphere of one real Banach space onto that of another that keeps all distances extends to a linear one between the whole spaces.</p>
           <p>Two real separable Banach spaces can be matched by a map that stretches and shrinks distances by bounded factors only, and still not be the same as linear spaces.</p>
           <p>In a reflexive space, every map of a closed, bounded, convex set into itself that never increases a distance leaves some point where it is.</p>
-          <p>Richard Kadison’s conjecture of 1955: every bounded representation of a C∗-algebra on a Hilbert space can be turned into one that respects adjoints.</p>
+          <p>Richard Kadison’s conjecture of 1955: every bounded representation of a C∗-algebra with a unit on a Hilbert space, if it sends the unit to the identity, can be turned by a change of coordinates into one that respects adjoints.</p>
           <p>The release also says that the ordinary axioms of set theory can’t decide whether every infinite-dimensional Banach space has an infinite-dimensional separable quotient. Of that claim only one half had been checked in this way, a counterexample that assumes the continuum hypothesis.</p>
         </DeepDive>
       </DemoSection>
@@ -59,7 +60,7 @@ export default function StrangeSpacesAndOpenQuestionsPage() {
       <SummaryCard title="Key Takeaways" theme="fuchsia">
         <ul className="space-y-2 text-sm">
           <li>An invariant subspace is a closed room that an operator never leaves. Every operator with an eigenvector has one, and so does every compact one.</li>
-          <li>For some Banach spaces there are operators without any, by Enflo and Read. For Hilbert space such an operator was described in December 2026, with a Lean proof and worked out by hand by others, and not yet refereed.</li>
+          <li>For some Banach spaces there are operators without any, by Enflo and Read. For Hilbert space such an operator was described in December 2026. Its Lean proof has been re-checked by outsiders and the argument written out by other mathematicians, but it is not yet refereed.</li>
           <li>However strange a space is, it has round slices of every finite dimension.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">

@@ -24,7 +24,7 @@ export const FUNCTIONAL_ANALYSIS_PAGES: FunctionalAnalysisPageInfo[] = [
   { slug: 'when-eigenvalues-mislead', title: 'When Eigenvalues Mislead', shortTitle: 'Misled', description: 'Climb the landscape around a matrix whose eigenvalues hide the truth, watch a stable system swell a hundredfold before it dies, and cut an endless matrix down to size', demoCount: 3 },
   { slug: 'distributions', title: 'Slopes for Everything', shortTitle: 'Distributions', description: 'Sharpen a needle until only its report is left, take the slope of a function with breaks in it, and ask whether a tent can stand on a pole without width', demoCount: 3 },
   { slug: 'the-language-of-quantum-mechanics', title: 'The Language of Quantum Mechanics', shortTitle: 'Quantum Language', description: 'Squeeze a packet toward an eigenvector that doesn’t exist, let the ends of an interval decide what momentum means, and try to beat a rule that no matrices can obey', demoCount: 3 },
-  { slug: 'strange-spaces-and-open-questions', title: 'Strange Spaces and Open Questions', shortTitle: 'Open Questions', description: 'Shut a vector into the smallest room an operator never leaves, see the trick behind the 2026 counterexample, and find circles inside a cube', demoCount: 3 },
+  { slug: 'strange-spaces-and-open-questions', title: 'Strange Spaces and Open Questions', shortTitle: 'Open Questions', description: 'Shut a vector into the smallest room an operator never leaves, see the trick behind an operator said in 2026 to have no such room, and find circles inside a cube', demoCount: 3 },
 ];
 
 export function getFunctionalAnalysisPageInfo(slug: string): FunctionalAnalysisPageInfo | undefined {

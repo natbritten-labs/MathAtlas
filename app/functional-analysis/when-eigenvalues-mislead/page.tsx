@@ -31,7 +31,7 @@ export default function WhenEigenvaluesMisleadPage() {
         <Prose>So where the land is high, a tiny error in the matrix is enough to make an eigenvalue appear. The set where the height is at least 1 ⁄ ε is called the pseudospectrum. The book by Nick Trefethen and Mark Embree on the subject appeared in 2005.</Prose>
         <DeepDive title="How much can a matrix stretch, if you know where it lives?" accentColor="fuchsia">
           <p>Take all the averages ⟨<em>Av</em>, <em>v</em>⟩ over vectors of length 1. They fill a convex region of the complex plane, the numerical range, which says much more than the eigenvalues do. In 2004 Michel Crouzeix conjectured that for every polynomial <em>p</em> the norm of <em>p</em>(<em>A</em>) is at most twice the largest |<em>p</em>(<em>z</em>)| in that region. In 2017 César Palencia and Crouzeix had the bound with 1 + √2 in place of 2.</p>
-          <p>Status, as of 26 December 2026: several proofs were claimed in 2026. Preprints came from Shanmu Jin in July and from Emiel Lorist and Felix Schwenninger in August. A stronger form, with matrices as coefficients of the polynomial, was part of the OpenAI release of October 2026. That one has a Lean proof, re-run by MathVet, an independent reviewer, and is not yet refereed.</p>
+          <p>Status, as of 26 December 2026: several proofs were claimed in 2026. Preprints came from Shanmu Jin in July and from Emiel Lorist and Felix Schwenninger in August. Anne Greenbaum and Alex Townsend wrote in August that they and Crouzeix had gone through Jin’s proof and believe it to be correct. A stronger form, with matrices as coefficients of the polynomial, was part of the OpenAI release of October 2026. That one has a Lean proof, re-run by MathVet, an independent reviewer, and is not yet refereed.</p>
         </DeepDive>
       </DemoSection>
 
@@ -47,7 +47,7 @@ export default function WhenEigenvaluesMisleadPage() {
           <p>Take |λ| &lt; 1, and let <em>w</em> be the list 1, λ, λ<sup>2</sup>, … with each entry replaced by its complex conjugate; its length is finite. For any <em>x</em> the product ⟨(<em>S</em> − λ)<em>x</em>, <em>w</em>⟩ is the sum of <em>x</em><sub><em>n</em></sub>λ<sup><em>n</em></sup> − λ<em>x</em><sub><em>n</em></sub>λ<sup><em>n</em>−1</sup>, counted from <em>n</em> = 1, which is 0. So everything that <em>S</em> − λ produces is at a right angle to <em>w</em>. It misses <em>w</em> itself and can’t be undone. The spectrum is closed and ‖<em>S</em>‖ = 1, so it is exactly the disc.</p>
           <p>A corner with <em>n</em> rows has 1s just below the diagonal and 0s elsewhere. Its <em>n</em>-th power is 0, so its only eigenvalue is 0.</p>
         </TheoremProof>
-        <Prose>The endless matrix loses whatever is orthogonal to its range, and the corner loses what falls off its end. These are different accidents, and no number of rows makes them the same. The landscape of the corner does show the disc, as a plateau that rises without limit.</Prose>
+        <Prose>Take the shift. The endless one never reaches the first coordinate, and its corner loses what falls off the end. These are different accidents, and no number of rows makes them the same. The landscape of the corner does show the disc, as a plateau that rises without limit.</Prose>
       </DemoSection>
 
       <SummaryCard title="Key Takeaways" theme="fuchsia">
