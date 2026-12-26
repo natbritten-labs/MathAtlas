@@ -665,6 +665,13 @@ const PRONUNCIATIONS = [
   ['\\bTopkapi', 'Top-kah-puh'],
   ['\\bFeigenbaum', 'Fye-gen-bowm'],
   ['\\bLyapunov', 'Lee-ah-poo-nov'],
+  // Partial Differential Equations names (checked against every narration: no pattern matches in another module)
+  ['\\bLaplacian(?=\\. On a hilltop)', 'lah-PLASS-ee-un'],
+  ['\\bJean d\'Alembert(?= worked)', 'ZHAHN dah-lahm-BAIR'],
+  ['\\bRichard Courant\\b', 'Richard koo-RAHNT'],
+  ['\\bHans Lewy\\b', 'Hahns LAY-vee'],
+  ['\\bEnnio De Giorgi\\b', 'EN-nyoh deh JOR-jee'],
+  ['\\bcalled solitons\\b', 'called SOL-ih-tonz'],
   ['\\bRossler', 'Russ-ler'],
   ['\\bSierpinski', 'Sher-pin-skee'],
   ['\\bMandelbrot', 'Man-del-broht'],

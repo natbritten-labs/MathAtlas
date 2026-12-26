@@ -1,0 +1,9 @@
+A round drum and a square one sound different. So the shape goes into the sound. Can you get it out again, with your eyes closed?
+
+First, build a drum. Draw a rim with one stroke, as crooked as you like, and strike the skin. The page cuts your shape into triangles, works out how it can vibrate, and plays exactly those notes. Orange parts stand up, blue parts hang down, and between them run dark lines where the skin stays still. Strike the drum on one of those lines, and that note goes missing. But the list of notes never changes. It belongs to the rim.
+
+In nineteen sixty-six the mathematician Mark Kac asked whether one can hear the shape of a drum. If you knew every note, would you know the shape? It took twenty-six years to find out. No, you wouldn't. The second demo shows two drums, made of seven triangles each. They don't look alike. Play them. The notes are the same, one by one, for ever. The page shows why. A pattern on the first drum can be cut up, folded, and laid onto the second, and it fits across every seam.
+
+Those two drums have corners and dents. Whether two drums with smooth rims can sound the same is still not known.
+
+But some things you can hear. The last demo hides a drum and gives you only its notes. Count how many there are below each pitch. A large drum has more. In fact the count gives away the area, and with some patience the length of the rim as well. Hermann Weyl proved the first part in nineteen eleven. So close your eyes, count, and guess how big the drum is. Then reveal it.

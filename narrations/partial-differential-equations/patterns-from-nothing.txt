@@ -1,0 +1,9 @@
+An animal begins as a ball of cells that all look alike. Later it has spots, or stripes, or fingers. If everything starts out the same, who decides where a spot goes?
+
+In nineteen fifty-two Alan Turing gave a surprising answer. Nobody does. Take two substances. The first makes more of itself, and also makes a partner that holds it back. If the partner spreads much faster, it runs ahead and holds back the neighbourhood, and a spot is left standing on its own. The first demo grows such a skin from almost nothing. The brown region of the map is where patterns arise. The curve beside it is Turing's own calculation, and the amber line marks the spacing that it foretells. The teal line is what the page measures in the skin. Slow the partner down, and the spots melt away.
+
+Then put the same recipe on an animal. A small one stays plain. A larger one gets patches, and a large one spots. And look at the tail. It's too thin for two spots side by side, so there they close into rings. That's a pretty piece of agreement with real cats. It isn't proof. Nobody has found the two substances in a leopard.
+
+But there are better clues. Paint on a balloon stretches when the balloon grows. In the third demo the skin grows, and the pattern doesn't stretch. New stripes come in between the old ones. In nineteen ninety-five two biologists in Japan saw this in young angelfish. Later work on zebrafish found that the actors there are not drifting chemicals but cells that touch each other. The arithmetic is Turing's all the same.
+
+The last demo is a map of a whole family of rules, all alive at once. Most of it is dead. In a thin band between, you will find worms, coral, and spots that grow, pinch, and divide. Tap one, and give it a dish of its own.

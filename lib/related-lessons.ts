@@ -5,6 +5,23 @@ import { plainText } from './share/plain-text';
 
 // Each group links both ways, including connections that use different vocabulary.
 const groups: readonly (readonly `/${ModuleId}/${string}`[])[] = [
+  ['/partial-differential-equations/laws-about-neighbours', '/cellular-automata/smooth-worlds'],
+  ['/partial-differential-equations/heat', '/fourier/heat-equation'],
+  ['/partial-differential-equations/the-smoothing-machine', '/fourier/convolution'],
+  ['/partial-differential-equations/waves-on-a-string', '/waves-and-optics/travelling-waves'],
+  ['/partial-differential-equations/the-shape-of-a-drum', '/fourier/vibrating-strings-and-drums'],
+  ['/partial-differential-equations/ripples-and-dimensions', '/waves-and-optics/waves-in-two-dimensions'],
+  ['/partial-differential-equations/laplace-and-equilibrium', '/complex-analysis/harmonic-functions'],
+  ['/partial-differential-equations/random-walkers-solve-it', '/thermodynamics/random-motion'],
+  ['/partial-differential-equations/point-sources', '/electromagnetism/electric-potential'],
+  ['/partial-differential-equations/three-families', '/fluids/potential-flow'],
+  ['/partial-differential-equations/separating-variables', '/quantum-mechanics/the-hydrogen-atom'],
+  ['/partial-differential-equations/traffic-and-shocks', '/navier-stokes/burgers-and-blow-up', '/cellular-automata/traffic-and-crowds'],
+  ['/partial-differential-equations/solitons', '/quantum-mechanics/trapped-particles'],
+  ['/partial-differential-equations/patterns-from-nothing', '/cellular-automata/patterns-in-nature'],
+  ['/partial-differential-equations/teaching-a-computer', '/diff-equations/numerical'],
+  ['/partial-differential-equations/when-solutions-are-not-smooth', '/navier-stokes/weak-solutions'],
+  ['/partial-differential-equations/does-a-solution-exist', '/navier-stokes/the-problem'],
   ['/proof-assistants/propositions-as-types', '/logic/proofs-are-programs', '/homotopy-type-theory/rules-of-the-game'],
   ['/proof-assistants/functions-that-prove', '/theory-of-computation/lambda-calculus'],
   ['/proof-assistants/for-all-and-exists', '/logic/quantifier-games'],

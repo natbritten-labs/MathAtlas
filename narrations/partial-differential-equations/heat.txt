@@ -1,0 +1,9 @@
+Hold a spoon in hot tea, and its handle grows warm. One rule decides how fast. Warmth flows from hot to cold, and faster where the difference is steeper.
+
+The first demo is a house in winter, seen as a cut through the walls. Bright yellow is hot, dark blue is cold, and the thin white lines join places of equal temperature. Where the lines crowd together, a lot of heat is being lost. Paint a hot spot. Build a wall. Put a rod of copper through the wood, and see what it does. The page is solving the heat equation in every cell, many times a second.
+
+Then press the button that runs time backwards. For a moment nothing much happens. Then specks break out, and the picture explodes. That is not a bug. Going forwards, the heat equation forgets details, and going backwards it would have to invent them.
+
+The second demo makes this personal. Write a message in heat and let it melt. Now try to bring it back. If the blurred picture is known to only a few decimals, the finest strokes are lost for good, and pushing harder brings back noise and not your handwriting. Every program that sharpens photographs lives with this limit.
+
+The last demo is an egg. The white wants to be hotter than the yolk. But heat gets to the yolk only through the white. In twenty twenty-five a group in Italy found a way round it, using this very equation. They moved the egg between boiling water and lukewarm water, every two minutes, for thirty-two minutes. The amber line is the water, the white line is the white, and the blue line is the yolk. See how the white swings, while the yolk hardly notices, and settles near the average. Quick changes don't reach far. That is why a cellar stays cool all summer.

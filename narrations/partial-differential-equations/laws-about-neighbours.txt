@@ -1,0 +1,9 @@
+How does a drop of milk know how to spread? It doesn't. Each speck of it only feels what is right beside it. And out of such short-sighted rules come the weather, the sound of a violin, and the stripes of a fish.
+
+Draw a shape in the first demo, in amber, and hand it to four laws at once. The first law says: do what your neighbour just did. The shape slides along. The second says: move towards the average of your neighbours. The shape melts. The third says: speed up towards that average. The shape splits in two, and the halves run apart. The fourth compares how the two sides of you bend, and it combs everything into ripples. The laws look almost the same on paper. They differ by one sign, or by one more derivative. What they do could hardly be more different.
+
+A law of this kind is called a partial differential equation. It ties the change in time to the change from place to place.
+
+One question comes up again and again: how far am I from the average of my neighbours? In the second demo you can lay a ring on a landscape. The amber curve is the height round the ring, the dashed line is its average, and the blue line is the height in the middle. Take the difference, divide by the size of the ring, and shrink the ring. What you close in on is called the Laplacian. On a hilltop it is negative. In a hollow it is positive.
+
+And in the last demo you go the other way. You are given only a film, and the page reads the law out of it, by comparing how each point changes with the slopes and bends around it. Add noise, and see how long it holds. The trick works because every point, at every moment, obeys the same short sentence.

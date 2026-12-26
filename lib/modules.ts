@@ -113,6 +113,7 @@ import { COSMOLOGY_PAGES } from './cosmology-config';
 import { CHAOS_PAGES } from './chaos-config';
 import { NUMBER_SYSTEMS_PAGES } from './number-systems-config';
 import { CONVEXITY_AND_POLYTOPES_PAGES } from './convexity-and-polytopes-config';
+import { PARTIAL_DIFFERENTIAL_EQUATIONS_PAGES } from './partial-differential-equations-config';
 import { QUANTUM_MECHANICS_PAGES } from './quantum-mechanics-config';
 
 /**
@@ -706,6 +707,22 @@ export const MATH_MODULES = [
       '3D Lorenz attractor visualization',
     ],
     pages: DIFF_EQUATIONS_PAGES,
+  },
+  {
+    id: 'partial-differential-equations',
+    title: 'Partial Differential Equations',
+    description: 'Laws about neighbours that make heat, sound, traffic jams and leopard spots',
+    longDescription:
+      'How can a rule about a point and its closest neighbours decide a drumbeat, a traffic jam and a leopard’s coat? Paint heat on a plate and try to run it backwards. Draw a drum of any shape, strike it, and hear the sound that belongs to that shape. Grow spots out of nothing, on a sheet and on an animal. Send one solitary wave through another, break a wave into a spiral, watch a solver explode, and then type an equation of your own. Each picture is worked out live by a solver that has been checked against exact answers.',
+    accentColor: 'indigo',
+    features: [
+      'Heat, waves, spots, fires and spirals that run on your graphics card while you paint on them',
+      'A drum of any shape you draw, struck where you tap, with its own sound',
+      'A wire frame to bend, with the sheet inside it settling at once',
+      'Two solitons that pass through each other, beside the exact formula',
+      'A line in which you can type your own equation and run it',
+    ],
+    pages: PARTIAL_DIFFERENTIAL_EQUATIONS_PAGES,
   },
   {
     id: 'cycles-and-chaos',

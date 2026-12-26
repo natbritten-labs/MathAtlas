@@ -1,0 +1,9 @@
+Physics hands us an equation, and nature seems to solve it all the time. So is there always an answer?
+
+In the first demo a heap spreads out, and at the same time it feeds on itself. The higher it is, the faster it grows. Start it low, and it sinks away. Start it high, and the tip shoots up. It doesn't just get big. It reaches infinity, at a definite moment, and after that there is no solution any more. Between the two fates runs a sharp edge. Pink dots are heaps that blew up, teal dots are heaps that died. Try to find the height where the heap can't make up its mind.
+
+The second demo is stranger. Here is a linear equation, with a right-hand side as smooth as you could wish. And it has no solution. None that is rough, none that lasts for a moment, none at all. The amber line shows the ripples in what you drew, fading quickly. The pink line shows the same ripples in the best possible answer, and it climbs without end. No function is made like that. Change one coefficient, so that it no longer goes from negative to positive, and all is well again. Hans Lewy found the first equation of this kind in nineteen fifty-seven, to everyone's surprise.
+
+Then a family album. A quantum particle meets a wall with two gaps. An alloy cools and comes apart. A sheet of flame boils, and never repeats itself. Many more relatives live elsewhere on this site, such as light, the price of an option, and spacetime itself.
+
+And for the equations of flowing water, in three dimensions, the great question is whether a smooth flow can break down. Claims were made in the autumn of twenty twenty-six, and in December they had not yet been through the usual review. The page gives the state of things, with a date. For some of the most important equations we have, whether an answer always exists is still being settled.
