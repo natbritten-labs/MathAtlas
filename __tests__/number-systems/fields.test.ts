@@ -100,9 +100,10 @@ describe('drawing numbers', () => {
   });
   it('keeps square roots exact and knows when one is new', () => {
     let t: C.Tower = { roots: [] };
-    let two, root5;
-    ({ t, root: two } = C.sqrtN(t, q(2)));
-    ({ t, root: root5 } = C.sqrtN(t, q(5)));
+    const first = C.sqrtN(t, q(2));
+    const second = C.sqrtN(first.t, q(5));
+    t = second.t;
+    const [two, root5] = [first.root, second.root];
     expect(C.textN(t, C.mulN(t, two, two))).toBe('2');
     const eight = C.sqrtN(t, q(8));
     expect(eight.t.roots).toHaveLength(2);

@@ -110,6 +110,7 @@ import { WAVES_AND_OPTICS_PAGES } from './waves-and-optics-config';
 import { BLACK_HOLES_PAGES } from './black-holes-config';
 import { COSMOLOGY_PAGES } from './cosmology-config';
 import { CHAOS_PAGES } from './chaos-config';
+import { NUMBER_SYSTEMS_PAGES } from './number-systems-config';
 import { QUANTUM_MECHANICS_PAGES } from './quantum-mechanics-config';
 
 /**
@@ -843,6 +844,22 @@ export const MATH_MODULES = [
       'Quasicrystal cut-and-project visualizer',
     ],
     pages: SYMMETRY_PAGES,
+  },
+  {
+    id: 'number-systems',
+    title: 'Number Systems',
+    description: 'What a number is, from tally marks to octonions and surreals, and what every new kind of number costs',
+    longDescription:
+      'What is a number? Start with counting and keep asking for more: debts, shares, lengths, a square root of minus one, a number that turns things round in space. Each wish is granted, and each time something is lost. Build the integers and the fractions out of pairs, cut a real number out of the line, steer with quaternions, break the octonions, count in base i − 1, and meet the surreal numbers, where infinity minus one makes sense. Every product, turn and cut is worked out as you watch.',
+    accentColor: 'cyan',
+    features: [
+      'A tower of number systems that answers any wish with a solution or a counterexample',
+      'A number line that you can magnify by ten to the power two hundred',
+      'A spacecraft steered by one quaternion, with gimbal lock beside it',
+      'Octonions on seven points and seven lines, and sedenions whose product is nothing',
+      'A tree of surreal numbers that grows past infinity, with a calculator',
+    ],
+    pages: NUMBER_SYSTEMS_PAGES,
   },
   {
     id: 'set-theory',
