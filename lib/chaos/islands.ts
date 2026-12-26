@@ -1,0 +1,247 @@
+/** Order inside chaos: the kicked rotor as a picture, its most stubborn curves, and clouds that leak. */
+import { findRoot } from '@/lib/mechanics/numerics';
+
+export const TURN = 2 * Math.PI;
+
+// ---------------------------------------------------------------------------
+// The picture: every pixel is a start, coloured by whether its neighbours fly apart
+// ---------------------------------------------------------------------------
+
+export interface Window {
+  /** Middle, in turns: angle and momentum both run from 0 to 1. */
+  x: number;
+  y: number;
+  /** Width in turns; the height is the same. */
+  span: number;
+}
+export const WHOLE: Window = { x: 0.5, y: 0.5, span: 1 };
+/** Below this width, 32-bit arithmetic on a graphics card can no longer tell neighbouring pixels apart. */
+export const SPAN_LIMIT = 2e-4;
+
+/** Shared by the shader and the fallback: average log growth over the first `steps` kicks, and the average momentum gained. */
+export const ISLAND_SHADER = `#version 300 es
+precision highp float;
+precision highp int;
+in vec2 v_uv;
+out vec4 outColor;
+uniform vec2 u_mid;
+uniform float u_span;
+uniform float u_k;
+uniform int u_steps;
+const float TAU = 6.283185307179586;
+vec3 calm(float w) {
+  // Curves are coloured by how far they turn per kick.
+  float t = fract(w);
+  vec3 a = vec3(0.10, 0.23, 0.42);
+  vec3 b = vec3(0.13, 0.62, 0.72);
+  vec3 c = vec3(0.86, 0.93, 0.98);
+  float s = 0.5 - 0.5 * cos(TAU * t * 5.0);
+  return s < 0.5 ? mix(a, b, 2.0 * s) : mix(b, c, 2.0 * s - 1.0);
+}
+void main() {
+  float x = u_mid.x + (v_uv.x - 0.5) * u_span;
+  float y = u_mid.y + (0.5 - v_uv.y) * u_span;
+  float dx = 1.0, dy = 0.618, grow = 0.0, gain = 0.0;
+  x = fract(x); y = fract(y);
+  for (int i = 0; i < 2000; i++) {
+    if (i >= u_steps) break;
+    float s = u_k / TAU * sin(TAU * x);
+    float ds = u_k * cos(TAU * x) * dx;
+    dy += ds;
+    dx += dy;
+    y += s;
+    gain += y;
+    x = fract(x + y);
+    float far = abs(dx) + abs(dy);
+    if (far > 1e6) { dx /= far; dy /= far; grow += log(far); }
+  }
+  grow += log(abs(dx) + abs(dy));
+  float n = float(u_steps);
+  float rate = grow / n;
+  float edge = 2.2 * log(n) / n;
+  float wild = smoothstep(edge * 0.75, edge * 1.35, rate);
+  float heat = clamp(rate / 0.9, 0.0, 1.0);
+  vec3 storm = mix(vec3(0.30, 0.03, 0.25), vec3(0.98, 0.45, 0.75), pow(heat, 0.6));
+  outColor = vec4(mix(calm(gain / n), storm, wild), 1.0);
+}`;
+export interface Fate {
+  /** Average log growth per kick. */
+  rate: number;
+  /** Average turn per kick, in turns. */
+  turn: number;
+  wild: boolean;
+}
+/** Growth over n kicks is about log(n)/n on a smooth curve; this is the line drawn between the two. */
+export const calmLimit = (n: number): number => (2.2 * Math.log(n)) / n;
+export function fateOf(x: number, y: number, K: number, steps: number): Fate {
+  let [dx, dy, grow, gain] = [1, 0.618, 0, 0];
+  x -= Math.floor(x);
+  for (let i = 0; i < steps; i++) {
+    const a = TURN * x;
+    dy += K * Math.cos(a) * dx;
+    dx += dy;
+    y += (K / TURN) * Math.sin(a);
+    gain += y;
+    x += y;
+    x -= Math.floor(x);
+    const far = Math.abs(dx) + Math.abs(dy);
+    if (far > 1e6) {
+      dx /= far;
+      dy /= far;
+      grow += Math.log(far);
+    }
+  }
+  grow += Math.log(Math.abs(dx) + Math.abs(dy));
+  const rate = grow / steps;
+  return { rate, turn: gain / steps, wild: rate > calmLimit(steps) };
+}
+/** Colours for the fallback picture, matching the shader. */
+export function fateColour({ rate, turn }: Fate, steps: number): [number, number, number] {
+  const mix = (a: number[], b: number[], t: number) => a.map((v, i) => v + (b[i] - v) * t);
+  const s = 0.5 - 0.5 * Math.cos(TURN * (turn - Math.floor(turn)) * 5);
+  const [a, b, c] = [[26, 59, 107], [33, 158, 184], [219, 237, 250]];
+  const calm = s < 0.5 ? mix(a, b, 2 * s) : mix(b, c, 2 * s - 1);
+  const t = Math.max(0, Math.min(1, (rate / calmLimit(steps) - 0.75) / 0.6));
+  const storm = mix([77, 8, 64], [250, 115, 191], Math.max(0, Math.min(1, rate / 0.9)) ** 0.6);
+  return mix(calm, storm, t * t * (3 - 2 * t)) as [number, number, number];
+}
+/** Share of starts on a grid that behave chaotically. */
+export function wildShare(K: number, side = 60, steps = 400): number {
+  let n = 0;
+  for (let i = 0; i < side; i++) for (let j = 0; j < side; j++) if (fateOf((i + 0.5) / side, (j + 0.5) / side, K, steps).wild) n++;
+  return n / (side * side);
+}
+export function orbitFrom(x: number, y: number, K: number, count: number): Float32Array {
+  const out = new Float32Array(2 * count);
+  for (let i = 0; i < count; i++) {
+    out[2 * i] = x;
+    out[2 * i + 1] = y;
+    y += (K / TURN) * Math.sin(TURN * x);
+    x += y;
+    x -= Math.floor(x);
+    y -= Math.floor(y);
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------
+// Which curve is the last to break? (John Greene, J. Math. Phys. 20, 1183, 1979)
+// ---------------------------------------------------------------------------
+
+export interface Ratio {
+  p: number;
+  q: number;
+}
+/** Fractions that close in on the continued fraction [0; a1, a2, …], with the last digit repeated for ever. */
+export function approaches(digits: readonly number[], largest: number): Ratio[] {
+  const out: Ratio[] = [];
+  let [p0, q0, p1, q1] = [1, 0, 0, 1];
+  for (let i = 0; i < 60; i++) {
+    const a = digits[Math.min(i, digits.length - 1)];
+    [p0, q0, p1, q1] = [p1, q1, a * p1 + p0, a * q1 + q0];
+    if (q1 > largest) break;
+    out.push({ p: p1, q: q1 });
+  }
+  return out;
+}
+export function valueOf(digits: readonly number[]): number {
+  let v = (Math.sqrt(digits[digits.length - 1] ** 2 + 4) - digits[digits.length - 1]) / 2;
+  for (let i = digits.length - 2; i >= 0; i--) v = 1 / (digits[i] + v);
+  return v;
+}
+/**
+ * Greene's residue of the closed orbit that turns p times in q kicks and has a point on the line x = 0
+ * where the kick pushes outwards (the "dominant" symmetry line). Below 1/4 the curve it hugs should be whole.
+ */
+export function residue({ p, q }: Ratio, K: number): number | null {
+  const last = (y: number, slope?: { m: number[] }): number => {
+    // The kick is written here with its sign turned round, which moves the pattern by half a turn.
+    let x = 0;
+    let w = y;
+    for (let i = 0; i < q; i++) {
+      if (slope) {
+        const c = -K * Math.cos(TURN * x);
+        const [a, b, d, e] = slope.m;
+        const [d2, e2] = [d + c * a, e + c * b];
+        slope.m = [a + d2, b + e2, d2, e2];
+      }
+      w -= (K / TURN) * Math.sin(TURN * x);
+      x += w;
+    }
+    return x;
+  };
+  // The orbit is symmetric, so it is enough to land on a symmetry line after half the kicks.
+  const half = (y: number): number => {
+    let x = 0;
+    let w = y;
+    const n = q % 2 ? (q + 1) / 2 : q / 2;
+    for (let i = 0; i < n; i++) {
+      w -= (K / TURN) * Math.sin(TURN * x);
+      x += w;
+    }
+    return q % 2 ? 2 * x - w - p : 2 * x - p;
+  };
+  // Follow the orbit from K = 0, where it starts at y = p/q.
+  const centre = p / q;
+  let best: number | null = null;
+  const width = 0.22;
+  const n = 700;
+  let a = centre - width;
+  let fa = half(a);
+  for (let i = 1; i <= n; i++) {
+    const b = centre - width + (2 * width * i) / n;
+    const fb = half(b);
+    if (fa * fb <= 0) {
+      const root = findRoot(half, a, b, 1e-15, 200);
+      if (Math.abs(last(root) - p) < 1e-5 && (best === null || Math.abs(root - centre) < Math.abs(best - centre))) best = root;
+    }
+    [a, fa] = [b, fb];
+  }
+  if (best === null) return null;
+  const slope = { m: [1, 0, 0, 1] };
+  last(best, slope);
+  return (2 - slope.m[0] - slope.m[3]) / 4;
+}
+
+// ---------------------------------------------------------------------------
+// A cloud let go
+// ---------------------------------------------------------------------------
+
+export interface Cloud {
+  x: Float64Array;
+  /** Momentum in turns, not wrapped, and where it started. */
+  y: Float64Array;
+  from: number;
+  kicks: number;
+  /** Mean of the squared change of momentum, in turns², after 0, 1, 2, … kicks. */
+  spread: number[];
+}
+export function newCloud(count: number, y: number, coin: () => number, width = 0): Cloud {
+  return { x: Float64Array.from({ length: count }, () => coin()), y: Float64Array.from({ length: count }, () => y + width * (coin() - 0.5)), from: y, kicks: 0, spread: [0] };
+}
+export function kickCloud(c: Cloud, K: number): void {
+  const { x, y } = c;
+  let sum = 0;
+  for (let i = 0; i < x.length; i++) {
+    y[i] += (K / TURN) * Math.sin(TURN * x[i]);
+    x[i] += y[i];
+    x[i] -= Math.floor(x[i]);
+    sum += (y[i] - c.from) ** 2;
+  }
+  c.kicks++;
+  c.spread.push(sum / x.length);
+}
+/** Spread per kick if every kick were independent of the last: K²/2 in radians, given here in turns². */
+export const blindSpread = (K: number): number => (K * K) / 2 / TURN ** 2;
+/** Bessel J₂, by its integral. */
+function j2(v: number): number {
+  const n = 200;
+  let s = 0;
+  for (let i = 0; i < n; i++) {
+    const t = ((i + 0.5) * Math.PI) / n;
+    s += Math.cos(2 * t - v * Math.sin(t));
+  }
+  return s / n;
+}
+/** With the memory between kicks put back in (Rechester and White, Phys. Rev. Lett. 44, 1586, 1980), leading terms. */
+export const betterSpread = (K: number): number => blindSpread(K) * (1 - 2 * j2(K) + 2 * j2(K) ** 2);
