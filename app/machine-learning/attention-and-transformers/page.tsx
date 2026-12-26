@@ -148,8 +148,9 @@ export default function AttentionAndTransformersPage() {
           <li>A transformer stacks attention and MLP blocks with residual connections; GPT-2 small has 124,439,808 parameters.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
-          See also: <ModuleLink href="/linear-algebra">Linear Algebra</ModuleLink> for the matrix products and rotations, and{' '}
-          <ModuleLink href="/how-computers-work">How Computers Work</ModuleLink> for the parallel hardware attention is designed to use.
+          See also: <ModuleLink href="/linear-algebra">Linear Algebra</ModuleLink> for the matrix products and rotations,{' '}
+          <ModuleLink href="/how-computers-work">How Computers Work</ModuleLink> for the parallel hardware attention is designed to use, and{' '}
+          <ModuleLink href="/how-language-models-work/paying-attention">Paying Attention</ModuleLink> for the heads of a trained model.
         </p>
       </SummaryCard>
     </MachineLearningPageLayout>

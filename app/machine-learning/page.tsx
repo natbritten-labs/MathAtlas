@@ -77,7 +77,8 @@ export default function MachineLearningOverview() {
         <ModuleLink href="/optimization">Optimization</ModuleLink> for gradient methods and convexity, <ModuleLink href="/probability">Probability</ModuleLink> and{' '}
         <ModuleLink href="/statistics">Statistics</ModuleLink> for the likelihoods, priors and sampling behind every model,{' '}
         <ModuleLink href="/information-theory">Information Theory</ModuleLink> for entropy and the cost of being wrong,{' '}
-        <ModuleLink href="/reinforcement-learning">Reinforcement Learning</ModuleLink> for agents that learn from reward rather than labelled examples, and{' '}
+        <ModuleLink href="/reinforcement-learning">Reinforcement Learning</ModuleLink> for agents that learn from reward rather than labelled examples,{' '}
+        <ModuleLink href="/how-language-models-work">How Language Models Work</ModuleLink> for a real language model trained and taken apart in the browser, and{' '}
         <ModuleLink href="/how-computers-work">How Computers Work</ModuleLink> for the floating-point arithmetic all of this runs on.
       </p>
     </ModuleOverviewLayout>

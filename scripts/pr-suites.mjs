@@ -9,7 +9,7 @@ const aliases = {
   computationalcomplexity: 'complexity', cryptography: 'crypto', differentialcalculus: 'calculus',
   errorcorrectingcodes: 'codes', fermatslasttheorem: 'fermat', goldbachconjecture: 'goldbach', coloringtheplane: 'coloring-plane',
   integralcalculus: 'calculus', vectorcalculus: 'calculus', diophantineapproximation: 'diophantine',
-  hodgeconjecture: 'hodge', howcomputerswork: 'computers', kakeyaconjecture: 'kakeya',
+  hodgeconjecture: 'hodge', howcomputerswork: 'computers', howlanguagemodelswork: 'language-models', kakeyaconjecture: 'kakeya',
   knottheory: 'knots', langlandsprogram: 'langlands', pversusnp: 'pnp', pvsnp: 'pnp',
   poincareconjecture: 'poincare', prooftechniques: 'proofs', quantumfieldtheory: 'qft',
   ramseytheory: 'ramsey', reinforcementlearning: 'rl', riemannhypothesis: 'rh', riemann: 'rh',

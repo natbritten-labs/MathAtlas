@@ -145,7 +145,8 @@ export default function LanguageModelsPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also: <ModuleLink href="/information-theory">Information Theory</ModuleLink> for entropy and compression, <ModuleLink href="/probability">Probability</ModuleLink> for
-          the chain rule, and <ModuleLink href="/reinforcement-learning">Reinforcement Learning</ModuleLink> for fine-tuning from feedback.
+          the chain rule, <ModuleLink href="/reinforcement-learning">Reinforcement Learning</ModuleLink> for fine-tuning from feedback, and{' '}
+          <ModuleLink href="/how-language-models-work">How Language Models Work</ModuleLink> for a trained transformer language model to explore, from tokens to sampling and fine-tuning.
         </p>
         <p className="mt-2 text-xs text-muted-foreground">
           Text: Lewis Carroll, Alice&apos;s Adventures in Wonderland (1865), chapters 1 and 2, public domain, from Project Gutenberg eBook #11, lower-cased and simplified
