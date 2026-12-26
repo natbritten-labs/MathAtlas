@@ -216,10 +216,18 @@ export function useTask<K extends TaskName>(kind: K, given: Given<K>, key: strin
       const run = perform(kind, latest.current);
       const slice = () => {
         if (!live) return;
-        const next = run.next();
-        if (next.done) return finish();
-        take(next.value);
-        timer = setTimeout(slice, 0);
+        // Work for a moment, show the newest answer, then leave the page a moment for itself.
+        const until = Date.now() + 25;
+        let newest: { result: Result<K> } | null = null;
+        let done = false;
+        while (!done && Date.now() < until) {
+          const next = run.next();
+          if (next.done) done = true;
+          else newest = { result: next.value };
+        }
+        if (newest) take(newest.result);
+        if (done) return finish();
+        timer = setTimeout(slice, 16);
       };
       timer = setTimeout(slice, PAUSE);
     };

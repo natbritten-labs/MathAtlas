@@ -33,7 +33,7 @@ export function PartingDemo() {
   let stray = 0;
   for (let k = ends[0]; k <= ends[1]; k++) stray = Math.max(stray, Math.abs(curve[k] - at - slope * k));
   // Near the end the twins are as far apart as the shape allows, and the climb is over.
-  const over = slope < 0.5 * slopeOver(curve, ...s.fit).slope;
+  const over = slope < 0.5 * slopeOver(curve, s.fit[0], s.fit[1]).slope;
   const last = s.ahead * s.step;
   const change = (x: Id) => {
     setId(x);
