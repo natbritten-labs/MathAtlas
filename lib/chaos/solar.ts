@@ -123,7 +123,7 @@ export function newSystem(planets: readonly (Elements & { mass: number; name: st
   return s;
 }
 export const copySystem = (s: System): System => ({ ...s, r: s.r.slice(), v: s.v.slice(), m: s.m.slice() });
-/** Nearer than three Hill radii counts as a close encounter, for which the method was not made. */
+/** Nearer than one Hill radius counts as a close encounter, for which the method was not made. */
 const HILL = (m: number) => Math.cbrt(m / 3);
 function kickAll(s: System, h: number) {
   const { r, v, m } = s;
