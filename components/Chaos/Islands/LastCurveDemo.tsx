@@ -65,8 +65,8 @@ export function LastCurveDemo() {
       </Pair>
       <DemoControls>
         <Legend>
-          <Key colour={INK.calm} dot>the curve is whole</Key>
-          <Key colour={INK.limit} dot>it is broken</Key>
+          <Key colour={INK.calm} dot>the curve should be whole</Key>
+          <Key colour={INK.limit} dot>it should be broken</Key>
           <Key colour={INK.theory} dashed>one quarter</Key>
         </Legend>
         <TextField label="Digits of the curve’s continued fraction; the last one is repeated for ever" value={text} onChange={setText} problem={Array.isArray(parsed) ? null : parsed.problem} mono />
@@ -93,7 +93,7 @@ export function LastCurveDemo() {
             : whole
               ? `Along the row the residues sink ${last !== null && last < 0.25 ? 'below one quarter' : 'in the end'}, so nearby orbits are safe and the curve should still be whole. It is a fence that nothing in the plane can cross.`
               : 'The residues grow along the row. The closed orbits nearby have lost their hold, and the points gather in clumps with gaps between them. The fence has holes.'}{' '}
-          {/^1+$/.test(word) ? 'All ones is the golden ratio’s fraction, and it holds out longest of all.' : 'Compare it with all ones.'}
+          {/^1+$/.test(word) ? 'All ones is the golden ratio’s fraction, and no other is known to hold out longer.' : 'Compare it with all ones.'}
         </Callout>
         <DemoNote>John Greene’s method (1979), with closed orbits of up to {LARGEST} kicks. With longer orbits, the threshold for all ones comes out as 0.971635. That this is where the last curve breaks is supported by strong numerical evidence and by computer-assisted proofs near it, not by a full proof.</DemoNote>
       </DemoControls>

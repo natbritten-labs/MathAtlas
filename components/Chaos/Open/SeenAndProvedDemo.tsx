@@ -57,7 +57,9 @@ export function SeenAndProvedDemo() {
           <DemoStat value={K > 2 ? fmt(guessRate(K), 3) : 'no use here'} label="rule of thumb" />
         </div>
         <Callout>
-          {here.least < 0.05
+          {K < 2
+            ? `With kicks this weak the square is a patchwork of islands, whole curves and thin chaotic seas, so the average is only ${fmt(here.rate, 2)} per kick. The seas look chaotic, but no proof says that any of them has any area at this K.`
+            : here.least < 0.05
             ? `Among 200 starts, the calmest shows a growth of only ${fmt(Math.max(0, here.least), 3)} per kick. So there are islands, or places close to them. The rest looks like one chaotic sea, but no proof says that this sea has any area at this K.`
             : `All 200 starts are chaotic, as far as 1,500 kicks can show. The computed value fits the rule of thumb closely. Tiny islands may still hide between the starts, and at this K nobody has proved that the sea has any area.`}
         </Callout>

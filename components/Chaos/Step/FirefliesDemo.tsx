@@ -122,10 +122,12 @@ export function FirefliesDemo() {
           {pull === 0
             ? 'They do not care about each other, and there is no common beat.'
             : now > 0.95
-              ? 'The whole meadow flashes as one. Nobody gave the beat, and no firefly knows about more than its neighbours. Tap the meadow to startle some of them, and see it heal.'
+              ? 'The whole meadow flashes as one. Nobody gave the beat, and no firefly knows about more than those it can see. Tap the meadow to startle some of them, and see it heal.'
               : now > 0.5
-                ? 'Groups have formed, and the larger ones are taking over the others.'
-                : 'Still scattered. Wait a little, let them see farther or let each flash count for more.'}
+                ? spread > 0.06
+                  ? 'Many flash together, but their own paces differ so much that some keep falling out.'
+                  : 'Groups have formed, and the larger ones are taking over the others.'
+                : `Still scattered. Wait a little, let them see farther${spread > 0.06 ? ', make their paces more alike' : ''} or let each flash count for more.`}
         </Callout>
         <DemoNote>After a model of Renato Mirollo and Steven Strogatz (1990), who proved that identical fireflies which all see each other fall into step from almost every start. Here they see only their neighbours and differ a little.</DemoNote>
       </DemoControls>

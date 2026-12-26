@@ -65,7 +65,7 @@ export function LakeDemo() {
   const rests = useMemo(() => lakeRests(load), [load]);
   const sign = signs[signs.length - 1];
   const first = signs.find((s) => s !== null);
-  const branch = useMemo(() => Array.from({ length: 121 }, (_, i) => (MOST * i) / 120).flatMap((a) => lakeRests(a).map((x) => [a, x] as [number, number])), []);
+  const branch = useMemo(() => Array.from({ length: 121 }, (_, i) => (MOST * i) / 120).flatMap((a) => { const all = lakeRests(a); return all.map((x, i) => ({ a, x, middle: all.length === 3 && i === 1 })); }), []);
   return (
     <DemoFrame>
       <div ref={box}>
@@ -88,8 +88,7 @@ export function LakeDemo() {
               height={() => 220}
               draw={(ctx, w, h) => {
                 const c = chart(ctx, w, h, { x: [0, MOST], y: [0, 2.6], xTicks: [0, 0.1, 0.2, 0.3], yTicks: [0, 1, 2], xName: 'nutrients flowing in', yName: 'in the water', left: 26 });
-                for (const [a, x] of branch) {
-                  const middle = lakeRests(a).length === 3 && Math.abs(x - lakeRests(a)[1]) < 1e-6;
+                for (const { a, x, middle } of branch) {
                   c.dot(a, x, middle ? INK.dim : INK.calm, middle ? 1 : 1.9);
                 }
                 c.upright(load, INK.axis);

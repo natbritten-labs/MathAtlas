@@ -149,7 +149,7 @@ export function WordFractalDemo() {
           {e > 0.005
             ? `With these dials an error is multiplied by about ${fmt(Math.exp(e), 2)} at every step, so the numbers are chaotic, and they double an error in about ${fmt(Math.LN2 / e, 1)} steps.`
             : e < -0.005
-              ? `With these dials an error shrinks to ${fmt(Math.exp(e), 2)} of itself at every step. Every start is drawn into a pattern that repeats.`
+              ? `With these dials an error shrinks to ${fmt(Math.exp(e), 2)} of itself at every step. The numbers are drawn into a pattern that repeats.`
               : 'The exponent is too close to zero to call. You are on the shore between order and chaos.'}
           {busy ? ' The picture is still being sharpened.' : ''}
         </Callout>

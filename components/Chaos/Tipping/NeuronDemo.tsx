@@ -106,6 +106,8 @@ export function NeuronDemo() {
         <Callout>
           {firing
             ? 'The resting state is still there, but it no longer holds: the slightest disturbance grows until the cell circles for good. It fires by itself, at a rhythm of its own.'
+            : spikes > 3 && current > ON - 0.009 && current < OFF + 0.006
+              ? 'It is still firing, although at this current a cell at rest would stay at rest. Rest and rhythm are both possible here, and history decides. Change the current a little more to stop it.'
             : current <= ON
               ? `At rest. A weak tap dies away. A strong one sends the voltage all the way up and round before it comes home, and tapping harder hardly makes the spike larger. Raise the current past ${fmt(ON, 2)} and no tap is needed.`
               : `Too much current: the cell is stuck half-way up and cannot fire. Bring it back below ${fmt(OFF, 2)}.`}

@@ -106,7 +106,7 @@ export function HoldStillDemo() {
           <Key colour={INK.limit} dashed>largest nudge allowed</Key>
         </Legend>
         <OptionGroup aria-label="Orbit to hold" options={HOLDABLE.map((h) => ({ value: h.word, label: h.name }))} value={word} onValueChange={(v) => { setWord(v); r.since = 0; }} />
-        <LabeledSlider label="Largest nudge" value={limit} min={0.02} max={0.2} step={0.01} displayValue={fmt(limit)} onValueChange={setLimit} />
+        <LabeledSlider label="Largest nudge" value={limit} min={0.04} max={0.2} step={0.01} displayValue={fmt(limit)} onValueChange={setLimit} />
         <PlayButtons running={running} onToggle={() => setRunning(!running)}>
           <ToggleButton pressed={on} onPressedChange={(v) => { setOn(v); r.since = 0; }}>Control</ToggleButton>
           <ActionButton onClick={push}>Knock it off</ActionButton>
@@ -121,7 +121,7 @@ export function HoldStillDemo() {
             ? 'Without control the orbit goes everywhere. It passes the teal points now and then, and leaves them at once, because they are unstable.'
             : caught
               ? 'The orbit is held, and it takes next to nothing. The more exactly it sits on the teal points, the smaller the nudges become. You are balancing a pencil on its point, not pushing a stone uphill.'
-              : 'Nothing is done until the orbit comes close enough for a small nudge to be sufficient. Chaos sees to that by itself, since it visits every part of its shape. A smaller limit means a longer wait.'}
+              : 'Nothing is done until the orbit comes close enough for a small nudge to be sufficient. Chaos sees to that by itself, since it visits every part of its shape. A smaller limit usually means a longer wait.'}
         </Callout>
         <DemoNote>Edward Ott, Celso Grebogi and James Yorke, 1990. Nudges turn the dial a of x → 1 − a x² + y, y → 0.3 x.</DemoNote>
       </DemoControls>

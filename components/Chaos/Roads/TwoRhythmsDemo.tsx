@@ -11,7 +11,7 @@ const RATIOS = [[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [2, 5], [3, 5], [1, 5], 
 const AXES = { x: [0, 1] as const, y: [0, TOP] as const, xTicks: [0, 0.25, 0.5, 0.75, 1], yTicks: [0, 1, 2, 3], xName: 'own pace, in turns per push', yName: 'strength of the pushes', left: 30 };
 /** Something that turns by itself, pushed in another rhythm: they lock in simple ratios, or fight. */
 export function TwoRhythmsDemo() {
-  const [drive, setDrive] = useState(0.41);
+  const [drive, setDrive] = useState(0.35);
   const [K, setK] = useState(0.9);
   const [map, setMap] = useState<HTMLCanvasElement | null>(null);
   useEffect(() => {
@@ -101,12 +101,12 @@ export function TwoRhythmsDemo() {
               ctx.stroke();
               const P = (x: number): [number, number] => [w / 2 + R * Math.sin(2 * Math.PI * x), h / 2 - R * Math.cos(2 * Math.PI * x)];
               if (lock) for (let i = 0; i < lock.q; i++) line(ctx, ...P(points[i]), ...P(points[i + 1]), 'rgba(253,224,71,0.35)');
-              for (const x of points) disc(ctx, ...P(x), lock ? 5 : 2.4, lock ? INK.calm : e > 0.005 ? INK.one : INK.two);
+              for (const x of points) disc(ctx, ...P(x), lock ? 5 : 2.4, lock || e < -0.005 ? INK.calm : e > 0.005 ? INK.one : INK.two);
               ctx.font = BOLD;
               ctx.fillStyle = INK.text;
               ctx.textAlign = 'center';
               ctx.textBaseline = 'middle';
-              ctx.fillText(lock ? `${lock.p} : ${lock.q}` : 'no lock', w / 2, h / 2);
+              ctx.fillText(lock ? `${lock.p} : ${lock.q}` : e < -0.005 && K > 1 ? 'long lock' : 'no lock', w / 2, h / 2);
             }}
           />
         </Panel>
@@ -132,7 +132,7 @@ export function TwoRhythmsDemo() {
         <LabeledSlider label="Own pace" value={drive} min={0} max={1} step={0.001} displayValue={fmt(drive, 3)} onValueChange={setDrive} />
         <LabeledSlider label="Strength of the pushes" value={K} min={0} max={TOP} step={0.01} displayValue={fmt(K)} onValueChange={setK} />
         <div className="flex flex-wrap gap-2">
-          <ActionButton onClick={() => place(0.41, 0.9)}>Locked</ActionButton>
+          <ActionButton onClick={() => place(0.35, 0.9)}>Locked</ActionButton>
           <ActionButton onClick={() => place(0.382, 0.5)}>Drifting</ActionButton>
           <ActionButton onClick={() => place(0.6, 2.6)}>Chaos</ActionButton>
         </div>
@@ -143,12 +143,14 @@ export function TwoRhythmsDemo() {
         </div>
         <Callout>
           {lock
-            ? `Locked at ${lock.p} : ${lock.q}. It makes ${lock.p} turn${lock.p === 1 ? '' : 's'} in ${lock.q} push${lock.q === 1 ? '' : 'es'}, although by itself it would make ${fmt(drive * lock.q, 2)}. Change its own pace a little and it stays locked.`
+            ? `Locked at ${lock.p} : ${lock.q}. It makes ${lock.p} turn${lock.p === 1 ? '' : 's'} in ${lock.q} push${lock.q === 1 ? '' : 'es'}, although by itself it would make ${fmt(drive * lock.q, 2)}. ${K === 0 ? 'Without pushes this is no lock: the slightest change of its own pace ends it.' : 'Change its own pace a little and it stays locked.'}`
             : e > 0.005
               ? 'The two rhythms fight. Different locks want to hold at once, none of them wins, and the result is chaos.'
               : K <= 1
                 ? 'No simple lock was found. The two rhythms slide past each other and never quite repeat, but nothing here is chaotic: below the dashed line it cannot be.'
-                : 'This point is close to the edge of a lock, and too close to call.'}
+                : e < -0.005
+                  ? 'It is locked, but in a pattern of more than 24 pushes. An error shrinks here, so this is not chaos.'
+                  : 'This point is close to the edge of a lock, and too close to call.'}
         </Callout>
         <DemoNote>Rule: angle → angle + own pace − (strength / 2π) sin(2π angle), once per push. Locks up to 24 pushes are looked for.</DemoNote>
       </DemoControls>

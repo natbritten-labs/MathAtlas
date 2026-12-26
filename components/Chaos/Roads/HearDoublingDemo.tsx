@@ -8,7 +8,7 @@ import { Callout, chart, clamp, fmt, INK, Key, LabeledSlider, Legend, Pair, Pane
 
 const RATE = 44100;
 const PITCH = 440;
-const PRESETS = [{ r: 2.9, name: 'A plain tone' }, { r: 3.3, name: 'One octave down' }, { r: 3.5, name: 'Two' }, { r: 3.555, name: 'Three' }, { r: 3.6, name: 'Rough' }, { r: 3.8284, name: 'A clear window' }, { r: 4, name: 'Noise' }];
+const PRESETS = [{ r: 2.9, name: 'A plain tone' }, { r: 3.3, name: 'One octave down' }, { r: 3.5, name: 'Two' }, { r: 3.555, name: 'Three' }, { r: 3.6, name: 'Rough' }, { r: 3.83, name: 'A clear window' }, { r: 4, name: 'Noise' }];
 /** The logistic rule as an instrument: each doubling adds a note an octave lower. */
 export function HearDoublingDemo() {
   const [r, setR] = useState(3.5);
@@ -32,7 +32,7 @@ export function HearDoublingDemo() {
   }, []);
   const play = (at: number) => sound.play((ctx, out) => playSamples(ctx, out, chaosTone(at, 1.8, RATE, PITCH), RATE, { onEnded: sound.ended }));
   const lowest = length ? PITCH / length : null;
-  const doubled = length !== null && Math.log2(length) % 1 === 0;
+  const doubled = length !== null && r < PILE_UP;
   return (
     <DemoFrame>
       <div ref={box}>

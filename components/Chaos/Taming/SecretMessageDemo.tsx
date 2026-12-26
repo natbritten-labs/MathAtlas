@@ -87,7 +87,9 @@ export function SecretMessageDemo() {
             ? 'The receiver has the same circuit with the same numbers. Fed with the wire, it falls into step with the sender by itself, and the gap closes. For a 1, the sender changes a third number slightly. Then the two cannot quite agree, and the gap opens.'
             : wrong === 0
               ? 'The numbers are slightly off, and the message still gets through. That is handy for building circuits, and bad news for secrecy: a thief need not guess the key exactly.'
-              : 'With these numbers the receiver’s circuit never settles into step, and the message drowns.'}
+              : wrong <= bits.length / 5
+                ? 'The numbers are a little off. The two circuits stay nearly in step, and only a few digits are read wrongly.'
+                : 'With these numbers the receiver’s circuit never settles into step, and the message drowns.'}
         </Callout>
       </DemoControls>
       {stolen ? (
@@ -104,9 +106,9 @@ export function SecretMessageDemo() {
               />
             </Panel>
             <div className="space-y-3 p-4 text-sm" style={{ background: INK.background, color: INK.text }}>
-              <p>The thief has only the wire, and no numbers. But the turning points fall on two curves, one for each kind of digit. Sort them into two piles, and the message falls out, in one of two readings:</p>
+              <p>The thief has only the wire, and no numbers. But the turning points fall on two curves, one for each kind of digit. Sort them into two piles, and there are two possible readings:</p>
               {readings.map((s, i) => <p key={i} className="break-all font-mono text-base" style={{ color: i ? INK.limit : INK.two }}>{s}</p>)}
-              <p style={{ color: INK.dim }}>{best} of {late.length} letters are right in the better one.</p>
+              <p style={{ color: INK.dim }}>{best} of {late.length} letters are right in the better one.{best < 0.6 * late.length ? ' So short a message gives too few points to tell the two curves apart. Send a longer one.' : ' No key was needed.'}</p>
             </div>
           </Pair>
         </>

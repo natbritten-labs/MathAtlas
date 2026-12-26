@@ -108,7 +108,9 @@ export function IceAgeDemo() {
           {frozen
             ? between
               ? `Frozen over, although with this much sunlight an open planet could be warm. White ground throws the light back and keeps itself cold. It takes a Sun about ${fmt(100 * (thaw - 1), 0)}% brighter than ours to break out again.`
-              : 'With so little light the ice reaches the equator from any start.'
+              : sun >= thaw
+                ? 'Still white, but this much light is enough to break the ice. Wait and see how fast it goes.'
+                : 'With so little light the ice reaches the equator from any start.'
             : between
               ? `Two climates are possible at this brightness, and history decides between them: your planet is the ${ice > 89 ? 'ice-free' : 'open'} one. Dim the Sun below about ${fmt(freeze, 2)} and it will freeze over, and turning the light back up to here will not thaw it.`
               : sun >= thaw
