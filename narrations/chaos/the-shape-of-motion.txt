@@ -1,0 +1,9 @@
+Most equations of motion cannot be solved with a formula. In the eighteen eighties, Henri Poincaré decided to ask a different question. What does the whole picture of possible motions look like?
+
+In the first demo you build such a picture. Each point of the plane is a state, and the blue specks follow the arrows of the law. Drag the rings around. The teal dots are places of rest. The yellow crosses are crossroads, where paths come in from two sides and leave by the other two. The dashed yellow lines that end there are borders. Two specks on either side of one go to different places. Watch what happens when you push a ring away. Dots and crosses appear together and vanish together, and the count at the bottom does not change until one of them leaves the picture.
+
+Now draw a path yourself. There is only one rule. It may not cross itself, because at a crossing the law would have to point in two directions. The green area is what you can still reach. Go round once, and a whole region is closed to you for ever. Keep going, and all you can do is wind closer and closer, to a point or to a ring. This is a theorem, by Poincaré and Ivar Bendixson. On a flat sheet, a smooth flow cannot be chaotic.
+
+The way out is up. In the third demo the path lives in space, so it can pass over itself. It spirals outward, is lifted, folded over, and laid down again between its earlier turns. The teal sheet catches every passage. Turn it around the axis, and you can follow the fold.
+
+Look at the dots on the sheet. They lie almost on a line. Compare each passage with the one that follows, and you get a simple hump. All that tangled motion in space comes down to a rule for a single number.

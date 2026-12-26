@@ -108,6 +108,7 @@ import { HOW_COMPUTERS_WORK_PAGES } from './how-computers-work-config';
 import { WAVES_AND_OPTICS_PAGES } from './waves-and-optics-config';
 import { BLACK_HOLES_PAGES } from './black-holes-config';
 import { COSMOLOGY_PAGES } from './cosmology-config';
+import { CHAOS_PAGES } from './chaos-config';
 import { QUANTUM_MECHANICS_PAGES } from './quantum-mechanics-config';
 
 /**
@@ -419,6 +420,22 @@ export const MATH_MODULES = [
       'Game of Life pattern library',
     ],
     pages: FRACTALS_PAGES,
+  },
+  {
+    id: 'chaos',
+    title: 'Chaos',
+    description: 'Exact rules, unpredictable futures, and what can still be known',
+    longDescription:
+      'If the rules are exact, why can nobody say what the weather will be in a month? Let go of a million double pendulums, run fifty tomorrows at once, knead a picture until it is gone and get it back, zoom into the islands of order inside a chaotic sea, and ask whether the planets will stay where they are. Then put chaos to work: hold it still, hide a message in it, stir with it, and let a machine learn it from a recording. Every long run says when its digits have run out.',
+    accentColor: 'fuchsia',
+    features: [
+      'A million pendulums at once: touch any point to see the one released there',
+      'An ensemble forecast kept on track by weather stations that you place',
+      'Recordings of a real double pendulum and a real chaotic circuit, and a year of real forecasts',
+      'A chaotic orbit held still by nudges of the dial, live',
+      'Jupiter clearing gaps in the asteroid belt while you watch, beside 62,758 real asteroids',
+    ],
+    pages: CHAOS_PAGES,
   },
   {
     id: 'quantum-mechanics',

@@ -1,0 +1,9 @@
+Turn a dial a little, and most things change a little. But now and then, a tiny turn changes everything, and turning the dial back does not undo it.
+
+Start with a planet. Ice is white, so it throws sunlight back into space. More ice means more cold, and more cold means more ice. Dim the Sun slowly. The ice creeps down from the poles, and then, quite suddenly, it runs to the equator. Now make the Sun brighter again. Nothing happens. The planet stays white, far beyond the point where it froze. For the same sunlight there are two climates, and only history decides which one you get.
+
+Could you have seen it coming? The second demo is a lake, with nutrients trickling in from the fields. The purple line is the water, clear and calm, with small wobbles from the weather. As the load creeps up, watch the blue line. It measures how much each moment resembles the one before. Near the edge, the lake takes longer and longer to recover from every little knock, so its memory grows. That is a warning sign. It is a real one, but it is not reliable. Run a few lakes, and you will see good warnings and useless ones.
+
+The last demo is a nerve cell. Tap it gently and nothing much happens. Tap it harder, and the voltage shoots up, swings round, and comes back to rest. That is one nerve impulse. Now raise the steady current. The resting state is still there, but it has lost its grip. The smallest disturbance grows into a rhythm, and the cell fires on and on by itself.
+
+None of this is chaos yet. Everything here either rests or repeats. But this is how systems change their nature, and chaos begins at points like these.

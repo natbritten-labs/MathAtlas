@@ -142,6 +142,9 @@ export default function ChaoticMarketsPage() {
           <li>A positive Lyapunov exponent means tiny differences grow exponentially, so long-range forecasts fail.</li>
           <li>Real price data look noisy rather than simply chaotic, but learning and expectations can generate turbulence on their own.</li>
         </ul>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also: <ModuleLink href="/chaos/hidden-in-the-data">Hidden in the Data</ModuleLink> for ways to tell chaos from noise.
+        </p>
       </SummaryCard>
     </CyclesAndChaosPageLayout>
   );

@@ -1,0 +1,7 @@
+Chaos is easy to see and hard to prove. For some of its best known pictures, nobody has proved that they are chaotic at all.
+
+Take the kicked rotor, in the first demo. When the kicks are strong, the square fills up with dust, and you would bet your house that it is a chaotic sea. The blue dots show how fast errors grow, and they follow the dashed line beautifully. But perhaps the true sea is infinitely thin, and almost every point lies on an island too small to see. It sounds absurd. Yet for every setting on this slider, nobody can rule it out. In two thousand and twenty-six, a proof appeared for extremely strong kicks. It was checked by computer, and checked again by an outside reviewer, but experts had not yet refereed it at the end of that year.
+
+The second demo looks at Michel Hénon's famous map. Purple marks settings where no cycle was found, and teal marks calm windows, where the orbit ends up repeating itself. Zoom in on one point four, the number that Hénon chose. There are windows right beside it. Zoom in more, and more of them appear. Is one point four itself inside a window that is too thin for us to find? Nobody knows.
+
+Some things are certain. Lorenz's own equations were proved chaotic by Warwick Tucker, in the year two thousand and two. And at the end of this page there is a list of what was claimed in twenty twenty-six, with a note on how well each claim has been checked. A picture can convince you in a second. A proof can take fifty years. It is worth knowing which of the two you have in your hands.

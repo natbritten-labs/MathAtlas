@@ -58,6 +58,7 @@ export default function BilliardsOverview() {
           Differential Equations
         </ModuleLink>
         {' '}for chaos in flows,{' '}
+        <ModuleLink href="/chaos">Chaos</ModuleLink> for how small errors grow,{' '}
         <ModuleLink href="/fractals">
           Fractals
         </ModuleLink>

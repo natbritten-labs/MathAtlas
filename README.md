@@ -93,3 +93,10 @@ Some Cosmology data keep the terms of their sources as well. Each file names the
 - `lib/cosmology/data/boss.ts`: [Sloan Digital Sky Survey](https://www.sdss.org), A. J. Ross et al. (2017), public domain.
 - `lib/cosmology/data/firas.ts`: COBE/FIRAS, D. J. Fixsen et al. (1996), from NASA's [LAMBDA archive](https://lambda.gsfc.nasa.gov), a work of the US government.
 - `lib/cosmology/data/planck.ts` and `lib/cosmology/data/near-stars.ts`: values measured by ESA's Planck and Hipparcos missions, quoted with citation; the sources state no license.
+
+So do the measurements in Chaos:
+
+- `lib/chaos/data/real-pendulum.ts`: [MultiArm-Pendulum](https://doi.org/10.5281/zenodo.6633719) (K. Kaheman et al.), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- `lib/chaos/data/circuit.ts`: [L. Minati (2026)](https://doi.org/10.5281/zenodo.22857591), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); see also [arXiv:2610.13388](https://arxiv.org/abs/2610.13388).
+- `lib/chaos/data/forecasts.ts`: weather data by [Open-Meteo.com](https://open-meteo.com), from forecasts of ECMWF and NOAA, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- `lib/chaos/data/asteroids.ts`: counts from the [JPL Small-Body Database](https://ssd.jpl.nasa.gov/tools/sbdb_query.html), a work of the US government.

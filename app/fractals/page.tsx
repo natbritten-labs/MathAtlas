@@ -70,6 +70,7 @@ export default function FractalsOverview() {
         <ModuleLink href="/complex-analysis">Complex Analysis</ModuleLink> for the plane that Julia sets live in,{' '}
         <ModuleLink href="/diff-equations">Differential Equations</ModuleLink> for the equations behind strange attractors,{' '}
         <ModuleLink href="/classical-mechanics">Classical Mechanics</ModuleLink> for chaos in a double pendulum,{' '}
+        <ModuleLink href="/chaos">Chaos</ModuleLink> for the motion behind the strange attractors,{' '}
         <ModuleLink href="/measure-theory">Measure Theory</ModuleLink> for what length and area mean,{' '}
         <ModuleLink href="/topology">Topology</ModuleLink> for connected sets and strange spaces,{' '}
         <ModuleLink href="/kakeya-conjecture">The Kakeya Conjecture</ModuleLink> for dimension at the edge of research,{' '}

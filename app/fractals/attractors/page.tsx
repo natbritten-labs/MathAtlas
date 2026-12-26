@@ -79,7 +79,7 @@ export default function AttractorsPage() {
           <li>For many famous examples the evidence is a computer’s, and a proof is still missing.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
-          See also: <LessonLink slug="lorenz">The Lorenz Attractor</LessonLink> for the first and best understood, <ModuleLink href="/diff-equations/phase-portraits">Phase Portraits</ModuleLink> for flows in the plane, and <ModuleLink href="/classical-mechanics/chaos">Chaos</ModuleLink> without friction in mechanics.
+          See also: <LessonLink slug="lorenz">The Lorenz Attractor</LessonLink> for the first and best understood, <ModuleLink href="/diff-equations/phase-portraits">Phase Portraits</ModuleLink> for flows in the plane, <ModuleLink href="/chaos/stretch-and-fold">Stretch and Fold</ModuleLink> for how the layers are made, and <ModuleLink href="/classical-mechanics/chaos">Chaos</ModuleLink> without friction in mechanics.
         </p>
       </SummaryCard>
     </FractalsPageLayout>

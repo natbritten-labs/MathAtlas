@@ -95,7 +95,7 @@ export default function BifurcationPage() {
           <li>A cycle of three forces cycles of every other length, most of them invisible because they repel.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
-          See also: <LessonLink slug="inside-the-mandelbrot-set">Inside the Mandelbrot Set</LessonLink> for the same diagram under a different picture, <ModuleLink href="/cycles-and-chaos/chaotic-markets">Chaotic Markets</ModuleLink> for doubling in a price model, and{' '}
+          See also: <LessonLink slug="inside-the-mandelbrot-set">Inside the Mandelbrot Set</LessonLink> for the same diagram under a different picture, <ModuleLink href="/cycles-and-chaos/chaotic-markets">Chaotic Markets</ModuleLink> for doubling in a price model, <ModuleLink href="/chaos/routes-to-chaos">Roads to Chaos</ModuleLink> to hear the doublings, and{' '}
           <LessonLink slug="lorenz">The Lorenz Attractor</LessonLink> for chaos in continuous time.
         </p>
       </SummaryCard>

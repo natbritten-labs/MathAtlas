@@ -560,6 +560,19 @@ export function RelativityIcon({ className = '', size = 32 }: IconProps) {
 }
 
 /**
+ * Chaos - Two paths that start together and end apart
+ */
+export function ChaosIcon({ className = '', size = 32 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <path d="M3,16 C7,6 10,6 13,16 S19,26 22,15 S27,6 29,5" className="stroke-fuchsia-500" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M3,16 C7,6.4 10,6.4 13,16 S18,24 21,19 S26,22 29,27" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeDasharray="3 2.4" />
+      <circle cx="3.4" cy="16" r="2.2" className="fill-fuchsia-500" />
+    </svg>
+  );
+}
+
+/**
  * Cosmology - The universe growing from a point, with galaxies drifting apart
  */
 export function CosmologyIcon({ className = '', size = 32 }: IconProps) {
@@ -3306,6 +3319,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'thermodynamics': ThermoIcon,
   'waves-and-optics': WavesAndOpticsIcon,
   'black-holes': BlackHolesIcon,
+  chaos: ChaosIcon,
   cosmology: CosmologyIcon,
   'quantum-mechanics': QuantumMechanicsIcon,
   'geometry': GeometryIcon,

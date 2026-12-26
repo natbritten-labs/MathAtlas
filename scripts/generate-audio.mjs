@@ -678,6 +678,11 @@ const PRONUNCIATIONS = [
   ['\\bFibonacci', 'Fib-oh-nah-chee'],
   ['\\bDouady', 'Doo-ah-dee'],
   ['\\bLorenz', 'Lor-ents'],
+  // Chaos
+  ['\\bLaskar\\b', 'Lass-kar'],
+  ['\\bGastineau\\b', 'Gas-tee-noh'],
+  ['\\bMickaël\\b', 'Mee-kah-el'],
+  ['\\bGrebogi\\b', 'Greh-boh-ghee'],
   ['\\bHausdorff', 'House-dorff'],
   ['\\bPenrose', 'Pen-rohz'],
   ['\\bFlamm', 'Flahm'],
