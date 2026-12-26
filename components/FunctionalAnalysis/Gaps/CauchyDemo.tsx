@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import type { Measure } from '@/lib/functional-analysis/curves';
 import { distances, SEQUENCES, STAGES, type SequenceId } from '@/lib/functional-analysis/spaces';
-import { Callout, chart, clamp, fmt, INK, Key, label, LabeledSlider, Legend, Pair, Panel, SMALL, Stage, trace } from '../shared/kit';
+import { Callout, cellText, chart, clamp, fmt, INK, Key, label, LabeledSlider, Legend, Pair, Panel, SMALL, Stage, trace } from '../shared/kit';
 
 const IDS = Object.keys(SEQUENCES) as SequenceId[];
 /** Where each sequence is heading, and whether that is a continuous function. */
@@ -68,7 +68,7 @@ export function CauchyDemo() {
                 ctx.fillStyle = INK.gap;
                 ctx.fillRect(x, yy, cell - 1.5, cell - 1.5);
                 ctx.globalAlpha = 1;
-                if (cell > 29) label(ctx, fmt(d, 2), x + cell / 2, yy + cell / 2, INK.text, 'center', '10px ui-sans-serif, system-ui, sans-serif');
+                if (cell > 29) cellText(ctx, fmt(d, 2), x + cell / 2, yy + cell / 2, top > 0 && d / top > 0.3 ? INK.background : INK.exact, '10px ui-sans-serif, system-ui, sans-serif');
               }));
               STAGES.forEach((n, i) => {
                 label(ctx, String(n), 38 + (i + 0.5) * cell, 15, i === last ? INK.one : INK.dim, 'center', SMALL);

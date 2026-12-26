@@ -42,8 +42,8 @@ export const INK = {
 };
 
 /** A number inside a coloured cell, without the dark edge that `label` puts round its letters. */
-export function cellText(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, color: string) {
-  ctx.font = SMALL;
+export function cellText(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, color: string, font = SMALL) {
+  ctx.font = font;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillStyle = color;
