@@ -28,14 +28,26 @@ export function LeftwardDemo() {
   const sum = fine ? columnSum(a, b, base, PLACES) : null;
   const result = !fine ? '' : op === '+' ? sum!.digits : columnProduct(a, b, base, PLACES);
   const value = fine ? [...result].reduce((v, c) => v * BigInt(base) + BigInt(Number(c)), BigInt(0)) : null;
-  // Is the result one that a reader knows by another name? Compare all the places at hand.
-  const known = (() => {
-    if (value === null) return null;
-    for (let n = 0; n <= 99; n++) { if (value === BigInt(n)) return String(n); if (n && value === bigPow(base, PLACES) - BigInt(n)) return `−${n}`; }
-    for (let d = 2; d <= 13; d++) for (let n = 1; n < d; n++) { if (leftFraction(n, d, base, PLACES) === value) return `${n}/${d}`; if (leftFraction(-n, d, base, PLACES) === value) return `−${n}/${d}`; }
+  /** A name that the reader knows for a row of digits, if it agrees in all the places at hand. */
+  const nameOf = (v: bigint): string | null => {
+    for (let n = 0; n <= 99; n++) { if (v === BigInt(n)) return String(n); if (n && v === bigPow(base, PLACES) - BigInt(n)) return `−${n}`; }
+    for (let d = 2; d <= 13; d++) for (let n = 1; n < d; n++) { if (leftFraction(n, d, base, PLACES) === v) return `${n}/${d}`; if (leftFraction(-n, d, base, PLACES) === v) return `−${n}/${d}`; }
     return null;
-  })();
+  };
+  const known = value === null ? null : nameOf(value);
+  const inTen = known !== null && base !== 10 && known.split(/\D+/).some((n) => Number(n) >= base) ? ', written in base ten' : '';
   const self = fine && op === '×' && a === b && value === a && a > BigInt(1);
+  const why = (): string => {
+    if (!fine || known === null) return '';
+    if (known === '0' && op === '×') return a && b ? `Neither factor is 0, so the digits that are not 0 lie further to the left than the ${PLACES} places looked at.` : 'One factor is 0, and so is the product.';
+    if (known === '0') {
+      if (!a && !b) return '';
+      // The row that runs on without end is the surprising one.
+      const long = nameOf(a)?.startsWith('−') ? a : nameOf(b)?.startsWith('−') ? b : null;
+      return long === null ? 'The two numbers are opposites: each is minus the other.' : `So ${show(digitsOf(long, base, PLACES))} behaves exactly as ${nameOf(long)} should.`;
+    }
+    return known.includes('/') ? 'A fraction, written without any fraction line or point.' : '';
+  };
   const show = (s: string) => `…${s.slice(-SHOWN)}`;
   // What the first k places of each alone would give, as ordinary whole numbers.
   const cut = (v: bigint) => v % bigPow(base, k);
@@ -100,7 +112,7 @@ export function LeftwardDemo() {
         </div>
         <LabeledSlider label="Places taken" value={k} min={1} max={MOST} onValueChange={setK} />
         <Callout tone={fine ? 'emerald' : 'rose'}>
-          {!fine ? 'A numeral needs digits, and may start with a group in brackets that repeats to the left for ever.' : self ? <><strong>This number is its own square, and it is neither 0 nor 1.</strong> Its last digits are {show(result)}. So x(x − 1) = 0 although neither factor is 0. In base ten this world has no proper division, and that is why one takes a prime number as base.</> : known !== null ? <><strong>In all {PLACES} places worked out here this is {known}.</strong> {known === '0' ? `So ${show(digitsOf(op === '+' ? a : a, base, PLACES))} behaves exactly as ${op === '+' && b !== BigInt(0) ? `−${b.toString(base)}` : 'it'} should.` : known.includes('/') ? 'A fraction, written without any fraction line or point.' : ''}</> : <>The result ends in {show(result)}. It has no short name among small numbers and fractions.</>}
+          {!fine ? 'A numeral needs digits, and may start with a group in brackets that repeats to the left for ever.' : self ? <><strong>This number is its own square, and it is neither 0 nor 1.</strong> Its last digits are {show(result)}. So x(x − 1) = 0 although neither factor is 0. In base ten this world has no proper division, and that is why one takes a prime number as base.</> : known !== null ? <><strong>In all {PLACES} places worked out here this is {known}{inTen}.</strong> {why()}</> : <>The result ends in {show(result)}. It has no short name among small numbers and fractions.</>}
         </Callout>
         <DemoNote>Write (9) for …999 and (6)7 for …6667. The digits go on to the left without end, and {PLACES} places are worked out, of which {SHOWN} are shown. Numbers count as close when they agree in many places from the end.</DemoNote>
       </DemoControls>

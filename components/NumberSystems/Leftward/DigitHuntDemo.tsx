@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
-import { bigPow, nextSquareDigits } from '@/lib/number-systems/finite';
+import { bigPow, hasRoot, leadsOn, nextSquareDigits } from '@/lib/number-systems/finite';
 import { BIG, Callout, fade, INK, Key, label, LabeledSlider, Legend, roundRect, Row, Rows, sgn, SMALL, stamp, Stage, useGlide } from '../shared/kit';
 
 const PRIMES = [2, 3, 5, 7, 11, 13];
@@ -24,9 +24,11 @@ export function DigitHuntDemo() {
   const x = digits.reduceRight((v, d) => v * BigInt(p) + BigInt(d), BigInt(0));
   const rest = x * x - BigInt(target);
   const start = nextSquareDigits(p, target, []);
-  const reset = (q: number, t: number) => { const s = nextSquareDigits(q, t, []); setP(q); setTarget(t); setDigits(s.length ? [s[0]] : []); };
+  /** Of the digits that fit, one from which the way goes on, and beyond the last place shown too. */
+  const best = (q: number, t: number, at: number[]) => { const s = nextSquareDigits(q, t, at); return s.find((d) => leadsOn(q, t, [...at, d], MOST + 4)) ?? s[0]; };
+  const reset = (q: number, t: number) => { const d = best(q, t, []); setP(q); setTarget(t); setDigits(d === undefined ? [] : [d]); };
   const push = (d: number) => { if (k < MOST && open.includes(d)) setDigits([...digits, d]); };
-  const auto = () => { if (open.length && k < MOST) setDigits([...digits, open[0]]); };
+  const auto = () => { if (open.length && k < MOST) setDigits([...digits, best(p, target, digits)]); };
   /** Discs along the way that was chosen, from the whole world inwards. */
   const chain: [number, number, number][] = [[0, 0, 1]];
   for (const d of digits) { const [a, b, r] = chain[chain.length - 1]; const [u, v, s] = child(p, d); chain.push([a + r * u, b + r * v, r * s]); }
@@ -106,7 +108,7 @@ export function DigitHuntDemo() {
         </div>
         <Callout tone={open.length ? (k > 3 ? 'emerald' : undefined) : 'rose'}>
           {!start.length ? <><strong>There is no square root of {sgn(target)} in this world.</strong> The last digit would have to be a square root of {sgn(target)} on the clock with {p} hours, and there is none.</>
-            : !open.length ? 'A dead end: with these digits no next one fits. Take one back and try another.'
+            : !open.length ? hasRoot(p, target) ? 'A dead end: with these digits no next one fits. Take one back and try another. There is a way that goes on.' : <><strong>There is no square root of {sgn(target)} in this world.</strong> The first {k === 1 ? 'digit fits' : `${k} digits fit`}, but then every way comes to an end.</>
               : k === 0 ? `The last digit may be ${start.join(' or ')}. Tap a green disc.`
                 : k >= MOST ? <><strong>{MOST} places found.</strong> The square differs from {sgn(target)} by a multiple of {p}<sup>{k}</sup>. It could go on like this for ever.</>
                   : open.length === 1 ? <>Exactly one digit fits now. The square of what you have differs from {sgn(target)} by a multiple of {p}<sup>{k}</sup>, so in this world it is already close.</> : `${open.length} digits fit now: ${open.join(', ')}. Not all of them need to lead on.`}

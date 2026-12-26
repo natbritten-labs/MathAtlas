@@ -5,6 +5,17 @@ export function inverseOn(a: number, n: number): number | null {
   return null;
 }
 export const isPrime = (n: number): boolean => { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; };
+/** The prime powers whose product is n, smallest prime first. */
+export function primePowers(n: number): { p: number; k: number }[] {
+  const out: { p: number; k: number }[] = [];
+  for (let p = 2; n > 1; p++) {
+    if (p * p > n) p = n;
+    let k = 0;
+    while (n % p === 0) { n /= p; k++; }
+    if (k) out.push({ p, k });
+  }
+  return out;
+}
 /** Two numbers on the clock, neither of them 0, with product 0. */
 export function zeroProduct(n: number): [number, number] | null {
   for (let a = 2; a * a <= n; a++) if (n % a === 0) return [a, n / a];
@@ -92,6 +103,18 @@ function invertBig(a: bigint, m: bigint): bigint | null {
   let [r0, r1, s0, s1] = [m, a % m, BigInt(0), BigInt(1)];
   while (r1 !== BigInt(0)) { const t = r0 / r1; [r0, r1, s0, s1] = [r1, r0 - t * r1, s1, s0 - t * s1]; }
   return r0 === BigInt(1) ? ((s0 % m) + m) % m : null;
+}
+/** Whether a whole number has a square root among the p-adic whole numbers. */
+export function hasRoot(p: number, target: number): boolean {
+  if (target === 0) return true;
+  let [t, twos] = [target, 0];
+  while (t % p === 0) { t /= p; twos++; }
+  if (twos % 2) return false;
+  return p === 2 ? mod(t, 8) === 1 : squaresOn(p).includes(mod(t, p));
+}
+/** Whether digits found so far can be carried on to `places` places. */
+export function leadsOn(p: number, target: number, chosen: readonly number[], places: number): boolean {
+  return chosen.length >= places || nextSquareDigits(p, target, chosen).some((d) => leadsOn(p, target, [...chosen, d], places));
 }
 /** Digits d that may stand before the ones already chosen, so that x² − target is divisible by one more p. */
 export function nextSquareDigits(p: number, target: number, chosen: readonly number[]): number[] {
