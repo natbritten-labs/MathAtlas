@@ -272,13 +272,25 @@ function j2(v: number): number {
 }
 /** With the memory between kicks put back in (Rechester and White, Phys. Rev. Lett. 44, 1586, 1980), leading terms. */
 export const betterSpread = (K: number): number => blindSpread(K) * (1 - 2 * j2(K) + 2 * j2(K) ** 2);
-/** The picture worked out pixel by pixel, for browsers without a graphics card. */
-export function coarseFates(v: Window, K: number, steps: number, side: number): Uint8ClampedArray {
-  const out = new Uint8ClampedArray(4 * side * side);
-  for (let j = 0; j < side; j++)
-    for (let i = 0; i < side; i++) {
-      const f = fateOf(v.x + ((i + 0.5) / side - 0.5) * v.span, v.y + (0.5 - (j + 0.5) / side) * v.span, K, steps);
-      out.set([...fateColour(f, steps), 255], 4 * (j * side + i));
+/** The same picture without a graphics card, coarse first and then finer, a few rows at a time. Rows still to come show the coarser picture. */
+export function* coarseFates(v: Window, K: number, steps: number, sides: readonly number[]): Generator<{ side: number; pixels: Uint8ClampedArray }, void, unknown> {
+  let last: { side: number; pixels: Uint8ClampedArray } | null = null;
+  for (const side of sides) {
+    const pixels = new Uint8ClampedArray(4 * side * side);
+    if (last)
+      for (let j = 0; j < side; j++)
+        for (let i = 0; i < side; i++) {
+          const from = 4 * (Math.floor((j * last.side) / side) * last.side + Math.floor((i * last.side) / side));
+          pixels.set(last.pixels.subarray(from, from + 4), 4 * (j * side + i));
+        }
+    for (let j = 0; j < side; j++) {
+      for (let i = 0; i < side; i++) {
+        const f = fateOf(v.x + ((i + 0.5) / side - 0.5) * v.span, v.y + (0.5 - (j + 0.5) / side) * v.span, K, steps);
+        pixels.set([...fateColour(f, steps), 255], 4 * (j * side + i));
+      }
+      // The first picture comes whole.
+      if ((last && j % 10 === 9) || j === side - 1) yield { side, pixels: pixels.slice() };
     }
-  return out;
+    last = { side, pixels };
+  }
 }

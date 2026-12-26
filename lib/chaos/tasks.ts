@@ -1,5 +1,5 @@
 import { coarseFates } from './islands';
-import { dream, findRules, goodFor, level, newReservoir, recordSource, SOURCES, train, type SourceId } from './learning';
+import { dream, findRules, goodFor, heldBack, level, newReservoir, recordSource, SOURCES, train, type SourceId } from './learning';
 import { partsAt, precisionRun } from './pendulums';
 import { guessError, lookalike } from './series';
 import { GIANTS, measureBelt, newBelt, newSystem, orbitOf, stepBelt, stepSystem, systemEnergy } from './solar';
@@ -22,7 +22,7 @@ const TASKS = {
   },
   /** The kicked rotor's picture without a graphics card, coarse first. */
   *islands({ x, y, span, K, steps, side }: { x: number; y: number; span: number; K: number; steps: number; side: number }) {
-    for (const n of [side / 4, side / 2, side]) yield { side: n, pixels: coarseFates({ x, y, span }, K, steps, n) };
+    yield* coarseFates({ x, y, span }, K, steps, [side / 4, side / 2, side]);
   },
   /** A start for a list of whole numbers, and the trips it really makes. */
   *script({ wanted, e }: { wanted: readonly number[]; e: number }) {
@@ -36,7 +36,7 @@ const TASKS = {
     measureBelt(b);
     yield shot();
     while (b.years < years) {
-      stepBelt(b, 100);
+      stepBelt(b, 25);
       yield shot();
     }
   },
@@ -100,7 +100,7 @@ const TASKS = {
     const total = all.length / channels;
     const out: { at: number; guess: Float64Array; truth: Float64Array; good: number | null }[] = [];
     for (let k = 0; k < tests; k++) {
-      const at = rows + Math.floor((k * (total - rows - steps)) / Math.max(1, tests - 1));
+      const at = heldBack(k, tests, rows, total, steps);
       const truth = all.slice(at * channels, (at + steps) * channels);
       const guess = dream(r, all.slice((at - 200) * channels, at * channels), steps);
       out.push({ at, guess, truth, good: goodFor(guess, truth, channels) });

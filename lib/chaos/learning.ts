@@ -158,6 +158,8 @@ export function goodFor(guess: Float64Array, truth: Float64Array, c: number, lim
   }
   return null;
 }
+/** Row at which test k of a network begins: the tests are spread evenly over what was kept back from the training. */
+export const heldBack = (k: number, tests: number, rows: number, total: number, steps: number): number => rows + Math.floor((k * (total - rows - steps)) / Math.max(1, tests - 1));
 /** Shifts and scales each channel to average 0 and spread 1. */
 export function level(data: Float64Array, c: number): { data: Float64Array; mean: number[]; spread: number[] } {
   const n = data.length / c;

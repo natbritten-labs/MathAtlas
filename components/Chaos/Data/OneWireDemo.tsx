@@ -10,7 +10,8 @@ import { CREDIT, spread, STEP_US, wire } from './signals';
 
 const NAMES = ['first voltage', 'second voltage', 'current'] as const;
 const LONG = 4200;
-const SCALE = 0.32;
+/** Radius of the ball that every shape is fitted into. */
+const SIZE = 1.22;
 type Row = (i: number) => readonly [number, number, number];
 /** A curve through space with a white bead on it that shows the present moment. */
 function curve(at: Row, colour: string): THREE.Object3D {
@@ -18,12 +19,17 @@ function curve(at: Row, colour: string): THREE.Object3D {
   const pos = new Float32Array(3 * LONG);
   for (let i = 0; i < LONG; i++) {
     const [x, y, z] = at(i);
-    pos.set([SCALE * x, SCALE * z, -SCALE * y], 3 * i);
+    pos.set([x, z, -y], 3 * i);
   }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  // In the middle of the picture and as large as fits, whichever way it is turned.
+  g.computeBoundingSphere();
+  const { center, radius } = g.boundingSphere!;
+  root.scale.setScalar(SIZE / radius);
+  root.position.copy(center).multiplyScalar(-SIZE / radius);
   root.add(new THREE.Line(g, new THREE.LineBasicMaterial({ color: colour, transparent: true, opacity: 0.55 })));
-  const bead = new THREE.Mesh(new THREE.SphereGeometry(0.028, 16, 12), new THREE.MeshBasicMaterial({ color: INK.theory }));
+  const bead = new THREE.Mesh(new THREE.SphereGeometry((0.045 * radius) / SIZE, 16, 12), new THREE.MeshBasicMaterial({ color: INK.theory }));
   bead.name = 'bead';
   root.add(bead);
   return root;
@@ -50,7 +56,7 @@ export function OneWireDemo() {
   const rebuilt: Row = (i) => [v[i], v[i + lag], v[i + 2 * lag]];
   const move = (at: Row) => (root: THREE.Object3D) => {
     const [x, y, z] = at(Math.floor(now.current));
-    root.getObjectByName('bead')?.position.set(SCALE * x, SCALE * z, -SCALE * y);
+    root.getObjectByName('bead')?.position.set(x, z, -y);
   };
   useSimLoop((dt) => {
     now.current = 200 + ((now.current - 200 + 60 * dt) % (LONG - 400));

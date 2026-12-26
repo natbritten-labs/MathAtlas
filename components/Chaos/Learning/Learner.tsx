@@ -1,7 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
+import { heldBack, level } from '@/lib/chaos/learning';
 import { Callout, chart, clamp, fmt, INK, Key, LabeledSlider, Legend, Pair, Panel, Stage, useTask, type Points } from '../shared/kit';
 
 const SIZES = [15, 50, 150, 300] as const;
@@ -35,12 +36,17 @@ export function Learner({ id, lesson }: { id: string; lesson: Lesson }) {
   const scores = now ? now.tests.map((t) => t.good ?? steps) : [];
   const typical = scores.length ? scores.slice().sort((a, b) => a - b)[TESTS / 2] * step : 0;
   const good = run ? run.good : null;
+  // What really happened is known before the network has learnt anything.
+  const truth = useMemo(() => {
+    const at = heldBack(test - 1, TESTS, rows, data.length / 3, steps);
+    return level(data, 3).data.slice(3 * at, 3 * (at + steps));
+  }, [data, rows, steps, test]);
   const line = (v: Float64Array, k: number): Points => Array.from({ length: steps }, (_, t) => [t * step, v[3 * t + k]]);
   const plane = (v: Float64Array): Points => Array.from({ length: steps }, (_, t) => [v[3 * t + lesson.plane[0]], v[3 * t + lesson.plane[1]]]);
-  const seen = run ? plane(run.truth) : [];
+  const seen = plane(truth);
   const range = (k: 0 | 1): [number, number] => {
     const v = seen.map((p) => p[k]);
-    return v.length ? [Math.min(-3, ...v) - 0.3, Math.max(3, ...v) + 0.3] : [-3.3, 3.3];
+    return [Math.min(-3, ...v) - 0.3, Math.max(3, ...v) + 0.3];
   };
   const [rx, ry] = [range(0), range(1)];
   const shape = (v: Float64Array | null, colour: string) => (ctx: CanvasRenderingContext2D, w: number, h: number) => {
@@ -55,8 +61,8 @@ export function Learner({ id, lesson }: { id: string; lesson: Lesson }) {
           height={(w) => clamp(w * 0.34, 210, 280)}
           draw={(ctx, w, h) => {
             const c = chart(ctx, w, h, { x: [0, steps * step], y: rx, xTicks: lesson.xTicks, xName: lesson.xName, left: 14 });
+            c.curve(line(truth, 0), lesson.colour, 3);
             if (!run) return;
-            c.curve(line(run.truth, 0), lesson.colour, 3);
             c.curve(line(run.guess, 0), INK.one, 1.8, [6, 3]);
             if (run.good !== null) c.upright(run.good * step, INK.limit, [3, 4]);
           }}
@@ -64,7 +70,7 @@ export function Learner({ id, lesson }: { id: string; lesson: Lesson }) {
       </Panel>
       <Pair>
         <Panel title="The true shape">
-          <Stage label="Two channels of the true signal against each other" height={(w) => clamp(w * 0.7, 210, 290)} draw={shape(run?.truth ?? null, lesson.colour)} />
+          <Stage label="Two channels of the true signal against each other" height={(w) => clamp(w * 0.7, 210, 290)} draw={shape(truth, lesson.colour)} />
         </Panel>
         <Panel title="The shape that the network dreams">
           <Stage label="Two channels of the network's continuation against each other" height={(w) => clamp(w * 0.7, 210, 290)} draw={shape(run?.guess ?? null, INK.one)} />

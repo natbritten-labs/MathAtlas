@@ -6,7 +6,7 @@ import { makeRng } from '@/lib/mechanics/numerics';
 
 /** Microseconds between readings of the circuit. */
 export const STEP_US = CIRCUIT_STEP_NS / 1000;
-export const CREDIT = 'Circuit: Ludovico Minati, 2026 (doi 10.5281/zenodo.22857591, CC BY 4.0), board 1, run 100, averaged over six samples.';
+export const CREDIT = 'Circuit: Ludovico Minati, 2026 (arXiv 2610.13388; data: doi 10.5281/zenodo.22857591, CC BY 4.0), board 1, run 100, averaged over six samples.';
 
 const kept = new Map<string, Float64Array>();
 const once = (key: string, make: () => Float64Array) => {
