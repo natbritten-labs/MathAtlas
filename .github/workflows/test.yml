@@ -69,7 +69,8 @@ jobs:
       - if: matrix.check == 'build'
         run: npm run build
         env:
-          NODE_OPTIONS: --max-old-space-size=6144
+          # The runner has 16 GB; Turbopack also needs memory outside this heap.
+          NODE_OPTIONS: --max-old-space-size=10240
       - if: matrix.check == 'lint'
         run: npm run lint
       - if: matrix.check == 'lint'
