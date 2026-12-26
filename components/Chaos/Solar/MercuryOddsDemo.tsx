@@ -16,9 +16,16 @@ const AU = 1.495978707e11;
 const SIZES = [
   { v: 4, name: '10 km' }, { v: 3, name: '1 km' }, { v: 2, name: '100 m' }, { v: 1, name: '10 m' }, { v: 0, name: '1 m' }, { v: -3, name: '1 mm' }, { v: -6, name: 'a thousandth of a millimetre' }, { v: -10, name: 'an atom' }, { v: -15, name: 'a proton' }, { v: -35, name: 'the Planck length' },
 ];
+/** The same scattered handful at every visit. */
+function firstDraws(count: number): number[] {
+  const { int } = makeRng(7);
+  const out = new Set<number>();
+  while (out.size < count) out.add(int(RUNS));
+  return [...out];
+}
 /** Draw one of the 2,501 futures that were really computed. */
 export function MercuryOddsDemo() {
-  const [drawn, setDrawn] = useState<number[]>(() => Array.from({ length: 60 }, (_, i) => (i * 971) % RUNS));
+  const [drawn, setDrawn] = useState<number[]>(() => firstDraws(60));
   const [size, setSize] = useState(3);
   const deck = useMemo(() => {
     // The order of the futures on the board is mixed; the numbers of each kind are those of the study.

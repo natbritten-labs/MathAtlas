@@ -18,7 +18,7 @@ const advance = (d: Dish, schedule: Schedule, period: number, n: number) => {
   }
 };
 const begin = (schedule: Schedule, period: number): Dish => {
-  const d: Dish = { dye: pour(SPECKS, makeRng(6)), t: 0, k: 0, curve: [[0, 1]] };
+  const d: Dish = { dye: pour(SPECKS, makeRng(6), (x) => x < 0), t: 0, k: 0, curve: [[0, 1]] };
   advance(d, schedule, period, 200);
   return d;
 };
@@ -113,9 +113,9 @@ export function TwoRodsDemo() {
         </div>
         <Callout>
           {schedule === 'both'
-            ? 'Both rods turn all the time, and the flow never changes. Every speck goes round its own closed track and can never leave it. The stripes get thinner, but only slowly.'
+            ? 'Both rods turn all the time, and the flow never changes. Every speck goes round its own closed track and can never leave it. Those close to a rod stay with it for good, so the colours there never meet.'
             : period < 1.5
-              ? 'The rods change over so quickly that the fluid hardly notices. Large islands stay unmixed: specks inside them go round and round and never meet the rest.'
+              ? 'The rods change over so quickly that the fluid hardly notices. Mixing is slower, and islands are left in which specks go round and round and hardly meet the rest.'
               : 'One rod works while the other rests. Now a speck can be handed from one to the other, the fluid is stretched and folded, and the two colours soon can no longer be told apart. The work is the same as with both at once.'}
         </Callout>
         <DemoNote>After Hassan Aref (1984). The fluid has no thickness of its own here and each rod spins the fluid around it. Unmixedness is judged in cells 1/16 of the dish across, with {SPECKS.toLocaleString('en-US')} specks. Small values below 0.01 are mostly chance.</DemoNote>
