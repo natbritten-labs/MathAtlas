@@ -39,7 +39,7 @@ export function RepetitionTrap() {
   const m = METHODS.find((x) => x.value === method)!;
   const ids = useMemo(() => (tok ? tok.encode(text).slice(-60) : []), [tok, text]);
   const { result } = useJob<{ samples: { ids: number[]; probs: number[] }[] }>(lm, ids.length ? { kind: 'generate', ids, steps: STEPS, decoding: m.decoding, seed: 5 } : null, `${ids.join(',')}|${method}`, 200);
-  const out = result ? result.samples[0].ids.slice(ids.length) : [];
+  const out = result ? result.samples[0].ids : [];
   const rep = repeats(out);
   const share = out.length ? rep.filter(Boolean).length / out.length : 0;
   const meanP = result && result.samples[0].probs.length ? result.samples[0].probs.reduce((s, p) => s + p, 0) / result.samples[0].probs.length : NaN;

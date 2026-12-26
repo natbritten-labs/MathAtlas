@@ -42,7 +42,7 @@ export function MemorisationProbe() {
   const prompt = ids.slice(0, set === 'yours' ? ids.length : PROMPT);
   const truth = set === 'yours' ? [] : ids.slice(PROMPT, PROMPT + CONTINUE);
   const gen = useJob<{ samples: { ids: number[] }[] }>(lm, prompt.length ? { kind: 'generate', ids: prompt, steps: CONTINUE, decoding: { temperature: 0 }, seed: 1 } : null, `g${prompt.join(',')}`, 200).result;
-  const cont = gen ? gen.samples[0].ids.slice(prompt.length) : [];
+  const cont = gen ? gen.samples[0].ids : [];
   let match = 0;
   while (match < truth.length && match < cont.length && truth[match] === cont[match]) match++;
   const same = truth.length ? cont.filter((c, i) => truth[i] === c).length : 0;

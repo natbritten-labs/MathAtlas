@@ -50,7 +50,7 @@ export function TemperatureLab() {
             {gen?.samples.map((s, i) => (
               <p key={i} className="break-words" style={{ color: INK.text }}>
                 <span style={{ color: INK.dim }}>{i + 1}. </span>
-                <span style={{ color: INK.attention }}>{tok ? shown(tok.decode(s.ids.slice(ids.length))) : ''}</span>
+                <span style={{ color: INK.attention }}>{tok ? shown(tok.decode(s.ids)) : ''}</span>
               </p>
             ))}
           </div>

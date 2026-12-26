@@ -25,6 +25,7 @@ export type Job =
   | { kind: 'neurons'; ids: number[]; layer: number }
   | { kind: 'scores'; texts: number[][] }
   | { kind: 'tree'; ids: number[]; depth: number; branch: number }
+  | { kind: 'many'; prompts: number[][]; steps: number; decoding: Decoding; seed: number; stop?: number[] }
   | { kind: 'neuronTop'; corpus: number[][]; layer: number; keep?: number };
 
 /** Run one request. `model` is the loaded model the request names. */
@@ -77,6 +78,9 @@ export function runJob(lm: LoadedModel, job: Job): unknown {
     case 'scores':
       // Total surprise in nats over each text (every token after the first).
       return { totals: Float64Array.from(job.texts, (ids) => losses(m, ids).reduce((a, b) => a + b, 0)) };
+    case 'many':
+      // One continuation for each prompt.
+      return { outputs: job.prompts.map((ids, i) => generate(m, { kind: 'generate', ids, steps: job.steps, decoding: job.decoding, seed: job.seed + i, stop: job.stop }).samples[0].ids) };
     case 'tree':
       return { nodes: tree(m, job.ids.slice(-C), Math.min(4, job.depth), Math.min(5, job.branch)) };
     case 'neuronTop':

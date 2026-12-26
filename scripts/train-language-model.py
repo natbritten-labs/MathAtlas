@@ -513,7 +513,7 @@ def cmd_facts(a):
 def sum_line(r, working):
     k = r.randint(2, 7)
     xs = [r.randint(1, 99) for _ in range(k)]
-    q = 'Q ' + '+'.join(map(str, xs)) + '\n'
+    q = 'Q ' + ' '.join(map(str, xs)) + '\n'  # '+' is not in the alphabet; spaces separate the numbers
     totals, s = [], 0
     for x in xs:
         s += x
@@ -526,7 +526,8 @@ def cmd_sums(a):
     for working in (False, True):
         r = random.Random(11 if working else 13)
         text = ''.join(sum_line(r, working) for _ in range(250_000))
-        vtext = ''.join(sum_line(random.Random(99), working) for _ in range(5_000))
+        vr = random.Random(99)
+        vtext = ''.join(sum_line(vr, working) for _ in range(5_000))
         cfg = dict(CHARS, context=64, width=64, layers=3, heads=4, hidden=256)
         name = 'sums-working' if working else 'sums-direct'
         p, log, secs = train(cfg, char_ids(text), char_ids(vtext), a.steps, 64, 3e-3, 5, label=name)
