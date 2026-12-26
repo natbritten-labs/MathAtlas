@@ -86,6 +86,7 @@ export function WaveTankDemo() {
         running={running}
         speed={260}
         most={8}
+        still={700}
         label="A tank of water seen from above"
         brush={brush}
       />

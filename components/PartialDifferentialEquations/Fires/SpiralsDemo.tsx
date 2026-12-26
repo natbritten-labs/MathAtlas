@@ -80,6 +80,7 @@ export function SpiralsDemo() {
         running={running}
         speed={700}
         most={24}
+        still={2600}
         label="A sheet of excitable tissue"
         brush={brush}
         onFrame={listen}

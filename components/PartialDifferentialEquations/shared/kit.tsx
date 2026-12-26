@@ -36,6 +36,9 @@ export const INK = {
   wall: '#94a3b8',
 };
 
+/** True where the reader has asked for less motion. Such a page stands still at first, so demos that start from nothing show a later moment. */
+export const holdsStill = (): boolean => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
 /** Two, three or four numbers in a row; two by two on a phone. */
 export function Stats({ children }: { children: React.ReactNode }) {
   return <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">{children}</div>;

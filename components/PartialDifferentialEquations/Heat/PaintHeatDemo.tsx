@@ -132,6 +132,7 @@ export function PaintHeatDemo() {
         running={running}
         speed={back ? 60 : 1800}
         most={back ? 2 : 36}
+        still={2500}
         label="A plate seen from above, coloured by temperature"
         brush={brush}
         onFrame={measure}

@@ -1,13 +1,15 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { newNerve, SQUID, stepNerve, type Nerve } from '@/lib/pdes/nerve';
 import { colourAt, NERVE } from '../shared/colours';
-import { ActionButton, Callout, chart, clamp, DemoControls, DemoFrame, DemoNote, DemoStat, disc, fmt, INK, Key, label, LabeledSlider, Legend, line, OptionGroup, paintGrid, Panel, PlayButtons, Row, Sliders, Stage, Stats, ToggleButton, useRunning, useSimLoop } from '../shared/kit';
+import { ActionButton, Callout, chart, clamp, DemoControls, DemoFrame, DemoNote, DemoStat, disc, fmt, holdsStill, INK, Key, label, LabeledSlider, Legend, line, OptionGroup, paintGrid, Panel, PlayButtons, Row, Sliders, Stage, Stats, ToggleButton, useRunning, useSimLoop } from '../shared/kit';
 
 const N = 241;
 const LONG = 120;
 const DT = 0.01;
+/** Cells at each end where speeds are not measured. */
+const CLEAR = 36;
 const [ROWS, SPAN] = [150, 14];
 interface World {
   nerve: Nerve;
@@ -32,9 +34,7 @@ export function NerveDemo() {
   world.current ??= fresh(SQUID.radius, 18.5);
   const w0 = world.current;
   const box = useRef<HTMLDivElement>(null);
-  useSimLoop((dt) => {
-    const w = world.current!;
-    w.owed = Math.min(w.owed + 1.6 * dt, 0.12);
+  const goOn = (w: World) => {
     for (; w.owed > DT; w.owed -= DT) {
       const { nerve, poke } = w;
       nerve.radius = radius;
@@ -43,15 +43,27 @@ export function NerveDemo() {
       stepNerve(nerve, DT, poke && nerve.time < poke.until ? (i) => (Math.abs(i - poke.at) < 4 ? push : 0) : undefined);
       for (let i = 0; i < N; i++) if (nerve.v[i] > 50 && before[i] <= 50) {
         w.arrived[i] = nerve.time;
-        w.last = i;
+        // Near its ends the fibre has less to charge, and a pulse there runs faster than elsewhere.
+        if (i >= CLEAR && i < N - CLEAR) w.last = i;
       }
       if (Math.floor((nerve.time / SPAN) * ROWS) !== Math.floor(((nerve.time - DT) / SPAN) * ROWS)) {
         w.rows.push(Float64Array.from(nerve.v));
         if (w.rows.length > ROWS) w.rows.shift();
       }
     }
+  };
+  useSimLoop((dt) => {
+    const w = world.current!;
+    w.owed = Math.min(w.owed + 1.6 * dt, 0.12);
+    goOn(w);
     tick((n) => n + 1);
   }, running, box);
+  useEffect(() => {
+    if (!holdsStill() || world.current!.nerve.time > 0) return;
+    world.current!.owed = 3.6;
+    goOn(world.current!);
+    tick((n) => n + 1);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
   const { v, time, alive } = w0.nerve;
   const top = Math.max(...v);
   // The speed over the last centimetre before the newest arrival.

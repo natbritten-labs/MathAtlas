@@ -29,7 +29,7 @@ const SCENES: Record<string, { name: string; ground: (x: number, y: number) => n
 export function LightFireDemo() {
   const handle = useRef<FieldHandle>(newHandle());
   const [tool, setTool] = useState<Tool>('light');
-  const [scene, setScene] = useState('even');
+  const [scene, setScene] = useState('river');
   const [grow, setGrow] = useState(0.12);
   const [spread, setSpread] = useState(1);
   const [wind, setWind] = useState(0);
@@ -96,6 +96,7 @@ export function LightFireDemo() {
         running={running && !done}
         speed={170}
         most={8}
+        still={450}
         label="A forest seen from above"
         brush={brush}
         onFrame={measure}

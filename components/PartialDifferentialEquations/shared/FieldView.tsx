@@ -5,7 +5,7 @@ import { prepareCanvas } from '@/components/Complexity/shared/canvas';
 import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
 import { newField, type Dab, type Field, type Rule } from '@/lib/pdes/field';
 import { cpuEngine, gpuEngine, type Engine, type Look } from './fieldEngine';
-import { INK, useSimLoop } from './kit';
+import { holdsStill, INK, useSimLoop } from './kit';
 
 /** Longest that one frame may calculate on the processor, in milliseconds. */
 const BUDGET = 13;
@@ -38,6 +38,8 @@ export interface FieldViewProps {
   /** Steps a second, and the most in one frame. */
   speed: number;
   most?: number;
+  /** Steps to take at once after every start for readers who have asked for less motion, so that a paused picture has something to show. */
+  still?: number;
   /** What a stroke of the brush does, in cells. */
   brush?: (from: [number, number], to: [number, number], first: boolean) => Dab | readonly Dab[] | null;
   /** Called when a stroke ends. */
@@ -131,6 +133,10 @@ export function FieldView(props: FieldViewProps) {
       engine.load(f);
       h.steps = 0;
       owed.current = 0;
+      if (latest.current.still && holdsStill()) {
+        steps(latest.current.still, 400);
+        latest.current.onFrame?.(h, 1);
+      }
       redraw();
     };
     h.advance = (n) => {
