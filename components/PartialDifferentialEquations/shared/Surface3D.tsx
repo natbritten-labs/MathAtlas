@@ -35,6 +35,8 @@ interface Props {
   onTouch?: (at: THREE.Vector3, phase: Phase) => void;
   height?: number;
   distance?: number;
+  /** Width over height that the scene needs; on narrower screens the camera takes in more. */
+  wide?: number;
   /** Where the camera stands at first: angle round the upright, and height above the ground, in radians. */
   view?: readonly [number, number];
   /** Draw the edges of the triangles. */
@@ -72,7 +74,7 @@ export function Surface3D(props: Props) {
     camera.position.set(distance * Math.cos(high) * Math.cos(round), distance * Math.cos(high) * Math.sin(round), distance * Math.sin(high));
     const fit = () => {
       camera.aspect = el.clientWidth / height;
-      camera.zoom = Math.min(1, camera.aspect / 1.15);
+      camera.zoom = Math.min(1, camera.aspect / (latest.current.wide ?? 1.15));
       camera.updateProjectionMatrix();
     };
     fit();

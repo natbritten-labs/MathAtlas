@@ -63,6 +63,7 @@ export function RuleMapDemo() {
         running={running}
         speed={1900}
         most={32}
+        still={9000}
         label={view === 'map' ? 'A map of rules: each place follows its own' : 'A dish in which one rule holds everywhere'}
         brush={brush}
         overlay={(ctx, w, h) => {

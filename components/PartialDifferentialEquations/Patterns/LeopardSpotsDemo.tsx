@@ -71,6 +71,7 @@ export function LeopardSpotsDemo() {
         running={running}
         speed={2600}
         most={48}
+        still={9000}
         label="A skin on which two chemicals react and spread"
         brush={dab}
         onFrame={(h, frame) => {

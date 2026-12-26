@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { border, entropyLoss, exactRoad, fan, firstShock, flow, newRoad, shockSpeed, staircase, stepRoad } from '@/lib/pdes/traffic';
 import { chainEnergy, conserved, hiddenSolitons, kappaOf, kdvStepper, kink, newChain, PAIRS, phaseShift, soliton, stepChain, twoSolitons, type Canal } from '@/lib/pdes/kdv';
-import { animalSkin, calmState, fateOf, growth, newStrip, peaks, skinStep, spacing, stepSkin, stepStrip, stripLength } from '@/lib/pdes/patterns';
+import { animalSkin, calmState, fateOf, growth, newStrip, peaks, skinStep, spacing, stepSkin, stepStrip, stripeGap, stripLength } from '@/lib/pdes/patterns';
 import { nerveSpeed, newNerve, SQUID, stepNerve } from '@/lib/pdes/nerve';
 import { makeRng } from '@/lib/mechanics/numerics';
 
@@ -135,8 +135,19 @@ describe('patterns', () => {
       expect(peaks(s.u)).toBeGreaterThan(2 * first);
     }
   }, 30000);
+  it('keeps the stripes of the demo between about 10 and 18 apart while the skin grows fivefold', () => {
+    const s = newStrip(24, 0.5, m, makeRng(2).uniform);
+    for (let k = 0; k < 16000; k++) stepStrip(s, m, 0.003, 0, 'everywhere', 0.5);
+    expect(stripeGap(s)).toBeCloseTo(12, 0);
+    while (stripLength(s) < 130) {
+      for (let k = 0; k < 500; k++) stepStrip(s, m, 0.003, 0.012, 'everywhere', 0.5);
+      expect(stripeGap(s)).toBeGreaterThan(8.5);
+      expect(stripeGap(s)).toBeLessThan(21);
+    }
+  });
   it('lets the skin of the demo take steps of a useful length', () => {
     const s = animalSkin(0.055);
+    expect(s.positions.length / 3 - s.triangles.length / 6).toBe(2);
     expect(skinStep(s, m, 0.045)).toBeGreaterThan(0.003);
     const slowed = Array.from({ length: s.start.length - 1 }, (_, i) => s.weight.slice(s.start[i], s.start[i + 1]).reduce((a, b) => a + b, 0)).filter((v) => v > 0.999 * s.stiffest);
     expect(slowed.length / s.start.length).toBeLessThan(0.02);

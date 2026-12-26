@@ -129,6 +129,14 @@ export function peaks(u: ArrayLike<number>): number {
   for (let i = 0; i < u.length; i++) if (u[i] > level && (i === 0 || u[i - 1] <= level)) c++;
   return c;
 }
+/** Average distance between the stripes of a strip, where a stripe cut off by an end of the strip counts as half of one. */
+export function stripeGap(s: Strip): number {
+  const count = peaks(s.u);
+  if (!count) return NaN;
+  const level = (Math.max(...s.u) + Math.min(...s.u)) / 2;
+  const halves = [s.u[0], s.u[s.u.length - 1]].filter((v) => v > level).length;
+  return stripLength(s) / Math.max(0.5, count - halves / 2);
+}
 
 // ---------------------------------------------------------------- a coat on an animal
 
@@ -153,33 +161,43 @@ function animal(x: number, y: number, z: number): number {
     return Math.hypot(x - a[0] - t * vx, y - a[1] - t * vy, z - a[2] - t * vz) - (ra + t * (rb - ra));
   };
   const parts = PARTS.map((p) => bar(p[0], p[1], p[2], p[3]));
-  const k = 0.09;
+  const k = 0.06;
   let s = 0;
   for (const p of parts) s += Math.exp(-p / k);
   return -k * Math.log(s);
 }
+/** Both sides alike, but for the legs, which are in mid-stride: `step` moves the lower leg along the body. */
+const legs = (y: number, front: number, hind: number): [V3, V3, number, number][] => [
+  [[0.72, y, 0.02], [0.72 + 0.4 * front, 1.05 * y, -0.46], 0.2, 0.12],
+  [[0.72 + 0.4 * front, 1.05 * y, -0.46], [0.7 + front, 1.05 * y, -0.94], 0.12, 0.085],
+  [[0.7 + front, 1.05 * y, -0.97], [0.82 + front, 1.05 * y, -0.99], 0.09, 0.08],
+  [[-0.86, y, 0.02], [-0.7 + 0.5 * hind, 1.12 * y, -0.42], 0.24, 0.12],
+  [[-0.7 + 0.5 * hind, 1.12 * y, -0.42], [-0.98 + hind, 1.05 * y, -0.7], 0.12, 0.085],
+  [[-0.98 + hind, 1.05 * y, -0.7], [-0.94 + hind, 1.05 * y, -0.95], 0.085, 0.085],
+  [[-0.94 + hind, 1.05 * y, -0.97], [-0.82 + hind, 1.05 * y, -0.99], 0.09, 0.08],
+];
 /** x runs from the tail to the head, z is up. */
 const PARTS: [V3, V3, number, number][] = [
-  [[-0.95, 0, 0.1], [0.75, 0, 0.16], 0.36, 0.38],
-  [[0.8, 0, 0.3], [1.3, 0, 0.72], 0.27, 0.22],
-  [[1.36, 0, 0.8], [1.68, 0, 0.7], 0.27, 0.15],
-  [[1.26, 0.17, 1.02], [1.23, 0.2, 1.12], 0.07, 0.05],
-  [[1.26, -0.17, 1.02], [1.23, -0.2, 1.12], 0.07, 0.05],
-  [[0.68, 0.23, 0], [0.74, 0.24, -0.88], 0.18, 0.1],
-  [[0.68, -0.23, 0], [0.6, -0.24, -0.88], 0.18, 0.1],
-  [[-0.88, 0.22, 0.02], [-0.98, 0.24, -0.88], 0.22, 0.1],
-  [[-0.88, -0.22, 0.02], [-0.8, -0.24, -0.88], 0.22, 0.1],
-  [[-1.2, 0, 0.26], [-1.72, 0, 0.12], 0.13, 0.1],
-  [[-1.72, 0, 0.12], [-2.2, 0, 0.3], 0.1, 0.085],
-  [[-2.2, 0, 0.3], [-2.55, 0, 0.72], 0.085, 0.075],
+  [[0.72, 0, 0.12], [-0.05, 0, 0.13], 0.37, 0.31],
+  [[-0.05, 0, 0.13], [-0.86, 0, 0.14], 0.31, 0.35],
+  [[0.86, 0, 0.26], [1.24, 0, 0.6], 0.25, 0.2],
+  [[1.32, 0, 0.72], [1.42, 0, 0.72], 0.25, 0.23],
+  [[1.5, 0, 0.64], [1.66, 0, 0.6], 0.15, 0.12],
+  [[1.26, 0.17, 0.92], [1.22, 0.21, 1.02], 0.08, 0.06],
+  [[1.26, -0.17, 0.92], [1.22, -0.21, 1.02], 0.08, 0.06],
+  ...legs(0.21, 0.12, -0.12),
+  ...legs(-0.21, -0.16, 0.14),
+  [[-1.16, 0, 0.26], [-1.66, 0, 0], 0.125, 0.1],
+  [[-1.66, 0, 0], [-2.16, 0, 0.02], 0.12, 0.1],
+  [[-2.16, 0, 0.02], [-2.55, 0, 0.4], 0.1, 0.11],
 ];
 /**
  * The surface of the animal as triangles about `h` across: one point in every small cube that the surface passes through, drawn onto the surface and smoothed so that
  * triangles are even; then the cotangent weights of the Laplacian on it.
  */
 export function animalSkin(h: number): Skin {
-  const lo: V3 = [-2.8, -0.75, -1.15];
-  const size: V3 = [4.8, 1.5, 2.45].map((v) => Math.ceil(v / h) + 1) as V3;
+  const lo: V3 = [-2.8, -0.75, -1.24];
+  const size: V3 = [4.8, 1.5, 2.5].map((v) => Math.ceil(v / h) + 1) as V3;
   const [nx, ny, nz] = size;
   const value = new Float32Array(nx * ny * nz);
   const id = (i: number, j: number, k: number) => (k * ny + j) * nx + i;
