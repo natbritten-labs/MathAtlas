@@ -39,7 +39,7 @@ export default function RipplesAndDimensionsPage() {
         </Prose>
         <Drawer title="The plane as a slice of space">
           <p>A point source in the plane behaves like an endless straight rod of sources in space, standing upright on the plane, all struck at once. The sound from the nearest point of the rod arrives first. Sound from points higher up has further to go and comes later, weaker and weaker, without end. That is the tail.</p>
-          <p>Adding up the contributions 1/(4πR) of the rod gives the exact strength 1/(2πc√(c<sup>2</sup>t<sup>2</sup> − r<sup>2</sup>)) at distance r, for all times t after r/c.</p>
+          <p>Adding up the contributions 1/(4πc<sup>2</sup>R) of the rod gives the exact strength 1/(2πc√(c<sup>2</sup>t<sup>2</sup> − r<sup>2</sup>)) at distance r, for all times t after r/c.</p>
         </Drawer>
       </Part>
 

@@ -26,7 +26,7 @@ export default function HeatPage() {
         </Prose>
         <Formula>u<sub>t</sub> = ∇·(k ∇u), &nbsp; and where k is the same everywhere, u<sub>t</sub> = k (u<sub>xx</sub> + u<sub>yy</sub>)</Formula>
         <Prose>
-          Where a difference is twice as wide, it takes four times as long to even out. This is why a thin slice cools in a minute and a roast stays hot for an hour. Kelvin used it in the 1860s to estimate the age of the Earth from how warm it still is. His answer, some tens of millions of years, was far too small, above all because he did not know that hot rock creeps upwards from below. The heat of radioactivity, unknown to him as well, adds to the difference.
+          Where a difference is twice as wide, it takes four times as long to even out. This is why a thin slice cools in a minute and a roast stays hot for an hour. Kelvin used it in the 1860s to estimate the age of the Earth from how warm it still is. His answer, 20 to 400 million years at first and nearer 20 later, was far too small, above all because he did not know that hot rock creeps upwards from below. The heat of radioactivity, unknown to him as well, adds to the difference.
         </Prose>
       </Part>
 

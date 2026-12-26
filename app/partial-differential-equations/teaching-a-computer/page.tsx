@@ -53,7 +53,7 @@ export default function TeachingAComputerPage() {
           Write ux for the slope, uxx for the bend, and so on up to uxxxx. The page checks your formula, looks at its highest derivative to judge whether short ripples would grow without limit, chooses a safe step, and runs it.
         </Prose>
         <Prose>
-          Some things to try. What does u<sub>t</sub> = u<sub>xx</sub> + u − u<sup>3</sup> do with small specks? How small must the number in front of uxx be before Burgers’ equation makes an edge that this grid cannot hold? And why does −uxx − 0.4uxxxx run without trouble, while −uxx alone does not last?
+          Some things to try. What does u<sub>t</sub> = u<sub>xx</sub> + u − u<sup>3</sup> do with small specks? How small must the number in front of uxx be before Burgers’ equation makes an edge that this grid cannot hold? And why is −uxx alone hopeless, while with −0.4uxxxx beside it no ripple, however short, grows faster than a fixed rate?
         </Prose>
       </Part>
 

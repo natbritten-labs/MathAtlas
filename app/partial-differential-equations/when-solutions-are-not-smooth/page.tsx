@@ -25,7 +25,7 @@ export default function WhenSolutionsAreNotSmoothPage() {
           A membrane is fixed along two walls that meet at an angle ω. In polar coordinates the solutions of Laplace’s equation that vanish on both walls are r<sup>nπ/ω</sup> sin(nπθ/ω). The first one decides what happens at the tip: the slope behaves like r to the power π/ω − 1.
         </Prose>
         <Fact kind="Fact" name="Corners that jut in">
-          Let Δu = 0 in a sector of angle ω between 0 and 2π, with u = 0 on both straight sides, u continuous, and a first term that is not zero. If ω &lt; π, the slope tends to 0 at the tip. If ω &gt; π, it grows without bound.
+          Let Δu = 0 in a sector of angle ω, more than 0 and at most 2π, with u = 0 on both straight sides, u continuous, and a first term that is not zero. If ω &lt; π, the slope tends to 0 at the tip. If ω &gt; π, it grows without bound.
         </Fact>
         <Prose>
           So a smooth right-hand side and smooth walls do not guarantee a smooth solution: the corner alone can spoil it. For stress in metal the same thing happens, which is why windows in aircraft have rounded corners, and why drilling a round hole at the end of a crack can stop it.

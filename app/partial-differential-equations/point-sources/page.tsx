@@ -22,7 +22,7 @@ export default function PointSourcesPage() {
 
       <Part title="Walls Are Mirrors" intro="Drag the source towards the wall. Then add a second wall, a corner and a round one." demo={<MirrorImagesDemo />} minHeight={1100}>
         <Prose>
-          The answer to a unit source at a point y is called the <strong>Green’s function</strong> G(x, y), after George Green, a miller’s son from Nottingham who published it at his own expense in 1828. In open space it is known: −(1/2π) log r in the plane and 1/(4πr) in three dimensions, at distance r from the source. Since the equation is linear, any spread-out source f is a sum of points.
+          The answer to a unit source at a point y is called the <strong>Green’s function</strong> G(x, y), after George Green, a miller’s son from Nottingham who had it printed for some fifty subscribers in 1828. In open space it is known: −(1/2π) log r in the plane and 1/(4πr) in three dimensions, at distance r from the source. Since the equation is linear, any spread-out source f is a sum of points.
         </Prose>
         <Fact kind="Theorem" name="One poke gives all answers">
           Let the region be bounded with a smooth rim, let f be smooth up to the rim, and let G(x, y) be the solution of −ΔG = (a unit source at y) that is 0 on the rim. Then u(x) = ∫ G(x, y) f(y) dy is the only solution of −Δu = f with u = 0 on the rim.

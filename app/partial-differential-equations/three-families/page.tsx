@@ -26,7 +26,7 @@ export default function ThreeFamiliesPage() {
         </Prose>
         <Formula>B<sup>2</sup> − AC &lt; 0 elliptic, &nbsp; = 0 parabolic, &nbsp; &gt; 0 hyperbolic</Formula>
         <Fact kind="Fact" name="The type does not depend on the map">
-          Let A, B and C be constants. Under any invertible linear change of the coordinates x and y the sign of B<sup>2</sup> − AC stays the same. In suitable coordinates the terms with two derivatives become u<sub>xx</sub> + u<sub>yy</sub> up to sign, u<sub>xx</sub> alone, or u<sub>xx</sub> − u<sub>yy</sub>.
+          Let A, B and C be constants, not all zero. Under any invertible linear change of the coordinates x and y the sign of B<sup>2</sup> − AC stays the same. In suitable coordinates the terms with two derivatives become u<sub>xx</sub> + u<sub>yy</sub> up to sign, u<sub>xx</sub> alone, or u<sub>xx</sub> − u<sub>yy</sub>.
         </Fact>
         <Prose>
           So with constant coefficients and two variables there are just three patterns: Laplace, heat and waves. If A, B and C vary from place to place, an equation may belong to one family here and to another over there. The last demo of this lesson is about such a case.
