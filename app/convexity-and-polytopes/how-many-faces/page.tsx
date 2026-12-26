@@ -20,12 +20,12 @@ export default function HowManyFacesPage() {
   return (
     <ConvexityAndPolytopesPageLayout slug="how-many-faces">
       <PageHeader title="How Many Faces?" theme="rose">
-        <p>In space, a solid with a hundred corners cannot have more than 196 faces. In four dimensions it can have 4,850 walls, and every two of its corners are joined by an edge. What is allowed up there, and what is not? Some of these questions were settled long ago. One was claimed only this November.</p>
+        <p>In space, a solid with a hundred corners cannot have more than 196 faces. In four dimensions it can have 4,850 walls, and every two of its corners are joined by an edge. What is allowed up there, and what is not? Some of these questions were settled long ago. One got its answer only in November 2026, and no referee has confirmed it yet.</p>
       </PageHeader>
 
       <DemoSection title="Everybody Knows Everybody" try="Choose four beads and see whether they span a wall. Then switch to three dimensions and count the edges again." demo={<CyclicDemo />} minHeight={1250}>
         <Prose>
-          In space only the tetrahedron has an edge between every two corners. In four dimensions you can have as many corners as you like, all joined. Put points on the curve (cos <em>t</em>, sin <em>t</em>, cos 2<em>t</em>, sin 2<em>t</em>) and take the hull. This is a <em>cyclic polytope</em>. Constantin Carathéodory knew it in 1907.
+          Among solids without dents, only the tetrahedron has an edge between every two corners. In four dimensions you can have as many corners as you like, all joined. Put points on the curve (cos <em>t</em>, sin <em>t</em>, cos 2<em>t</em>, sin 2<em>t</em>) and take the hull. This is a <em>cyclic polytope</em>. Constantin Carathéodory knew it in 1907.
         </Prose>
         <TheoremProof kind="Theorem" accent="rose" statement="Take any n ≥ 5 points on the curve (cos t, sin t, cos 2t, sin 2t). In their hull every two of them are joined by an edge.">
           <p>Take two of the points, at <em>a</em> and <em>b</em>, and look at the function <em>f</em>(<em>t</em>) = (1 − cos(<em>t</em> − <em>a</em>))(1 − cos(<em>t</em> − <em>b</em>)). It is never negative, and it is zero only at <em>a</em> and <em>b</em>.</p>
@@ -49,7 +49,7 @@ export default function HowManyFacesPage() {
         </Formula>
         <DeepDive title="Which rows are possible?" accentColor="rose">
           <p>McMullen also guessed the exact list of possible rows. Around 1980 Louis Billera and Carl Lee built a polytope for each row on the list, and Richard Stanley proved that no other row occurs. His proof turns the polytope into a space of algebraic geometry and uses the symmetry of its holes.</p>
-          <p>There are spheres glued from simplices that are the surface of no polytope. Does the same list hold for all spheres made of simplices? Karim Adiprasito announced a proof in a preprint of December 2018, and two later preprints with Stavros Papadakis and Vasiliki Petrotou give other approaches. We have not found the first in a journal as of 26 December 2026.</p>
+          <p>There are spheres glued from simplices that are the surface of no polytope. Does the same list hold for all spheres made of simplices? Karim Adiprasito announced a proof in a preprint of December 2018. Stavros Papadakis and Vasiliki Petrotou gave a second one in 2020, and a preprint by all three goes further. We have not found Adiprasito’s first preprint in a journal as of 26 December 2026.</p>
         </DeepDive>
       </DemoSection>
 
@@ -61,7 +61,7 @@ export default function HowManyFacesPage() {
           Hirsch’s hope held for half a century. In 2010 Francisco Santos built a polytope with 86 walls in 43 dimensions that needs more than 43 steps. His paper was refereed and appeared in 2012. But it misses by little, and that left the larger question: is the number of steps always below some fixed power of <em>n</em>? Gil Kalai and Daniel Kleitman proved in 1992 a limit that grows faster than any power, though much slower than 2<sup><em>n</em></sup>. Michael Todd made it (<em>n</em> − <em>d</em>)<sup>log<sub>2</sub> <em>d</em></sup> in 2014, and it has been improved a little since.
         </Prose>
         <Prose>
-          On 24 November 2026 OpenAI published a preprint that answers no: it describes simple polytopes whose corners are farther apart than any power allows. A Lean proof comes with it, and Gil Kalai has written about it as a solution. We have found no report of an outside group that has run the proof again and compared its statement with the claim. The status on 26 December 2026 is: <strong>Claimed, with a Lean proof</strong>. If it stands, no rule for choosing edges can make the simplex method quick on every problem. Methods that go <Link href="/convexity-and-polytopes/through-the-middle" className={LINK}>through the middle</Link> are not touched by this.
+          On 24 November 2026 OpenAI published a preprint that answers no: it describes simple polytopes whose corners are farther apart than any power allows. A Lean proof comes with it. In December the volunteers of CSLib, a Lean library for computer science, rebuilt the whole proof on their own definitions. An AI agent working for Erik Demaine compared the formal statement with the preprint. The status on 26 December 2026 is: <strong>Lean proof, re-checked independently, not yet refereed</strong>. If it stands, no rule can make the simplex method quick on every problem, as long as it walks along the edges of the polytope it is given. Methods that go <Link href="/convexity-and-polytopes/through-the-middle" className={LINK}>through the middle</Link> are not touched by this.
         </Prose>
       </DemoSection>
 
@@ -69,7 +69,7 @@ export default function HowManyFacesPage() {
         <ul className="space-y-2 text-sm">
           <li>From four dimensions on, polytopes with any number of corners can have an edge between every two of them.</li>
           <li>For a given number of corners, the cyclic polytopes have the most faces of every kind, and stacked ones the fewest.</li>
-          <li>Hirsch’s limit on the steps between corners is false. A claim from November 2026 says that no fixed power is a limit either.</li>
+          <li>Hirsch’s limit on the steps between corners is false. A preprint from November 2026 says that no fixed power is a limit either. Its Lean proof has been re-checked independently, but not yet refereed.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}

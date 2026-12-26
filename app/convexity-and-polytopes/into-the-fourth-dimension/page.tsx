@@ -32,7 +32,7 @@ export default function IntoTheFourthDimensionPage() {
           A point of four-dimensional space is just a list of four numbers, and distance comes from Pythagoras with four squares under the root. That is enough to work out every length and angle. What we cannot do is see all of it at once, so the picture is a shadow: the cube inside a cube is the far end of the shape, drawn smaller.
         </Prose>
         <Formula>
-          An <em>n</em>-dimensional cube has 2<sup><em>n</em></sup> corners and <em>n</em> · 2<sup><em>n</em> − 1</sup> edges
+          An <em>n</em>-dimensional cube has 2<sup><em>n</em></sup> corners and <span className="whitespace-nowrap"><em>n</em> · 2<sup><em>n</em> − 1</sup></span> edges
         </Formula>
         <DeepDive title="Counting every kind of face" accentColor="rose">
           <p>Take the cube with corners at 0 and 1 in every direction. To name a face of dimension <em>k</em>, choose which <em>k</em> directions run free, and fix each of the others at 0 or at 1. That can be done in C(<em>n</em>, <em>k</em>) · 2<sup><em>n</em> − <em>k</em></sup> ways.</p>
@@ -45,7 +45,7 @@ export default function IntoTheFourthDimensionPage() {
           Edwin Abbott’s <em>Flatland</em> of 1884 tells of a square who lives in a plane and is visited by a sphere. He sees a dot, then a growing circle, then a shrinking one, then nothing. He never sees a sphere. In the first picture a cube calls on such a world. In the second, a tesseract calls on ours, turned in the same way, and we are the ones who see only slices.
         </Prose>
         <Prose>
-          Around 1900 Alicia Boole Stott worked out by hand, and built in cardboard, the slices of all the regular shapes of four dimensions. She had no university training. She had learned to think in the fourth dimension by playing with coloured blocks as a girl.
+          Around 1900 Alicia Boole Stott worked out by hand, and built in cardboard, the slices of all the regular shapes of four dimensions. She had no university training. She had learned to think in the fourth dimension as a teenager, by piling up the wooden cubes of her brother-in-law, Charles Howard Hinton.
         </Prose>
       </DemoSection>
 
@@ -54,7 +54,7 @@ export default function IntoTheFourthDimensionPage() {
           Cut some edges of a cardboard box and it lies flat as six squares. In the same way the skin of a tesseract can be cut along some of its squares, and then it lies in our space as eight cubes. Folding it up again needs a direction that we do not have, just as people in a flat world could cut out the six squares but never close the box.
         </Prose>
         <Prose>
-          The same trick works for less regular shapes. On paper, <Link href="/convexity-and-polytopes/unfolding" className={LINK}>Cut It Open, Lay It Flat</Link> has a question about it that is five hundred years old.
+          The same trick works for less regular shapes. On paper, <Link href="/convexity-and-polytopes/unfolding" className={LINK}>Cut It Open, Lay It Flat</Link> asks whether every solid without dents has a pattern that does not overlap.
         </Prose>
       </DemoSection>
 

@@ -28,7 +28,7 @@ export default function VolumeInHighDimensionsPage() {
         <Prose>
           Peel an orange with a skin one tenth of its radius thick. You lose about a quarter of it. Peel an orange with fifty dimensions in the same way, and you lose more than 99 parts in a hundred. There is no middle to speak of.
         </Prose>
-        <TheoremProof kind="Theorem" accent="rose" statement="Let K be any body in d dimensions and 0 < s < 1. The copy of K shrunk to the size s holds the share sᵈ of the volume. So for any skin, however thin, the share of the skin tends to 1 as d grows.">
+        <TheoremProof kind="Theorem" accent="rose" statement={<>Let K be a convex body in <em>d</em> dimensions and 0 &lt; <em>s</em> &lt; 1. Shrink K to the size <em>s</em>, towards a point inside it. The copy lies in K and holds the share <em>s</em><sup><em>d</em></sup> of its volume. So for any skin, however thin, the share of the skin tends to 1 as <em>d</em> grows.</>}>
           <p>Fill K with tiny cubes. Shrinking makes every side of every cube <em>s</em> times as long, and a cube has <em>d</em> directions. So its volume becomes <em>s</em><sup><em>d</em></sup> times what it was. This holds for each cube and so for the whole. As <em>s</em> &lt; 1, the powers <em>s</em><sup><em>d</em></sup> tend to 0.</p>
         </TheoremProof>
         <Prose>
@@ -38,7 +38,7 @@ export default function VolumeInHighDimensionsPage() {
 
       <DemoSection title="Nearly Every Shadow Is Round" try="Go from three dimensions to a thousand and throw again at each stop." demo={<ShadowsDemo />} minHeight={1100}>
         <Prose>
-          A cube in a thousand dimensions has more corners than there are atoms in the universe. Hold it up to a lamp in any old way, and what falls on the wall is nearly a perfect disc.
+          A cube in a thousand dimensions has more corners than there are atoms in the universe. Turn it at random and hold it up to a lamp, and what falls on the wall is almost certainly close to a perfect disc.
         </Prose>
         <TheoremProof kind="Proposition" accent="rose" statement="Throw a cube in d dimensions onto the plane by giving each of its d edge directions a random arrow, all drawn from the same bell-shaped cloud. For large d, the shadow’s half-width is nearly the same in every direction, with a probability as close to 1 as you like.">
           <p>The shadow is a sum of <em>d</em> sticks, one for each arrow <em>g</em><sub>1</sub>, …, <em>g</em><sub><em>d</em></sub>. Its half-width in the direction <em>u</em> is |<em>g</em><sub>1</sub> · <em>u</em>| + … + |<em>g</em><sub><em>d</em></sub> · <em>u</em>|, up to a factor that does not matter.</p>

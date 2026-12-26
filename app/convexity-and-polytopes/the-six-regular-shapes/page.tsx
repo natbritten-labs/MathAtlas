@@ -26,7 +26,7 @@ export default function TheSixRegularShapesPage() {
 
       <DemoSection title="The Fourth Dimension in Your Hands" try="Drag to turn the shape through the fourth dimension. Pick the 120-cell, then take one slice and move it." demo={<SixShapesDemo />} minHeight={1300}>
         <Prose>
-          In our space, a turn goes round a line. That is an accident of having three dimensions. What really happens in any turn is that one plane goes round and the rest stays still, and with four directions there are six planes to choose from. The buttons <em>xy</em>, <em>xz</em> and <em>yz</em> are the turns you know. The other three mix in the fourth direction, <em>w</em>, and there the shape seems to turn itself inside out.
+          In our space, a turn goes round a line. That is an accident of having three dimensions. What really turns is a flat plane: two directions swing into each other, and the others stay as they are. Out of four directions you can choose two in six ways, so there are six planes to turn in. The buttons <em>xy</em>, <em>xz</em> and <em>yz</em> are the turns you know. The other three mix in the fourth direction, <em>w</em>, and there the shape seems to turn itself inside out.
         </Prose>
         <Prose>
           It does no such thing. It is as stiff as a cube all the time. When a wire cube turns, its shadow on the wall also has faces that shrink, cross over and grow, and nobody thinks that the cube has changed.
@@ -50,7 +50,7 @@ export default function TheSixRegularShapesPage() {
             <p>Each case gives at most one shape, because once the solids round one edge are in place there is only one way to go on. And each does give one: the six are constructed above from coordinates.</p>
         </TheoremProof>
         <Prose>
-          In five dimensions and more, the same argument leaves only three: the relatives of the tetrahedron, the cube and the octahedron. So four is the richest dimension of all, and the 24-cell is the only one of its shapes with no counterpart above or below.
+          In five dimensions and more, the same argument leaves only three: the relatives of the tetrahedron, the cube and the octahedron. So no dimension above three has more of them than four has, and the 24-cell is the only one of its shapes with no counterpart above or below.
         </Prose>
       </DemoSection>
 

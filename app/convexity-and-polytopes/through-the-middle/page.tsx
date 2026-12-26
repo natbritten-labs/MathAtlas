@@ -49,7 +49,7 @@ export default function ThroughTheMiddlePage() {
         </Prose>
         <DeepDive title="How many steps, exactly?" accentColor="rose">
           <p>Khachiyan’s count of steps grows with the number of digits in the input. In 1998 Stephen Smale put a sharper question on his list for the next century, as number nine: is there a method whose number of steps depends only on the number of unknowns and walls, not on the digits?</p>
-          <p>On 24 November 2026 OpenAI published a preprint with such a method. A Lean proof comes with it and covers problems whose data are fractions. We have found no report of anyone outside who has run the proof again and compared its statement with the claim. The status on 26 December 2026 is: <strong>Claimed, with a Lean proof</strong>.</p>
+          <p>On 24 November 2026 OpenAI published a preprint with such a method. A Lean proof comes with it and covers problems whose data are fractions. The CSLib library began to rebuild it and stopped on 21 December with only parts done, and we have found no other outside check of this part. The status on 26 December 2026 is: <strong>Claimed, with a Lean proof</strong>.</p>
         </DeepDive>
       </DemoSection>
 
