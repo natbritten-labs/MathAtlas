@@ -74,7 +74,7 @@ export function HighDimensionsDemo() {
               ? <>The middle is emptying. A ball of radius {fmt(1 - skin, 2)} holds {fmt(1 - skin, 2)}<sup>{n}</sup> of the volume, so more and more of it lies near the surface.</>
               : <>Almost every point is near the surface, almost every pair is about √2 apart, which is the distance between two arrows at a right angle, and every single coordinate is tiny. A space of functions is like this, only more so.</>}
         </Callout>
-        <DemoNote>{COUNT} random points and {COUNT / 2} pairs. The share in the skin is exact: 1 − (1 − thickness)<sup>n</sup>. The first picture folds all other dimensions into the way across, and keeps the distance from the middle true.</DemoNote>
+        <DemoNote>{COUNT} random points, each paired with {crowd.apart.length / COUNT} others. The share in the skin is exact: 1 − (1 − thickness)<sup>n</sup>. The first picture folds all other dimensions into the way across, and keeps the distance from the middle true.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

@@ -46,8 +46,8 @@ export default function SlicingWithPlanesPage() {
         </DeepDive>
       </DemoSection>
 
-      <DemoSection title="A Limit for Everything" try="Try a sequence that repeats, one that is chosen by a coin, and one with ever longer blocks." demo={<EveryLimitDemo />} minHeight={900}>
-        <Prose>The sequence 0, 1, 0, 1, … has no limit. Could one be assigned anyway, in a way that respects sums, keeps its order, and doesn’t care where the sequence starts? If <em>L</em> is its limit, then the sequence 1, 0, 1, 0, … has the same limit <em>L</em>, and the two add up to 1, 1, 1, …. So <em>L</em> = ½, whatever the method.</Prose>
+      <DemoSection title="A Limit for Everything" try="Change the pattern and lengthen the window. Then switch to ever longer blocks." demo={<EveryLimitDemo />} minHeight={900}>
+        <Prose>The sequence 0, 1, 0, 1, … has no limit. Could one be assigned anyway, in a way that respects sums, keeps its order, leaves ordinary limits as they are, and doesn’t care where the sequence starts? If <em>L</em> is its limit, then the sequence 1, 0, 1, 0, … has the same limit <em>L</em>, and the two add up to 1, 1, 1, …. So <em>L</em> = ½, whatever the method.</Prose>
         <Prose>Hahn–Banach says that there is such a method for all bounded sequences at once. It can’t be written down, and for some sequences different methods give different answers. The longer blocks here are of that kind.</Prose>
       </DemoSection>
 

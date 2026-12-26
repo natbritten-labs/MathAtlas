@@ -22,7 +22,7 @@ export default function ThreeGreatTheoremsPage() {
         <p>A complete space is roomy. So roomy that you can dodge infinitely many obstacles, one after another, and still have somewhere left to stand. From that single fact come three theorems that hold much of analysis together.</p>
       </PageHeader>
 
-      <DemoSection title="Dodge Every Fraction" try="Keep choosing pieces. Each one leaves out the next fraction on the list." demo={<DodgeDemo />} minHeight={850}>
+      <DemoSection title="Dodge Every Fraction" try="Slide the white dot and take piece after piece. Each one leaves out the next fraction on the list." demo={<DodgeDemo />} minHeight={850}>
         <Prose>Think of a set as thin if it has no whole ball inside it, not even after its edge has been added. A line in the plane is thin, and so is a single point on a line. René Baire showed in 1899 that thin sets can’t add up to the whole, even if there is an endless list of them.</Prose>
         <TheoremProof name="Baire" accent="fuchsia" statement={<>A complete space with at least one point is never the union of a list <em>A</em><sub>1</sub>, <em>A</em><sub>2</sub>, … of closed sets none of which contains a ball.</>}>
           <p>Start with any ball. Since <em>A</em><sub>1</sub> contains no ball, some point of the open ball is outside <em>A</em><sub>1</sub>; since <em>A</em><sub>1</sub> is closed, a small closed ball <em>B</em><sub>1</sub> around that point avoids it. In the same way find a closed ball <em>B</em><sub>2</sub> inside <em>B</em><sub>1</sub> that avoids <em>A</em><sub>2</sub>, and so on, with radii that go down to 0.</p>
