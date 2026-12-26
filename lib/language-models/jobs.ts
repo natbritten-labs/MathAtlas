@@ -14,7 +14,7 @@ export type Job =
   | { kind: 'next'; ids: number[]; ablate?: number[]; noPositions?: boolean }
   | { kind: 'trace'; ids: number[]; ablate?: number[]; top?: number }
   | { kind: 'losses'; ids: number[]; ablate?: number[]; noPositions?: boolean; bits?: number }
-  | { kind: 'generate'; ids: number[]; steps: number; decoding: Decoding; seed: number; count?: number; stop?: number[] }
+  | { kind: 'generate'; ids: number[]; steps: number; decoding: Decoding; seed: number; count?: number; stop?: number[]; bits?: number }
   | { kind: 'tables' }
   | { kind: 'contextual'; texts: number[][] }
   | { kind: 'patch'; clean: number[]; corrupt: number[]; target: number; foil: number }
@@ -47,7 +47,7 @@ export function runJob(lm: LoadedModel, job: Job): unknown {
     case 'losses':
       return { losses: losses(job.bits ? quantizedCopy(m, job.bits).model : m, job.ids, set(job.ablate), job.noPositions) };
     case 'generate':
-      return generate(m, job);
+      return generate(job.bits ? quantizedCopy(m, job.bits).model : m, job);
     case 'tables':
       return { wte: Float32Array.from(m.wte), wpe: Float32Array.from(m.wpe) };
     case 'contextual':
