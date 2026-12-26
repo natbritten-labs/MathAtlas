@@ -4,7 +4,7 @@ import { useRef, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { pour, ROD_AT, stir, STIR, unmixed, type Dye, type Schedule } from '@/lib/chaos/mixing';
 import { makeRng } from '@/lib/mechanics/numerics';
-import { Callout, chart, clamp, disc, fmt, INK, Key, LabeledSlider, type Layer, Legend, Pair, Panel, pasteSpecks, PlayButtons, Stage, useRunning, useSimLoop } from '../shared/kit';
+import { Callout, chart, clamp, disc, fmt, INK, Key, LabeledSlider, Legend, Pair, Panel, pasteSpecks, PlayButtons, Stage, useRunning, useSimLoop } from '../shared/kit';
 
 const SPECKS = 12000;
 const END = 24;
@@ -33,7 +33,6 @@ export function TwoRodsDemo() {
   const [, tick] = useState(0);
   const box = useRef<HTMLDivElement>(null);
   const dish = useRef<Dish | null>(null);
-  const layer = useRef<Layer>(null);
   if (!dish.current) {
     dish.current = begin();
     advance(dish.current, schedule, period, AHEAD);
@@ -69,7 +68,7 @@ export function TwoRodsDemo() {
               draw={(ctx, w, h) => {
                 const r = Math.min(w, h) / 2 - 8;
                 const { x, y, tint } = d.dye;
-                pasteSpecks(ctx, layer, w, h, (put) => {
+                pasteSpecks(ctx, w, h, (put) => {
                   for (let i = 0; i < x.length; i++) put(w / 2 + r * x[i], h / 2 - r * y[i], tint[i] ? YELLOW : BLUE, 255, 1.7);
                 });
                 ctx.strokeStyle = INK.axis;

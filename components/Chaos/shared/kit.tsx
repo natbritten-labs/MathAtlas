@@ -86,6 +86,12 @@ export function layout(w: number, h: number, o: Axes) {
     atY: (py: number) => back(clamp(y0 + ((bottom - py) / (bottom - top)) * (y1 - y0), Math.min(y0, y1), Math.max(y0, y1)), o.logY),
   };
 }
+/** Red, green, blue and opacity (to 255) of a colour written as #rrggbb or rgba(…). */
+function parts(colour: string): { rgb: Colour; alpha: number } {
+  if (colour[0] === '#') return { rgb: [1, 3, 5].map((i) => parseInt(colour.slice(i, i + 2), 16)) as unknown as Colour, alpha: 255 };
+  const v = (colour.match(/[\d.]+/g) ?? []).map(Number);
+  return { rgb: [v[0] ?? 0, v[1] ?? 0, v[2] ?? 0], alpha: 255 * (v[3] ?? 1) };
+}
 /** Draw the axes of a chart and hand back brushes that stay inside them. */
 export function chart(ctx: CanvasRenderingContext2D, w: number, h: number, o: Axes) {
   const p = layout(w, h, o);
@@ -118,8 +124,10 @@ export function chart(ctx: CanvasRenderingContext2D, w: number, h: number, o: Ax
     /** Many small points, quickly. */
     dust: (pts: ArrayLike<number>, colour: string, size = 1.3) =>
       inside(() => {
-        ctx.fillStyle = colour;
-        for (let i = 0; i + 1 < pts.length; i += 2) ctx.fillRect(X(pts[i]) - size / 2, Y(pts[i + 1]) - size / 2, size, size);
+        const { rgb, alpha } = parts(colour);
+        pasteSpecks(ctx, w, h, (put) => {
+          for (let i = 0; i + 1 < pts.length; i += 2) put(X(pts[i]), Y(pts[i + 1]), rgb, alpha, size);
+        });
       }),
     dot: (x: number, y: number, colour: string, r = 3.5) => inside(() => disc(ctx, X(x), Y(y), r, colour)),
     /** A bar from the bottom of the chart. */
@@ -177,24 +185,25 @@ export function paste(ctx: CanvasRenderingContext2D, image: HTMLCanvasElement | 
   ctx.restore();
 }
 
-export type Layer = { canvas: HTMLCanvasElement; image: ImageData } | null;
+/** One layer for each canvas, kept from one picture to the next. */
+const layers = new WeakMap<HTMLCanvasElement, { canvas: HTMLCanvasElement; image: ImageData }>();
 type Colour = readonly [number, number, number];
 /** Puts a square speck at a place of the picture, in place of whatever is fainter there. `alpha` runs to 255. */
 type Put = (x: number, y: number, colour: Colour, alpha: number, size: number) => void;
 /**
- * Thousands of specks, written straight into the pixels of a layer that is kept in a ref from one picture to
- * the next. That many squares or lines a frame are too much for a slow graphics card; one image is not.
+ * Thousands of specks, written straight into the pixels of one image. That many squares or lines a frame are too much for a slow graphics card; one image is not.
  */
-export function pasteSpecks(ctx: CanvasRenderingContext2D, layer: { current: Layer }, w: number, h: number, paint: (put: Put, k: number) => void) {
+export function pasteSpecks(ctx: CanvasRenderingContext2D, w: number, h: number, paint: (put: Put, k: number) => void) {
   const k = Math.min(2, window.devicePixelRatio || 1, 1600 / w);
   const [wide, tall] = [Math.round(w * k), Math.round(h * k)];
-  if (layer.current?.canvas.width !== wide || layer.current.canvas.height !== tall) {
+  let l = layers.get(ctx.canvas);
+  if (l?.canvas.width !== wide || l.canvas.height !== tall) {
     const canvas = picture(wide, tall, () => {});
     const image = canvas?.getContext('2d')?.createImageData(wide, tall);
-    layer.current = canvas && image ? { canvas, image } : null;
+    if (!canvas || !image) return;
+    l = { canvas, image };
+    layers.set(ctx.canvas, l);
   }
-  const l = layer.current;
-  if (!l) return;
   const d = l.image.data;
   d.fill(0);
   paint((x, y, colour, alpha, size) => {

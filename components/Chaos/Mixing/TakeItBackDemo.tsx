@@ -4,7 +4,7 @@ import { useRef, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoNote, DemoStat } from '@/components/shared/DemoControls';
 import { pour, stroke, type Dye, type Place } from '@/lib/chaos/mixing';
 import { makeRng } from '@/lib/mechanics/numerics';
-import { Callout, disc, fmt, INK, Key, LabeledSlider, type Layer, Legend, pasteSpecks, Stage, useSimLoop } from '../shared/kit';
+import { Callout, disc, fmt, INK, Key, LabeledSlider, Legend, pasteSpecks, Stage, useSimLoop } from '../shared/kit';
 
 const SPECKS = 9000;
 const PURPLE = [232, 121, 249] as const;
@@ -26,7 +26,6 @@ export function TakeItBackDemo() {
   const [, tick] = useState(0);
   const redraw = () => tick((v) => v + 1);
   const box = useRef<HTMLDivElement>(null);
-  const layer = useRef<Layer>(null);
   const rng = useRef(makeRng(3));
   const make = () => pour(SPECKS, makeRng(6), HEART);
   const dye = useRef<Dye | null>(null);
@@ -126,7 +125,7 @@ export function TakeItBackDemo() {
           }}
           draw={(ctx, w, h) => {
             const r = Math.min(w, h) / 2 - 8;
-            pasteSpecks(ctx, layer, w, h, (put) => {
+            pasteSpecks(ctx, w, h, (put) => {
               for (let i = 0; i < SPECKS; i++) put(w / 2 + r * d.x[i], h / 2 - r * d.y[i], d.tint[i] ? PURPLE : BLUE, d.tint[i] ? 255 : 100, d.tint[i] ? 2.2 : 1.4);
             });
             ctx.strokeStyle = INK.axis;

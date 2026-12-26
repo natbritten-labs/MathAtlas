@@ -4,7 +4,7 @@ import { useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoStat, ToggleButton } from '@/components/shared/DemoControls';
 import { dividers, edgeTurns, flowAt, HALF_HEIGHT, HALF_WIDTH, restPoints, type Piece, type PieceKind, type RestKind } from '@/lib/chaos/plane';
 import { makeRng } from '@/lib/mechanics/numerics';
-import { Callout, clamp, disc, Grip, INK, Key, type Layer, Legend, line, pasteSpecks, PlayButtons, polyline, Stage, tags, useRunning, useSimLoop } from '../shared/kit';
+import { Callout, clamp, disc, Grip, INK, Key, Legend, line, pasteSpecks, PlayButtons, polyline, Stage, tags, useRunning, useSimLoop } from '../shared/kit';
 
 const NAMES: Record<PieceKind, string> = { sink: 'Drain', source: 'Spring', whirl: 'Whirlpool', saddle: 'Crossroads' };
 const REST: Record<RestKind, { colour: string; mark: string }> = { attracting: { colour: INK.calm, mark: '+1' }, centre: { colour: INK.calm, mark: '+1' }, repelling: { colour: INK.limit, mark: '+1' }, saddle: { colour: INK.two, mark: '−1' } };
@@ -25,7 +25,6 @@ export function FlowSculptorDemo() {
   const [, tick] = useState(0);
   const box = useRef<HTMLDivElement>(null);
   const specks = useRef(newSpecks());
-  const layer = useRef<Layer>(null);
   const advance = (dt: number) => {
     const { rng, list } = specks.current;
     for (const s of list) {
@@ -82,7 +81,7 @@ export function FlowSculptorDemo() {
             const Y = (y: number) => h - ((y + HALF_HEIGHT) / (2 * HALF_HEIGHT)) * h;
             // Tails that fade away behind the specks. A small picture needs fewer.
             const shown = specks.current.list.slice(0, Math.round(clamp(w * 0.75, 240, COUNT)));
-            pasteSpecks(ctx, layer, w, h, (put, k) => {
+            pasteSpecks(ctx, w, h, (put, k) => {
               for (const { tail } of shown)
                 for (let i = 1; i < tail.length; i++) {
                   const alpha = 255 * (0.08 + 0.92 * (i / (tail.length - 1)) ** 2);

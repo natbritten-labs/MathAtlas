@@ -22,13 +22,13 @@ export function CalmWindowsDemo() {
   const digits = Math.max(4, Math.ceil(zoom) + 4);
   const fate = useMemo(() => henonFate(dial), [dial]);
   const dust = useMemo(() => {
-    const out: [number, number][] = [];
+    const out: number[] = [];
     for (let i = 0; i < 360; i++) {
       const a = lo + ((hi - lo) * (i + 0.5)) / 360;
       let [x, y] = [0, 0];
       for (let k = 0; k < 1200 && Math.abs(x) < 50; k++) {
         [x, y] = henon(a, x, y);
-        if (k >= 1130 && Math.abs(x) < 2) out.push([a, x]);
+        if (k >= 1130 && Math.abs(x) < 2) out.push(a, x);
       }
     }
     return out;
@@ -56,8 +56,7 @@ export function CalmWindowsDemo() {
           draw={(ctx, w, h) => {
             const ticks = [0.1, 0.5, 0.9].map((s) => lo + (hi - lo) * s);
             const c = chart(ctx, w, h, { x: [lo, hi], y: [-2.1, 1.5], xTicks: ticks, xText: (v) => v.toFixed(Math.min(7, digits - 1)), yTicks: [-1, 0, 1], xName: 'dial a', yName: 'x', left: 34, right: 12 });
-            ctx.fillStyle = INK.crowd;
-            for (const [a, x] of dust) ctx.fillRect(c.X(a), c.Y(x), 1.2, 1.2);
+            c.dust(dust, INK.crowd, 1.2);
             const [y0, y1] = [c.Y(-1.6), c.Y(-2.05)];
             kinds.forEach((k, i) => {
               ctx.fillStyle = k > 0 ? INK.calm : k === 0 ? 'rgba(232,121,249,0.55)' : 'rgba(251,146,60,0.7)';
