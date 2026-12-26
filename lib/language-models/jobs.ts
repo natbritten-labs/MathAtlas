@@ -23,6 +23,7 @@ export type Job =
   | { kind: 'head'; ids: number[]; layer: number; head: number }
   | { kind: 'occlusion'; ids: number[] }
   | { kind: 'neurons'; ids: number[]; layer: number }
+  | { kind: 'scores'; texts: number[][] }
   | { kind: 'neuronTop'; corpus: number[][]; layer: number; keep?: number };
 
 /** Run one request. `model` is the loaded model the request names. */
@@ -72,6 +73,9 @@ export function runJob(lm: LoadedModel, job: Job): unknown {
       const { trace } = m.forward(job.ids.slice(-C), { trace: true });
       return { acts: Float32Array.from(trace!.neurons[job.layer]), hidden: m.config.hidden };
     }
+    case 'scores':
+      // Total surprise in nats over each text (every token after the first).
+      return { totals: Float64Array.from(job.texts, (ids) => losses(m, ids).reduce((a, b) => a + b, 0)) };
     case 'neuronTop':
       return neuronTop(m, job.corpus, job.layer, job.keep ?? 8);
   }

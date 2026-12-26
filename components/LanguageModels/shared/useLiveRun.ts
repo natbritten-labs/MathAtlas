@@ -1,0 +1,130 @@
+'use client';
+
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { LiveRun, type LiveReport, type LiveSpec } from '@/lib/language-models/live';
+import { readWeights } from '@/lib/language-models/weights';
+
+export interface LiveState {
+  status: 'idle' | 'starting' | 'running' | 'paused' | 'done' | 'error';
+  error?: string;
+  where: 'worker' | 'page';
+  reports: LiveReport[];
+  /** Held-out loss before the first step. */
+  initialValid?: number;
+  lastSample?: number[];
+}
+
+type Out = { type: 'report'; report: LiveReport } | { type: 'started'; valid: number } | { type: 'sample'; ids: number[] } | { type: 'error'; error: string };
+
+/**
+ * A live training run with its own worker (so several runs can race side by side). Without workers, the same run
+ * goes on the page in short slices.
+ */
+export function useLiveRun() {
+  const [state, setState] = useState<LiveState>({ status: 'idle', where: 'worker', reports: [] });
+  const worker = useRef<Worker | null>(null);
+  const page = useRef<{ run: LiveRun | null; running: boolean; generation: number }>({ run: null, running: false, generation: 0 });
+
+  const handle = useCallback((m: Out) => {
+    setState((s) => {
+      if (m.type === 'error') return { ...s, status: 'error', error: m.error };
+      if (m.type === 'started') return { ...s, status: 'running', initialValid: m.valid };
+      if (m.type === 'sample') return { ...s, lastSample: m.ids };
+      const reports = s.reports.length > 4000 ? [...s.reports.filter((_, i) => i % 2 === 0), m.report] : [...s.reports, m.report];
+      return { ...s, reports, lastSample: m.report.sample ?? s.lastSample, status: m.report.done ? 'done' : s.status === 'paused' ? 'paused' : 'running' };
+    });
+  }, []);
+
+  useEffect(
+    () => () => {
+      worker.current?.terminate();
+      page.current.running = false;
+      page.current.generation++;
+    },
+    [],
+  );
+
+  const pageLoop = useCallback(
+    (g: number) => {
+      const p = page.current;
+      if (!p.run || !p.running || g !== p.generation) return;
+      const report = p.run.slice(30);
+      handle({ type: 'report', report });
+      if (report.done) p.running = false;
+      else setTimeout(() => pageLoop(g), 16);
+    },
+    [handle],
+  );
+
+  const startOnPage = useCallback(
+    async (spec: LiveSpec, from?: string) => {
+      setState((s) => ({ ...s, where: 'page' }));
+      const p = page.current;
+      const g = ++p.generation;
+      try {
+        let weights: Float32Array | undefined;
+        if (from) {
+          const r = await fetch(from);
+          if (!r.ok) throw new Error(`could not load the starting model (${r.status})`);
+          weights = readWeights(await r.arrayBuffer()).model.data as Float32Array;
+        }
+        if (g !== p.generation) return;
+        p.run = new LiveRun({ ...spec, weights: weights ?? spec.weights });
+        p.running = true;
+        handle({ type: 'started', valid: p.run.validLoss() });
+        setTimeout(() => pageLoop(g), 0);
+      } catch (e) {
+        handle({ type: 'error', error: e instanceof Error ? e.message : String(e) });
+      }
+    },
+    [handle, pageLoop],
+  );
+
+  const start = useCallback(
+    (spec: LiveSpec, from?: string) => {
+      setState((s) => ({ status: 'starting', where: s.where, reports: [] }));
+      worker.current?.terminate();
+      worker.current = null;
+      page.current.running = false;
+      page.current.generation++;
+      try {
+        const w = new Worker(new URL('./train.worker.ts', import.meta.url), { type: 'module' });
+        w.onmessage = (e: MessageEvent<Out>) => handle(e.data);
+        w.onerror = (e) => {
+          e.preventDefault?.();
+          w.terminate();
+          worker.current = null;
+          void startOnPage(spec, from);
+        };
+        worker.current = w;
+        w.postMessage({ type: 'start', spec, from });
+        setState((s) => ({ ...s, where: 'worker' }));
+      } catch {
+        void startOnPage(spec, from);
+      }
+    },
+    [handle, startOnPage],
+  );
+
+  const pause = useCallback(() => {
+    worker.current?.postMessage({ type: 'pause' });
+    page.current.running = false;
+    setState((s) => (s.status === 'running' ? { ...s, status: 'paused' } : s));
+  }, []);
+
+  const resume = useCallback(() => {
+    setState((s) => (s.status === 'paused' ? { ...s, status: 'running' } : s));
+    if (worker.current) worker.current.postMessage({ type: 'resume' });
+    else if (page.current.run && !page.current.running) {
+      page.current.running = true;
+      pageLoop(page.current.generation);
+    }
+  }, [pageLoop]);
+
+  const setRate = useCallback((value: number) => {
+    worker.current?.postMessage({ type: 'rate', value });
+    page.current.run?.setLearningRate(value);
+  }, []);
+
+  return { ...state, start, pause, resume, setRate };
+}
