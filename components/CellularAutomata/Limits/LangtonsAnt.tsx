@@ -20,6 +20,7 @@ export function LangtonsAnt() {
   const still = useStill();
   const [running, setRunning] = useState(!still);
   const [speed, setSpeed] = useState(9);
+  const [cursor, setCursor] = useState<[number, number] | undefined>();
   const [tick, redraw] = useTick();
   const box = useRef<HTMLDivElement>(null);
   const squares: Cells = useMemo(() => {
@@ -81,6 +82,11 @@ export function LangtonsAnt() {
         for (let y = 0; y < h; y += zoom) { ctx.moveTo(0, y); ctx.lineTo(w, y); }
         ctx.stroke();
       }
+      if (cursor) {
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 2;
+        ctx.strokeRect((cursor[0] - x0) * zoom - 1, (cursor[1] - y0) * zoom - 1, zoom + 2, zoom + 2);
+      }
       const [ax, ay] = [(r.ant.x + 0.5 - x0) * zoom, (r.ant.y + 0.5 - y0) * zoom];
       const u = Math.max(5, zoom * 0.45);
       ctx.save();
@@ -98,13 +104,10 @@ export function LangtonsAnt() {
       ctx.stroke();
       ctx.restore();
     },
-    [tick, squares, round],
+    [tick, squares, round, cursor],
   );
-  const put = (e: { clientX: number; clientY: number; currentTarget: Element }) => {
-    // Drawing is for the start: it puts the ant back.
-    const q = e.currentTarget.getBoundingClientRect();
-    const v = view.current;
-    const [x, y] = [Math.floor(v.x0 + (e.clientX - q.left) / v.zoom), Math.floor(v.y0 + (e.clientY - q.top) / v.zoom)];
+  /** Drawing is for the start: it puts the ant back. */
+  const turn = (x: number, y: number) => {
     if (Math.abs(x) > 60 || Math.abs(y) > 60) return null;
     const has = squares.some((c) => c[0] === x && c[1] === y);
     setOwn(has ? squares.filter((c) => c[0] !== x || c[1] !== y) : [...squares, [x, y]]);
@@ -112,7 +115,21 @@ export function LangtonsAnt() {
     setRunning(false);
     return {};
   };
-  const drag = useSinglePointerDrag<object>({ onStart: (e) => put(e), onMove: () => {} });
+  const drag = useSinglePointerDrag<object>({
+    onStart: (e) => {
+      const q = e.currentTarget.getBoundingClientRect();
+      const v = view.current;
+      return turn(Math.floor(v.x0 + (e.clientX - q.left) / v.zoom), Math.floor(v.y0 + (e.clientY - q.top) / v.zoom));
+    },
+    onMove: () => {},
+  });
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    const move = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (move) setCursor(([x, y] = [0, 0]) => [Math.max(-60, Math.min(60, x + move[0])), Math.max(-60, Math.min(60, y + move[1]))]);
+    else if ((e.key === 'Enter' || e.key === ' ') && cursor) turn(cursor[0], cursor[1]);
+    else return;
+    e.preventDefault();
+  };
   const n = squares.length;
   const go = (s: Start) => {
     setStart(s);
@@ -121,7 +138,7 @@ export function LangtonsAnt() {
   return (
     <DemoFrame>
       <div ref={box} style={{ background: INK.background }}>
-        <canvas ref={ref} role="img" aria-label="The squares an ant has turned black, and the ant" className="block w-full" style={{ height: 420, touchAction: 'pinch-zoom', cursor: 'crosshair' }} {...drag} />
+        <canvas ref={ref} role="application" aria-label="The squares an ant has turned black, and the ant. Arrow keys choose a square, Enter changes it." tabIndex={0} onKeyDown={onKeyDown} onBlur={() => setCursor(undefined)} className="block w-full" style={{ height: 420, touchAction: 'pinch-zoom', cursor: 'crosshair' }} {...drag} />
       </div>
       <DemoControls>
         <OptionGroup aria-label="Start" value={start} onValueChange={go} options={[{ value: 'ten', label: 'The ten squares' }, { value: 'nine', label: 'Take one away' }, { value: 'empty', label: 'Empty plane' }, { value: 'random', label: 'Ten at random' }, ...(start === 'own' ? [{ value: 'own' as const, label: 'Yours' }] : [])]} />
