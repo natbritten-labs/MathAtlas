@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { polyline, SMALL, label, clamp } from '@/components/Relativity/shared/kit';
 
-export { arrow, BOLD, Callout, clamp, disc, fmt, Grip, Keep, KeepPoint, Key, label, LabeledSlider, Legend, line, Pair, Panel, PlayButtons, polyline, SMALL, Stage, useRunning, useSimLoop } from '@/components/Relativity/shared/kit';
-export { chart, tags } from '@/components/Chaos/shared/kit';
+export { arrow, Callout, clamp, disc, fmt, Grip, Keep, KeepPoint, Key, label, LabeledSlider, Legend, line, Pair, Panel, PlayButtons, polyline, SMALL, Stage, useRunning, useSimLoop } from '@/components/Relativity/shared/kit';
+export { chart } from '@/components/Chaos/shared/kit';
 
 /**
  * Shared pieces for the Convexity and Polytopes demos.

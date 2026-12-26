@@ -22,7 +22,7 @@ export interface HullStep {
 }
 
 /** The unit normal of the hyperplane through d points in d dimensions, or null when they do not span one. */
-export function planeNormal(pts: readonly Vec[], tolerance = 1e-10): number[] | null {
+function planeNormal(pts: readonly Vec[], tolerance = 1e-10): number[] | null {
   const d = pts[0].length;
   const edges = pts.slice(1).map((p) => sub(p, pts[0]));
   if (d === 2) {

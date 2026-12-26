@@ -22,7 +22,7 @@ export function blend(a: string, b: string, t: number): string {
   return c;
 }
 /** Near in the fourth direction is rose, far is sky. */
-export const depthColour = (w: number) => blend(INK.partner, INK.shape, (w + 1) / 2);
+const depthColour = (w: number) => blend(INK.partner, INK.shape, (w + 1) / 2);
 
 /** The turn of a shape in four dimensions, with a slow double turn when it runs. */
 export function useTurn4(start: Matrix, running: boolean, box: RefObject<Element | null>, speed: readonly (readonly [number, number])[] = [[0, 0.22], [5, 0.31]]) {

@@ -28,7 +28,7 @@ export function dotsOf(p: readonly P2[]): { inside: P2[]; border: P2[] } {
 }
 
 /** Walls of a lattice polytope in whole numbers: normal·x ≤ offset. */
-export function wholeWalls(points: readonly (readonly number[])[]): { normal: number[]; offset: number }[] {
+function wholeWalls(points: readonly (readonly number[])[]): { normal: number[]; offset: number }[] {
   return facets(points).map(({ corners }) => {
     // The normal through three corners, from whole numbers only, then made as short as it can be.
     const [a, ...rest] = corners.map((i) => points[i]);

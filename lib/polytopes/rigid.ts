@@ -50,7 +50,7 @@ export function pull(points: number[][], rods: readonly Rod[], lengths: readonly
 }
 
 /** The two points at given distances from three others. */
-export function threeSpheres(a: Vec, b: Vec, c: Vec, ra: number, rb: number, rc: number): [number[], number[]] | null {
+function threeSpheres(a: Vec, b: Vec, c: Vec, ra: number, rb: number, rc: number): [number[], number[]] | null {
   const ex = unit(sub(b, a));
   const i = dot(ex, sub(c, a));
   const ey = unit(sub(sub(c, a), scale(ex, i)));
@@ -98,7 +98,7 @@ export function steffen(angle: number, sides: readonly [number, number, number, 
 }
 
 /** Whether a segment passes through the inside of a triangle, away from its border. */
-export function pierces(a: Vec, b: Vec, t: readonly Vec[], margin = 1e-7): boolean {
+function pierces(a: Vec, b: Vec, t: readonly Vec[], margin = 1e-7): boolean {
   const n = cross(sub(t[1], t[0]), sub(t[2], t[0]));
   const da = dot(n, sub(a, t[0]));
   const db = dot(n, sub(b, t[0]));

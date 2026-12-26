@@ -13,7 +13,7 @@ export function neighbours(faces: readonly (readonly number[])[]): number[][] {
 /** How the faces hang together after cutting: each face's parent, −1 for the one that stays on the table. */
 export type Hanging = number[];
 /** Hang faces from their neighbours starting at `root`; `pick` chooses the next open side to follow. */
-export function hang(mesh: Mesh, root: number, pick: (open: { from: number; to: number }[]) => number): Hanging {
+function hang(mesh: Mesh, root: number, pick: (open: { from: number; to: number }[]) => number): Hanging {
   const near = neighbours(mesh.faces);
   const parent: Hanging = mesh.faces.map(() => -1);
   const done = new Set([root]);
@@ -119,7 +119,7 @@ export function net(mesh: Mesh, parent: Hanging): P2[][] {
   return openUp(mesh, parent, 1).map((loop) => loop.map((p): P2 => [dot(p, u), dot(p, v)]));
 }
 /** Whether two convex polygons share more than a border. */
-export function overlap(a: readonly P2[], b: readonly P2[], slack = 1e-7): boolean {
+function overlap(a: readonly P2[], b: readonly P2[], slack = 1e-7): boolean {
   for (const poly of [a, b])
     for (let i = 0; i < poly.length; i++) {
       const [p, q] = [poly[i], poly[(i + 1) % poly.length]];
