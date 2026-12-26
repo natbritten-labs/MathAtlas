@@ -1,0 +1,9 @@
+How would you write the number of days in a year? You need three digits. A Roman needed six letters, and an Egyptian scribe needed fourteen signs. They all meant the same number. But the way you write a number decides what you can do with it.
+
+In the first demo you see one number in six scripts at once. In amber, the Egyptian signs. One stroke for one, a hoop for ten, a coil of rope for a hundred. You repeat them as often as you need. In fuchsia, the wedges of Babylon. They look like repeated signs too, but only up to fifty nine. After that a new place begins, and the same wedge is worth sixty. That is the great idea: what a sign is worth depends on where it stands. The Maya did it in base twenty, with dots and bars. China did it with rods, and India with ten digits, one of them a zero.
+
+Press Play and let it count. The scripts without places grow and shrink all the time. The others stay calm.
+
+In the second demo you calculate as people did then. The Egyptians multiplied by doubling. Double both columns, pick the lines that make up your first number, and add. Your computer still does it that way.
+
+The third demo shows a clay tablet from Babylon, nearly four thousand years old. A pupil drew a square with its diagonals and wrote three numbers on it. One of them is the square root of two, correct to about one part in two million. With three places in base sixty you cannot do better. Take away places, and watch the error on the scale below. How they found it, no one knows.

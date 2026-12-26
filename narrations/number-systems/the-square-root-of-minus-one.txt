@@ -1,0 +1,7 @@
+On the number line, no square is negative. So minus one has no square root there. For a long time people took that as the end of the matter. But nobody says that numbers have to stay on a line.
+
+In the first demo you build a plane of numbers yourself. There is one new number, called i, and you decide what i times i should be. That is the fuchsia handle in the first picture. In the second picture, the lime curve shows all numbers of size one. Put i squared at minus one, and the curve is a circle. Now drag the handle over the white border. The circle opens. Suddenly there are rose lines, and on them are numbers that you cannot divide by. So minus one is not an arbitrary choice. Up to a change of names there are only three systems, and only one of them lets you divide.
+
+The second demo shows what multiplying means. The cyan number z turns the little flag and stretches it. Multiply again and again, and the flags run along a spiral. If z is minus one, you get half a turn. Do it twice, and you are back. That is why minus times minus is plus. And if z is i, you get a quarter turn. Twice a quarter turn is half a turn. So i times i is minus one, and there is nothing mysterious about it.
+
+Of course there is a price. In the last demo you try to say which numbers of the plane are positive. The white handle turns the positive side. The product of two positive numbers should be positive again. In the rose part that goes wrong. Turn as you like, half of the positive side is always rose. So in the plane, no number is larger or smaller than another.

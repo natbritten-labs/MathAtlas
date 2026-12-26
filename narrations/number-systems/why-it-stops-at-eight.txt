@@ -1,0 +1,9 @@
+One part, two parts, four parts, eight. There is a machine that doubles numbers, and it has no off switch. So let us keep pressing the button.
+
+The coloured square on the screen is a multiplication table. Each colour is a unit, and the darker squares carry a minus sign. Below it is a list of laws. At one part, all of them hold. Press double. At two parts the numbers are no longer their own mirror images. Press again. At four, x times y is no longer y times x. At eight, the brackets begin to matter. And at sixteen, the great loss comes. Sizes no longer multiply, and two numbers that are not zero can have the product zero.
+
+The second demo lets you hunt for such a pair. The cyan line joins two units, and their sum is your first number. The amber line gives you the second. Multiply them and you get four terms. You want them to cancel, two by two. When they do, nothing is left, and with it goes division. If all you know is that x times y is nothing, you cannot tell what y was.
+
+Could a cleverer rule have saved us? Look at the last demo. Three is a sum of three squares. So is five. But fifteen is not. So no tidy rule for three squares, made with whole numbers, can exist. And in 1898 Adolf Hurwitz proved that sizes can multiply only for one, two, four and eight parts.
+
+Two other theorems say something similar, and they are often confused with it. Frobenius showed that if you want to divide, and you never want to worry about brackets, then you must stop at four. And in 1958 it was proved that even if you give up every law except division itself, there is no way to do it unless the number of parts is one, two, four or eight. That proof goes through the shape of spheres.

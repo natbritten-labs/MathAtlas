@@ -103,6 +103,10 @@ const PRONUNCIATIONS = [
   ['\\bRouché\\b', 'roo-SHAY'],
   ['\\bCasorati\\b', 'kah-zoh-RAH-tee'],
   ['\\bBombelli\\b', 'bom-BEL-ee'],
+  // Number Systems (checked against every narration: none of these words occurs in another module)
+  ['\\bBrahmagupta\\b', 'Brah-mah-goop-tah'],
+  ['\\bMargherita Beloch\\b', 'Mar-geh-ree-tah Beh-lock'],
+  ['\\btwindragon\\b', 'twin dragon'],
   ['\\bÉmile Picard\\b', 'ay-MEEL pee-KAR'],
   ['\\bPierre Alphonse Laurent\\b', 'pee-AIR al-FONSS loh-RAHN'],
   ['\\bloxodromic\\b', 'lok-soh-DROM-ik'],

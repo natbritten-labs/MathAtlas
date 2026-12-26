@@ -587,6 +587,23 @@ export function ChaosIcon({ className = '', size = 32 }: IconProps) {
 }
 
 /**
+ * Number Systems - Systems inside systems: a dot, a line, a plane and a ring round them all
+ */
+export function NumberSystemsIcon({ className = '', size = 32 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <circle cx="16" cy="16" r="13" className="stroke-cyan-500" strokeWidth="2" />
+      <circle cx="16" cy="18.6" r="9.2" className="stroke-cyan-500" strokeWidth="1.8" opacity="0.75" />
+      <circle cx="16" cy="21.2" r="5.4" className="fill-cyan-500" opacity="0.3" />
+      <circle cx="16" cy="21.2" r="5.4" className="stroke-cyan-500" strokeWidth="1.6" />
+      <circle cx="16" cy="23" r="1.9" fill="currentColor" />
+      <circle cx="16" cy="12.5" r="1.4" fill="currentColor" />
+      <circle cx="16" cy="6.2" r="1.4" fill="currentColor" />
+    </svg>
+  );
+}
+
+/**
  * Cosmology - The universe growing from a point, with galaxies drifting apart
  */
 export function CosmologyIcon({ className = '', size = 32 }: IconProps) {
@@ -3347,6 +3364,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'waves-and-optics': WavesAndOpticsIcon,
   'black-holes': BlackHolesIcon,
   chaos: ChaosIcon,
+  'number-systems': NumberSystemsIcon,
   cosmology: CosmologyIcon,
   'quantum-mechanics': QuantumMechanicsIcon,
   'geometry': GeometryIcon,

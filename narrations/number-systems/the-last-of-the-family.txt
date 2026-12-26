@@ -1,0 +1,13 @@
+Two parts make a complex number. Four parts make a quaternion. If doubling worked twice, why should it stop?
+
+In December 1843, two months after Hamilton found the quaternions, his friend John Graves doubled them. The result has eight parts, and we call it an octonion. There is a one, and there are seven imaginary units.
+
+How do you remember a multiplication table for seven units? You draw it. On the screen are seven points and seven lines, and one of the lines is a circle. Tap two points. The line through them has one more point on it, and that is their product. If you went along the arrows, the sign is plus. If you went against them, it is minus.
+
+Now tap a third point, one that does not lie on that line. There are two ways to do the sum. You can multiply the first two and then the third. Or you can multiply the last two, and put the first one in front. Look at the two answers. They are opposite. The brackets matter.
+
+How often does that happen? The cube has a dot for every choice of three units, three hundred and forty-three in all. The red dots are the choices where the brackets matter. There are one hundred and sixty-eight of them, nearly half.
+
+You might think that nothing can be done with such numbers. But the last demo shows how much is left. Take two octonions, x and y, and a third one made from them. The cyan and amber bars match exactly, and the red bar is gone. The trouble starts only when the third number brings in something that the first two could not make.
+
+Because of that, you can still divide. An equation such as x times y equals c has one answer, and only one. After the octonions, that comes to an end.

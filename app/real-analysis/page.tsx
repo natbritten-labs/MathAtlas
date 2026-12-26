@@ -66,7 +66,8 @@ export default function RealAnalysisOverview() {
         <ModuleLink href="/functional-analysis">Functional Analysis</ModuleLink> for spaces whose points are functions,{' '}
         <ModuleLink href="/complex-analysis">Complex Analysis</ModuleLink> for a world where one derivative brings all the others,{' '}
         <ModuleLink href="/fourier">Fourier Analysis</ModuleLink> for building functions from waves,{' '}
-        <ModuleLink href="/fractals">Fractals</ModuleLink> for more shapes that stay rough, and{' '}
+        <ModuleLink href="/fractals">Fractals</ModuleLink> for more shapes that stay rough,{' '}
+        <ModuleLink href="/number-systems">Number Systems</ModuleLink> for what else can count as a number, and{' '}
         <ModuleLink href="/diff-equations">Differential Equations</ModuleLink> for curves that obey a rule.
       </p>
     </ModuleOverviewLayout>

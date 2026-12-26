@@ -52,7 +52,8 @@ export default function LieGroupsOverview() {
         <Link href="/differential-geometry" className="text-teal-600 dark:text-teal-400 hover:underline">
           Differential Geometry
         </Link>
-        {' '}for the manifold structure that makes them smooth, and{' '}
+        {' '}for the manifold structure that makes them smooth,{' '}
+        <ModuleLink href="/number-systems">Number Systems</ModuleLink> for quaternions and the rotations they describe, and{' '}
         <ModuleLink href="/representation-theory">
           Representation Theory
         </ModuleLink>

@@ -83,7 +83,8 @@ export default function SetTheoryOverview() {
         <Link href="/model-theory" className="text-emerald-600 dark:text-emerald-400 hover:underline">
           Model Theory
         </Link>
-        {' '}for infinite structures and their sizes, and{' '}
+        {' '}for infinite structures and their sizes,{' '}
+        <ModuleLink href="/number-systems">Number Systems</ModuleLink> for building every number out of sets, and{' '}
         <Link href="/category-theory" className="text-indigo-600 dark:text-indigo-400 hover:underline">
           Category Theory
         </Link>

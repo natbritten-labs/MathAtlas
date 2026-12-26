@@ -1,0 +1,9 @@
+Between the fractions there are other numbers, such as the square root of two. Let us ask which of them we can lay our hands on.
+
+First, with ruler and compasses. You start with a single length, one. You can add two lengths and subtract them. With two rays and a pair of parallel lines you can multiply and divide. And with half a circle you can take a square root. In the first demo the fuchsia length is always the new one, made from the cyan and the amber one. The list below shows what each is worth, and not in decimals. It is exact.
+
+What you can never get in this way is the cube root of two. But look at the second demo. Here you fold a sheet of paper. The cyan point P has to land on the cyan line, and the amber point Q on the amber line. Slide the crease until both fit. Then the crease crosses the middle of the sheet at exactly the cube root of two. In nineteen thirty-six Margherita Beloch found this fold. So a sheet of paper can do more than the tools of Euclid.
+
+Numbers that solve an equation with whole coefficients are called algebraic. The last demo shows thousands of them. White dots are fractions, cyan ones need a square, amber ones need a cube. Stand at the square root of two, and you are standing on a dot. Now stand at the number e. There is no dot. Allow higher degrees and larger coefficients, and more dots will come up close. But none will ever be in the right place.
+
+Such numbers are called transcendental. You may think that they are rare. It is just the opposite. All algebraic numbers fit into one long list. The real numbers do not. So almost every number on the line is one that no equation will ever catch.

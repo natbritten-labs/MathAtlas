@@ -93,7 +93,8 @@ export default function HowComputersWorkOverview() {
         <ModuleLink href="/algorithms">Algorithms</ModuleLink> for the programs worth running,{' '}
         <ModuleLink href="/computational-complexity">Computational Complexity</ModuleLink> for what they cost,{' '}
         <ModuleLink href="/linear-algebra">Linear Algebra</ModuleLink> for the matrices whose layout in memory decides cache behaviour,{' '}
-        <ModuleLink href="/cryptography">Cryptography</ModuleLink> for what timing side channels leak, and{' '}
+        <ModuleLink href="/cryptography">Cryptography</ModuleLink> for what timing side channels leak,{' '}
+        <ModuleLink href="/number-systems">Number Systems</ModuleLink> for floating point beside the numbers it stands in for, and{' '}
         <ModuleLink href="/thermodynamics">Thermodynamics</ModuleLink> for the heat that computing must give off.
       </p>
     </ModuleOverviewLayout>
