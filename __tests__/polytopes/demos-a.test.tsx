@@ -1,7 +1,17 @@
+import { AddShapesDemo } from '@/components/ConvexityAndPolytopes/Adding/AddShapesDemo';
+import { RobotDemo } from '@/components/ConvexityAndPolytopes/Adding/RobotDemo';
+import { SticksUpDemo } from '@/components/ConvexityAndPolytopes/Adding/SticksUpDemo';
+import { SymmetriseDemo } from '@/components/ConvexityAndPolytopes/Adding/SymmetriseDemo';
+import { BentCubeDemo } from '@/components/ConvexityAndPolytopes/Climb/BentCubeDemo';
+import { RaceDemo } from '@/components/ConvexityAndPolytopes/Climb/RaceDemo';
+import { SculptAndClimbDemo } from '@/components/ConvexityAndPolytopes/Climb/SculptAndClimbDemo';
 import { CentrePointDemo } from '@/components/ConvexityAndPolytopes/Crowds/CentrePointDemo';
 import { HamSandwichDemo } from '@/components/ConvexityAndPolytopes/Crowds/HamSandwichDemo';
 import { HellyDemo } from '@/components/ConvexityAndPolytopes/Crowds/HellyDemo';
 import { RadonDemo } from '@/components/ConvexityAndPolytopes/Crowds/RadonDemo';
+import { GrowDemo } from '@/components/ConvexityAndPolytopes/Dots/GrowDemo';
+import { PickDemo } from '@/components/ConvexityAndPolytopes/Dots/PickDemo';
+import { SolidDotsDemo } from '@/components/ConvexityAndPolytopes/Dots/SolidDotsDemo';
 import { CarveDemo } from '@/components/ConvexityAndPolytopes/Duality/CarveDemo';
 import { PolarDanceDemo } from '@/components/ConvexityAndPolytopes/Duality/PolarDanceDemo';
 import { SliceShadowDemo } from '@/components/ConvexityAndPolytopes/Duality/SliceShadowDemo';
@@ -13,7 +23,8 @@ import { WhyFiveDemo } from '@/components/ConvexityAndPolytopes/FiveSolids/WhyFi
 import { PullOutDemo } from '@/components/ConvexityAndPolytopes/FourD/PullOutDemo';
 import { UnfoldTesseractDemo } from '@/components/ConvexityAndPolytopes/FourD/UnfoldTesseractDemo';
 import { VisitorDemo } from '@/components/ConvexityAndPolytopes/FourD/VisitorDemo';
-import { LampDemo } from '@/components/ConvexityAndPolytopes/NoDents/LampDemo';
+import { PeelDemo } from '@/components/ConvexityAndPolytopes/HighDim/PeelDemo';
+import { ShadowsDemo } from '@/components/ConvexityAndPolytopes/HighDim/ShadowsDemo';
 import { testDemos } from '../quantum-mechanics/demoHarness';
 
-testDemos('Convexity and Polytopes demos', { CentrePointDemo, HamSandwichDemo, HellyDemo, RadonDemo, CarveDemo, PolarDanceDemo, SliceShadowDemo, MissingAngleDemo, OrderDemo, SweepDemo, InsideDemo, WhyFiveDemo, PullOutDemo, UnfoldTesseractDemo, VisitorDemo, LampDemo });
+testDemos('Convexity and Polytopes demos', { AddShapesDemo, RobotDemo, SticksUpDemo, SymmetriseDemo, BentCubeDemo, RaceDemo, SculptAndClimbDemo, CentrePointDemo, HamSandwichDemo, HellyDemo, RadonDemo, GrowDemo, PickDemo, SolidDotsDemo, CarveDemo, PolarDanceDemo, SliceShadowDemo, MissingAngleDemo, OrderDemo, SweepDemo, InsideDemo, WhyFiveDemo, PullOutDemo, UnfoldTesseractDemo, VisitorDemo, PeelDemo, ShadowsDemo });

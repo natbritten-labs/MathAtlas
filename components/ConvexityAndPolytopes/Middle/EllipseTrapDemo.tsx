@@ -121,7 +121,7 @@ export function EllipseTrapDemo() {
           <ActionButton onClick={() => { setSeed((s) => (s % 900) + 1); setStep(0); }}>Another target</ActionButton>
         </PlayButtons>
         <LabeledSlider label="Step" value={k} min={0} max={Math.max(1, last)} displayValue={`${k} of ${last}`} onValueChange={(v) => { setRunning(false); setStep(v); }} />
-        <LabeledSlider label="How small the target is" value={small} min={0} max={8} displayValue={`area ${tiny(size)}`} onValueChange={setSmall} />
+        <LabeledSlider label="How small the target is" value={small} min={0} max={6} displayValue={`area ${tiny(size)}`} onValueChange={setSmall} />
         <KeepPoint name="target" x={at[0]} y={at[1]} max={2} onRestore={(x, y) => move([x, y])} />
         <Legend>
           <Key colour={INK.shape}>the target, and its area</Key>
