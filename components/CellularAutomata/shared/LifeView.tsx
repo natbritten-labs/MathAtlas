@@ -18,6 +18,13 @@ const MOST = 40;
 export const cameraFor = (b: { x0: number; y0: number; x1: number; y1: number } | null, width: number, height: number, room = 1.15): Camera =>
   b ? { x: (b.x0 + b.x1 + 1) / 2, y: (b.y0 + b.y1 + 1) / 2, zoom: Math.min(MOST, Math.min(width / ((b.x1 - b.x0 + 3) * room), height / ((b.y1 - b.y0 + 3) * room))) } : { x: 0, y: 0, zoom: 12 };
 
+/** 10 million, 100 billion, 10 trillion and so on, for powers of ten; canvas text has no superscripts. */
+const bigCount = (n: number): string => {
+  const zeros = Math.round(Math.log10(n));
+  const name = { 2: 'million', 3: 'billion', 4: 'trillion' }[Math.floor(zeros / 3)];
+  return name ? `${10 ** (zeros % 3)} ${name}` : `1 with ${zeros} zeros,`;
+};
+
 export interface LifeViewProps {
   read: () => Universe;
   camera: Camera;
@@ -102,7 +109,7 @@ export function LifeView({ read, camera, onCamera, redraw, label: name, onPaint,
       ctx.fillRect(14, h - 12, n * zoom, 2);
       ctx.font = '11px ui-sans-serif, system-ui, sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText(n >= 1e6 ? `10^${Math.round(Math.log10(n))} cells` : `${count(n)} ${n === 1 ? 'cell' : 'cells'}`, 14, h - 17);
+      ctx.fillText(n >= 1e6 ? `${bigCount(n)} cells` : `${count(n)} ${n === 1 ? 'cell' : 'cells'}`, 14, h - 17);
     },
     [redraw, camera, cursor, colour, !!onPaint],
   );

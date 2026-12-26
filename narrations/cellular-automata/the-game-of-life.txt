@@ -4,6 +4,6 @@ In the first demo you can fly over it. The plane has no edges. Scroll or pinch t
 
 In the second demo time becomes a direction in space. Each generation is a thin layer, and the layers are stacked, with the first one at the top. A block that never changes becomes a straight column. A blinker becomes a twisted ladder. A glider leaves a slanting staircase. Turn the tower round and you can see a whole history at once.
 
-The third demo asks a modest question. How many ways are there to fill three by three cells? Five hundred and twelve, so we simply ran them all. Most die or settle quickly. One small group of five cells, the R-pentomino, goes on for more than eleven hundred generations before it calms down. Move just one of its cells, and it's usually all over within a dozen steps.
+The third demo asks a modest question. How many ways are there to fill three by three cells? Five hundred and twelve, but most of those are the same shape turned, mirrored or moved. That leaves eighty-five, so we simply ran them all. Most die or settle quickly. One small group of five cells, the R-pentomino, goes on for more than eleven hundred generations before it calms down. Move just one of its cells, and it's usually all over within a dozen steps.
 
 There's no chance in any of this. The same start always gives the same history. It just doesn't tell you in advance what that history will be.

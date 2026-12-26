@@ -17,7 +17,7 @@ interface Start {
   settles: number;
   left: number;
 }
-/** Every way to fill a 3 × 3 square, counting turned and mirrored copies once, with what becomes of it. */
+/** Every way to fill a 3 × 3 square, counting turned, mirrored and shifted copies once, with what becomes of it. */
 function everyStart(): Start[] {
   const seen = new Set<string>();
   const out: Start[] = [];
@@ -107,7 +107,7 @@ export function TinyStarts() {
           {s.fate === 'dies' ? `dies out after ${s.settles} ${s.settles === 1 ? 'generation' : 'generations'}` : s.fate === 'flies' ? 'is a glider, or turns into one, and flies on for ever' : s.fate === 'long' ? `needs about ${count(s.settles)} generations before nothing new happens` : s.settles === 0 ? (s.fate === 'still' ? 'never changes' : 'repeats from the beginning') : `${s.fate === 'still' ? 'freezes' : 'starts to repeat'} after ${s.settles} ${s.settles === 1 ? 'generation' : 'generations'}`}
           . The tiles are in order of how long that takes, and their shapes give little hint of it.
         </DemoCallout>
-        <DemoNote>All {all.length} different ways to fill a 3 × 3 square, counting turned and mirrored copies once, each run by this page on an unlimited plane. Times above 60 are right to within 12 generations.</DemoNote>
+        <DemoNote>All {all.length} different ways to fill a 3 × 3 square, counting turned, mirrored and shifted copies once and leaving out the empty one, each run by this page on an unlimited plane. Times above 60 are right to within 12 generations.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );
