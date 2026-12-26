@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { borderDots, countDots, dotsOf, reeve, through, twiceArea, valueAt } from '@/lib/polytopes/dots';
+import { borderDots, countDots, dotsOf, emptyTriangles, reeve, through, twiceArea, valueAt } from '@/lib/polytopes/dots';
 import { balanceTable, connected, countFaces, cyclic, choose, facesFromH, galeEven, hFromFaces, leastH, LINKS, mixture, mostH, orders, placesOf, recipe, solidOfLinks, stepBounds, stepsBetween, toThree, wayBetween } from '@/lib/polytopes/puzzles';
 import { facets } from '@/lib/polytopes/hull';
 import { counts, meshFromPoints } from '@/lib/polytopes/solids';
@@ -14,6 +14,17 @@ describe('dots', () => {
       const d = dotsOf(p);
       expect(d.border).toHaveLength(borderDots(p));
       expect(twiceArea(p)).toBe(2 * d.inside.length + d.border.length - 2);
+    }
+  });
+  it('cuts any polygon into empty triangles, each of area one half', () => {
+    const shapes: P2[][] = [[[0, 0], [4, 1], [3, 5]], [[0, 0], [6, 0], [6, 4], [3, 1], [0, 4]], [[0, 4], [3, 1], [6, 4], [6, 0], [3, 0], [0, 0]], [[-5, -3], [5, -4], [2, 0], [5, 3], [0, 1], [-4, 4], [-2, 0]]];
+    for (const p of shapes) {
+      const t = emptyTriangles(p);
+      expect(t).toHaveLength(twiceArea(p));
+      for (const v of t) {
+        expect(twiceArea(v)).toBe(1);
+        expect(dotsOf(v).border.length + dotsOf(v).inside.length).toBe(3);
+      }
     }
   });
   it('finds Ehrhart’s polynomials exactly, with the count inside read at −t', () => {

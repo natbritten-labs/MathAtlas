@@ -115,3 +115,47 @@ export const valueAt = (p: readonly Fraction[], t: number): number => {
 };
 /** Reeve's tetrahedron: four corners, no other whole-number point, and a volume of height/6. */
 export const reeve = (height: number): number[][] => [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, height]];
+
+const twice = (a: P2, b: P2, c: P2) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+/**
+ * A polygon with whole-number corners cut into triangles that hold no dots but their own corners. Dents are
+ * allowed. First ears are cut off; then any triangle with another dot in it is split there, until none has one.
+ */
+export function emptyTriangles(p: readonly P2[]): [P2, P2, P2][] {
+  let left = p.filter((q, i) => q[0] !== p[(i + 1) % p.length][0] || q[1] !== p[(i + 1) % p.length][1]);
+  if (left.reduce((s, q, i) => s + q[0] * left[(i + 1) % left.length][1] - left[(i + 1) % left.length][0] * q[1], 0) < 0) left = left.slice().reverse();
+  const work: [P2, P2, P2][] = [];
+  while (left.length > 2) {
+    const n = left.length;
+    const i = left.findIndex((b, k) => {
+      const [a, c] = [left[(k + n - 1) % n], left[(k + 1) % n]];
+      if (twice(a, b, c) <= 0) return false;
+      return !left.some((q) => q !== a && q !== b && q !== c && twice(a, b, q) >= 0 && twice(b, c, q) >= 0 && twice(c, a, q) >= 0);
+    });
+    if (i < 0) {
+      // Only corners in the middle of a side are left over.
+      const flat = left.findIndex((b, k) => twice(left[(k + n - 1) % n], b, left[(k + 1) % n]) === 0);
+      if (flat < 0) break;
+      left = left.filter((_, k) => k !== flat);
+      continue;
+    }
+    work.push([left[(i + n - 1) % n], left[i], left[(i + 1) % n]]);
+    left = left.filter((_, k) => k !== i);
+  }
+  const out: [P2, P2, P2][] = [];
+  while (work.length) {
+    const t = work.pop()!;
+    if (twice(...t) === 1) {
+      out.push(t);
+      continue;
+    }
+    const d = dotsOf(t);
+    const q = [...d.inside, ...d.border.filter((v) => !t.some((c) => c[0] === v[0] && c[1] === v[1]))][0];
+    if (!q) break;
+    for (let k = 0; k < 3; k++) {
+      const s: [P2, P2, P2] = [t[k], t[(k + 1) % 3], q];
+      if (twice(...s) > 0) work.push(s);
+    }
+  }
+  return out;
+}

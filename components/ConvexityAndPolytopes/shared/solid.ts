@@ -2,7 +2,7 @@ import { openUp, overlaps, type Hanging } from '@/lib/polytopes/unfold';
 import { edgesOf, faceNormal, type Mesh } from '@/lib/polytopes/solids';
 import { cross, dot, mean, norm, sub, unit, type Vec } from '@/lib/polytopes/vec';
 import { sideColour } from './kit';
-import type { Shape3 } from './Scene3';
+import { Eye, type Shape3 } from './painters';
 
 export const EDGE = '#0f172a';
 /** A solid as things to draw: faces coloured by their number of sides, or as told. */
@@ -36,6 +36,12 @@ export function opened(m: Mesh, parent: Hanging, t: number, colour: (face: numbe
 /** The face that looks most towards a direction. */
 export const facing = (m: Mesh, towards: Vec): number => {
   const v = m.faces.map((f) => dot(faceNormal(m.points, f), towards));
+  return v.indexOf(Math.max(...v));
+};
+/** The corner that comes out most towards a reader who has not turned the picture yet, a little to one side. */
+export const nearestCorner = (points: readonly Vec[]): number => {
+  const front = new Eye(1).front;
+  const v = points.map((p) => dot(p, front) / Math.max(1e-9, norm(p)));
   return v.indexOf(Math.max(...v));
 };
 /** The faces that lie over one another when a solid is laid flat. */
