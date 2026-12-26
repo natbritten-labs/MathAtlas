@@ -32,6 +32,8 @@ export function PartingDemo() {
   // How straight the chosen stretch is: the farthest that the curve strays from the line.
   let stray = 0;
   for (let k = ends[0]; k <= ends[1]; k++) stray = Math.max(stray, Math.abs(curve[k] - at - slope * k));
+  // Near the end the twins are as far apart as the shape allows, and the climb is over.
+  const over = slope < 0.5 * slopeOver(curve, ...s.fit).slope;
   const last = s.ahead * s.step;
   const change = (x: Id) => {
     setId(x);
@@ -82,7 +84,9 @@ export function PartingDemo() {
         <Callout>
           {id === 'noise'
             ? 'Twins in the noise jump apart at once and then stay about as far apart as any two moments. There is no straight climb, so any slope that you fit means nothing.'
-            : `${id === 'lorenz' ? 'From one variable alone we can measure how chaotic the whole system is. The equations themselves give 0.906.' : 'Twins in the circuit drift apart steadily, which is the mark of chaos. Nobody needed to know the circuit’s equations.'} ${stray > 0.18 ? 'But the stretch you chose is not straight, so this slope is no fair measure. Leave out the start and the end.' : 'Move the marks and the number changes somewhat: an exponent from data is an estimate.'}`}
+            : over
+              ? 'On this stretch the distances have nearly stopped growing, because the shape has only a certain size. The slope here says nothing about the chaos. Move the marks towards the start.'
+              : `${id === 'lorenz' ? 'From one variable alone we can measure how chaotic the whole system is. The equations themselves give 0.906.' : 'Twins in the circuit drift apart steadily, which is the mark of chaos. Nobody needed to know the circuit’s equations.'} ${stray > 0.18 ? 'But the stretch you chose is not straight, so this slope is no fair measure. Leave out the start and the end.' : 'Move the marks and the number changes somewhat: an exponent from data is an estimate.'}`}
         </Callout>
         <DemoNote>Method of Michael Rosenstein, James Collins and Carlo De Luca (1993), with three delayed readings. {CREDIT}</DemoNote>
       </DemoControls>

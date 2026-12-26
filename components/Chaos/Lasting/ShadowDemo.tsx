@@ -96,7 +96,7 @@ export function ShadowDemo() {
         <Callout>
           {step === 0
             ? 'At the start, computed point and purple orbit coincide. The teal orbit begins a hair’s breadth away. Move on.'
-            : run.far[step] > 0.1
+            : Math.max(...run.far.slice(0, step + 1)) > 0.1
               ? `By step ${step} the computed path is no longer anywhere near the orbit that it was meant to follow. But the teal orbit, which obeys the rule exactly, has been beside it all the time, never more than ${fmt(worst / error, 2)} single errors away. The computer has found a true orbit, only not the one you asked for.`
               : 'The purple orbit is slipping away from the computed path, by a factor of about 2.6 at each step. The teal one is not.'}
         </Callout>

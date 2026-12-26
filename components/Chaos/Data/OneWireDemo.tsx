@@ -104,7 +104,7 @@ export function OneWireDemo() {
             ? 'The delay is so short that the three readings are nearly equal, and the shape is squeezed on to a line. Nothing is lost in principle, but the slightest noise hides it.'
             : lag > 20
               ? 'The delay is so long that chaos has loosened the tie between the readings, and the shape is folded over itself many times.'
-              : `One wire is enough. The purple shape is bent and stretched, but it has the same loops and the same gaps as the green one, though it knows nothing of the other two signals. With ${crowded[2] < 0.1 ? 'three readings hardly any' : 'four readings few'} points are neighbours by mistake.`}
+              : `One wire is enough. The purple shape is bent and stretched, but it has the same loops and the same gaps as the green one, though it knows nothing of the other two signals. With one reading nearly all neighbours are there by mistake, with three only ${fmt(100 * crowded[2], 0)}%.`}
         </Callout>
         <DemoNote>A real circuit built round one transistor. {CREDIT} A neighbour is false when two points look close only because the picture has too few dimensions. “Best delay” is where the wire’s shared information with its own future first dips.</DemoNote>
       </DemoControls>

@@ -35,7 +35,7 @@ const STATUS = [
   {
     title: 'Every system is close to a simple one or to one with a tangle (a conjecture of Jacob Palis)',
     status: 'Claimed',
-    text: 'A preprint of 16 December 2026 by Fan Yang and Jiagang Yang (arXiv 2612.26711) claims a strong form in the C¹ sense. The authors say that the proof was proposed by a language model under their guidance. We know of no independent check.',
+    text: 'A preprint of 16 December 2026 by Fan Yang and Jiagang Yang (arXiv 2612.26711) claims a strong form of it, in which two systems are close if their rules and the first derivatives of those rules are close. The authors say that the proof was proposed by a language model under their guidance. We know of no independent check.',
   },
   {
     title: 'Hénon’s attractor at 1.4 and 0.3',
