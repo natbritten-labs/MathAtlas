@@ -39,6 +39,7 @@ import { FOUR_COLOR_THEOREM_PAGES } from './four-color-theorem-config';
 import { HOPF_FIBRATION_PAGES } from './hopf-fibration-config';
 import { GAME_THEORY_PAGES } from './game-theory-config';
 import { MEASURE_THEORY_PAGES } from './measure-theory-config';
+import { FUNCTIONAL_ANALYSIS_PAGES } from './functional-analysis-config';
 import { SIMPLE_GROUPS_PAGES } from './simple-groups-config';
 import { COMBINATORICS_PAGES } from './combinatorics-config';
 import { RINGS_AND_FIELDS_PAGES } from './rings-and-fields-config';
@@ -1065,6 +1066,23 @@ export const MATH_MODULES = [
       'Fractal dimension, coin tosses and the cat map',
     ],
     pages: MEASURE_THEORY_PAGES,
+  },
+  {
+    id: 'functional-analysis',
+    title: 'Functional Analysis',
+    description: 'Geometry where every point is a whole function \u2014 norms and unit balls, Hilbert and Banach spaces, projections, duals, operators and their spectra, distributions, and the language of quantum mechanics',
+    longDescription:
+      'Bend a unit ball through every shape it can have, drop the shadow of a function you draw, and try to fill a ball that always has room for one more. Hear an operator, climb the landscape around its spectrum, build a continuous function whose Fourier series runs away, '
+      + 'and let a kernel machine find the shortest curve through your points. The invariant subspace problem and other questions answered or claimed in 2026 are here with their status.',
+    accentColor: 'fuchsia',
+    features: [
+      'A unit ball you can pull into any shape',
+      'The shadow of any function you draw, on blocks you choose',
+      'Operators you can paint, hear and take apart',
+      'Hofstadter\u2019s butterfly and the landscape of a spectrum',
+      'A kernel machine that learns from a handful of points',
+    ],
+    pages: FUNCTIONAL_ANALYSIS_PAGES,
   },
   {
     id: 'simple-groups',

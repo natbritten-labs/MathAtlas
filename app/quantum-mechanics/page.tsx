@@ -62,6 +62,7 @@ export default function QuantumMechanicsOverview() {
       <p className="mt-3 text-sm text-muted-foreground">
         See also: <ModuleLink href="/linear-algebra">Linear Algebra</ModuleLink> for vectors, eigenvalues and symmetric matrices,{' '}
         <ModuleLink href="/fourier">Fourier Analysis</ModuleLink> for the step from position to momentum,{' '}
+        <ModuleLink href="/functional-analysis">Functional Analysis</ModuleLink> for the operators behind it,{' '}
         <ModuleLink href="/waves-and-optics">Waves and Optics</ModuleLink> for interference you can see,{' '}
         <ModuleLink href="/classical-mechanics">Classical Mechanics</ModuleLink> for the laws this replaces,{' '}
         <ModuleLink href="/thermodynamics">Thermodynamics</ModuleLink> for what happens when there are very many particles,{' '}

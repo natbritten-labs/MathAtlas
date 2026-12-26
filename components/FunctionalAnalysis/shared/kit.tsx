@@ -5,7 +5,7 @@ import { ActionButton } from '@/components/shared/DemoControls';
 import { chart, clamp, disc, INK as BASE, layout, line, polyline, Stage, type Axes } from '@/components/Chaos/shared/kit';
 import { push, shape, SHAPES, stroke, type Curve, type ShapeId } from '@/lib/functional-analysis/curves';
 
-export { arrow, BOLD, Callout, chart, clamp, disc, fmt, Grip, Keep, KeepPoint, Key, label, LabeledSlider, layout, Legend, line, Pair, Panel, paste, picture, PlayButtons, polyline, sci, SMALL, Stage, tags, tens, trace, useRunning, useSimLoop } from '@/components/Chaos/shared/kit';
+export { arrow, BOLD, Callout, chart, clamp, disc, fmt, Grip, Keep, KeepPoint, Key, label, LabeledSlider, layout, Legend, line, Pair, Panel, paste, picture, polyline, sci, SMALL, Stage, tags, tens, trace, useRunning, useSimLoop } from '@/components/Chaos/shared/kit';
 
 /**
  * Shared pieces for the Functional Analysis demos.

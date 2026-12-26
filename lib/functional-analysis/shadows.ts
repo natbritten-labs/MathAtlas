@@ -2,7 +2,7 @@
 import { inner, mix, type Curve } from './curves';
 
 /** The rising function nearest to f, by pooling neighbours that are out of order. */
-export function rising(f: Curve): Curve {
+function rising(f: Curve): Curve {
   const blocks: { sum: number; count: number }[] = [];
   for (const v of f) {
     blocks.push({ sum: v, count: 1 });

@@ -1,0 +1,9 @@
+Ask a question about a function. What is its average? How much bigger is the first half than the second? What is its value right here? Each of these takes a whole function and gives back one number.
+
+In a Hilbert space, every fair question of this kind is itself a function in disguise. To answer it, you multiply by that function and take the average. Riesz and Fréchet both found this in nineteen oh seven. In the first demo you choose a question, and see the function that asks it. Then narrow the question down to a single point. In one picture the function becomes an impossible spike. There, the value at one point means nothing. In the other picture, where slopes count as well, it stays an ordinary curve, and the question is a fair one.
+
+The second demo is a small contest. Draw a continuous curve that scores one. You can get to nought point nine, or nought point nine nine, but to reach one you would have to jump. In some spaces the best answer simply isn't there.
+
+The third demo is a machine that learns. Click to place some points. Of all the functions that pass through them, it finds the shortest one. That sounds like a search through infinitely many dimensions. But the shortest function is always a mix of a few standard bumps, one for each point. So the machine only has to solve a handful of equations. The dashed yellow rival goes through the same points, and is always longer.
+
+The last demo turns this round. If you know a few values, and you know that the function isn't too long, how much is still open? The blue fence shows the answer at every place. Ask where the fence is widest, and it closes in quickly. Engineers use the same idea when every single measurement is expensive.

@@ -1,0 +1,9 @@
+A ripple that gets finer and finer never becomes a flat line. Its height stays the same. But step back, or squint, and flat is exactly what you see.
+
+Mathematicians call this weak convergence. Don't look at the function itself. Look at it through a probe. In the first demo you draw a green probe, and a purple function runs through its sequence. It may slide away to one side, squeeze into a narrower and narrower spike, or ripple faster and faster. Its length never changes. But whatever probe you draw, the reading goes to zero in the end.
+
+That is weaker than ordinary convergence, and that is its strength. In a space of functions, an endless crowd of points in a ball needn't bunch up anywhere. Weakly, it always does. There is always a limit to work with.
+
+But weak limits have to be handled with care. The second demo is a wall made of thin layers, some of which conduct heat well and some badly. Make the layers thinner and thinner. You might expect the wall to behave like the average of the two. It doesn't. The heat has to pass through every layer, so the bad ones count for more. The right average is a different one.
+
+The third demo asks for something impossible: a curve that always climbs or falls with slope one, and still stays at height zero. A zigzag comes close. A finer zigzag comes closer. There is no best one. Go to the limit, and you get a flat line, which has the wrong slope everywhere. But put a small price on every corner, and there is a best zigzag again, with a definite number of teeth. Some metal alloys do just this. As they cool, they form fine layers of twinned crystals, because no single smooth state would suit them.

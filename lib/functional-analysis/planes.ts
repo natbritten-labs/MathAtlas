@@ -66,7 +66,7 @@ export function pNormOf(p: number): PlaneNorm {
 }
 
 /** Smallest value of a convex function on [a, b], and the stretch where it is taken. */
-export function lowest(f: (t: number) => number, a: number, b: number): { value: number; from: number; to: number } {
+function lowest(f: (t: number) => number, a: number, b: number): { value: number; from: number; to: number } {
   let [lo, hi] = [a, b];
   for (let i = 0; i < 120; i++) {
     const [u, v] = [lo + (hi - lo) / 3, hi - (hi - lo) / 3];

@@ -19,7 +19,7 @@ export const OBSERVABLES = {
 } as const;
 export type ObservableId = keyof typeof OBSERVABLES;
 /** Slopes with a level stretch in the middle, so its spectrum has both kinds. */
-export const terrace = (x: number) => (x < 0.35 ? (x * 0.5) / 0.35 : x < 0.65 ? 0.5 : 0.5 + ((x - 0.65) * 0.5) / 0.35);
+const terrace = (x: number) => (x < 0.35 ? (x * 0.5) / 0.35 : x < 0.65 ? 0.5 : 0.5 + ((x - 0.65) * 0.5) / 0.35);
 export function upTo(id: ObservableId, f: Curve, level: number): Curve {
   if (id === 'string') return throughRule(f, (k) => (k <= level + 1e-9 ? 1 : 0)).out;
   const m = id === 'place' ? (x: number) => x : terrace;

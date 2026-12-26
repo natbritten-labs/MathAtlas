@@ -560,6 +560,20 @@ export function RelativityIcon({ className = '', size = 32 }: IconProps) {
 }
 
 /**
+ * Functional Analysis - A function standing over its shadow, at a right angle
+ */
+export function FunctionalAnalysisIcon({ className = '', size = 32 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <path d="M3,27 L22,27 L29,20 L10,20 Z" className="fill-fuchsia-500" opacity="0.2" />
+      <path d="M5,9 C8,2 11,2 14,8 S20,14 23,7 S27,4 28,4" className="stroke-fuchsia-500" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M7,24.5 C10,21.5 13,21.5 16,23.5 S22,25 25,22" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M15.5,12 V22" stroke="currentColor" strokeWidth="1.5" strokeDasharray="2 2.2" />
+    </svg>
+  );
+}
+
+/**
  * Chaos - Two paths that start together and end apart
  */
 export function ChaosIcon({ className = '', size = 32 }: IconProps) {
@@ -3301,6 +3315,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'hopf-fibration': HopfFibrationIcon,
   'game-theory': GameTheoryIcon,
   'measure-theory': MeasureTheoryIcon,
+  'functional-analysis': FunctionalAnalysisIcon,
   'simple-groups': SimpleGroupsIcon,
   'combinatorics': CombinatoricsIcon,
   'rings-and-fields': RingsAndFieldsIcon,

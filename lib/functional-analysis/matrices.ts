@@ -261,7 +261,7 @@ export interface Symbol {
   /** From −reach to reach. */
   c: readonly number[];
 }
-export const reach = (s: Symbol) => (s.c.length - 1) / 2;
+const reach = (s: Symbol) => (s.c.length - 1) / 2;
 export const truncation = (s: Symbol, n: number): CMatrix => cmatrix(n, (i, j) => s.c[i - j + reach(s)] ?? 0);
 export function symbolAt(s: Symbol, t: number): [number, number] {
   let [x, y] = [0, 0];
