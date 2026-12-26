@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useMemo, useRef, useState } from 'react';
-import { burnOut, soup, type Ash } from '@/lib/cellular-automata/census';
-import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup, PlayButtons, Stats, count, share, useSimLoop, useStill, useTick } from '../shared/Kit';
+import { burning, burnOut, soup, type Ash } from '@/lib/cellular-automata/census';
+import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup, PlayButtons, Stats, count, share, useSimLoop, useStill, useTick, useWidth } from '../shared/Kit';
 import { LifeView, cameraFor, type Camera } from '../shared/LifeView';
 
 interface Tally {
@@ -11,10 +11,11 @@ interface Tally {
   total: number;
   longest: number;
   record: number;
+  best: Ash | null;
   sum: number;
   open: number;
 }
-const none = (): Tally => ({ soups: 0, things: {}, total: 0, longest: 0, record: 0, sum: 0, open: 0 });
+const none = (): Tally => ({ soups: 0, things: {}, total: 0, longest: 0, record: 0, best: null, sum: 0, open: 0 });
 function add(t: Tally, a: Ash, seed: number) {
   t.soups++;
   for (const [k, n] of Object.entries(a.things)) {
@@ -27,6 +28,7 @@ function add(t: Tally, a: Ash, seed: number) {
     if (a.settled > t.longest) {
       t.longest = a.settled;
       t.record = seed;
+      t.best = a;
     }
   }
 }
@@ -42,18 +44,30 @@ export function SoupCensus() {
   };
   const first = useMemo(() => begin('16'), []);
   const tally = useRef(first);
+  /** The patch being run. A long-lived one takes several frames. */
+  const current = useRef<ReturnType<typeof burning> | null>(null);
   const [, redraw] = useTick();
   const still = useStill();
   const [running, setRunning] = useState(!still);
-  const box = useRef<HTMLDivElement>(null);
-  const shown = useMemo(() => burnOut(soup(+size, soupNo)), [size, soupNo]);
+  const [box, width] = useWidth<HTMLDivElement>(700);
+  const shown = useMemo(() => {
+    const { best, record } = tally.current;
+    return best && record === soupNo ? best : burnOut(soup(+size, soupNo));
+  }, [size, soupNo]);
   const [camera, setCamera] = useState<Camera | null>(null);
   const b = shown.life.bounds();
   const near = b && { x0: Math.max(b.x0, -60), y0: Math.max(b.y0, -45), x1: Math.min(b.x1, 90), y1: Math.min(b.y1, 70) };
   useSimLoop(
     () => {
       const until = performance.now() + 9;
-      while (performance.now() < until) add(tally.current, burnOut(soup(+size, tally.current.soups)), tally.current.soups);
+      while (performance.now() < until) {
+        const seed = tally.current.soups;
+        current.current ??= burning(soup(+size, seed));
+        const r = current.current.next();
+        if (!r.done) continue;
+        add(tally.current, r.value, seed);
+        current.current = null;
+      }
       if (tally.current.soups >= 5000) setRunning(false);
       redraw();
     },
@@ -66,15 +80,15 @@ export function SoupCensus() {
   const top = rows[0]?.[1] ?? 1;
   return (
     <DemoFrame>
-      <LifeView read={() => shown.life} camera={camera ?? cameraFor(near, box.current?.clientWidth || 700, 300)} onCamera={setCamera} redraw={[size, soupNo].join()} boxRef={box} height={300} label="What one random patch left behind" />
+      <LifeView read={() => shown.life} camera={camera ?? cameraFor(near, width, 300)} onCamera={setCamera} redraw={[size, soupNo].join()} boxRef={box} height={300} label="What one random patch left behind" />
       <DemoControls>
         <div className="flex flex-wrap items-center gap-2">
           <ActionButton onClick={() => { setSoupNo(soupNo + 1); setCamera(null); }}>Show another patch</ActionButton>
           <ActionButton onClick={() => { setSoupNo(t.record); setCamera(null); }}>Show the longest-lived so far</ActionButton>
         </div>
         <p className="text-xs text-muted-foreground">Patch {count(soupNo)}: {shown.settled === null ? 'still changing after 8,000 generations' : `settled after about ${count(shown.settled)} generations`}, leaving {count(Object.values(shown.things).reduce((p, q) => p + q, 0))} things. Gliders may have flown out of the picture.</p>
-        <OptionGroup aria-label="Size of the patches" value={size} onValueChange={(s) => { setSize(s); tally.current = begin(s); setCamera(null); setRunning(!still); }} options={[{ value: '8', label: '8 × 8 cells' }, { value: '16', label: '16 × 16' }, { value: '24', label: '24 × 24' }]} />
-        <PlayButtons running={running} onToggle={() => setRunning(!running)} onReset={() => { tally.current = begin(size); redraw(); }} resetLabel="Count again" />
+        <OptionGroup aria-label="Size of the patches" value={size} onValueChange={(s) => { setSize(s); current.current = null; tally.current = still ? begin(s) : none(); setCamera(null); setRunning(!still); }} options={[{ value: '8', label: '8 × 8 cells' }, { value: '16', label: '16 × 16' }, { value: '24', label: '24 × 24' }]} />
+        <PlayButtons running={running} onToggle={() => setRunning(!running)} onReset={() => { current.current = null; tally.current = running ? none() : begin(size); redraw(); }} resetLabel="Count again" />
         <div className="space-y-1" aria-label="Things counted">
           {rows.map(([name, n]) => (
             <div key={name} className="grid grid-cols-[7rem_1fr_6.5rem] items-center gap-2 text-xs">

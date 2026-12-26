@@ -68,6 +68,9 @@ export interface Machine {
 const middle = (cells: Shape): [number, number] => [cells.reduce((s, c) => s + c[0], 0) / cells.length, cells.reduce((s, c) => s + c[1], 0) / cells.length];
 const STREAM: Path = { heading: 0, lane: 0, at: 0 };
 
+/** The machine without a tape, running, for each width. */
+const bodies = new Map<number, { parts: readonly Part[]; cells: Shape }>();
+
 /**
  * Builds the machine with `row` on its tape, waiting to be read in. The first cell has to be 0: before the first row the
  * memory holds zeros, and the machine writes the answer for (0, 0, row[0]) into the last cell of the row while it loads.
@@ -76,6 +79,27 @@ export function buildMachine(row: readonly number[]): Machine {
   const width = row.length;
   if (width < SMALLEST || width > LARGEST) throw new Error(`The row must have ${SMALLEST} to ${LARGEST} cells`);
   if (row[0]) throw new Error('The first cell must be 0');
+  if (!bodies.has(width)) bodies.set(width, buildBody(width));
+  const body = bodies.get(width)!;
+  const parts = [...body.parts];
+  const settle = GROUP * 16;
+  // The tape: a glider for every 1, aimed at the group of its cell.
+  const strike = 2 * TAPE + 15;
+  // The first group whose tape glider is still well clear of the stream.
+  const start = Math.ceil((settle - strike) / GROUP) + 2;
+  const tape: Shape = [];
+  row.forEach((v, i) => {
+    if (v) tape.push(...gliderCells(gliderOn({ heading: 1, lane: TAPE, at: strike + GROUP * (start + i) }, settle)));
+  });
+  if (tape.length) {
+    const [x, y] = middle(tape);
+    parts.push({ kind: 'tape', label: 'Tape', cells: tape, x, y });
+  }
+  const probe = 60;
+  return { width, parts, cells: [...body.cells, ...tape], row: GROUP * width, probe, first: GROUP * start + 4 * probe - settle };
+}
+
+function buildBody(width: number): { parts: Part[]; cells: Shape } {
   const more = 30 * (width - 16);
   const parts: Part[] = [];
   const add = (kind: Part['kind'], label: string, cells: Shape) => {
@@ -107,18 +131,7 @@ export function buildMachine(row: readonly number[]): Machine {
   stream.step(GROUP * 12);
   const life = new Tiles([...stream.cells(), ...parts.slice(2).flatMap((p) => p.cells)]);
   life.step(GROUP * 4);
-  const settle = GROUP * 16;
-  // The tape: a glider for every 1, aimed at the group of its cell.
-  const strike = 2 * TAPE + 15;
-  // The first group whose tape glider is still well clear of the stream.
-  const start = Math.ceil((settle - strike) / GROUP) + 2;
-  const tape: Shape = [];
-  row.forEach((v, i) => {
-    if (v) tape.push(...gliderCells(gliderOn({ heading: 1, lane: TAPE, at: strike + GROUP * (start + i) }, settle)));
-  });
-  if (tape.length) add('tape', 'Tape', tape);
-  const probe = 60;
-  return { width, parts, cells: [...life.cells(), ...tape], row: GROUP * width, probe, first: GROUP * start + 4 * probe - settle };
+  return { parts, cells: life.cells() };
 }
 
 /** What the machine computes: Rule 110 on a row wound into a spiral, where the cell after the last is the first of the next row. */

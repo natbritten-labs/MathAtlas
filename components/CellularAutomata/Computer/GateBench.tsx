@@ -3,7 +3,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { crossbarCells, crossbarLogic, readLamps, type Crossbar } from '@/lib/cellular-automata/circuits';
 import { Tiles } from '@/lib/cellular-automata/tiles';
-import { DemoCallout, DemoControls, DemoFrame, DemoNote, INK, LabeledSlider, OptionGroup, PlayButtons, ToggleButton, label, useStepper, useStill, useTick } from '../shared/Kit';
+import { DemoCallout, DemoControls, DemoFrame, DemoNote, INK, LabeledSlider, OptionGroup, PlayButtons, ToggleButton, label, useStepper, useStill, useTick, useWidth } from '../shared/Kit';
 import { LifeView, type Camera } from '../shared/LifeView';
 
 const BENCHES = [
@@ -30,10 +30,9 @@ export function GateBench() {
   const [running, setRunning] = useState(!still);
   const [speed, setSpeed] = useState(60);
   const [tick, redraw] = useTick();
-  const box = useRef<HTMLDivElement>(null);
+  const [box, width] = useWidth<HTMLDivElement>(700);
   const [camera, setCamera] = useState<Camera | null>(null);
   useStepper(speed, running, box, () => l.step(1), redraw, 10);
-  const width = box.current?.clientWidth || 700;
   const want = crossbarLogic(bench.bar, +a, +b);
   const settled = l.generation >= 1080;
   const lamps = readLamps(bench.bar, l.cells(), l.generation);

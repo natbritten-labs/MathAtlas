@@ -3,7 +3,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { crossbarCells, crossbarPaths, CROSSBAR_SETTLES, GATES, outputTable, readLamps, wiringFor, type Crossbar, type Feed } from '@/lib/cellular-automata/circuits';
 import { Tiles } from '@/lib/cellular-automata/tiles';
-import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, INK, LabeledSlider, OptionGroup, PlayButtons, label, useStepper, useStill, useTick } from '../shared/Kit';
+import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, INK, LabeledSlider, OptionGroup, PlayButtons, label, useSimLoop, useStepper, useStill, useTick, useWidth } from '../shared/Kit';
 import { LifeView, type Camera } from '../shared/LifeView';
 
 const FEEDS: readonly { value: Feed; label: string }[] = [{ value: 'off', label: 'nothing' }, { value: 'on', label: 'always on' }, { value: 'A', label: 'A' }, { value: 'B', label: 'B' }];
@@ -17,7 +17,12 @@ export function WireAGate() {
   const [out, setOut] = useState<Out>({ side: 'rising', lane: 0 });
   const [input, setInput] = useState(1);
   const [a, b] = [input >> 1, input & 1];
-  const [tested, setTested] = useState<{ bar: Crossbar; lamps: ReturnType<typeof readLamps>[] } | null>(null);
+  /** All four inputs run in the background as soon as the wiring changes. */
+  const fresh = (of: Crossbar) => ({ of, lives: INPUTS.map((k) => new Tiles(crossbarCells(of, k >> 1, k & 1))), lamps: [] as ReturnType<typeof readLamps>[] });
+  const start = useMemo(() => fresh(bar), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const runs = useRef(start);
+  if (runs.current.of !== bar) runs.current = fresh(bar);
+  const all = runs.current;
   const cells = useMemo(() => crossbarCells(bar, a, b), [bar, a, b]);
   const held = useRef<{ of: typeof cells; l: Tiles } | null>(null);
   if (held.current?.of !== cells) held.current = { of: cells, l: new Tiles(cells) };
@@ -26,24 +31,27 @@ export function WireAGate() {
   const [running, setRunning] = useState(!still);
   const [speed, setSpeed] = useState(120);
   const [tick, redraw] = useTick();
-  const box = useRef<HTMLDivElement>(null);
+  const [box, width] = useWidth<HTMLDivElement>(700);
   const [camera, setCamera] = useState<Camera | null>(null);
   useStepper(speed, running, box, () => l.step(1), redraw, 12);
   const gate = GATES.find((g) => g.id === goal)!;
   const lamps = readLamps(bar, l.cells(), l.generation);
-  const measured = tested?.bar === bar ? tested.lamps : null;
-  const test = () =>
-    setTested({
-      bar,
-      lamps: INPUTS.map((k) => {
-        const run = new Tiles(crossbarCells(bar, k >> 1, k & 1));
-        run.step(CROSSBAR_SETTLES);
-        return readLamps(bar, run.cells(), run.generation);
-      }),
-    });
-  const table = measured?.map((m) => m[out.side][out.lane]).join('');
+  useSimLoop(
+    () => {
+      const until = performance.now() + 8;
+      while (all.lamps.length < 4 && performance.now() < until) {
+        const run = all.lives[all.lamps.length];
+        run.step(Math.min(20, CROSSBAR_SETTLES - run.generation));
+        if (run.generation >= CROSSBAR_SETTLES) all.lamps.push(readLamps(bar, run.cells(), run.generation));
+      }
+      redraw();
+    },
+    all.lamps.length < 4,
+    box,
+  );
+  const measured = all.lamps.length === 4;
+  const table = measured ? all.lamps.map((m) => m[out.side][out.lane]).join('') : null;
   const right = table === gate.table;
-  const width = box.current?.clientWidth || 700;
   const paths = crossbarPaths(bar);
   const set = (side: Out['side'], i: number, f: Feed) => setBar({ ...bar, [side]: bar[side].map((v, k) => (k === i ? f : v)) });
   // The nearest thing the wiring can do, for a hint that does not need a run.
@@ -96,7 +104,6 @@ export function WireAGate() {
         <OptionGroup aria-label="Lamp to read" value={`${out.side}${out.lane}`} onValueChange={(v) => setOut({ side: v.startsWith('falling') ? 'falling' : 'rising', lane: +v.slice(-1) })} options={(['falling', 'rising'] as const).flatMap((side) => [0, 1, 2].map((i) => ({ value: `${side}${i}`, label: `Lamp ${NAMES[side][i]}` })))} />
         <OptionGroup aria-label="Input on show" value={input} onValueChange={setInput} options={INPUTS.map((k) => ({ value: k, label: `A = ${k >> 1}, B = ${k & 1}` }))} />
         <PlayButtons running={running} onToggle={() => setRunning(!running)}>
-          <ActionButton primary onClick={test}>Run all four inputs</ActionButton>
           <ActionButton onClick={() => {
             const w = wiringFor(gate.table);
             if (!w) return;
@@ -109,18 +116,18 @@ export function WireAGate() {
           <thead className="text-xs text-muted-foreground"><tr><th>A</th><th>B</th><th>{gate.name}</th><th>lamp {NAMES[out.side][out.lane]}</th></tr></thead>
           <tbody>
             {INPUTS.map((k) => {
-              const got = measured?.[k][out.side][out.lane];
+              const got = all.lamps[k]?.[out.side][out.lane];
               const ok = got === undefined ? null : String(got) === gate.table[k];
-              return <tr key={k} className="border-t border-white/10"><td>{k >> 1}</td><td>{k & 1}</td><td>{gate.table[k]}</td><td className={ok === null ? 'text-muted-foreground' : ok ? 'text-emerald-400' : 'text-rose-400'}>{got === undefined ? 'not run' : `${got} ${ok ? '✓' : '✗'}`}</td></tr>;
+              return <tr key={k} className="border-t border-white/10"><td>{k >> 1}</td><td>{k & 1}</td><td>{gate.table[k]}</td><td className={ok === null ? 'text-muted-foreground' : ok ? 'text-emerald-400' : 'text-rose-400'}>{got === undefined ? 'running' : `${got} ${ok ? '✓' : '✗'}`}</td></tr>;
             })}
           </tbody>
         </table>
         <DemoCallout>
           <strong>{gate.name}</strong> is {gate.says}.{' '}
-          {right ? 'Your wiring does it: all four runs of Life agree with the table.' : measured ? `Lamp ${NAMES[out.side][out.lane]} does something else${could ? `, but lamp ${NAMES[could.side][could.lane]} is worth a look` : ''}.` : 'Choose what feeds each lane and which lamp to read, then run it.'}
+          {right ? 'This wiring does it: all four runs of Life agree with the table. Choose another gate and wire that one.' : measured ? `Lamp ${NAMES[out.side][out.lane]} does something else${could ? `, but lamp ${NAMES[could.side][could.lane]} is worth a look` : ''}. Change what feeds the lanes, or read another lamp.` : 'The four inputs are being run.'}
           {goal === 'xor' && !right && ' This one cannot be done on a board of three by three lanes: the page has tried every wiring. The two halves of the answer come out on different lanes, and joining lanes takes another part.'}
         </DemoCallout>
-        <DemoNote>Each test builds the guns and eaters for one input and runs {CROSSBAR_SETTLES.toLocaleString('en-US')} generations of Life. Nothing else decides the answer.</DemoNote>
+        <DemoNote>Whenever you change the wiring, the page builds the guns and eaters for all four inputs and runs each for {CROSSBAR_SETTLES.toLocaleString('en-US')} generations of Life. Nothing else decides the answers in the table.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

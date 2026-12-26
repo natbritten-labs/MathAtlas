@@ -5,7 +5,7 @@ import { Hashlife, jump } from '@/lib/cellular-automata/hashlife';
 import { buildMachine, GROUP, LARGEST, readGroup, SMALLEST, spiral110, type Part } from '@/lib/cellular-automata/machine';
 import { bounds } from '@/lib/cellular-automata/rle';
 import { mulberry } from '@/lib/cellular-automata/random';
-import { ActionButton, CellBoard, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, GROUND, INK, LabeledSlider, PlayButtons, Stats, ToggleButton, count, label, rgb, useSimLoop, useStill, useTick } from '../shared/Kit';
+import { ActionButton, CellBoard, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, disc, GROUND, INK, LabeledSlider, PlayButtons, Stats, ToggleButton, count, label, rgb, useSimLoop, useStill, useTick, useWidth } from '../shared/Kit';
 import { LifeView, cameraFor, type Camera } from '../shared/LifeView';
 
 const ROWS = 24;
@@ -28,10 +28,10 @@ export function LifeComputer() {
   const run = held.current;
   const still = useStill();
   const [running, setRunning] = useState(!still);
-  const [speed, setSpeed] = useState(9);
+  const [speed, setSpeed] = useState(5);
   const [names, setNames] = useState(true);
   const [tick, redraw] = useTick();
-  const box = useRef<HTMLDivElement>(null);
+  const [box, boxWidth] = useWidth<HTMLDivElement>(700);
   const [camera, setCamera] = useState<Camera | null>(null);
   const [part, setPart] = useState<number | null>(null);
   const want = useMemo(() => spiral110(first, ROWS).flat(), [first]);
@@ -53,7 +53,7 @@ export function LifeComputer() {
     box,
   );
   const b = useMemo(() => bounds(machine.parts.filter((p) => p.kind !== 'tape').flatMap((p) => p.cells)), [machine]);
-  const fit = cameraFor(b, box.current?.clientWidth || 700, 440, 1.02);
+  const fit = cameraFor(b, boxWidth, 440, 1.02);
   const picture = new Uint8Array(width * ROWS).fill(2);
   run.read.forEach((v, i) => (picture[i] = v));
   const wrong = run.read.filter((v, i) => v !== want[i]).length;
@@ -64,6 +64,7 @@ export function LifeComputer() {
   const parts = machine.parts;
   return (
     <DemoFrame>
+      <div className="grid sm:grid-cols-[2fr_1fr]" style={{ background: INK.background }}>
       <LifeView
         read={() => run.l}
         camera={camera ?? fit}
@@ -75,6 +76,16 @@ export function LifeComputer() {
         buttons={<ActionButton onClick={() => { setCamera(null); setPart(null); }}>All</ActionButton>}
         overlay={(ctx, at, zoom, w, h) => {
           if (!names) return;
+          // The bits that have just been read, travelling down the stream towards the readers.
+          const end = parts[1].x;
+          for (let i = run.read.length - 1; i >= 0; i--) {
+            const along = (run.l.generation - machine.first - GROUP * i - 45) / 4 + machine.probe;
+            if (along > end) break;
+            const [x, y] = at(along, along);
+            const [dx, dy] = [16 * Math.max(0.8, Math.min(2, zoom)), -8];
+            disc(ctx, x + dx, y + dy, 8, run.read[i] ? INK.live : '#334155');
+            label(ctx, String(run.read[i]), x + dx, y + dy, run.read[i] ? '#1c1917' : '#ffffff', 'center', '700 11px ui-sans-serif, system-ui, sans-serif');
+          }
           // Names that would run into one already drawn are left out until there is room for them.
           const taken: [number, number][] = [];
           const order = parts.map((_, i) => i).sort((p, q) => Number(q === part) - Number(p === part) || Number(parts[p].kind === 'eater') - Number(parts[q].kind === 'eater'));
@@ -90,6 +101,20 @@ export function LifeComputer() {
           });
         }}
       />
+      <div className="p-3">
+        <p className="mb-1 text-xs text-muted-foreground">What it has worked out, read from its gliders, one row under another</p>
+        <div className="mx-auto max-w-[260px] sm:max-w-none">
+          <CellBoard width={width} height={ROWS} read={() => picture} colours={COLOURS} redraw={[tick, first].join()} label="Rows computed by the machine" overlay={(ctx, cell) => {
+            // The newest cell.
+            const i = run.read.length - 1;
+            if (i < 0) return;
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2;
+            ctx.strokeRect((i % width) * cell, Math.floor(i / width) * cell, cell, cell);
+          }} />
+        </div>
+      </div>
+      </div>
       <DemoControls>
         <PlayButtons running={running && !done} onToggle={() => { if (done) { held.current = null; redraw(); } setRunning(done || !running); }} onReset={() => { held.current = null; redraw(); }} resetLabel="Start again">
           <ToggleButton pressed={names} onPressedChange={setNames}>Names</ToggleButton>
@@ -116,10 +141,6 @@ export function LifeComputer() {
           <ActionButton onClick={() => change(first.map((_, i) => (i === width - 1 ? 1 : 0)))}>A single 1</ActionButton>
         </div>
         <LabeledSlider label="Cells in a row" min={SMALLEST} max={LARGEST} value={width} onValueChange={(n) => { setWidth(n); change(Array.from({ length: n }, (_, i) => (i === n - 1 ? 1 : 0))); setCamera(null); }} />
-        <div>
-          <p className="mb-1 text-xs text-muted-foreground">What the machine has worked out so far, read from its gliders, one row under another</p>
-          <div className="max-w-md"><CellBoard width={width} height={ROWS} read={() => picture} colours={COLOURS} redraw={[tick, first].join()} label="Rows computed by the machine" /></div>
-        </div>
         <Stats>
           <DemoStat value={count(run.l.generation)} label="generation of Life" />
           <DemoStat value={count(run.l.population)} label="live cells" />
@@ -127,7 +148,7 @@ export function LifeComputer() {
           <DemoStat value={count(wrong)} label="that differ from the rule" alarming={wrong > 0} />
         </Stats>
         <DemoCallout>
-          {part !== null ? WORK[parts[part].kind] : run.read.length === 0 ? 'The tape is on its way in. The first cells appear when its gliders have been read.' : `Each cell takes ${GROUP} generations, so one row takes ${count(GROUP * width)}. The program is in the layout: the machine computes Rule 110, a rule on a single row of cells that can carry out any computation if the row has no end.`}
+          {part !== null ? WORK[parts[part].kind] : run.read.length === 0 ? 'The tape is on its way in. The first cells appear when its gliders have been read.' : `Each cell takes ${GROUP} generations, so one row takes ${count(GROUP * width)}. A 0 is four gliders in a row and a 1 is a gap: the numbers beside the stream show the newest ones on their way to the readers. The program is in the layout: the machine computes Rule 110, a rule on a single row of cells that can carry out any computation if the row has no end.`}
         </DemoCallout>
         <DemoNote>We designed this machine for this page. The end of each row is joined to the start of the next, as if the row were wound round a tube. With a row this short it can only do a small part of what an unlimited one could.</DemoNote>
       </DemoControls>

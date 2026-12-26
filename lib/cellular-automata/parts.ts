@@ -101,6 +101,12 @@ export function eaterFor(heading: Heading, lane: number, where: number): Shape {
   return moved(turned(cellsOf('eater'), e.turn), x + e.dx, y + e.dy);
 }
 
+const kept = new Map<string, unknown>();
+/** Works something out once. Neither a gun’s first glider nor its clock depends on where it stands. */
+function once<T>(key: string, make: () => T): T {
+  if (!kept.has(key)) kept.set(key, make());
+  return kept.get(key) as T;
+}
 /**
  * A gun whose gliders follow a path, ready to fire. Its middle stands about where the lane’s other coordinate is
  * `where` (as for eaters); `flip` picks the other of its two mirror images. Its clock is set by running it for a while.
@@ -110,10 +116,12 @@ export function gunFor(kind: 'gosper' | 'simkin', path: Path, where: number, fli
   const base = cellsOf(kind);
   for (let t = flip ? 4 : 0; t < (flip ? 8 : 4); t++) {
     const cells = turned(base, t as Turn);
-    const life = new Tiles(cells);
     const run = 8 * period;
-    life.step(run);
-    const [g] = sortOut(life.cells()).gliders;
+    const g = once(`${kind} ${t}`, () => {
+      const life = new Tiles(cells);
+      life.step(run);
+      return sortOut(life.cells()).gliders[0];
+    });
     if (g.heading !== path.heading) continue;
     const have = pathOf(g, run);
     const across = path.lane - have.lane;
@@ -123,9 +131,12 @@ export function gunFor(kind: 'gosper' | 'simkin', path: Path, where: number, fli
     const [x, y] = [across + k, s * k];
     const placed = slid(have, x, y);
     const wait = (((placed.at - path.at) % period) + period) % period;
-    const started = new Tiles(moved(cells, x, y));
-    started.step(wait);
-    return sortOut(started.cells()).rest;
+    const started = once(`${kind} ${t} ${wait}`, () => {
+      const life = new Tiles(cells);
+      life.step(wait);
+      return sortOut(life.cells()).rest as Shape;
+    });
+    return moved(started, x, y);
   }
   throw new Error('No such gun');
 }

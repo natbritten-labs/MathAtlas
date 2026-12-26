@@ -53,8 +53,8 @@ export const soup = (size: number, seed: number): Cell[] => {
   for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) if (random() < 0.5) out.push([x, y]);
   return out;
 };
-/** Runs a patch on an unbounded board until its population repeats, then names what is left. */
-export function burnOut(cells: readonly Cell[], limit = 8000): Ash {
+/** Runs a patch on an unbounded board until its population repeats, then names what is left. It stops for breath after every 12 generations, so that a page can spread a long run over many frames. */
+export function* burning(cells: readonly Cell[], limit = 8000): Generator<undefined, Ash> {
   const life = new Tiles(cells as Cell[]);
   // Six is a multiple of the common periods. Five equal readings in a row, spread over 60 generations, count as settled.
   let same = 0;
@@ -68,6 +68,7 @@ export function burnOut(cells: readonly Cell[], limit = 8000): Ash {
       settled = life.generation - 60;
       break;
     }
+    yield;
   }
   const things: Record<string, number> = {};
   for (const c of clusters(life.cells())) {
@@ -75,4 +76,12 @@ export function burnOut(cells: readonly Cell[], limit = 8000): Ash {
     things[name] = (things[name] ?? 0) + 1;
   }
   return { settled, things, life };
+}
+/** The same in one go. */
+export function burnOut(cells: readonly Cell[], limit = 8000): Ash {
+  const run = burning(cells, limit);
+  for (;;) {
+    const r = run.next();
+    if (r.done) return r.value;
+  }
 }
