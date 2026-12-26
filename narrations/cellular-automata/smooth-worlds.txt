@@ -1,0 +1,9 @@
+In Conway's Life everything happens in jumps. A cell is on or off. It sees eight neighbours. The clock ticks, and everything changes at once. What if we sanded all of that down?
+
+That's the first demo. Here a cell can have any value between zero and one. It looks at a wide ring of cells around it and measures how crowded they are. If the crowding is just right, it grows a little. If not, it fades a little. The small bright shapes you see are gliding about on their own. Nobody told them to. They hold together, they get over a small push, and they have something like a front and a back. The rule belongs to a family that Bert Chan published in twenty nineteen and named Lenia. Change the numbers a little, and the swimmers melt away, or grow until they fill the world. These shapes aren't alive. But it's hard not to watch them as if they were.
+
+Did somebody design that creature? The second demo starts with random smears and lets each one run. Nearly all of them fade out. Perhaps one in a hundred pulls itself together and swims off. Compare the ones that made it. They began quite differently, and they all end up as the same shape, turned one way or another.
+
+The third demo maps where it can live. Each square of the map is a different rule. The same swimmer is put into it, and we see what becomes of it. Gold squares with an arrow mean that it swims. In violet ones it spreads without end, and in dark ones it fades. The gold band is narrow.
+
+It's tempting to say that life must be balanced on a narrow edge too. The map doesn't say that. It's about one shape and one family of rules, and other shapes live elsewhere.

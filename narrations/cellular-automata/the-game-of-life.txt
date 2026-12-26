@@ -1,0 +1,9 @@
+In nineteen seventy John Conway settled on a rule that people are still exploring. A dead cell with exactly three live neighbours is born. A live cell with two or three live neighbours stays alive. All others are dead. He called it the Game of Life, though there's nothing to play. You choose the start, and the rule does the rest.
+
+In the first demo you can fly over it. The plane has no edges. Scroll or pinch to zoom, from single cells out to patterns millions of cells wide. What you see running is Bill Gosper's glider gun, found in November nineteen seventy. It sends out a small travelling shape, a glider, every thirty generations, for ever. Before that, Conway had offered fifty dollars to anyone who could show whether a pattern can grow without limit. The gun won the prize. You can also draw your own cells, and jump ahead by a million generations.
+
+In the second demo time becomes a direction in space. Each generation is a thin layer, and the layers are stacked, with the first one at the top. A block that never changes becomes a straight column. A blinker becomes a twisted ladder. A glider leaves a slanting staircase. Turn the tower round and you can see a whole history at once.
+
+The third demo asks a modest question. How many ways are there to fill three by three cells? Five hundred and twelve, but most of those are the same shape turned, mirrored or moved. That leaves eighty-five, so we simply ran them all. Most die or settle quickly. One small group of five cells, the R-pentomino, goes on for more than eleven hundred generations before it calms down. Move just one of its cells, and it's usually all over within a dozen steps.
+
+There's no chance in any of this. The same start always gives the same history. It just doesn't tell you in advance what that history will be.

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import {
   FLUIDS_PAGES,
@@ -39,7 +40,8 @@ export default function FluidsOverview() {
         <Link href="/fourier" className="text-purple-600 dark:text-purple-400 hover:underline">
           Fourier Analysis
         </Link>
-        {' '}for spectral methods used in turbulence simulation, and{' '}
+        {' '}for spectral methods used in turbulence simulation,{' '}
+        <ModuleLink href="/cellular-automata/fluids-from-bits">Fluids from Bits</ModuleLink> for whirls made of ones and zeros, and{' '}
         <Link href="/differential-geometry" className="text-teal-600 dark:text-teal-400 hover:underline">
           Differential Geometry
         </Link>

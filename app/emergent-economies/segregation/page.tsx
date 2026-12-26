@@ -62,7 +62,7 @@ export default function SegregationPage() {
           </p>
           <p>
             See also: <ModuleLink href="/fractals/cellular-automata">Cellular Automata</ModuleLink>{' '}
-            in the Fractals module, where similarly local rules grow global patterns.
+            in the Fractals module, where similarly local rules grow global patterns, and <ModuleLink href="/cellular-automata/traffic-and-crowds">Traffic and Crowds</ModuleLink>.
           </p>
         </DeepDive>
       </section>
