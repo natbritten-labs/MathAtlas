@@ -21,7 +21,9 @@ export type Job =
   | { kind: 'heads'; seed: number; length: number }
   | { kind: 'timing'; prompt: number[]; steps: number }
   | { kind: 'head'; ids: number[]; layer: number; head: number }
-  | { kind: 'occlusion'; ids: number[] };
+  | { kind: 'occlusion'; ids: number[] }
+  | { kind: 'neurons'; ids: number[]; layer: number }
+  | { kind: 'neuronTop'; corpus: number[][]; layer: number; keep?: number };
 
 /** Run one request. `model` is the loaded model the request names. */
 export function runJob(lm: LoadedModel, job: Job): unknown {
@@ -66,6 +68,12 @@ export function runJob(lm: LoadedModel, job: Job): unknown {
       return headJob(m, job.ids.slice(-C), job.layer, job.head);
     case 'occlusion':
       return occlusionJob(m, job.ids.slice(-C));
+    case 'neurons': {
+      const { trace } = m.forward(job.ids.slice(-C), { trace: true });
+      return { acts: Float32Array.from(trace!.neurons[job.layer]), hidden: m.config.hidden };
+    }
+    case 'neuronTop':
+      return neuronTop(m, job.corpus, job.layer, job.keep ?? 8);
   }
 }
 
@@ -340,4 +348,37 @@ function occlusionJob(m: Model, ids: number[]) {
     attention[s] = a / (L * H);
   }
   return { effect, attention };
+}
+
+/**
+ * For every neuron of one layer's MLP, the `keep` places in the corpus where it fires most: activation value, which
+ * text and which position, best first.
+ */
+export function neuronTop(m: Model, corpus: readonly number[][], layer: number, keep: number) {
+  const N = m.config.hidden;
+  const value = new Float32Array(N * keep).fill(-Infinity);
+  const text = new Int32Array(N * keep).fill(-1);
+  const pos = new Int32Array(N * keep).fill(-1);
+  corpus.forEach((ids, w) => {
+    const window = ids.slice(0, m.config.context);
+    const { trace } = m.forward(window, { trace: true });
+    const acts = trace!.neurons[layer];
+    for (let t = 0; t < window.length; t++)
+      for (let n = 0; n < N; n++) {
+        const a = acts[t * N + n];
+        const base = n * keep;
+        if (a <= value[base + keep - 1]) continue;
+        let k = keep - 1;
+        while (k > 0 && value[base + k - 1] < a) {
+          value[base + k] = value[base + k - 1];
+          text[base + k] = text[base + k - 1];
+          pos[base + k] = pos[base + k - 1];
+          k--;
+        }
+        value[base + k] = a;
+        text[base + k] = w;
+        pos[base + k] = t;
+      }
+  });
+  return { value, text, pos, keep, hidden: N };
 }
