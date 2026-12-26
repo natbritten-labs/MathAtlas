@@ -7,7 +7,7 @@ export const mulBy = ({ p, q }: Rule, [a, b]: Pt, [c, d]: Pt): Pt => [a * c + b 
 export const normOf = ({ p, q }: Rule, [a, b]: Pt): number => a * a + a * b * q - b * b * p;
 export const discriminant = ({ p, q }: Rule): number => q * q + 4 * p;
 export type Kind = 'complex' | 'dual' | 'split';
-export const EDGE = 1e-9;
+const EDGE = 1e-9;
 export const kindOf = (r: Rule): Kind => {
   const d = discriminant(r);
   return Math.abs(d) < EDGE ? 'dual' : d < 0 ? 'complex' : 'split';

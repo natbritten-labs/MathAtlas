@@ -63,7 +63,7 @@ function applied(f: string, x: number): [number, number] {
 /* ------------------------------------------------------------------------- fractions in an infinite N */
 
 /** Coefficients of N⁰, N¹, … */
-export type Poly = readonly Q[];
+type Poly = readonly Q[];
 const trim = (p: Q[]): Q[] => { while (p.length && p[p.length - 1].n === BigInt(0)) p.pop(); return p; };
 const addP = (a: Poly, b: Poly, s = 1): Q[] => trim(Array.from({ length: Math.max(a.length, b.length) }, (_, i) => addQ(a[i] ?? q(0), mulQ(q(s), b[i] ?? q(0)))));
 const mulP = (a: Poly, b: Poly): Q[] => {
@@ -103,7 +103,7 @@ export function readRatio(source: string): Ratio | { problem: string } {
     return { problem: err instanceof Error ? err.message : 'This is not understood' };
   }
 }
-export type Size = 'zero' | 'tiny' | 'finite' | 'huge';
+type Size = 'zero' | 'tiny' | 'finite' | 'huge';
 export interface Judged { size: Size; sign: number; /** The real number it is infinitely close to. */ near: Q | null; /** The leading term of what is left over: c·N^e. */ rest: { c: Q; e: number } | null; lead: { c: Q; e: number } | null }
 const lead = ({ top, bottom }: Ratio): { c: Q; e: number } | null => {
   if (!top.length) return null;

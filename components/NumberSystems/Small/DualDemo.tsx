@@ -8,9 +8,9 @@ import { arrow, BOLD, Callout, clamp, disc, Grip, INK, Key, label, LabeledSlider
 
 const SAMPLES = ['x^2', 'x^3 - 2x', 'sin(x)', 'x*exp(-x)', '1/(1+x^2)', 'sqrt(x+4)'];
 const num = (v: number) => sgn(String(Number(v.toPrecision(5)) + 0));
-export const dualText = ({ v, d }: Dual) => (!Number.isFinite(v) || !Number.isFinite(d) ? 'no value here' : `${num(v)} ${d < 0 ? '−' : '+'} ${Math.abs(d) === 1 ? '' : num(Math.abs(d))}ε`);
+const dualText = ({ v, d }: Dual) => (!Number.isFinite(v) || !Number.isFinite(d) ? 'no value here' : `${num(v)} ${d < 0 ? '−' : '+'} ${Math.abs(d) === 1 ? '' : num(Math.abs(d))}ε`);
 type Read = { e: ReturnType<typeof parse>; problem: null } | { e: null; problem: string };
-export function readFormula(source: string): Read {
+function readFormula(source: string): Read {
   if (!source.trim()) return { e: null, problem: 'Type a formula in x' };
   if (source.length > 60) return { e: null, problem: 'This is too long' };
   try { return { e: parse(source, ['x']), problem: null }; } catch (err) { return { e: null, problem: err instanceof Error ? err.message : 'This is not understood' }; }

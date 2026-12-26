@@ -37,7 +37,7 @@ export function TripleCubeDemo() {
         onKeyDown={(e) => { const d = arrowKey(e); if (d) drag(14 * d[0], -14 * d[1]); }}
         pointer={{ start: (x, y) => ({ x, y }), move: (x, y, s) => { drag(x - s.x, y - s.y); s.x = x; s.y = y; } }}
         draw={(ctx, w, h) => {
-          const e = makeEye(w, h, 1.95, view);
+          const e = makeEye(w, h, 2.3, view);
           const spot = (a: number, b: number, c: number) => project(e, [(a - 4) * 0.32, (c - 4) * 0.32, (b - 4) * 0.32] as Vec3);
           const dots = cells.map((t, i) => ({ t, i, p: spot(t.a, t.b, t.c) })).filter(({ t, i }) => i < seen && (!layer || t.c === layer) && (show === 'all' || (show === 'agree') === t.agree));
           dots.sort((p, q) => p.p.z - q.p.z);

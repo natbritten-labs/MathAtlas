@@ -1,9 +1,9 @@
 /** A number line that can be magnified for ever: places are whole multiples of 2^−BITS. */
-import { absBig, bitLength, decimalQ, exact, powBig, q, simplestBetween, toNumber, type Q } from '@/lib/real-analysis/rational';
+import { absBig, bitLength, decimalQ, exact, powBig, q, simplestBetween, type Q } from '@/lib/real-analysis/rational';
 import { encloseWell, tryNumber } from '@/lib/real-analysis/digits';
 
 /** Enough for a magnification of ten to the power 200. */
-export const BITS = 760;
+const BITS = 760;
 export const DEEPEST = 200;
 const [B0, B1] = [BigInt(0), BigInt(1)];
 const UNIT = B1 << BigInt(BITS);
@@ -104,11 +104,11 @@ export function sharedDigits(centre: Place, half: Place, places: number): string
   return a.slice(0, k);
 }
 export const digitsAt = (centre: Place, places: number): string => decimalQ(asQ(centre), places);
-export { toNumber, type Q };
+export type { Q };
 
 /* ------------------------------------------------------------------------------ cutting by hand */
 
-export type Side = 'L' | 'R';
+type Side = 'L' | 'R';
 export interface Cut { lo: { n: number; d: number }; hi: { n: number; d: number }; ask: { n: number; d: number } }
 /**
  * Decide for one fraction after another on which side of your number it lies, always the simplest fraction that

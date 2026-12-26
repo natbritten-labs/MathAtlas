@@ -5,7 +5,7 @@ import { withMath } from '@/components/shared/MathText';
 import { BOLD, INK as BASE, Legend as SharedLegend, clamp, disc, label, line, SMALL } from '@/components/Relativity/shared/kit';
 
 export { arrow, BOLD, Callout, clamp, disc, fmt, Grip, Keep, KeepPoint, Key, label, LabeledSlider, line, Pair, Panel, PlayButtons, polyline, SMALL, Stage, useRunning, useSimLoop } from '@/components/Relativity/shared/kit';
-export { TextField, tags, picture, paste, chart, trace } from '@/components/Chaos/shared/kit';
+export { TextField, tags, picture, paste, chart } from '@/components/Chaos/shared/kit';
 
 /**
  * Shared pieces for the Number Systems demos.

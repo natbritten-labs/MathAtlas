@@ -1,5 +1,5 @@
 /** Numbers that can be drawn: with ruler and compasses, and with one fold more. */
-import { q, addQ, mulQ, cmpQ, textQ, type Q } from '@/lib/real-analysis/rational';
+import { q, addQ, mulQ, textQ, type Q } from '@/lib/real-analysis/rational';
 
 /* ----------------------------------------------------------------------- a fold that makes cube roots */
 
@@ -39,7 +39,7 @@ export function addN(x: Num, y: Num): Num {
   const [[a, b], [c, d]] = [split(x, l), split(y, l)];
   return make(addN(a, c), addN(b, d), l);
 }
-export const negN = (x: Num): Num => (isQ(x) ? { n: -x.n, d: x.d } : { a: negN(x.a), b: negN(x.b), level: x.level });
+const negN = (x: Num): Num => (isQ(x) ? { n: -x.n, d: x.d } : { a: negN(x.a), b: negN(x.b), level: x.level });
 export const subN = (x: Num, y: Num): Num => addN(x, negN(y));
 export function mulN(t: Tower, x: Num, y: Num): Num {
   if (isQ(x) && isQ(y)) return mulQ(x, y);
@@ -57,7 +57,7 @@ export function valueN(t: Tower, x: Num): number {
   return isQ(x) ? sizeQ(x) : valueN(t, x.a) + valueN(t, x.b) * Math.sqrt(Math.max(0, valueN(t, t.roots[x.level - 1])));
 }
 /** Is x a square of something already in the tower? Then no new root is needed. */
-export function rootInside(t: Tower, x: Num, l = t.roots.length): Num | null {
+function rootInside(t: Tower, x: Num, l = t.roots.length): Num | null {
   if (isZeroNum(x)) return zero;
   if (l === 0) {
     if (!isQ(x) || x.n < BigInt(0)) return null;
@@ -99,7 +99,6 @@ export function textN(t: Tower, x: Num): string {
   if (isZeroNum(x.a)) return tail;
   return `${textN(t, x.a)} ${tail.startsWith('−') ? `− ${tail.slice(1)}` : `+ ${tail}`}`;
 }
-export { cmpQ };
 
 /* -------------------------------------------------------------------- all roots of all small equations */
 

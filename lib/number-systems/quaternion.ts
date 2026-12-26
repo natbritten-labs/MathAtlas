@@ -6,10 +6,10 @@ import { carry, times, type Quat } from '@/lib/group-theory/belt';
 
 export { carry, times, type Quat };
 export type Vec3 = readonly [number, number, number];
-export const ONE: Quat = [1, 0, 0, 0];
+const ONE: Quat = [1, 0, 0, 0];
 export const conj = (q: Quat): Quat => [q[0], -q[1], -q[2], -q[3]];
 export const negate = (q: Quat): Quat => [-q[0], -q[1], -q[2], -q[3]];
-export const dotQ = (a: Quat, b: Quat): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
+const dotQ = (a: Quat, b: Quat): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
 export const lengthQ = (q: Quat): number => Math.hypot(q[0], q[1], q[2], q[3]);
 export function unitQ(q: Quat): Quat {
   const l = lengthQ(q);
@@ -57,7 +57,7 @@ export function toDials(q: Quat): Dials {
   const rest = times(conj(times(turn(Y, yaw), turn(X, pitch))), q);
   return { yaw, pitch, roll: wrap(2 * Math.atan2(rest[3], rest[0])) };
 }
-export const wrap = (a: number): number => {
+const wrap = (a: number): number => {
   const t = (a + Math.PI) % (2 * Math.PI);
   return (t < 0 ? t + 2 * Math.PI : t) - Math.PI;
 };
@@ -92,8 +92,3 @@ export function beltLoop(s: number, h: number): Quat {
 }
 /** The path of a belt with a twist of `turns` full turns, straight about z. */
 export const beltTwist = (s: number, turns: number): Quat => turn(Z, 2 * Math.PI * turns * s);
-/** A unit quaternion seen in ordinary space: the ball whose centre is 1 and whose skin holds the half turns and, beyond, −1 at infinity. */
-export function shadow(q: Quat): Vec3 {
-  const d = 1 + q[0];
-  return d < 1e-6 ? [q[1] * 1e6, q[2] * 1e6, q[3] * 1e6] : [q[1] / d, q[2] / d, q[3] / d];
-}

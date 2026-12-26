@@ -12,7 +12,7 @@ import { addS, power, real, textS, type Surreal, NONE } from './surreal';
 const R = 0.4;
 const EDGE = 0.25;
 const GAP = (1 - 2 * R) / (1 - R);
-export type Turn = '+' | '-';
+type Turn = '+' | '-';
 /** A = just above the number reached, B = just below it, R and L = past everything in the band. */
 export type Jump = 'A' | 'B' | 'R' | 'L';
 /** The nearest older numbers on one side: none, one, or an endless list that closes in. */
@@ -34,7 +34,7 @@ export interface Band {
 }
 export interface TreeNode { path: string; value: Surreal; x: number; band: Band; signs: string; left: Side; right: Side }
 
-export function fromSigns(signs: string): number {
+function fromSigns(signs: string): number {
   let [lo, hi, at] = [-Infinity, Infinity, 0];
   for (const s of signs) {
     if (s === '+') lo = at; else hi = at;
@@ -61,7 +61,7 @@ export const xIn = (band: Band, signs: string): number => { let [x, d] = [band.x
 export const halfWidth = (spread: number): number => (2 * spread * R) / (1 - R);
 const one = (v: Surreal): Side => ({ kind: 'one', text: plainS(v) });
 const list = (...v: Surreal[]): Side => ({ kind: 'list', text: `${v.map(plainS).join(', ')}, …` });
-export function nodeIn(band: Band, signs: string): TreeNode {
+function nodeIn(band: Band, signs: string): TreeNode {
   const [up, down] = [signs.lastIndexOf('+'), signs.lastIndexOf('-')];
   return {
     path: band.path + signs, value: valueIn(band, signs), x: xIn(band, signs), band, signs,

@@ -3,8 +3,8 @@
  * here: a solution that was found, a pair or triple that breaks a law, or fresh examples where a theorem says
  * that the law always holds.
  */
-import { addQ, mulQ, q, textQ, type Q } from '@/lib/real-analysis/rational';
-import { associator, commutator, isZero, multiply, pairVec, plus, randomSource, randomVec, vecText, zeroPairs, type Random } from './hypercomplex';
+import { mulQ, q, textQ, type Q } from '@/lib/real-analysis/rational';
+import { associator, commutator, isZero, multiply, pairVec, randomSource, randomVec, vecText, zeroPairs, type Random } from './hypercomplex';
 import { mulBy, type Pt } from './planar';
 import { addS, EPSILON, mulS, OMEGA, real, textS, type Surreal } from './surreal';
 
@@ -204,8 +204,6 @@ export function verdict(id: SystemId, wish: WishId, seed = 1): Verdict {
     }
   }
 }
-export const sumText = (a: readonly number[], b: readonly number[]) => vecText(plus(a, b));
-export const addText = (a: Q, b: Q) => textQ(addQ(a, b));
 
 /* --------------------------------------------------------------- the smallest home of an equation's roots */
 

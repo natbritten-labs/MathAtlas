@@ -42,18 +42,18 @@ export function sumReport(list: readonly number[]): { exact: number; rounded: nu
 
 const view = typeof DataView === 'undefined' ? null : new DataView(new ArrayBuffer(8));
 /** The place of a double in the order of all doubles. */
-export function rankOf(x: number): bigint {
+function rankOf(x: number): bigint {
   view!.setFloat64(0, x);
   const b = view!.getBigInt64(0);
   return b >= BigInt(0) ? b : -(b & BigInt('0x7fffffffffffffff'));
 }
-export function doubleAt(rank: bigint): number {
+function doubleAt(rank: bigint): number {
   const m = rank < BigInt(0) ? -rank : rank;
   view!.setBigInt64(0, m);
   const v = view!.getFloat64(0);
   return rank < BigInt(0) ? -v : v;
 }
-export const singleAt = (x: number, steps: number): number => {
+const singleAt = (x: number, steps: number): number => {
   const v = new DataView(new ArrayBuffer(4));
   v.setFloat32(0, x);
   const bits = v.getInt32(0);
@@ -74,7 +74,7 @@ export const gapAt = (x: number, single = false): number => { const n = neighbou
 
 /* ------------------------------------------------------------------- one recurrence, three arithmetics */
 
-export interface RaceRow { n: number; double: number; low: number; high: number; exact: number; digits: number }
+interface RaceRow { n: number; double: number; low: number; high: number; exact: number; digits: number }
 export interface Race { id: string; name: string; rule: string; about: string; limit: string; rows: (most: number) => RaceRow[] }
 type Step<T> = (now: T, before: T, n: number) => T;
 function run(first: [Q, Q | null], float: Step<number>, frac: Step<Q>, inter: Step<Iv | null>, most: number): RaceRow[] {

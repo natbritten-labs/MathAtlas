@@ -23,7 +23,7 @@ const wedge: Draw = (c, x, y, w, h) => { path(c, () => { c.moveTo(x + w * 0.12, 
 const corner: Draw = (c, x, y, w, h) => path(c, () => { c.moveTo(x + w * 0.9, y + h * 0.1); c.quadraticCurveTo(x + w * 0.5, y + h * 0.42, x + w * 0.08, y + h * 0.5); c.quadraticCurveTo(x + w * 0.5, y + h * 0.58, x + w * 0.9, y + h * 0.9); c.quadraticCurveTo(x + w * 0.62, y + h * 0.5, x + w * 0.9, y + h * 0.1); }, true);
 const shell: Draw = (c, x, y, w, h) => { path(c, () => c.ellipse(x + w / 2, y + h / 2, w * 0.42, h * 0.36, 0, 0, 2 * Math.PI)); path(c, () => { for (const t of [-0.2, 0.02, 0.24]) { c.moveTo(x + w * (0.5 + t), y + h * 0.24); c.quadraticCurveTo(x + w * (0.42 + t), y + h / 2, x + w * (0.5 + t), y + h * 0.76); } }); };
 
-export interface Sign { x: number; y: number; w: number; h: number; draw: Draw }
+interface Sign { x: number; y: number; w: number; h: number; draw: Draw }
 interface Block { w: number; h: number; signs: Sign[] }
 const grid = (count: number, across: number, w: number, h: number, draw: Draw, x0 = 0, y0 = 0): Sign[] => Array.from({ length: count }, (_, i) => ({ x: x0 + (i % across) * w, y: y0 + Math.floor(i / across) * h, w, h, draw }));
 /** One sexagesimal place: corners for tens, then wedges for ones. */

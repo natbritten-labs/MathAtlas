@@ -29,7 +29,7 @@ export function equationOf(x: number, degree: number, size: number): string | nu
   }
   return best && best.reduceRight((out, a, k) => (a ? `${out}${out ? (a < 0 ? ' − ' : ' + ') : a < 0 ? '−' : ''}${Math.abs(a) === 1 && k ? '' : Math.abs(a)}${k ? 'x' : ''}${k > 1 ? `^${k}` : ''}` : out), '');
 }
-export function nearestIn({ x, degree }: Crowd, at: number): { x: number; degree: number } {
+function nearestIn({ x, degree }: Crowd, at: number): { x: number; degree: number } {
   let [best, d] = [0, Infinity];
   for (let i = 0; i < x.length; i++) { const e = Math.abs(x[i] - at); if (e < d) [best, d] = [i, e]; }
   return { x: x[best], degree: degree[best] };

@@ -50,7 +50,7 @@ export function windingOnCircle(p: readonly Complex[], c: Complex, r: number, n 
   const path = Array.from({ length: n + 1 }, (_, k) => evalPoly(p, add(c, polar(r, (2 * Math.PI * k) / n))));
   return { ...windingOf(path), path };
 }
-export function windingOf(path: readonly Complex[]): { turns: number; closest: number } {
+function windingOf(path: readonly Complex[]): { turns: number; closest: number } {
   let total = 0;
   let closest = Infinity;
   for (let k = 0; k < path.length; k++) {
@@ -64,7 +64,7 @@ export function windingOf(path: readonly Complex[]): { turns: number; closest: n
 export interface Box { x: number; y: number; half: number; count: number }
 const DODGE = 0.0137;
 /** Roots inside a square, by winding along its edge. The step shrinks where the path passes near 0. */
-export function countInBox(p: readonly Complex[], x: number, y: number, half: number): number {
+function countInBox(p: readonly Complex[], x: number, y: number, half: number): number {
   const corner: Complex[] = [cx(x - half, y - half), cx(x + half, y - half), cx(x + half, y + half), cx(x - half, y + half)];
   let total = 0;
   const angle = (a: Complex, b: Complex) => Math.atan2(a.re * b.im - a.im * b.re, a.re * b.re + a.im * b.im);

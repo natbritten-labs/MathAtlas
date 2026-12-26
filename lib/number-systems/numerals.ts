@@ -9,7 +9,6 @@ export const SCRIPTS: readonly ScriptInfo[] = [
   { id: 'china', name: 'Counting rods', least: 1, most: 9_999_999, kind: 'Places in base ten, laid out with rods. Upright and flat digits take turns, and an empty place is left empty.' },
   { id: 'india', name: 'Indian–Arabic', least: 0, most: 9_999_999, kind: 'Ten digits and places in base ten, with a zero that is written.' },
 ];
-export const scriptOf = (id: ScriptId) => SCRIPTS.find((s) => s.id === id)!;
 
 /** Digits in a base, highest place first. */
 export function placesOf(n: number, base: number): number[] {
@@ -118,6 +117,3 @@ export function sixties(units: number, k: number): Sixties {
 export const textSixties = ({ whole, parts }: Sixties): string => { const p = parts.slice(); while (p.length && p[p.length - 1] === 0) p.pop(); return `${whole}${p.length ? `;${p.join(',')}` : ''}`; };
 /** The best value with k sixtieth places, for √2 or for anything else. */
 export const bestSixties = (x: number, k: number): number => Math.round(x * 60 ** k);
-/** Every value the wedges could stand for when nothing marks the place. */
-export const readings = (digits: readonly number[], from = -2, to = 2): { shift: number; value: number }[] =>
-  Array.from({ length: to - from + 1 }, (_, i) => ({ shift: from + i, value: digits.reduce((s, d) => 60 * s + d, 0) * 60 ** (from + i) }));

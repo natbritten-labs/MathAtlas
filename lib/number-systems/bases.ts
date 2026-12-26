@@ -42,7 +42,7 @@ function inBalanced(n: number): Digits {
 /** a + bφ with whole a and b; the sign is found exactly. */
 type Gold = readonly [bigint, bigint];
 const [B0, B1, B2, B5] = [0, 1, 2, 5].map((v) => BigInt(v));
-export function goldSign([a, b]: Gold): number {
+function goldSign([a, b]: Gold): number {
   // a + bφ = ((2a + b) + b√5) / 2
   const u = B2 * a + b;
   if (u === B0 && b === B0) return 0;
@@ -52,7 +52,7 @@ export function goldSign([a, b]: Gold): number {
   return (u > B0) === larger ? 1 : -1;
 }
 /** φ to any whole power, as a + bφ. */
-export function goldPower(k: number): Gold {
+function goldPower(k: number): Gold {
   let p: Gold = [B1, B0];
   for (let i = 0; i < Math.abs(k); i++) p = k > 0 ? [p[1], p[0] + p[1]] : [p[1] - p[0], p[0]];
   return p;

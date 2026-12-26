@@ -7,7 +7,7 @@ import { addQ, cmpQ, mulQ, q, textQ, type Q } from '@/lib/real-analysis/rational
 import { birthday, simplest } from '@/lib/game-theory/numbers';
 
 const [B0, B1] = [BigInt(0), BigInt(1)];
-export interface Term { e: Surreal; c: Q }
+interface Term { e: Surreal; c: Q }
 /** Terms with falling exponents and coefficients that are not zero. */
 export type Surreal = readonly Term[];
 const Q1 = q(1);
@@ -18,7 +18,7 @@ export const power = (e: Surreal, c: Q = Q1): Surreal => (c.n === B0 ? NONE : [{
 export const OMEGA = power(whole(1));
 export const EPSILON = power(whole(-1));
 
-export const sign = (a: Surreal): number => (a.length === 0 ? 0 : a[0].c.n > B0 ? 1 : -1);
+const sign = (a: Surreal): number => (a.length === 0 ? 0 : a[0].c.n > B0 ? 1 : -1);
 export const minusS = (a: Surreal): Surreal => a.map((t) => ({ e: t.e, c: { n: -t.c.n, d: t.c.d } }));
 export function addS(a: Surreal, b: Surreal): Surreal {
   const out: Term[] = [];
@@ -54,8 +54,8 @@ export function mulS(a: Surreal, b: Surreal): Surreal {
   return sum;
 }
 const flip = (c: Q): Q => q(c.d, c.n);
-export interface Quotient { value: Surreal; /** False when the division never ends and only its first terms are given. */ ends: boolean }
-export function divS(a: Surreal, b: Surreal, terms = 5): Quotient {
+interface Quotient { value: Surreal; /** False when the division never ends and only its first terms are given. */ ends: boolean }
+function divS(a: Surreal, b: Surreal, terms = 5): Quotient {
   if (!b.length) throw new Error('Nothing can be divided by zero');
   let left = a;
   let value: Surreal = NONE;
@@ -77,7 +77,7 @@ const bigRoot = (n: bigint): bigint | null => {
 };
 const HALF = real(q(1, 2));
 /** The root when it is a finite sum: first of the leading term, then term by term. */
-export function sqrtS(a: Surreal, terms = 6): Surreal {
+function sqrtS(a: Surreal, terms = 6): Surreal {
   if (!a.length) return NONE;
   if (sign(a) < 0) throw new Error('A negative number has no root here, since these numbers are in order');
   const [n, d] = [bigRoot(a[0].c.n), bigRoot(a[0].c.d)];
@@ -91,7 +91,7 @@ export function sqrtS(a: Surreal, terms = 6): Surreal {
   }
   throw new Error('The root is an endless series');
 }
-export function powS(a: Surreal, b: Surreal): Surreal {
+function powS(a: Surreal, b: Surreal): Surreal {
   // Only ω to any power, and whole powers of anything.
   if (a.length === 1 && cmpQ(a[0].c, Q1) === 0 && a[0].e.length) return power(mulS(a[0].e, b));
   if (b.length > 1 || (b.length === 1 && (b[0].e.length || b[0].c.d !== B1))) throw new Error('Only ω can be raised to this power here');
@@ -276,7 +276,7 @@ const above = (x: Surreal, c: Card) => compareS(x, c.list(c.endless && c.rises ?
 const below = (x: Surreal, c: Card) => compareS(x, c.list(c.endless && !c.rises ? FAR : 0)) < 0;
 interface Candidate { value: Surreal; day: string }
 /** Numbers in the order of their birthdays, enough for every choice of cards. */
-export const CANDIDATES: readonly Candidate[] = (() => {
+const CANDIDATES: readonly Candidate[] = (() => {
   const out: Candidate[] = [{ value: NONE, day: '0' }];
   const small: number[] = [];
   for (let n = -80; n <= 80; n++) small.push(n / 16);

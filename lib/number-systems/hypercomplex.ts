@@ -7,14 +7,14 @@
  */
 export type Vec = readonly number[];
 
-export const conjugate = (a: Vec): number[] => a.map((v, i) => (i ? 0 - v : v));
+const conjugate = (a: Vec): number[] => a.map((v, i) => (i ? 0 - v : v));
 export const plus = (a: Vec, b: Vec): number[] => a.map((v, i) => v + b[i]);
-export const minus = (a: Vec, b: Vec): number[] => a.map((v, i) => v - b[i]);
+const minus = (a: Vec, b: Vec): number[] => a.map((v, i) => v - b[i]);
 export const times = (k: number, a: Vec): number[] => a.map((v) => k * v);
 export const normSquared = (a: Vec): number => a.reduce((s, v) => s + v * v, 0);
 export const size = (a: Vec): number => Math.sqrt(normSquared(a));
 export const isZero = (a: Vec): boolean => a.every((v) => v === 0);
-export const same = (a: Vec, b: Vec): boolean => a.every((v, i) => v === b[i]);
+const same = (a: Vec, b: Vec): boolean => a.every((v, i) => v === b[i]);
 
 /** The product from the doubling rule itself. */
 export function doubled(x: Vec, y: Vec): number[] {
