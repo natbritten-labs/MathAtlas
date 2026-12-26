@@ -40,8 +40,8 @@ export function SignedAreaDemo() {
           arrow(ctx, X(b), Y(0) + 6, X(b + c), Y(0) + 6, INK.two, 4, 10);
           arrow(ctx, X(0), Y(0), X(0), Y(a), INK.exact, 4, 10);
           const put = tags(ctx, w);
-          if (a * b) put(sgn(a * b), X(b / 2), Y(a / 2) - (Math.sign(b) !== Math.sign(c) && c ? 9 : 0), a * b > 0 ? INK.good : INK.bad, 'center', BOLD);
-          if (a * c) put(sgn(a * c), X(b + c / 2), Y(a / 2) + (Math.sign(b) !== Math.sign(c) ? 12 : 0), a * c > 0 ? INK.good : INK.bad, 'center', BOLD);
+          if (a * b) put(sgn(a * b), X(Math.sign(b) !== Math.sign(c) && c ? b * 0.25 : b / 2), Y(a / 2), a * b > 0 ? INK.good : INK.bad, 'center', BOLD);
+          if (a * c) put(sgn(a * c), X(b + c / 2), Y(Math.sign(b) !== Math.sign(c) ? a * 0.72 : a / 2), a * c > 0 ? INK.good : INK.bad, 'center', BOLD);
           put(`a = ${sgn(a)}`, X(0) - 10, Y(a), INK.exact, 'right', SMALL);
           put(`b = ${sgn(b)}`, X(b), Y(0) - 13, INK.one, 'center', SMALL);
           put(`b + c = ${sgn(b + c)}`, X(b + c), Y(0) + 21, INK.two, 'center', SMALL);

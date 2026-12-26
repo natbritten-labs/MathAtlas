@@ -8,8 +8,8 @@ import { addByDefinition, addS, compareS, EPSILON, minusS, mulByDefinition, mulO
 import { plainS } from '@/lib/number-systems/surreal-tree';
 import { BIG, BOLD, Callout, fade, INK, Key, label, LabeledSlider, Legend, line, Pair, Panel, roundRect, Row, Rows, sgn, SMALL, stamp, Stage, TextField } from '../shared/kit';
 
-const SAMPLES = ['w-1', 'w/2', 'sqrt(w)', '(w+1)^2', '1/w', 'w*e', '(w+1)(w-1)', '1/(1-e)', 'w^w - w'];
-const nice = (s: string) => s.replace(/sqrt\(w\)/g, '√ω').replace(/w/g, 'ω').replace(/e/g, 'ε').replace(/\*/g, '·').replace(/-/g, '−').replace(/\^2/g, '²').replace(/ω\^ω/g, 'ω^ω');
+const SAMPLES = ['w-1', 'w/2', 'sqrt(w)', '(w+1)^2', '1/w', 'w*e', '(w+1)(w-1)', '1/(1-e)', 'w^2 - w'];
+const nice = (s: string) => s.replace(/sqrt\(w\)/g, '√ω').replace(/w/g, 'ω').replace(/e/g, 'ε').replace(/\*/g, '·').replace(/-/g, '−').replace(/\^2/g, '²');
 const upper: [string, Surreal][] = [
   ['ε²', power(whole(-2))], ['ε', EPSILON], ['√ε', power(real(q(-1, 2)))], ['1', whole(1)], ['1000', whole(1000)], ['√ω', power(real(q(1, 2)))], ['ω/2', power(whole(1), q(1, 2))], ['ω − 1', subS(OMEGA, whole(1))], ['ω', OMEGA], ['ω + 1', addS(OMEGA, whole(1))], ['2ω', power(whole(1), q(2))], ['ω²', power(whole(2))], ['ω^ω', power(OMEGA)],
 ];

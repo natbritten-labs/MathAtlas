@@ -53,7 +53,7 @@ export default function SurrealNumbersPage() {
               <Prose>
                 Because the laws of arithmetic hold, you can calculate as you always do. (ω + 1)(ω − 1) is ω<sup>2</sup> − 1. The number ω + 1 is larger than ω, and 2ω is larger still. And ω·ε is exactly 1.
               </Prose>
-              <Formula>√ω · √ω = ω,  and  1, 2, 3, … &lt; √ω &lt; ω/2 &lt; ω − 1 &lt; ω</Formula>
+              <Formula>1, 2, 3, … &lt; √ω &lt; ω/2 &lt; ω − 1 &lt; ω</Formula>
               <Drawer title="This is not the infinity of set theory">
                 <p>Cantor’s ordinals count positions in a queue. There 1 + ω is ω, because one person more at the front of an endless queue makes no difference, while ω + 1 is something new. Nothing like ω − 1 exists. The surreal numbers contain every ordinal, but they add in a gentler way, in which the order of the terms does not matter.</p>
                 <p>Neither of them has to do with the sign ∞ in limits, which is not a number at all.</p>

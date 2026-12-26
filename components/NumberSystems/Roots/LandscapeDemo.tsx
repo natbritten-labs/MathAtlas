@@ -9,7 +9,7 @@ import { Callout, clamp, disc, glow, Grip, INK, Key, KeepPoint, LabeledSlider, L
 import { POLYS } from './polys';
 
 const REACH = 2;
-const N = 110;
+const N = 180;
 type Land = 'five' | 'three' | 'four' | 'hills';
 const NAMES: Record<Land, string> = { five: '|z^5 − z + 1|', three: '|z^3 − 2z + 1.5|', four: '|z^4 + (1 + i)z^2 − 1|', hills: 'ordinary hills' };
 /** Hills with several valleys of different depths, none of them at height 0 but the deepest. */
@@ -30,10 +30,9 @@ export function rollHills(z0: Complex, most = 4000): Complex[] {
   path.push(cx(x, y));
   return path;
 }
-const SCALE = 0.42;
-/** Heights are shown as log(1 + h) for polynomials, which keeps their valleys and slopes in order. */
+/** Heights of polynomials are pressed together far up, which keeps every valley and every slope in its place. */
 const heightOf = (land: Land) => { if (land === 'hills') return (x: number, y: number) => hill(x, y); const p = POLYS.find((v) => v.id === land)!.p; return (x: number, y: number) => { const v = evalPoly(p, cx(x, y)); return Math.hypot(v.re, v.im); }; };
-const shown = (land: Land, h: number) => SCALE * (land === 'hills' ? h : Math.log(1 + h) * 1.35);
+const shown = (land: Land, h: number) => (land === 'hills' ? 0.42 * h : (1.7 * h) / (h + 1.6));
 const tint = (t: number): [number, number, number] => { const c = [[88, 28, 135], [37, 99, 235], [34, 211, 238], [163, 230, 53], [253, 224, 71]]; const u = clamp(t, 0, 0.9999) * 4; const i = Math.floor(u); return [0, 1, 2].map((k) => Math.round(c[i][k] + (u - i) * (c[i + 1][k] - c[i][k]))) as [number, number, number]; };
 export function LandscapeDemo() {
   const [land, setLand] = useState<Land>('five');
@@ -48,7 +47,7 @@ export function LandscapeDemo() {
       const [x, y] = [-REACH + ((i + 0.5) * 2 * REACH) / N, REACH - ((j + 0.5) * 2 * REACH) / N];
       const h = shown(land, f(x, y)) / top;
       const c = tint(h);
-      const band = (h * 14) % 1 < 0.09 ? 0.6 : 1;
+      const band = Math.floor(h * 16) % 2 ? 0.86 : 1;
       d.set([c[0] * band, c[1] * band, c[2] * band, 255], 4 * (j * N + i));
     }
   }), [f, land, top]);
@@ -87,7 +86,7 @@ export function LandscapeDemo() {
     const sun = new THREE.DirectionalLight(0xffffff, 2.2);
     sun.position.set(2, 4, 1.5);
     root.add(sun);
-    root.position.y = -0.45;
+    root.position.y = -0.75;
     return root;
   };
   const last = useRef(0);
@@ -105,7 +104,7 @@ export function LandscapeDemo() {
     <DemoFrame>
       <Pair>
         <Panel title="The landscape. Drag to look round it">
-          <View3 build={build} contentKey={`${land}|${from.join()}`} onFrame={frame} height={340} distance={5.4} label={`A landscape whose height over z is ${NAMES[land]}`} />
+          <View3 build={build} contentKey={`${land}|${from.join()}`} onFrame={frame} height={340} distance={6.2} label={`A landscape whose height over z is ${NAMES[land]}`} />
         </Panel>
         <Panel title="The same from above. Tap to drop the ball">
           <Stage
@@ -140,7 +139,7 @@ export function LandscapeDemo() {
             : land === 'hills' ? `The ball has come to rest at height ${low.toFixed(2)}. ${low > 0.35 ? 'It is not the lowest place, but every step from here leads up. Ordinary hills are full of such traps.' : 'This happens to be the deepest valley. From another start it would have been caught in a shallower one.'}`
               : <><strong>The ball has reached height 0, at z = {end.re.toFixed(3)} {end.im < 0 ? '−' : '+'} {Math.abs(end.im).toFixed(3)}i.</strong> That is a solution. Drop it anywhere else and it will find this one or another, for there is no other place to rest.</>}
         </Callout>
-        <DemoNote>The height over z is the size of p(z). For the pictures of polynomials it is drawn on a logarithmic scale, which moves no valley. {land === 'hills' ? 'These hills are not made from a polynomial.' : 'Where the ground is level but not at 0, the ball looks round for a way down, and there always is one.'}</DemoNote>
+        <DemoNote>The height over z is the size of p(z). For the pictures of polynomials great heights are pressed together, which moves no valley. {land === 'hills' ? 'These hills are not made from a polynomial.' : 'Where the ground is level but not at 0, the ball looks round for a way down, and there always is one.'}</DemoNote>
         <KeepPoint name="ball" x={from[0]} y={from[1]} max={REACH * 1.5} onRestore={drop} />
       </DemoControls>
     </DemoFrame>

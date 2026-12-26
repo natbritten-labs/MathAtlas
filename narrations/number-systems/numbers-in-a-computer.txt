@@ -1,0 +1,7 @@
+Type zero point one into a computer, and you would think that it now holds one tenth. It does not. It holds a number very close to it, and this lesson lets you see the difference.
+
+In the first demo, the fuchsia mark is the number that you typed. The amber mark is the one that is stored, and the cyan marks are its neighbours. There is nothing in between. Draw back the magnifier, and the marks run together until the line looks solid. That is why we seldom notice. Below, you can see all sixty four bits. Tap one, and see what it does. The rose bit is the sign, the amber bits say how large the number is, and the cyan bits give its digits.
+
+Does such a tiny error matter? Mostly not. But look at the second demo. It repeats one simple rule. In exact arithmetic, the lime curve, the values go to six. The amber curve is what your browser gets with ordinary numbers. For some steps they run together. Then the amber curve turns away, climbs up to one hundred, and stays there. It gives no warning. The cyan band is a more careful arithmetic, that always keeps a lower and an upper bound. It never lies. But soon it has to admit that it knows nothing any more.
+
+In the last demo you make a number format of your own. You have only a few bits. Give them to the exponent, and you can reach very large and very small numbers, with wide gaps. Give them to the fraction, and the steps get finer, but you run out of room. Then add two numbers, the white and the amber one. The lime mark shows what is stored. Try to find a sum in which the smaller number leaves no trace at all.

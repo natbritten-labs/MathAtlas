@@ -56,8 +56,10 @@ export function doubleAt(rank: bigint): number {
 export const singleAt = (x: number, steps: number): number => {
   const v = new DataView(new ArrayBuffer(4));
   v.setFloat32(0, x);
-  v.setInt32(0, v.getInt32(0) + steps);
-  return v.getFloat32(0);
+  const bits = v.getInt32(0);
+  const rank = (bits >= 0 ? bits : -(bits & 0x7fffffff)) + steps;
+  v.setInt32(0, Math.abs(rank));
+  return rank < 0 ? -v.getFloat32(0) : v.getFloat32(0);
 };
 /** The doubles, or singles, around a value, as exact fractions. */
 export function neighbours(x: number, count: number, single = false): { value: number; exact: Q }[] {
