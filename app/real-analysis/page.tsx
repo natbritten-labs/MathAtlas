@@ -63,6 +63,7 @@ export default function RealAnalysisOverview() {
         <ModuleLink href="/differential-calculus">Differential Calculus</ModuleLink> for working with slopes,{' '}
         <ModuleLink href="/measure-theory">Measure Theory</ModuleLink> for the integral after Riemann’s,{' '}
         <ModuleLink href="/topology">Topology</ModuleLink> for continuity without distances,{' '}
+        <ModuleLink href="/functional-analysis">Functional Analysis</ModuleLink> for spaces whose points are functions,{' '}
         <ModuleLink href="/complex-analysis">Complex Analysis</ModuleLink> for a world where one derivative brings all the others,{' '}
         <ModuleLink href="/fourier">Fourier Analysis</ModuleLink> for building functions from waves,{' '}
         <ModuleLink href="/fractals">Fractals</ModuleLink> for more shapes that stay rough, and{' '}

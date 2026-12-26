@@ -1,0 +1,9 @@
+Can a machine reach everywhere from every starting point?
+
+In the first demo, a vector with six coordinates goes into a machine again and again. Some starts are shut in. On the ring, a pattern that goes up and down repeats itself, and never leaves a small room. Other starts wander until they fill the whole space. With finitely many coordinates there is always some room that the machine never leaves. For the infinite space of Hilbert, nobody could say whether that is true. The question stood for about ninety years.
+
+In December twenty twenty-six an answer was announced. A short paper, written by an A I model called Claude, described an operator with no such room at all. The second demo shows its central trick. Take many copies of a small block, and couple them very lightly. Then a single polynomial can do one thing at the first copy, something quite different at the last, and almost nothing in between. Choose any two numbers, and make the couplings smaller, to see the split become cleaner.
+
+How sure can we be? The proof has been written in a formal language that a computer can check, and people with no part in the work have run that check again. Other mathematicians, among them Terence Tao, have written the argument out in full. When this lesson was recorded, late in December twenty twenty-six, it had not yet been through a referee. The page keeps track of what is claimed, and by whom.
+
+The last demo is a kinder surprise. Take a cube, or a diamond, in very many dimensions. There isn't a curve anywhere on it. Now cut a flat slice through the middle. In a thousand dimensions, a random slice of the diamond is almost a perfect circle. Aryeh Dvoretzky proved that every infinite-dimensional space hides round slices like that. However strange a space may be, a piece of ordinary geometry is waiting inside.

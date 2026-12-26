@@ -1640,6 +1640,17 @@ const PRONUNCIATIONS = [
   ['\\bPageRank\\b', 'Page Rank'],
   // Set Theory
   ['\\bBanach\\b', 'BAH-nahk'],
+  // Functional Analysis (checked against every narration: none of these patterns occurs in another module)
+  ['\\bArzela\\b', 'ar-tseh-LAH'],
+  ['\\bAscoli\\b', 'AH-skoh-lee'],
+  ['\\bOlof Thorin\\b', 'OO-loff too-REEN'],
+  ['\\bBaire\\b', 'BAIR'],
+  ['\\bSteinhaus\\b', 'SHTINE-house'],
+  ['\\bdu Bois-Reymond\\b', 'doo bwah ray-MOHN'],
+  ['\\bLennart\\b', 'LEN-art'],
+  ['\\bFredholm\\b', 'FRED-holm'],
+  ['\\bTrefethen\\b', 'treh-FETH-en'],
+  ['\\bAryeh Dvoretzky\\b', 'AR-yeh dvoh-RETS-kee'],
   ['\\bSchroeder\\b', 'SHRUR-der'],
   ['\\bbijection', 'by-JEK-shun'],
   ['\\bbijective\\b', 'by-JEK-tiv'],

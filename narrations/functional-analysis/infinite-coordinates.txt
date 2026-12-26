@@ -1,0 +1,9 @@
+Give a function some axes, and it turns into a list of numbers.
+
+The axes are functions themselves, all of length one, and all at right angles to one another. They can be waves, or steps, or polynomials. In the first demo you draw a function at the top, and its coordinates appear as bars below. Or you pull on a bar, and the drawing changes. Neither picture is the real one. They are the same thing, seen in two ways. Pythagoras still holds: the squared length of the function is the sum of the squares of its coordinates.
+
+That leads to something remarkable. The functions on an interval, on a sphere, or on all of space look very different. But each of these spaces is just the space of endless lists whose squares have a finite sum. There is really only one such space, and we keep looking at it through different windows.
+
+Which lists are allowed? In the second demo the coordinates shrink like a power of their position, and you choose the power. Above one half, the squares have a finite sum, and there is a function with exactly those coordinates. This is a theorem of Riesz and Fischer, from nineteen oh seven. At one half and below, the squares add up beyond any bound, and there is no such function.
+
+The last demo moves every coordinate one place along, and puts a zero in front. Every length is kept. Nothing is lost. And yet some functions are never reached. It is the old story of the hotel with infinitely many rooms, where there is always space for one more guest. With finitely many axes this could never happen. Shift right and then left, and you are back where you started. Shift left and then right, and something may be gone for good.

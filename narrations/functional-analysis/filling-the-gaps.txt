@@ -1,0 +1,9 @@
+Fractions can creep up on the square root of two and never find a fraction there. Functions can have the same trouble.
+
+In the first demo, a row of ramps gets steeper and steeper. Measured by the average square, they crowd together. But what they crowd around is a sudden jump, and a jump is not a continuous function. The space has a hole. Change the way of measuring, and the hole may disappear, because the ramps no longer crowd together at all.
+
+A space without holes is called complete. A complete space with a length is a Banach space, after Stefan Banach. If the length comes with angles, it is a Hilbert space.
+
+Why does it matter? The second demo is a walk through a space of functions. Every step is shorter than the last. If the lengths of all the steps add up to something finite, then in a complete space the walk must arrive somewhere. The teal tube shows what is still possible, and it narrows to nothing. That is a wonderful way to make things. Add up smaller and smaller zigzags, and you get a continuous curve that has no slope at any point.
+
+The third demo shows what can go wrong. You want a curve from minus one up to one, and climbing costs money, except near the middle, where it is almost free. So do all your climbing in the middle. Whatever curve you draw, a steeper one is cheaper. The price comes as close to zero as you like, and no curve ever pays zero. Karl Weierstrass used this example in eighteen seventy, to warn mathematicians who took it for granted that a best solution exists. You can always look for the best. But first you should ask whether it is there.

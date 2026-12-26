@@ -71,6 +71,7 @@ export default function FourierOverview() {
         <ModuleLink href="/real-analysis">Real Analysis</ModuleLink> for limits and uniform convergence,{' '}
         <ModuleLink href="/measure-theory">Measure Theory</ModuleLink> for Lebesgue integration and L² spaces,{' '}
         <ModuleLink href="/linear-algebra">Linear Algebra</ModuleLink> for orthogonal bases and change of basis,{' '}
+        <ModuleLink href="/functional-analysis">Functional Analysis</ModuleLink> for functions as points and operators as machines,{' '}
         <ModuleLink href="/integral-calculus">Integral Calculus</ModuleLink> for the integrals behind every coefficient,{' '}
         <ModuleLink href="/diff-equations">Differential Equations</ModuleLink> for separation of variables,{' '}
         <ModuleLink href="/algorithms">Algorithms</ModuleLink> for the FFT as divide and conquer,{' '}

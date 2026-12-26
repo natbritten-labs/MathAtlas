@@ -68,6 +68,7 @@ export default function MeasureTheoryOverview() {
         <ModuleLink href="/set-theory">Set Theory</ModuleLink> for infinite sets and the axiom of choice,{' '}
         <ModuleLink href="/probability">Probability</ModuleLink> for chance at work,{' '}
         <ModuleLink href="/fourier">Fourier Analysis</ModuleLink> for what L<sup>2</sup> is used for,{' '}
+        <ModuleLink href="/functional-analysis">Functional Analysis</ModuleLink> for the geometry of such spaces,{' '}
         <ModuleLink href="/fractals">Fractals</ModuleLink> for sets with a dimension between whole numbers,{' '}
         <ModuleLink href="/kakeya-conjecture">The Kakeya Conjecture</ModuleLink> for sets of area 0 that hold a needle in every direction, and{' '}
         <ModuleLink href="/billiards">Billiards</ModuleLink> for paths that fill a table evenly.
