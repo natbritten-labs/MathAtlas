@@ -99,7 +99,7 @@ export function PairGrid({ kind }: { kind: PairKind }) {
           Change the names as often as you like. The pair ({out[0]}, {out[1]}) will jump about, but it never leaves its pink line, and the line is the number: {nameOf(kind, out)}.
         </Callout>
         <DemoNote>
-          {kind === 'difference' ? 'Pairs on one slanting line have the same difference: a − b = c − d. That can be said without any minus sign, as a + d = c + b, so negative numbers are not needed in order to make negative numbers.' : 'Pairs on one line through the corner are the same share: a/b = c/d. That can be said with whole numbers alone, as a × d = c × b. The column b = 0 is left out, because it would be on speaking terms with every line at the corner.'}
+          {kind === 'difference' ? 'Pairs on one slanting line have the same difference: a − b = c − d. That can be said without any minus sign, as a + d = c + b, so negative numbers are not needed in order to make negative numbers.' : 'Pairs on one line through the corner are the same share: a/b = c/d. That can be said with whole numbers alone, as a × d = c × b. The column b = 0 is left out, because a pair (a, 0) would have to stand for a/0, and no number times 0 gives a.'}
         </DemoNote>
         {([['p', p, setP], ['r', r, setR]] as const).map(([n, v, set]) => [0, 1].map((k) => <Keep key={`${n}${k}`} name={`${kind} ${n}${k}`} value={v[k]} min={0} max={TOP} onRestore={(x) => set((o) => (k ? hold(o[0], x) : hold(x, o[1])))} />))}
       </DemoControls>

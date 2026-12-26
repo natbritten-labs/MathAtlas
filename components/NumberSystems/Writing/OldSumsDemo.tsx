@@ -13,7 +13,7 @@ const WAYS: { id: Way; name: string; op: '+' | '×'; most: number }[] = [
   { id: 'babylon', name: 'Babylon: base 60', op: '+', most: 9999 },
   { id: 'maya', name: 'Maya: base 20', op: '+', most: 7999 },
   { id: 'china', name: 'Rods: base 10', op: '+', most: 9999 },
-  { id: 'india', name: 'India: lattice', op: '×', most: 999 },
+  { id: 'india', name: 'Our digits: lattice', op: '×', most: 999 },
 ];
 const START: Record<Way, [number, number]> = { egypt: [13, 24], rome: [149, 78], babylon: [1935, 1287], maya: [1957, 463], china: [6478, 3785], india: [347, 58] };
 const BASE: Partial<Record<Way, number>> = { babylon: 60, maya: 20, china: 10 };
@@ -76,7 +76,7 @@ export function OldSumsDemo() {
               if (i > at) return;
               const y = 32 + 34 * i;
               let size = 20;
-              do { ctx.font = `600 ${size}px Georgia, serif`; size--; } while (size > 8 && ctx.measureText(m.text).width > w - 24);
+              do { ctx.font = `600 ${size}px Georgia, serif`; size--; } while (size > 10 && ctx.measureText(m.text).width > w - 24);
               label(ctx, m.text, w / 2, y, i === at ? INK.two : fade(INK.exact, 0.6), 'center', ctx.font);
             });
             label(ctx, `${a} + ${b}${done ? ` = ${result}` : ''}`, w / 2, h - 14, INK.dim, 'center', SMALL);

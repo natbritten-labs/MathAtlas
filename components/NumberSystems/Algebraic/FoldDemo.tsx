@@ -85,7 +85,7 @@ export function FoldDemo() {
           <ActionButton onClick={() => { setC(root); setT(1); setRunning(false); }}>Bring Q onto its line</ActionButton>
         </PlayButtons>
         <Callout tone={hit ? 'emerald' : undefined}>
-          {hit ? <><strong>Both points are on their lines, and the crease meets the middle line at height ∛{k} = {num(root, 5)}….</strong> {k === 1 ? 'That one is no news, since ∛1 = 1.' : 'No construction with ruler and compasses can give you that length.'}</> : <>P is on its line for every position of the crease. Q {off > 0 ? 'has gone too far' : 'has not got there yet'}: it is {num(Math.abs(off), 3)} {off > 0 ? 'above' : 'below'} its line. Slide the crease until it fits.</>}
+          {hit ? <><strong>Both points are on their lines, and the crease meets the middle line at height ∛{k} = {num(root, 5)}{k === 1 ? '' : '…'}.</strong> {k === 1 ? 'That one is no news, since ∛1 = 1.' : 'No construction with ruler and compasses can give you that length.'}</> : <>P is on its line for every position of the crease. Q {off > 0 ? 'has gone too far' : 'has not got there yet'}: it is {num(Math.abs(off), 3)} {off > 0 ? 'above' : 'below'} its line. Slide the crease until it fits.</>}
         </Callout>
         <Rows>
           <Row name="height of the crease">{num(c)}</Row>

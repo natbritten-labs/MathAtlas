@@ -91,7 +91,7 @@ export function TurnStretchDemo() {
         <PlayButtons running={running} onToggle={() => { if (at >= top) setT(0); setRunning(!running); }} onReset={() => { setRunning(false); setT(0); }} resetLabel="Back to 1" />
         {mode === 'flag' ? <LabeledSlider label="Times" value={n} min={1} max={24} onValueChange={(k) => { setN(k); setT(k); setRunning(false); }} /> : null}
         <Callout tone="emerald">
-          {mode === 'flag' ? <>Each multiplication by z = {show(z)} turns the flag by {num(deg(z))}° and {Math.abs(r - 1) < 0.005 ? 'leaves its size alone' : `makes it ${num(r)} times as large`}. {r > 1.005 ? 'So the powers spiral outwards.' : r < 0.995 ? 'So the powers spiral in towards 0.' : 'So the powers stay on the circle.'}</>
+          {mode === 'flag' ? <>Each multiplication by z = {show(z)} turns the flag by {num(deg(z))}° and {Math.abs(r - 1) < 0.005 ? 'leaves its size alone' : `makes it ${num(r)} times as large`}. {r < 0.005 ? 'Everything lands on 0 at the first step.' : Math.abs(a) < 0.005 ? (Math.abs(r - 1) < 0.005 ? 'So nothing changes at all.' : `So the powers run straight ${r > 1 ? 'outwards' : 'in towards 0'}.`) : r > 1.005 ? 'So the powers spiral outwards.' : r < 0.995 ? 'So the powers spiral in towards 0.' : 'So the powers stay on the circle.'}</>
             : <>({show(z)}) × ({show(w0)}) = {show(product)}. The lengths multiply: {num(r)} × {num(Math.hypot(...w0))} = {num(Math.hypot(...product))}. The angles add: {num(deg(z))}° + {num(deg(w0))}° = {num(deg(z) + deg(w0))}°.</>}
         </Callout>
         <DemoNote>Choose z = −1. Two half-turns bring you back, so (−1)(−1) = 1. Choose z = i. That is half of a half-turn, so i · i = −1. Shown values are rounded to two places.</DemoNote>

@@ -48,6 +48,7 @@ export function FlyDemo() {
     setSay(text);
   };
   const { angle } = axisAngle(q);
+  const [round, idle] = [Math.round(angle * DEG), angle < 0.005];
   const off = between(q, target);
   const needed = times(target, conj(q));
   const met = off < 0.08;
@@ -97,7 +98,7 @@ export function FlyDemo() {
       <DemoControls>
         <Callout>
           {met ? <><strong>You are on target.</strong> The craft’s whole attitude is this one number: q = {four(q)}.</>
-            : <><strong>q = {four(q)}.</strong> That one number says: turn by {Math.round(angle * DEG)}° about the white axis. The first part is the cosine of half that angle, and i, j and k share the sine of it out along the axis.{say ? ` You multiplied by ${say}.` : ''}</>}
+            : <><strong>q = {four(q)}.</strong> {idle ? `That is no turn at all.${q[0] < 0 ? ' Both 1 and −1 leave everything where it is.' : ''}` : q[0] > -0.005 ? `That one number says: turn by ${round}° about the white axis. The first part is the cosine of half that angle, and i, j and k share the sine of it out along the axis.` : `The craft stands ${round}° round the white axis, but the first part is negative. So this number says that it came the long way, by ${360 - round}° in the other direction. The number −q has all four signs changed and says ${round}°, and the craft stands the same.`}{say ? ` You multiplied by ${say}.` : ''}</>}
         </Callout>
         <p className="text-sm font-medium">Multiply q, from the left, by</p>
         <div className="flex flex-wrap gap-2">

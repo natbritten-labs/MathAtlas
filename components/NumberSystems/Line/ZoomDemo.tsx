@@ -127,7 +127,7 @@ export function ZoomDemo() {
         </div>
         <Callout>
           {!inView ? 'You have moved off the target. There are fractions wherever you go. Between any two points, however close, there is always another one.'
-            : onFraction ? `${star!.text} is ${star!.why}. A fraction is a point that you can reach: at every magnification it is the simplest fraction in view.`
+            : onFraction ? `${star!.text} is ${star!.why}. ${smallest && textQ(smallest.value) === star!.text ? 'By now it is the simplest fraction in view, and it stays so however far you go down.' : 'There are still simpler fractions in view. Go further down, and it will be the simplest one from some depth on.'}`
               : <>{star ? <>{star.text} is {star.why}.</> : 'This is the number that you typed.'} {star ? `The view is now ${longest > 1 ? `so narrow that the simplest fraction in it has a denominator with ${longest} digits` : 'wide enough to hold simple fractions'}, and still none of them stands on the bright line. None ever will: ${star.text} is not a fraction.` : `The simplest fraction in view has a denominator with ${longest} ${longest === 1 ? 'digit' : 'digits'}. If the number were a fraction, the same green mark would stand on it at every depth from some point on.`}</>}
         </Callout>
         <DemoNote>
