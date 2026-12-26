@@ -24,7 +24,7 @@ export default function GuessTheNextWordPage() {
 
       <Part
         title="The Next-Word Machine"
-        intro="Change the prompt, then press tokens to add them, or let the model draw one at random from its own probabilities. Watch how one added word reshapes every probability for the next."
+        intro="Change the prompt, press a token to add it, or let the model write by drawing from its own probabilities. Watch how one added word reshapes every probability for the next."
         demo={<NextWordMachine />}
         minHeight={760}
       >

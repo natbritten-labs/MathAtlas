@@ -1288,15 +1288,16 @@ export const MATH_MODULES = [
     description: 'What happens between pressing Enter and seeing the next word, shown on a real transformer trained for this module and run in your browser',
     longDescription:
       'Type a sentence and follow it through a small transformer we trained on public-domain children’s books: tokens, vectors, every attention head, the residual stream and the guess forming layer by layer. '
-      + 'Switch heads off, train a transformer from nothing in your browser, grow trees of continuations, find the heads that copy patterns, fine-tune a model into answering questions, race a model that writes its working against one that does not, '
-      + 'catch a model making up facts and measure how sure it sounds, and work out what published models cost to train and serve.',
+      + 'Switch heads off, train a transformer from nothing in your browser, grow trees of continuations, cut the circuit a model copies with, fine-tune a model into answering questions, race a model that writes its working against one that does not, '
+      + 'push a note out of a model’s window, let it search a library and call a calculator, catch one making up facts, and work out what published models cost to train and serve.',
     accentColor: 'blue',
     features: [
       'One small transformer, trained for this module, running in your browser with every head and layer open to inspection',
       'A transformer you train from nothing on text you choose, with its loss and samples live',
-      'Induction heads found by switching heads off, and activation patching on your own prompts',
+      'An induction circuit you break one wire at a time, and activation patching on your own prompts',
       'Live fine-tuning that turns autocomplete into a question answerer, and what it changes',
       'Calibration of a model asked about facts it never saw, and how looking things up helps',
+      'Context windows, search and tool calls, each with a small model that really does it',
       'Memory, arithmetic and cache sizes worked out from published model configurations',
     ],
     pages: HOW_LANGUAGE_MODELS_WORK_PAGES,

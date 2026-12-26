@@ -24,7 +24,7 @@ export default function ResidualStreamPage() {
 
       <Part
         title="Inside One Word"
-        intro="Read one token’s vector after every layer, as if the model stopped there, and switch heads off to see what the guess depends on."
+        intro="Type your own words and follow one of them up through the layers: where its heads look, what the model would guess if it stopped there, and which head the final guess cannot do without."
         demo={<InsideOneWord />}
         minHeight={820}
       >
