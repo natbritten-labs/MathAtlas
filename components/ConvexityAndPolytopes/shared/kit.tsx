@@ -75,6 +75,13 @@ export function tag(ctx: CanvasRenderingContext2D, w: number, text: string, x: n
   ctx.fillRect(left - 4, y - 9, wide + 8, 18);
   label(ctx, text, left, y, colour, 'left', SMALL);
 }
+/** A small number as it is written by hand: 0.012 or 3.4 × 10⁻⁵. */
+export const tiny = (v: number): string => {
+  if (v === 0) return '0';
+  const e = Math.floor(Math.log10(Math.abs(v)));
+  if (e >= -3) return String(Number(v.toPrecision(2)));
+  return `${(v / 10 ** e).toFixed(1)} × 10⁻${String(-e).split('').map((c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(c)]).join('')}`;
+};
 export const plural = (n: number, one: string, many = `${one}s`): string => `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`;
 
 /** A value that glides to its target. `now` is where it is; `go` starts it moving, or jumps for readers who want less motion. */
