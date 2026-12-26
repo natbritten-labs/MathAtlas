@@ -5,12 +5,16 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import ParticleBackgroundWrapper from '@/components/shared/ParticleBackgroundWrapper';
 import { GitHubMark } from '@/components/shared/GitHubMark';
+import { YouTubeMark } from '@/components/shared/YouTubeMark';
 import { ATLASES, atlasForPath, getAtlas, type AtlasId } from '@/lib/atlases';
-import { SOURCE_URL } from '@/lib/site-url';
+import { SOURCE_URL, YOUTUBE_URL } from '@/lib/site-url';
 import { AtlasGlobe, type GlobeDot } from './AtlasGlobe';
 
 // useLayoutEffect warns during server rendering; the width is only measured in the browser
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
+const iconLink =
+  'rounded-md p-2 text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 
 const atlasIndex = (id: AtlasId) => ATLASES.findIndex((atlas) => atlas.id === id);
 
@@ -117,14 +121,14 @@ export function AtlasHero({ dots }: { dots: readonly GlobeDot[] }) {
       >
         What is MathAtlas?
       </Link>
-      <a
-        href={SOURCE_URL}
-        aria-label="MathAtlas source on GitHub"
-        title="Source on GitHub"
-        className="absolute right-4 top-4 z-20 rounded-md p-2 text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-      >
-        <GitHubMark size={22} />
-      </a>
+      <div className="absolute right-4 top-4 z-20 flex">
+        <a href={YOUTUBE_URL} aria-label="MathAtlas on YouTube" title="MathAtlas on YouTube" className={iconLink}>
+          <YouTubeMark size={22} />
+        </a>
+        <a href={SOURCE_URL} aria-label="MathAtlas source on GitHub" title="Source on GitHub" className={iconLink}>
+          <GitHubMark size={22} />
+        </a>
+      </div>
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,color-mix(in_oklab,var(--atlas)_18%,transparent),transparent_60%)] transition-[background] duration-700"
