@@ -1,0 +1,9 @@
+So much flour, so much sugar, so many hours in the oven. What should the bakery bake today? Airlines and power stations ask the same kind of question, with thousands of limits instead of three. Every limit is a flat wall. Together the walls fence in a polytope, and the best plan is always at one of its corners. But there may be more corners than anyone could ever list.
+
+So climb. Stand on a corner, follow an edge that goes up, and look again from its end. In the first demo the yellow line is such a climb. Cut off the highest corner, and the walk finds the new one. Drag the teal arrow to change which way is up. When no edge goes up any more, you are at the top. Not just at a top. A shape without dents has only one. This is the simplex method, which George Dantzig found in nineteen forty-seven.
+
+Which edge should you take, if several go up? Dantzig had a sensible rule, and in practice it is quick. But in nineteen seventy-two Victor Klee and George Minty bent a cube, ever so slightly, so that this rule walks past every single corner before it finds the top. Eight corners in three dimensions. About a thousand in ten. In fifty dimensions the walk would outlast your career.
+
+Now shake the walls a little, by a part in a hundred. The long walk falls to pieces, and the climb is short again. Bent cubes are like pencils standing on their points. They exist, but you will never meet one by accident.
+
+In the last demo five rules race up random solids in many dimensions. Run a hundred races and see which one needs the fewest steps. Then change the number of dimensions, and see whether it keeps its place.

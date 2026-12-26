@@ -1,0 +1,9 @@
+Stand anywhere in a round room and you can see all of it. In an L-shaped room you cannot. The round room is what mathematicians call convex: walk in a straight line from any point to any other, and you never leave it. No dents, no holes, nothing to hide behind.
+
+Put a lamp in the L-shaped room. The yellow light goes in straight lines, and one arm stays dark. But there is a teal region from which a single lamp reaches everything. Draw a room of your own, and that region may shrink, or vanish. There is a lovely test for it. If for every three walls some place lights all three, then one place lights the whole room.
+
+Next, take a crumpled shape and turn its dents over, one at a time, as if you flipped a flap of paper. The way round stays exactly as long as it was, and the area grows. Will it ever stop? Paul Erdős asked that in nineteen thirty-five. The answer is yes. After finitely many turns no dent is left, although nobody can say in advance how many it will take.
+
+The last picture looks almost too simple. Take two shapes without dents that do not overlap. Then a straight line can always be drawn between them. The demo finds the widest straight street that fits, in teal, and it always stands square to the shortest way across.
+
+In the plane that seems obvious. In a thousand dimensions, where nobody can look, it is a treasure. It means that when a point does not belong to a convex shape, there is always a simple reason: one flat wall, with the shape on this side and the point on that. Now put the triangle inside the dent of the other shape. They do not touch, and yet no line will do. That is what a dent can cost you.

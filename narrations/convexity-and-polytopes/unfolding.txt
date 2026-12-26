@@ -1,0 +1,9 @@
+Take a cardboard box, cut along some of its edges, and lay it flat. Easy enough. Now try it with a gemstone of fifty faces. Can you always cut it so that the paper lies in one piece, and no part covers another?
+
+Albrecht Dürer drew patterns like these in fifteen twenty-five, for artists who wanted to build solids out of paper. In the first demo you can make your own. The cuts have to reach every corner, or the paper will not lie flat. And they must never close a ring, or a piece falls out. Tap a face to hang it somewhere else.
+
+A cube is good-natured. Cut it any way you like, and nothing overlaps. A long, thin solid is not. Cut it at random, and the orange faces show where the paper runs into itself. Make a hundred random cuts, and count the failures. Yet a little searching nearly always finds a cut that works.
+
+Always? Geoffrey Shephard asked that in nineteen seventy-five. For half a century nobody found a solid that cannot be unfolded, and nobody could prove that there is none. Then, in November twenty twenty-six, Robert Barish registered a computer-made counterexample, with a proof in the language Lean. The registry has run that proof again. But when this lesson was written, no referee had reported on whether the formal statement says what it should. So for now it is a claim.
+
+The last demo puts the paper to work. A spider and a fly sit on the walls of a room, and the spider wants the shortest way. On flat paper that is a straight line. But there are many ways to lay the walls flat, and each gives a different line. The obvious walk along the floor takes forty-two feet. The best one crosses five of the six sides of the room, and takes exactly forty.

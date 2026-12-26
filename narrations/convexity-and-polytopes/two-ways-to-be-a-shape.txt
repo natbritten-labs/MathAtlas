@@ -1,0 +1,9 @@
+You can describe a gem by listing its corners. Or you can list the flat cuts that made it. Both lists tell you everything, and they look nothing alike. This lesson is about the bridge between them.
+
+In the first demo there is a rose shape with a blue partner. Every corner of the one belongs to a wall of the other, in the same colour. Pull a corner outwards, and its wall moves in. Twice as far, half as near. And it works both ways. The partner of the partner is the shape you started with, so you can take hold of either.
+
+In space it becomes a kind of magic. The cube has eight corners and six faces. Its partner is the octahedron, with six corners and eight faces. Now push in a wall of the first solid, or tap one of its corners to cut it off. While you carve the one, the other grows a new point. Cutting and raising are the same tool, seen from two sides.
+
+The last picture joins two acts that seem to have nothing in common. To slice a solid, you throw most of it away. To take its shadow, you squash all of it flat. But a slice through the middle of a solid is always the partner of a shadow of its partner. Tilt the plane as you like. The dashed line keeps to the shadow.
+
+One question about these pairs is almost ninety years old. If a body is large, its partner is small. How small can the two be together? Kurt Mahler guessed the answer in nineteen thirty-nine. In three dimensions it was proved in twenty twenty, for bodies that look the same from both sides. In September twenty twenty-six came a proof for all dimensions, checked by computer and checked again by an independent group. When this lesson was written, it had not yet been refereed.

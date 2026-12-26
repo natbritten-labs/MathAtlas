@@ -1,0 +1,9 @@
+A walk along the edges of a polytope can be led a long way round. So why stay on the edges? This lesson goes through the inside.
+
+Let every wall push you away, harder the nearer it is. You come to rest somewhere in the middle. Now let the goal pull, gently at first. You drift. Pull harder, and you glide along the yellow curve towards the best corner, bending away from any wall that comes too close. At every moment the arrows cancel exactly. A computer follows this curve in a few dozen careful steps. On the bent cubes that fool the simplex method, it hardly notices the difference between three dimensions and eleven.
+
+The second way works like a net. Somewhere inside the yellow ellipse there is a small target. Ask about the centre. If it misses, some wall of the target lies in between, and half of the ellipse can be thrown away. Draw a new ellipse round the other half, and it always has about three quarters of the old area. So the net closes fast, whatever the target looks like. In nineteen seventy-nine Leonid Khachiyan used this to show that such problems can always be solved in a reasonable time, and it made the front page of the New York Times.
+
+The last demo asks how far from round a shape can be. Put the smallest possible ellipse round it. Then shrink that ellipse to half its size, about its own centre. The small one always fits inside. Pull the corners about and try to break the rule. The worst you can do is a triangle, which just touches. If opposite corners come in pairs, the rule is kinder still, and the worst case is a parallelogram.
+
+So every flat shape without dents is round, up to stretching and a factor of two.
