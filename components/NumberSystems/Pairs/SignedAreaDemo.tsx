@@ -13,18 +13,20 @@ export function SignedAreaDemo() {
   const hold = (v: number, m = MOST) => clamp(Math.round(v), -m, m);
   // Close up while the widths are small. The scale waits until the finger is lifted, so that it never slips away under it.
   const need = Math.max(Math.abs(b), Math.abs(b + c)) <= 7 ? 7.6 : 12.8;
-  const [reach, setReach] = useState(7.6);
-  const wanted = useRef(need);
+  const needUp = Math.abs(a) <= 3 ? 4.1 : 6.5;
+  const [reach, setReach] = useState({ across: 7.6, up: 4.1 });
+  const wanted = useRef(reach);
   const held = useRef(false);
-  useEffect(() => { wanted.current = need; if (!held.current) setReach(need); }, [need]);
+  useEffect(() => { wanted.current = { across: need, up: needUp }; if (!held.current) setReach(wanted.current); }, [need, needUp]);
   useEffect(() => {
     const drop = () => { held.current = false; setReach(wanted.current); };
     window.addEventListener('pointerup', drop);
     window.addEventListener('pointercancel', drop);
     return () => { window.removeEventListener('pointerup', drop); window.removeEventListener('pointercancel', drop); };
   }, []);
-  const seen = useGlide(reach);
-  const geo = (w: number, h: number) => { const u = Math.min((w - 20) / (2 * seen), (h - 30) / 13); return { u, X: (v: number) => w / 2 + v * u, Y: (v: number) => h / 2 - v * u }; };
+  const seen = useGlide(reach.across);
+  const tall = useGlide(reach.up);
+  const geo = (w: number, h: number) => { const u = Math.min((w - 20) / (2 * seen), (h - 30) / (2 * tall)); return { u, X: (v: number) => w / 2 + v * u, Y: (v: number) => h / 2 - v * u }; };
   const total = a * (b + c);
   return (
     <DemoFrame>

@@ -26,6 +26,8 @@ export function PairGrid({ kind }: { kind: PairKind }) {
   const out = rule.f(p, r);
   const size = Math.max(TOP, Math.min(20, Math.max(...out)));
   const fits = Math.max(...out) <= size;
+  // On a wide screen the grid leaves room for a second picture: the number that each line stands for.
+  const roomy = (w: number) => w >= 620;
   const geo = (w: number, h: number) => { const u = Math.min(w - 46, h - 58) / (size + 0.6); return { u, X: (v: number) => 36 + v * u, Y: (v: number) => h - 34 - v * u }; };
   const least = kind === 'quotient' ? 1 : 0;
   const hold = (a: number, b: number): Two => [clamp(Math.round(a), 0, TOP), clamp(Math.round(b), least, TOP)];
@@ -36,6 +38,26 @@ export function PairGrid({ kind }: { kind: PairKind }) {
     const [a, b] = v;
     if (kind === 'difference') { const d = a - b; const [b0, b1] = [Math.max(0, -d), Math.min(far, far - d)]; if (b1 > b0) line(ctx, X(b0), Y(b0 + d), X(b1), Y(b1 + d), colour, width); }
     else { const t = Math.min(far / Math.max(a, 1e-9), far / b); line(ctx, X(0), Y(0), X(t * b), Y(t * a), colour, width); }
+  };
+  const worth = ([a, b]: Two) => (kind === 'difference' ? a - b : a / b);
+  const drawNumbers = (ctx: CanvasRenderingContext2D, w: number, h: number) => {
+    const from = geo(w, h).X(size + 0.6) + 44;
+    const axis = (from + w) / 2;
+    const all = [p, r, out].map(worth);
+    const [lo, hi] = [Math.min(0, ...all), Math.max(1, ...all)];
+    const step = [0.5, 1, 2, 5, 10, 20, 50].find((s) => (hi - lo) / s <= 9) ?? 100;
+    const [first, last] = [Math.floor(lo / step), Math.ceil(hi / step)];
+    const Y = (v: number) => h - 44 - ((v / step - first) / (last - first)) * (h - 96);
+    line(ctx, from - 22, 0, from - 22, h, INK.grid);
+    label(ctx, 'Each line is one number', from, 12, INK.text, 'left', SMALL);
+    line(ctx, axis, Y(first * step) + 14, axis, Y(last * step) - 14, INK.axis, 2);
+    for (let k = first; k <= last; k++) { line(ctx, axis - 5, Y(k * step), axis + 5, Y(k * step), INK.axis); label(ctx, String(k * step).replace('-', '−'), axis - 12, Y(k * step), INK.dim, 'right', SMALL); }
+    const put = tags(ctx, w);
+    for (const [v, c] of [[p, INK.one], [r, INK.two], [out, INK.out]] as const) {
+      const y = Y(worth(v));
+      glow(ctx, axis, y, 7, c);
+      for (const d of [0, -20, 20, -40, 40]) if (put(nameOf(kind, v), axis + 18, y + d, c, 'left', '600 14px ui-sans-serif, system-ui, sans-serif')) break;
+    }
   };
   const says = (v: Two) => `${copy.pair(v)} = ${nameOf(kind, v)}`;
   return (
@@ -57,6 +79,7 @@ export function PairGrid({ kind }: { kind: PairKind }) {
             for (const [a, b] of family(kind, v, size)) disc(ctx, X(b), Y(a), Math.max(2.4, Math.min(4.5, u * 0.12)), c);
           }
           if (kind === 'quotient') { ctx.fillStyle = fade(INK.bad, 0.12); ctx.fillRect(X(0) - 6, Y(size + 0.5), 12, (size + 0.5) * u); }
+          if (roomy(w)) drawNumbers(ctx, w, h);
           const put = tags(ctx, w);
           if (fits) glow(ctx, X(out[1]), Y(out[0]), 7, INK.out);
           for (const [v, c] of [[p, INK.one], [r, INK.two]] as const) glow(ctx, X(v[1]), Y(v[0]), 7, c);
