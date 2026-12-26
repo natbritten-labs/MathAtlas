@@ -113,7 +113,7 @@ export function DigitHuntDemo() {
         </Callout>
         <Rows>
           <Row name="the root so far, x">{say(x)}</Row>
-          <Row name={`x² − (${sgn(target)})`}>{say(rest)}{k ? <> = {say(rest / bigPow(p, k))} × {p}<sup>{k}</sup></> : null}</Row>
+          <Row name={target < 0 ? `x² − (${sgn(target)})` : `x² − ${target}`}>{say(rest)}{k ? <> = {say(rest / bigPow(p, k))} × {p}<sup>{k}</sup></> : null}</Row>
         </Rows>
         <DemoNote>Each disc holds all numbers with the same last digits, and the discs inside it are sorted by the digit before. Two numbers are close when a small disc holds both. The view moves in with you.</DemoNote>
       </DemoControls>

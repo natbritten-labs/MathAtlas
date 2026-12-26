@@ -82,7 +82,7 @@ export function InfiniteNDemo() {
                 disc(ctx, w / 2 + order * r * 0.5, ly, 7, INK.one);
                 disc(ctx, w / 2 - order * r * 0.5, ly, 7, INK.two);
                 label(ctx, '<', w / 2, ly - 1, INK.exact, 'center', BIG);
-                label(ctx, near ? 'apart, but not by any ordinary amount' : 'far apart', w / 2, ly + r + 13, INK.dim, 'center', SMALL);
+                label(ctx, near ? (ja.size === 'huge' ? 'both infinite, and still different' : 'apart, but not by any ordinary amount') : 'far apart', w / 2, ly + r + 13, INK.dim, 'center', SMALL);
               }
             }}
           />

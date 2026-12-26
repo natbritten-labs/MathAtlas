@@ -49,7 +49,8 @@ export default function PAdicNumbersOverview() {
         <Link href="/rings-and-fields" className="text-emerald-600 dark:text-emerald-400 hover:underline">
           Rings &amp; Fields
         </Link>
-        {' '}for Hensel&apos;s lemma and finite extensions of Q<sub>p</sub>, and{' '}
+        {' '}for Hensel&apos;s lemma and finite extensions of Q<sub>p</sub>,{' '}
+        <ModuleLink href="/number-systems">Number Systems</ModuleLink> for how they fit beside the other kinds of number, and{' '}
         <Link href="/real-analysis" className="text-emerald-600 dark:text-emerald-400 hover:underline">
           Real Analysis
         </Link>

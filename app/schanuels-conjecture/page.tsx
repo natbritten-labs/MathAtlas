@@ -60,6 +60,7 @@ export default function SchanuelsConjectureOverview() {
         <ModuleLink href="/complex-analysis">Complex Analysis</ModuleLink> for the complex exponential,{' '}
         <ModuleLink href="/p-adic-numbers">p-adic Numbers</ModuleLink> for another kind of closeness,{' '}
         <ModuleLink href="/galois-theory">Galois Theory</ModuleLink> for the symmetries of algebraic numbers,{' '}
+        <ModuleLink href="/number-systems">Number Systems</ModuleLink> for where algebraic and transcendental numbers sit among the rest,{' '}
         <ModuleLink href="/model-theory">Model Theory</ModuleLink> and{' '}
         <ModuleLink href="/logic">Logic</ModuleLink> for what can be decided, and{' '}
         <ModuleLink href="/algebraic-geometry">Algebraic Geometry</ModuleLink> for curves and surfaces cut out by polynomials.
