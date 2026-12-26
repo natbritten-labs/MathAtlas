@@ -19,12 +19,14 @@ export type Job =
   | { kind: 'contextual'; texts: number[][] }
   | { kind: 'patch'; clean: number[]; corrupt: number[]; target: number; foil: number }
   | { kind: 'heads'; seed: number; length: number }
-  | { kind: 'timing'; prompt: number[]; steps: number };
+  | { kind: 'timing'; prompt: number[]; steps: number }
+  | { kind: 'head'; ids: number[]; layer: number; head: number }
+  | { kind: 'occlusion'; ids: number[] };
 
 /** Run one request. `model` is the loaded model the request names. */
 export function runJob(lm: LoadedModel, job: Job): unknown {
   const m = lm.model;
-  const { vocab: V, layers: L, heads: H, context: C } = m.config;
+  const { vocab: V, layers: L, context: C } = m.config;
   const set = (a?: number[]) => (a && a.length ? new Set(a) : undefined);
   switch (job.kind) {
     case 'info':
@@ -45,9 +47,13 @@ export function runJob(lm: LoadedModel, job: Job): unknown {
       return { wte: Float32Array.from(m.wte), wpe: Float32Array.from(m.wpe) };
     case 'contextual':
       return {
-        vectors: job.texts.map((ids) => {
+        // Every layer's residual stream, (layers + 1) × tokens × width, for each text.
+        streams: job.texts.map((ids) => {
           const { trace } = m.forward(ids.slice(-C), { trace: true });
-          return Float32Array.from(trace!.residual[L]);
+          const T = Math.min(ids.length, C);
+          const out = new Float32Array((L + 1) * T * m.config.width);
+          trace!.residual.forEach((r, l) => out.set(r, l * T * m.config.width));
+          return out;
         }),
       };
     case 'patch':
@@ -56,6 +62,10 @@ export function runJob(lm: LoadedModel, job: Job): unknown {
       return headsJob(m, job.seed, job.length);
     case 'timing':
       return timingJob(m, job.prompt, job.steps);
+    case 'head':
+      return headJob(m, job.ids.slice(-C), job.layer, job.head);
+    case 'occlusion':
+      return occlusionJob(m, job.ids.slice(-C));
   }
 }
 
@@ -292,6 +302,42 @@ function timingJob(m: Model, prompt: number[], steps: number) {
   return { steps: n, cached, uncached, cachedTimes, fullTimes, same };
 }
 
-export function reshapeFor(logits: ArrayLike<number>, d: Decoding): Float64Array {
-  return reshape(logits, d);
+/** One head's queries, keys and values (T × head size each) and its attention weights, for showing the arithmetic. */
+function headJob(m: Model, ids: number[], layer: number, head: number) {
+  const { width: d } = m.config;
+  const hs = m.headSize;
+  const T = ids.length;
+  const { caches, trace } = m.forward(ids, { trace: true });
+  const c = caches[layer];
+  const pick = (a: Floats) => {
+    const out = new Float32Array(T * hs);
+    for (let t = 0; t < T; t++) for (let j = 0; j < hs; j++) out[t * hs + j] = a[t * d + head * hs + j];
+    return out;
+  };
+  return { q: pick(c.q), k: pick(c.k), v: pick(c.v), weights: Float32Array.from(trace!.attention[layer][head]), headSize: hs };
+}
+
+/**
+ * For the prediction after the last token: how much it changes (KL divergence in bits) when each earlier token is
+ * left out, and how much attention, averaged over every head of every layer, the last position paid to that token.
+ */
+function occlusionJob(m: Model, ids: number[]) {
+  const { vocab: V, layers: L, heads: H } = m.config;
+  const T = ids.length;
+  const { logits, trace } = m.forward(ids, { trace: true });
+  const p = softmaxOf(logits.subarray((T - 1) * V, T * V));
+  const effect = new Float32Array(T - 1);
+  const attention = new Float32Array(T - 1);
+  for (let s = 0; s < T - 1; s++) {
+    const without = ids.slice(0, s).concat(ids.slice(s + 1));
+    const lg = m.forward(without).logits;
+    const q = softmaxOf(lg.subarray((without.length - 1) * V, without.length * V));
+    let kl = 0;
+    for (let v = 0; v < V; v++) if (p[v] > 0) kl += p[v] * Math.log2(p[v] / Math.max(1e-300, q[v]));
+    effect[s] = kl;
+    let a = 0;
+    for (let l = 0; l < L; l++) for (let h = 0; h < H; h++) a += trace!.attention[l][h][(T - 1) * T + s];
+    attention[s] = a / (L * H);
+  }
+  return { effect, attention };
 }
