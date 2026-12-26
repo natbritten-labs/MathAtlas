@@ -1,0 +1,9 @@
+How can something follow exact rules and still be impossible to predict?
+
+In the winter of nineteen sixty-one, a meteorologist called Edward Lorenz wanted another look at one of his computer runs. He typed in the numbers from the middle of an old printout, went for coffee, and came back to find completely different weather. Nothing was broken. The computer calculated with six digits, but it printed only three, and those three were what he had typed.
+
+You can repeat his accident here. The purple line is the first run. The dashed yellow line is the rerun, started from the printout. At first you cannot tell them apart. Then the yellow line drifts away, and soon the two have nothing to do with each other. Give the rerun more digits, and it lasts longer, but only by a few days for each digit. A start that is ten times as accurate never gives you a forecast that is ten times as long.
+
+The second demo shows why. Take a number, double it, and drop whatever is in front of the decimal point. Written in binary, each step just reads the next digit of the number you started with. So the fiftieth step depends on the fiftieth digit. A computer keeps about fifty-three of them. After that it has nothing left to read.
+
+So is chaos just growing errors? Not quite. In the last demo, six rules face three tests. The rule must be exact, with no dice. Small gaps must grow. And everything has to stay in a bounded space, so that a small crowd of starting points ends up everywhere. Doubling without end fails, because nothing ever comes back. Dice fail, because they follow no rule. Two of the six pass. Those two are chaotic, although there is no chance in them at all.

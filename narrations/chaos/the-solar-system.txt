@@ -1,0 +1,9 @@
+Is the solar system stable? People have asked that for more than three hundred years. The answer has turned out to be stranger than yes or no.
+
+Look first at the asteroid belt. The green bars count real asteroids, by their distance from the Sun. There are gaps, and they are not there by accident. At the deepest one, an asteroid goes round three times while Jupiter goes round once. Below, a made-up belt of three hundred asteroids is running, with only Jupiter to disturb it. Most of them hardly notice. But in those special places, the orbits get stretched, again and again, by amounts that no one can foretell. Some of them reach the orbit of Mars, and they are lost.
+
+Then ask what would happen if the planets were heavier. The second demo multiplies the masses of the four giants, and follows two systems at once. In one of them, Jupiter starts just fourteen metres further along. With ten times the mass, the two Jupiters soon disagree about where they are, but nothing breaks. With twenty-five times the mass, things can end in a collision or an escape, and fourteen metres may decide which. So a system can be chaotic, and still hold together for a very long time.
+
+That seems to be our own situation. In two thousand and nine, Jacques Laskar and Mickaël Gastineau computed two thousand five hundred and one futures of the solar system, each five billion years long. The last demo lets you draw from them. Nearly all are calm. In about one in a hundred, Mercury's orbit gets so long that it can hit Venus, or fall into the Sun.
+
+Which one is ours? No measurement will ever tell. Suppose you knew the position of a planet to the width of an atom. The error would still grow to the size of the Earth's orbit long before the Sun dies.

@@ -1,0 +1,9 @@
+Pick a rule at random. Will it freeze, or boil, or do something in between? In the nineteen eighties people tried to find out whether you can tell from the rule itself.
+
+Christopher Langton suggested a single number, the Greek letter lambda. It's the share of answers in the rule's table that are not "rest". In the first demo you turn lambda like a dial. Close to zero, everything goes quiet almost at once. Turn it up, and there's a stretch where structures form and travel and take a long time to fade. Turn it up further, and you get noise. The chart shows how varied the patterns are, and how far a change to one cell spreads. Then press "another family of rules". The change happens in a different place.
+
+The second demo is a map of all two hundred and fifty-six elementary rules, the ones with two colours and nearest neighbours. In one direction we plot how much a single altered cell matters. In the other, how varied the pattern is. Tap a dot to see its picture. Rule one hundred and ten sits between the crowds, marked in amber, and it can carry out any computation.
+
+This is where the phrase "edge of chaos" comes from. It's a nice phrase, and it has been used for far more than it can carry. The transition is real, you can see it. But the claim that computing, or life, has to happen just there is not established. An experiment that seemed to support it couldn't be repeated.
+
+In the third demo one rule hides inside another. Write every zero and every one as a small block of cells. Run rule ninety-four on that, and then look at it from a distance. You see rule ninety. What looks like the law of that world depends on the size at which you look.

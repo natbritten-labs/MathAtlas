@@ -1,0 +1,9 @@
+You might expect a system to be either orderly or chaotic. Most systems without friction are both.
+
+The map in the first demo belongs to a rod that turns on a pin and gets a kick at every tick of a clock. Each point is a different start. In the blue regions, neighbouring starts stay together. In the pink regions, they fly apart. Tap a blue ring, and your yellow dots trace a thin curve and never leave it. Tap the pink sea, and they go wherever they can, but they never land on an island. Now put the dot on a shore, and zoom in. There are smaller islands around the big one, and smaller ones around those.
+
+Some curves run all the way across the picture. They are fences, and nothing can get from one side to the other. As the kicks get stronger, the fences break one by one. Which one lasts longest? In the second demo, you choose a curve by typing digits. A string of ones stands for the golden ratio, and it seems to hold out longer than all the others, up to a strength of about nine hundred and seventy-two thousandths. Try to beat it with digits of your own.
+
+And what happens when the last fence is down? The third demo lets go of four thousand rotors. With weak kicks, they jostle for ever between two fences. With strong kicks, the blue cloud spreads, and the purple line climbs steadily, just as it would if each kick were decided by tossing a coin. But no coin is tossed. An exact rule is doing the work of chance.
+
+There is one more surprise. Set the strength to six point six. A few rotors turn exactly one turn further with every kick, so each kick finds them in the same place and speeds them up again. They fly off, and they pull the average up with them.

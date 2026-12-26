@@ -1,0 +1,9 @@
+Hang one pendulum from the end of another, lift them, and let go. You have built one of the simplest chaotic machines there is.
+
+One of them shows you a wild dance. Here you can let go of a million at once. Every point in the square is its own pendulum. How far across it lies tells you the starting angle of the upper arm, and how far up, the angle of the lower one. The colour shows where the arms are now. Watch the middle first. Those pendulums started low, and they only sway, so their colours stay smooth. Farther out, the colours are wound into threads, and then ground to dust.
+
+Drag the marker around. In the second picture you see the pendulum at that point, in purple, and its closest neighbour, dashed in yellow. In the smooth regions the two swing together. In the dust they part within seconds, although you could never have told their starts apart by eye.
+
+Does a real one behave like this? The next demo uses recordings of a metal pendulum filmed in a laboratory. The green arms are what the camera saw. The dashed purple arms are what the equations foretold. For a second or more the forecast is excellent. Then it fails, and quite suddenly.
+
+And what about the computer itself? In the last demo, four calculations follow the same pendulum, with three digits, with seven, and with sixteen, and once more with smaller steps. They leave each other one after the other. After that, each of them still looks perfectly natural, but none can tell you where the real pendulum would be. That is worth remembering whenever you see a long, beautiful picture of chaos. The picture is right about the kind of motion. It is not right about the time and place.

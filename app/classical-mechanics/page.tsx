@@ -85,7 +85,8 @@ export default function ClassicalMechanicsOverview() {
         <Link href="/electromagnetism" className="text-blue-600 dark:text-blue-400 hover:underline">
           Electromagnetism
         </Link>
-        {' '}for the forces between charges, and{' '}
+        {' '}for the forces between charges,{' '}
+        <ModuleLink href="/chaos">Chaos</ModuleLink> for motion that cannot be foretold, and{' '}
         <Link href="/billiards" className="text-indigo-600 dark:text-indigo-400 hover:underline">
           Mathematical Billiards
         </Link>

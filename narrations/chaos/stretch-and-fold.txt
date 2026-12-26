@@ -1,0 +1,9 @@
+How can neighbours fly apart for ever, and yet never leave the room? Any baker knows the answer. Roll the dough out, fold it over, and start again.
+
+In the first demo, there is a cat on the dough. Knead it once, and it has two layers. Knead it ten times, and it has more than a thousand, and the cat is gone. Put a dab of yellow paint on the mess. Then undo the kneading, one step at a time. The cat comes back, and your paint is scattered all over it. Nothing was lost. But look at the last picture. There, each grain was noted down with only a few digits, and then the kneading was run backwards. After enough steps, the digits run out, and no cat returns.
+
+The second demo is the most famous picture in the theory. A square is stretched, squeezed, bent into a horseshoe, and laid across itself. Stephen Smale found it in 1960, in Rio de Janeiro. Now type a word, any word made of the letters L and R. There is a point that visits the left and right sides in exactly that order, and then starts again. Type any word you like, and it will have one. So this simple, exact rule contains the outcome of every series of coin tosses. But most points are not like that. Tap the square, and your own point will probably fall out after a few turns.
+
+Real maps are not always so complete. The last demo is Hénon's map, a horseshoe that is not quite finished. It can say some words, and not others. Turn up the dial, and watch more purple bars appear, until every word up to eight letters is spoken. Which words are missing is like a fingerprint. It tells you which map you are looking at.
+
+Stretch, and fold. Whenever you meet chaos, look for these two.

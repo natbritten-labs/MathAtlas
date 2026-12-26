@@ -31,7 +31,9 @@ export default function CyclesAndChaosOverview() {
         <ModuleLink href="/diff-equations">
           Differential Equations
         </ModuleLink>{' '}
-        for the phase portraits behind these cycles, and{' '}
+        for the phase portraits behind these cycles,{' '}
+        <ModuleLink href="/chaos">Chaos</ModuleLink>{' '}
+        for how to tell chaos from chance, and{' '}
         <ModuleLink href="/fractals">
           Fractals
         </ModuleLink>{' '}

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ThermoPageLayout } from '@/components/Thermo/ThermoPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { FluctuationsOfEverySize } from '@/components/Thermo/Critical/FluctuationsOfEverySize';
 import { GrowingToTheEdge } from '@/components/Thermo/Critical/GrowingToTheEdge';
 import { SameNumbersDifferentStuff } from '@/components/Thermo/Critical/SameNumbersDifferentStuff';
@@ -208,7 +209,8 @@ export default function CriticalPointsPage() {
             that is left, and that this makes much of the model exactly solvable, including the mean avalanche in the demo. They suggested that <em>self-organised
             criticality</em> is why power laws are so common in nature, in earthquakes, solar flares and forest fires. That is disputed. Many reported power laws are not
             clean, many clean ones have other explanations, and the model itself stops being critical as soon as grains can be lost on the way. A straight
-            line on a log–log chart is the beginning of an argument.
+            line on a log–log chart is the beginning of an argument. See also:{' '}
+            <ModuleLink href="/cellular-automata/sandpiles">Sandpiles</ModuleLink>.
           </p>
         </DeepDive>
       </section>

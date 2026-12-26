@@ -92,6 +92,7 @@ import { TWIN_PRIMES_PAGES } from './twin-primes-config';
 import { GOLDBACH_CONJECTURE_PAGES } from './goldbach-conjecture-config';
 import { COLORING_THE_PLANE_PAGES } from './coloring-the-plane-config';
 import { PROOF_ASSISTANTS_PAGES } from './proof-assistants-config';
+import { CELLULAR_AUTOMATA_PAGES } from './cellular-automata-config';
 import { DIOPHANTINE_PAGES } from './diophantine-approximation-config';
 import { SKOLEM_PAGES } from './skolem-problem-config';
 import { SCHANUEL_PAGES } from './schanuels-conjecture-config';
@@ -108,6 +109,7 @@ import { HOW_COMPUTERS_WORK_PAGES } from './how-computers-work-config';
 import { WAVES_AND_OPTICS_PAGES } from './waves-and-optics-config';
 import { BLACK_HOLES_PAGES } from './black-holes-config';
 import { COSMOLOGY_PAGES } from './cosmology-config';
+import { CHAOS_PAGES } from './chaos-config';
 import { QUANTUM_MECHANICS_PAGES } from './quantum-mechanics-config';
 
 /**
@@ -419,6 +421,22 @@ export const MATH_MODULES = [
       'Game of Life pattern library',
     ],
     pages: FRACTALS_PAGES,
+  },
+  {
+    id: 'chaos',
+    title: 'Chaos',
+    description: 'Exact rules, unpredictable futures, and what can still be known',
+    longDescription:
+      'If the rules are exact, why can nobody say what the weather will be in a month? Let go of a million double pendulums, run fifty tomorrows at once, knead a picture until it is gone and get it back, zoom into the islands of order inside a chaotic sea, and ask whether the planets will stay where they are. Then put chaos to work: hold it still, hide a message in it, stir with it, and let a machine learn it from a recording. Every long run says when its digits have run out.',
+    accentColor: 'fuchsia',
+    features: [
+      'A million pendulums at once: touch any point to see the one released there',
+      'An ensemble forecast kept on track by weather stations that you place',
+      'Recordings of a real double pendulum and a real chaotic circuit, and a year of real forecasts',
+      'A chaotic orbit held still by nudges of the dial, live',
+      'Jupiter clearing gaps in the asteroid belt while you watch, beside 62,758 real asteroids',
+    ],
+    pages: CHAOS_PAGES,
   },
   {
     id: 'quantum-mechanics',
@@ -2163,6 +2181,23 @@ export const MATH_MODULES = [
       'Dated records of the Lean kernel bugs and the million-line proofs of 2026',
     ],
     pages: PROOF_ASSISTANTS_PAGES,
+  },
+  {
+    id: 'cellular-automata',
+    title: 'Cellular Automata',
+    description: 'How much can come out of a rule that fits on a postcard: the Game of Life, gliders, guns and a computer built from them, Hashlife, Rule 30, order and chaos, self-copying loops, sandpiles, spiral waves, traffic jams, fluids made of bits, reversible worlds, Lenia, neural automata, and what nobody can predict',
+    longDescription:
+      'Fly over an endless Game of Life and jump a million generations at a time, wire logic gates out of glider streams, and watch a machine made of 850 cells compute. '
+      + 'Then change the rules: loops that breed and evolve, sand that finds the same pile in any order, a gas of single bits that sheds real vortices, a world that runs backwards exactly, smooth creatures that swim, and a picture that grows from one cell and heals when you tear it.',
+    accentColor: 'amber',
+    features: [
+      'An unlimited Game of Life with Hashlife inside, from single cells to trillions of generations',
+      'Logic gates and a working Rule 110 machine made of gliders, all run by the real rule',
+      'A wind tunnel of ones and zeros with vortices, and its viscosity measured',
+      'A solver that proves a pattern has no past',
+      'A neural automaton trained for this site that regrows what you cut off',
+    ],
+    pages: CELLULAR_AUTOMATA_PAGES,
   },
 ] as const satisfies readonly MathModule[];
 

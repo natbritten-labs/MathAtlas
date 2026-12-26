@@ -1,0 +1,9 @@
+Cut a leg off a salamander, and it grows back, with the right number of toes. But no cell in its body has a drawing of a leg. Each one can only sense what's right around it. How do they know what to build, and when to stop?
+
+The first demo is a toy version of this question. One cell divides, and a tree grows out of it. All the cells follow the same rule. Now tear a piece out with your finger. The cells along the wound notice that something is missing, and they fill it in. The rule wasn't thought up by a person. It has about four thousand numbers in it, and a computer adjusted them, thousands of times, until the result looked like our drawing. The idea comes from Alexander Mordvintsev and colleagues in twenty twenty.
+
+What do the cells tell each other? In the second demo you can look inside. Each cell holds sixteen numbers. Three are colours and one says how solid the cell is. The other twelve are private, and training found a use for them. Each small picture shows one of these numbers across the entire butterfly, amber above zero and blue below. Tap a picture to silence that number everywhere, and see what falls apart.
+
+The third demo compares three rules that learned the same butterfly with different homework. The first was judged only once, soon after it had grown. Let it run, and the butterfly dissolves, because nobody had asked it to stay. The second also practised starting from finished pictures, so it holds still. The third practised with torn ones, and it heals best. Tear a wing off all three and compare.
+
+It's an honest lesson about training. You get what you asked for, and that may not be what you wanted. As for the salamander, this doesn't tell us how it does it. It does show that the job can be done without anybody holding the plan.

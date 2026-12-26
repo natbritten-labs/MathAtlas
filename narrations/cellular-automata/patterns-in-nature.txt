@@ -1,0 +1,9 @@
+What do heart muscle, a seashell and a forest have in common? In each of them, a small part reacts mainly to the parts right beside it. That's just the kind of world a cellular automaton describes. So let's see how far simple rules can take us.
+
+In the first demo each cell can be excited by its neighbours, shown in amber. Afterwards it has to recover, in shades of blue, and for a while nothing can excite it. Tap, and a ring spreads out. When two waves meet, they cancel, because behind each of them the cells are still resting. Now break a wave, by drawing a wall in its way. The loose end curls up into a spiral, and the spiral keeps sending out waves on its own. Spirals like that occur in certain chemical mixtures. They also occur in the heart, where they go with dangerous disturbances of its rhythm.
+
+The second demo paints a shell. A mollusc adds to its shell only along the edge, one thin row after another. So the pattern on it is a kind of diary. Slanted lines are waves of pigment that ran along the edge. Where two of them met, they cancelled, and the lines close to a V. Change how long a cell needs to recover, and you get another species of your own.
+
+In the third demo trees grow, and now and then lightning strikes. Fire takes the whole connected stand. Try putting out the small fires. The forest grows denser, and the fires that do get through are larger. In this model you gain very little, because about the same number of trees is lost in the end. Real forests also have wind, slopes and seasons.
+
+These pictures can look very much like the real thing. That tells you such a rule would be enough. It doesn't tell you that nature uses it.
