@@ -1,6 +1,7 @@
 import { gliderCells, sortOut, type Heading } from './gliders';
-import { eaterFor, gliderOn, gunFor, pathOf, type Path, type Shape } from './parts';
+import { eaterFor, gliderOn, gunFor, pathOf, snarkFor, type Path, type Shape } from './parts';
 import { Tiles } from './tiles';
+import { fingerprint } from './universe';
 
 /** What two gliders leave behind when they meet. */
 export interface Meeting {
@@ -135,4 +136,56 @@ export function wiringFor(table: string, m = 3, n = 3): { bar: Crossbar; side: '
     for (const side of ['falling', 'rising'] as const) for (let lane = 0; lane < bar[side].length; lane++) if ((!best || used < best.used) && outputTable(bar, side, lane) === table) best = { bar, side, lane, used };
   }
   return best;
+}
+
+/** Generations a Snark needs between two gliders. */
+export const SNARK_RECOVERS = 43;
+export interface MirrorLoop {
+  period: number;
+  gliders: number;
+  /** Generations a glider takes to go round once. */
+  round: number;
+  cells: Shape;
+  mirrors: { x: number; y: number }[];
+}
+/**
+ * Gliders chasing one another round four Snarks: an oscillator of any period from 43 up. A trip round takes a multiple of
+ * 8 generations, so as many gliders share it as are needed to make the period come out. Returns null below 43.
+ */
+export function mirrorLoop(period: number): MirrorLoop | null {
+  if (period < SNARK_RECOVERS || !Number.isInteger(period)) return null;
+  const share = period % 8 === 0 ? 1 : period % 4 === 0 ? 2 : period % 2 === 0 ? 4 : 8;
+  let gliders = share;
+  while (gliders * period < 240) gliders += share;
+  // Short loops would have the mirrors touch, so try larger ones too.
+  const round = gliders * period;
+  const start: Path = { heading: 0, lane: 0, at: 0 };
+  // A round trip takes 4 × (the two distances between opposite legs) + 8 generations; make them as equal as the grid allows.
+  const both = (round - 8) / 4;
+  for (let a = 30; a < 30 + both; a++) {
+    const one = snarkFor(start, 1, a);
+    for (const wobble of [0, 1, -1, 2, -2, 3, -3]) {
+      const side = Math.round(both / 2) + wobble;
+      const two = one && snarkFor(one.out, 2, -side);
+      const three = two && snarkFor(two.out, 3, a - (both - side));
+      const four = three && snarkFor(three.out, 0, 0);
+      if (!four || four.out.at !== round) continue;
+      const mirrors = [one, two, three, four];
+      const walls = mirrors.flatMap((m) => m.cells);
+      if (new Set(walls.map((c) => c.join())).size !== walls.length) continue;
+      const life = new Tiles(walls);
+      // Let the gliders in one after another, halfway along the first leg.
+      const clock = one.x + one.y + four.x + four.y;
+      for (let i = 0; i < gliders; i++) {
+        for (const [x, y] of gliderCells(gliderOn({ ...start, at: life.generation - clock }, life.generation))) life.set(x, y, true);
+        life.step(period);
+      }
+      const cells = life.cells();
+      if (!cells.length) continue;
+      const again = new Tiles(cells);
+      again.step(period);
+      if (fingerprint(again.cells()) === fingerprint(cells) && again.population > walls.length - 40) return { period, gliders, round, cells, mirrors: mirrors.map((m) => ({ x: m.x, y: m.y })) };
+    }
+  }
+  return null;
 }
