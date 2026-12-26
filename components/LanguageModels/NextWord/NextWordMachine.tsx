@@ -77,7 +77,7 @@ export function NextWordMachine() {
                 : `The top choice is “${plain(lead.text)}” at ${probText(lead.p)}, but the rest share ${probText(1 - lead.p)}. Every token you add changes every probability for the next one.`}
         </DemoCallout>
         <DemoNote>
-          A small transformer (1.4 million parameters) we trained for this module on about a hundred public-domain children’s books. It writes plausible old-fashioned prose and knows nothing else; large models work the same way at a vastly
+          A small transformer (1.4 million parameters) we trained for this module on about ninety public-domain children’s books. It writes plausible old-fashioned prose and knows nothing else; large models work the same way at a vastly
           larger scale. <WhereNote lm={lm} />
         </DemoNote>
       </DemoControls>

@@ -19,6 +19,7 @@ export function LanguageModelsPageLayout({ slug, children }: { slug: string; chi
   return (
     <ModulePageLayout slug={slug} moduleConfig={CONFIG} {...navigation}>
       <div className="space-y-12">{children}</div>
+      <p className="mt-10 text-xs text-muted-foreground">The models on this page run in your browser. Anything you type into a demo is processed on your device and never sent anywhere.</p>
     </ModulePageLayout>
   );
 }

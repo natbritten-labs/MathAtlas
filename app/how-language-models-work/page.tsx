@@ -9,7 +9,7 @@ import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 export const metadata: Metadata = {
   title: moduleSearchTitle('how-language-models-work'),
   description:
-    'Follow your own sentence through a real transformer running in your browser: tokens, embeddings, every attention head, the residual stream and the logit lens. Train one from nothing, find induction heads, fine-tune it, and catch it making things up.',
+    'Follow your own sentence through a real transformer running in your browser: tokens, embeddings, every attention head, the residual stream and the logit lens. Train one from nothing, find the heads it needs to copy, fine-tune it, and catch it making things up.',
   keywords: [
     'how do large language models work',
     'how does ChatGPT work',
@@ -45,9 +45,9 @@ export default function HowLanguageModelsWorkOverview() {
     >
       <p className="text-lg text-foreground/80">
         You type a question, press Enter, and words appear one after another. Each of those words was chosen from a list of probabilities that a large network of numbers worked out from everything before it. This module opens one such
-        network all the way up. It is small, a transformer of 1.4 million numbers that we trained on about a hundred public-domain children’s books, and it runs in your browser, so you can type your own sentences and watch every step. Across{' '}
+        network all the way up. It is small, a transformer of 1.4 million numbers that we trained on about ninety public-domain children’s books, and it runs in your browser, so you can type your own sentences and watch every step; nothing you type leaves your device. Across{' '}
         <strong>{demoCount(getModule('how-language-models-work'))} interactive demonstrations</strong> you can follow a word through every layer as the guess forms, switch attention heads off, train a transformer from nothing, grow trees of
-        possible continuations, find the circuit that copies repeated patterns, fine-tune a model into answering questions, race a model that shows its working against one that does not, and catch a model making things up. Large models are
+        possible continuations, find the heads a model needs to copy repeated words, fine-tune a model into answering questions, race a model that shows its working against one that does not, and catch a model making things up. Large models are
         thousands of times bigger and trained very differently in their later stages, and we say where our small one stops being a fair picture of them.
       </p>
       <p className="text-sm text-muted-foreground mt-3">
