@@ -2068,6 +2068,10 @@ const PRONUNCIATIONS = [
   ['\\bJaan Parts\\b', 'Yahn Parts'],
   ['\\bTejpal\\b', 'TAYJ-pahl'],
   ['\\bMathVet\\b', 'Math Vet'],
+  // How Language Models Work
+  ['\\bGPT-(\\d)', 'G P T $1'], ['\\bGPT\\b', 'G P T'], ['\\blogits\\b', 'LOH-jits'], ['\\blogit\\b', 'LOH-jit'], ['\\bBPE\\b', 'B P E'],
+  ['\\bVaswani\\b', 'vahs-WAH-nee'], ['\\bBahdanau\\b', 'bah-dah-NOW'], ['\\bBengio\\b', 'BEN-jee-oh'], ['\\bword2vec\\b', 'word to vec'],
+  ['\\bDeepSeek-V(\\d)', 'Deep Seek V $1'], ['\\bDeepSeek\\b', 'Deep Seek'],
 ];
 
 // JavaScript's \b only knows ASCII letters, so '\\bPoincaré\\b' never matched ("é" counts as a

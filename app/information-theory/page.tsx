@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import {
   INFORMATION_THEORY_PAGES,
@@ -53,7 +54,9 @@ export default function InformationTheoryOverview() {
         <Link href="/algorithms" className="text-indigo-600 dark:text-indigo-400 hover:underline">
           Algorithms
         </Link>
-        {' '}for information-theoretic complexity bounds, and{' '}
+        {' '}for information-theoretic complexity bounds,{' '}
+        <ModuleLink href="/how-language-models-work">How Language Models Work</ModuleLink>
+        {' '}for bits of surprise as the score of a language model, and{' '}
         <Link href="/machine-learning" className="text-emerald-600 dark:text-emerald-400 hover:underline">
           Machine Learning
         </Link>

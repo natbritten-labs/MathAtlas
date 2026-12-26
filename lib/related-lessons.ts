@@ -189,6 +189,15 @@ const groups: readonly (readonly `/${ModuleId}/${string}`[])[] = [
   ['/fast-multiplication/strassens-seven', '/linear-algebra/composition-inverses'],
   ['/fast-multiplication/fast-in-practice', '/how-computers-work/caches'],
   ['/fast-multiplication/what-it-buys-you', '/graph-theory/paths-cycles'],
+  // How Language Models Work
+  ['/how-language-models-work/guess-the-next-word', '/machine-learning/language-models', '/information-theory/shannon-entropy'],
+  ['/how-language-models-work/paying-attention', '/machine-learning/attention-and-transformers'],
+  ['/how-language-models-work/meaning-as-direction', '/machine-learning/embeddings'],
+  ['/how-language-models-work/training-from-nothing', '/machine-learning/backpropagation', '/information-theory/kl-divergence'],
+  ['/how-language-models-work/from-autocomplete-to-assistant', '/reinforcement-learning/rewards-and-preferences'],
+  ['/how-language-models-work/thinking-step-by-step', '/reinforcement-learning/policy-gradients', '/proof-assistants/machines-that-find-proofs'],
+  ['/how-language-models-work/tools-and-memory', '/proof-assistants/machines-that-find-proofs'],
+  ['/how-language-models-work/making-it-fast', '/how-computers-work/memory'],
 ];
 
 function words(text: string) {

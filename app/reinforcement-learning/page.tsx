@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { RL_PAGES, getTotalRLDemos } from '@/lib/reinforcement-learning-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
@@ -65,7 +66,9 @@ export default function ReinforcementLearningOverview() {
         <Link href="/probability" className="text-amber-600 dark:text-amber-400 hover:underline">
           Probability
         </Link>
-        {' '}for Markov chains and expectations, and{' '}
+        {' '}for Markov chains and expectations,{' '}
+        <ModuleLink href="/how-language-models-work">How Language Models Work</ModuleLink>
+        {' '}for preference training applied to a language model, and{' '}
         <Link href="/game-theory" className="text-emerald-600 dark:text-emerald-400 hover:underline">
           Game Theory
         </Link>
