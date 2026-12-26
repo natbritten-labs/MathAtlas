@@ -16,6 +16,7 @@ of the site: the site only reads the files this script writes.
   python3 scripts/train-language-model.py sweep WORK_DIR             # six sizes, for the scaling lesson
   python3 scripts/train-language-model.py facts WORK_DIR             # the made-up facts model
   python3 scripts/train-language-model.py sums WORK_DIR              # the two adding models (with and without working)
+  python3 scripts/train-language-model.py copy WORK_DIR              # the copying model (induction heads)
 
 The corpus is public-domain books from Project Gutenberg (https://www.gutenberg.org): the book numbers are in BOOKS and
 HELD_OUT below. The Project Gutenberg header and licence are stripped, as its licence allows for public-domain texts.
@@ -288,7 +289,7 @@ def loss_fn(p, cfg, x, y, m=None):
     return (nll * m).sum() / mx.maximum(m.sum(), 1)
 
 
-def train(cfg, data, valid, steps, batch, lr, seed, log_every=250, masks=None, warmup=200, wd=0.1, label=''):
+def train(cfg, data, valid, steps, batch, lr, seed, log_every=250, masks=None, warmup=200, wd=0.1, label='', probe=None):
     """AdamW with linear warm-up and cosine decay. `data` is a 1-D int array, or a list of (sequence, mask) examples."""
     import mlx.core as mx
     import numpy as np
@@ -331,7 +332,7 @@ def train(cfg, data, valid, steps, batch, lr, seed, log_every=250, masks=None, w
         mx.eval(p, opt.state)
         if s % log_every == 0 or s == steps - 1:
             v = evaluate()
-            log.append({'step': s + 1, 'tokens': (s + 1) * batch * T, 'train': round(loss.item(), 4), 'valid': round(v, 4)})
+            log.append({'step': s + 1, 'tokens': (s + 1) * batch * T, 'train': round(loss.item(), 4), 'valid': round(v, 4), **(probe(p) if probe else {})})
             print(label, log[-1], f'{time.time() - t0:.0f} s', flush=True)
     return p, log, time.time() - t0
 
@@ -546,18 +547,70 @@ def cmd_sums(a):
         export(os.path.join(ROOT, f'public/models/{name}.bin'), p, cfg, None, {'trained': time.strftime('%Y-%m-%d'), 'steps': a.steps, 'log': log, 'seconds': round(secs)})
 
 
+# ---------------------------------------------------------------- copying (induction heads)
+
+COPY_WORDS = 64
+
+
+def copy_words(tok):
+    """The copying model's vocabulary in use: 64 whole words of four or more letters from the story tokenizer."""
+    words = [i for i, t in enumerate(tok.tokens) if t.startswith(' ') and len(t) >= 5 and t[1:].isalpha() and t[1:].islower()]
+    return words[:COPY_WORDS]
+
+
+def copy_stream(words, seed, count):
+    """Runs of 4 to 16 random words, each followed by 0 to 12 other random words and then the same run again. Nothing
+    but exact repetition can be predicted, so a model that learns anything learns to copy; ordinary text has repeats
+    too (names, phrases), which is how large models come by the same skill."""
+    import numpy as np
+    r = np.random.default_rng(seed)
+    out = []
+    for _ in range(count):
+        run = r.choice(words, int(r.integers(4, 17)))
+        out += [run, r.choice(words, int(r.integers(0, 13))), run]
+    return np.concatenate(out).astype(np.int32)
+
+
+def cmd_copy(a):
+    import mlx.core as mx
+    import numpy as np
+    merges = json.load(open(os.path.join(a.work, 'merges.json')))
+    tok = Tokenizer(merges)
+    words = np.array(copy_words(tok))
+    batch = 128
+    cfg = dict(STORY, context=48, width=128, layers=2, heads=4, hidden=512)
+    stream = copy_stream(words, 1, 400_000)
+    valid = copy_stream(words, 2, 5_000)
+    # Fixed test: 32 runs of 10 random words, 3 other words, then the run again. The log records the mean loss on the
+    # first run (after its first word) and on the repeat (after its first word); the first word of either cannot be
+    # predicted.
+    r = np.random.default_rng(5)
+    X = r.choice(words, (32, 10))
+    tests = np.concatenate([X, r.choice(words, (32, 3)), X], axis=1).astype(np.int32)
+
+    def probe(p):
+        x, y = mx.array(tests[:, :-1]), mx.array(tests[:, 1:])
+        logits = forward(p, cfg, x)
+        nll = (mx.logsumexp(logits, axis=-1) - mx.take_along_axis(logits, y[..., None], axis=-1)[..., 0])
+        return {'firstCopy': round(nll[:, :9].mean().item(), 4), 'secondCopy': round(nll[:, 13:].mean().item(), 4)}
+
+    p, log, secs = train(cfg, stream, valid, a.steps, batch, 1e-3, 4, log_every=50, label='copy', probe=probe)
+    meta = {'trained': time.strftime('%Y-%m-%d'), 'steps': a.steps, 'batch': batch, 'log': log, 'seconds': round(secs), 'words': [int(w) for w in words]}
+    back = export(os.path.join(ROOT, 'public/models/copy.bin'), p, cfg, merges, meta)
+    json.dump({'logits': fixture(back, cfg, [list(map(int, tests[0])), list(map(int, tests[1][:20]))])}, open(os.path.join(ROOT, '__tests__/language-models/fixtures/copy.json'), 'w'), indent=1)
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='cmd', required=True)
     c = sub.add_parser('corpus')
     c.add_argument('raw')
     c.add_argument('work')
-    for name in ('bpe', 'story', 'sweep', 'facts', 'sums'):
+    for name in ('bpe', 'story', 'sweep', 'facts', 'sums', 'copy'):
         s = sub.add_parser(name)
         s.add_argument('work')
-        s.add_argument('--steps', type=int, default={'story': 30000, 'sweep': 3000, 'facts': 8000, 'sums': 8000}.get(name, 0))
+        s.add_argument('--steps', type=int, default={'story': 30000, 'sweep': 3000, 'facts': 8000, 'sums': 8000, 'copy': 15000}.get(name, 0))
     a = ap.parse_args()
-    {'corpus': cmd_corpus, 'bpe': cmd_bpe, 'story': cmd_story, 'sweep': cmd_sweep, 'facts': cmd_facts, 'sums': cmd_sums}[a.cmd](a)
+    {'corpus': cmd_corpus, 'bpe': cmd_bpe, 'story': cmd_story, 'sweep': cmd_sweep, 'facts': cmd_facts, 'sums': cmd_sums, 'copy': cmd_copy}[a.cmd](a)
 
 
 if __name__ == '__main__':

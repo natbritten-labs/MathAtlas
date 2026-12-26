@@ -6,8 +6,9 @@ import { Model, Session, type Floats } from './model';
 import { reshape, sample, topIndices, entropyBits, logSoftmax, type Decoding } from './sampling';
 import { quantizedCopy, type LoadedModel } from './weights';
 import { makeRandom } from '@/lib/quantum-mechanics/random';
+import { fitProbe, probeAccuracy, probeScores } from './probe';
 
-export type ModelName = 'story' | 'facts' | 'sums-direct' | 'sums-working';
+export type ModelName = 'story' | 'facts' | 'sums-direct' | 'sums-working' | 'copy';
 
 export type Job =
   | { kind: 'info' }
@@ -18,7 +19,7 @@ export type Job =
   | { kind: 'tables' }
   | { kind: 'contextual'; texts: number[][] }
   | { kind: 'patch'; clean: number[]; corrupt: number[]; target: number; foil: number }
-  | { kind: 'heads'; seed: number; length: number }
+  | { kind: 'heads'; run: number[]; gap: number[] }
   | { kind: 'timing'; prompt: number[]; steps: number }
   | { kind: 'head'; ids: number[]; layer: number; head: number }
   | { kind: 'occlusion'; ids: number[] }
@@ -26,7 +27,8 @@ export type Job =
   | { kind: 'scores'; texts: number[][] }
   | { kind: 'tree'; ids: number[]; depth: number; branch: number }
   | { kind: 'many'; prompts: number[][]; steps: number; decoding: Decoding; seed: number; stop?: number[] }
-  | { kind: 'neuronTop'; corpus: number[][]; layer: number; keep?: number };
+  | { kind: 'neuronTop'; corpus: number[][]; layer: number; keep?: number }
+  | { kind: 'probe'; train: number[][]; trainLabels: (boolean | null)[][]; test: number[][]; testLabels: (boolean | null)[][] };
 
 /** Run one request. `model` is the loaded model the request names. */
 export function runJob(lm: LoadedModel, job: Job): unknown {
@@ -64,7 +66,7 @@ export function runJob(lm: LoadedModel, job: Job): unknown {
     case 'patch':
       return patchJob(m, job);
     case 'heads':
-      return headsJob(m, job.seed, job.length);
+      return headsJob(m, job.run, job.gap);
     case 'timing':
       return timingJob(m, job.prompt, job.steps);
     case 'head':
@@ -88,7 +90,40 @@ export function runJob(lm: LoadedModel, job: Job): unknown {
       return { nodes: tree(m, job.ids.slice(-C), Math.min(4, job.depth), Math.min(5, job.branch)) };
     case 'neuronTop':
       return neuronTop(m, job.corpus, job.layer, job.keep ?? 8);
+    case 'probe':
+      return probeJob(m, job);
   }
+}
+
+/**
+ * Fit one linear probe per layer (0 is the token and position vectors, before any layer) on the labelled tokens of
+ * the training texts, and score it on the test texts. Unlabelled (null) tokens are skipped.
+ */
+function probeJob(m: Model, job: Extract<Job, { kind: 'probe' }>) {
+  const { layers: L, width: d, context: C } = m.config;
+  const gather = (texts: number[][], labels: (boolean | null)[][]) => {
+    const rows: number[][] = Array.from({ length: L + 1 }, () => []);
+    const ys: boolean[] = [];
+    texts.forEach((ids, k) => {
+      const T = Math.min(ids.length, C);
+      const { trace } = m.forward(ids.slice(0, T), { trace: true });
+      for (let t = 0; t < T; t++) {
+        const y = labels[k][t];
+        if (y === null || y === undefined) continue;
+        ys.push(y);
+        for (let l = 0; l <= L; l++) for (let j = 0; j < d; j++) rows[l].push(trace!.residual[l][t * d + j]);
+      }
+    });
+    return { rows: rows.map((r) => Float32Array.from(r)), ys };
+  };
+  const tr = gather(job.train, job.trainLabels);
+  const te = gather(job.test, job.testLabels);
+  const layers = tr.rows.map((rows, l) => {
+    const probe = fitProbe(rows, tr.ys, d);
+    const scores = probeScores(probe, te.rows[l], d);
+    return { train: probeAccuracy(probeScores(probe, rows, d), tr.ys), test: probeAccuracy(scores, te.ys), probe, scores };
+  });
+  return { layers, trainCount: tr.ys.length, testCount: te.ys.length, trainYes: tr.ys.filter(Boolean).length, testYes: te.ys.filter(Boolean).length };
 }
 
 /**
@@ -244,45 +279,54 @@ function patchJob(m: Model, job: Extract<Job, { kind: 'patch' }>) {
 }
 
 /**
- * Scores for every head on a random sequence of tokens repeated twice (Olsson and others, 2022): how much each head
- * looks at the previous token, and how much, in the second copy, it looks at the token just after the earlier copy of
- * the current one (the induction pattern). Also the loss on the second copy with each head switched off.
+ * Following Olsson and others (2022). A run of tokens, a gap, then the run again. For every head: how much attention
+ * it pays to the token just before (a previous-token head) and, in the repeat, to the earlier copy of the current
+ * token (a duplicate-token head) and to the token after it (an induction head); and the loss on each copy with that
+ * head switched off.
  */
-function headsJob(m: Model, seed: number, length: number) {
-  const { layers: L, heads: H, vocab: V, context: C } = m.config;
-  const n = Math.max(4, Math.min(Math.floor(C / 2), length));
-  const rand = makeRandom(seed);
-  // Common tokens only (ids past the single characters), so the sequence is made of whole word pieces.
-  const first = Array.from({ length: n }, () => 100 + Math.floor(rand() * (V - 100)));
-  const ids = [...first, ...first];
+function headsJob(m: Model, run: number[], gap: number[]) {
+  const { layers: L, heads: H, context: C } = m.config;
+  const n = Math.min(run.length, Math.floor((C - gap.length) / 2));
+  const first = run.slice(0, n);
+  const ids = [...first, ...gap, ...first];
   const T = ids.length;
-  const { trace, logits } = m.forward(ids, { trace: true });
+  const shift = n + gap.length;
+  const { trace } = m.forward(ids, { trace: true });
   const prev = new Float32Array(L * H);
   const induction = new Float32Array(L * H);
+  const duplicate = new Float32Array(L * H);
   for (let l = 0; l < L; l++)
     for (let h = 0; h < H; h++) {
       const P = trace!.attention[l][h];
       let a = 0;
       let b = 0;
+      let c = 0;
       for (let t = 1; t < T; t++) a += P[t * T + t - 1];
-      for (let t = n; t < T; t++) b += P[t * T + (t - n + 1)];
+      for (let t = shift; t < T; t++) {
+        b += P[t * T + (t - shift + 1)];
+        c += P[t * T + (t - shift)];
+      }
       prev[l * H + h] = a / (T - 1);
       induction[l * H + h] = b / n;
+      duplicate[l * H + h] = c / n;
     }
-  const secondLoss = (lg: Floats) => {
+  // Loss on each copy after its first token (which nothing can predict): positions 1..n−1 and shift+1..T−1.
+  const copies = (ls: Float32Array) => {
+    let f = 0;
     let s = 0;
-    for (let t = n; t < T - 1; t++) s -= logSoftmax(lg.subarray(t * V, (t + 1) * V))[ids[t + 1]];
-    return s / (n - 1);
+    for (let t = 0; t < n - 1; t++) f += ls[t];
+    for (let t = shift; t < T - 1; t++) s += ls[t];
+    return [f / (n - 1), s / (n - 1)] as const;
   };
-  const firstLoss = (lg: Floats) => {
-    let s = 0;
-    for (let t = 0; t < n - 1; t++) s -= logSoftmax(lg.subarray(t * V, (t + 1) * V))[ids[t + 1]];
-    return s / (n - 1);
-  };
-  const base = secondLoss(logits);
-  const ablated = new Float32Array(L * H);
-  for (let k = 0; k < L * H; k++) ablated[k] = secondLoss(m.forward(ids, { ablate: new Set([k]) }).logits);
-  return { ids, n, prev, induction, base, firstLoss: firstLoss(logits), ablated };
+  const base = copies(losses(m, ids));
+  const firstOff = new Float32Array(L * H);
+  const secondOff = new Float32Array(L * H);
+  for (let k = 0; k < L * H; k++) {
+    const [f, s] = copies(losses(m, ids, new Set([k])));
+    firstOff[k] = f;
+    secondOff[k] = s;
+  }
+  return { ids, n, shift, prev, induction, duplicate, first: base[0], second: base[1], firstOff, secondOff };
 }
 
 /** Time generating `steps` tokens with and without the key–value cache. */

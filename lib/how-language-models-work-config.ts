@@ -82,7 +82,7 @@ export const HOW_LANGUAGE_MODELS_WORK_PAGES: LessonInfo[] = [
     slug: 'looking-inside',
     title: 'Looking Inside',
     shortTitle: 'Looking Inside',
-    description: 'Find the heads that copy repeated patterns by switching them off, locate where a fact flows with activation patching, and read a property off the residual stream with a probe',
+    description: 'Find the heads a model needs to copy by switching them off, trace where a word’s influence flows with activation patching, and read a property off the residual stream with a probe',
     demoCount: 3,
   },
   {
@@ -117,7 +117,7 @@ export const HOW_LANGUAGE_MODELS_WORK_PAGES: LessonInfo[] = [
     slug: 'what-nobody-knows-yet',
     title: 'What Nobody Knows Yet',
     shortTitle: 'Open Questions',
-    description: 'Follow the history from Markov to reasoning models with dates and sources, see how far a scaling fit can be trusted, and catch a test that leaked into training',
+    description: 'Follow the history from Markov to reasoning models with dates and sources, project when public text could run out, and test whether passages leaked into a model’s training',
     demoCount: 3,
   },
 ];
