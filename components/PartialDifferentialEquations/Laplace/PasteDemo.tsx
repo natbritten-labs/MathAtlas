@@ -1,10 +1,13 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useDeferredValue, useMemo, useState } from 'react';
 import { paste } from '@/lib/pdes/laplace';
 import { Callout, clamp, DemoControls, DemoFrame, DemoNote, Grip, INK, Keep, LabeledSlider, OptionGroup, paste as put, picture, Stage } from '../shared/kit';
 
 const [W, H] = [180, 112];
+/** Points of the picture for each unit of length. */
+const FINE = 1.5;
+const [NX, NY] = [W * FINE, H * FINE];
 type Rgb = [number, number, number];
 const mix = (a: Rgb, b: Rgb, t: number): Rgb => [0, 1, 2].map((c) => a[c] + clamp(t, 0, 1) * (b[c] - a[c])) as Rgb;
 /** Clouds out of a few waves. */
@@ -34,29 +37,32 @@ function morning(x: number, y: number): Rgb {
 type Way = 'cut' | 'blend' | 'fill';
 /** Moves a piece of one picture into another. Laplace's equation takes care of the seam. */
 export function PasteDemo() {
-  const [[x, y], setPlace] = useState<[number, number]>([62, 42]);
+  const [place, setPlace] = useState<[number, number]>([62, 42]);
+  const [x, y] = place;
   const [way, setWay] = useState<Way>('cut');
   const [r, setR] = useState(27);
+  // The grip follows the finger at once, the picture as fast as it can be solved.
+  const [px, py] = useDeferredValue(place);
   const image = useMemo(() => {
-    const channels = [0, 1, 2].map(() => new Float64Array(W * H));
-    const patch = [0, 1, 2].map(() => new Float64Array(W * H));
-    const mask = new Uint8Array(W * H);
-    for (let i = 0; i < W * H; i++) {
-      const [a, b] = [i % W, Math.floor(i / W)];
+    const channels = [0, 1, 2].map(() => new Float64Array(NX * NY));
+    const patch = [0, 1, 2].map(() => new Float64Array(NX * NY));
+    const mask = new Uint8Array(NX * NY);
+    for (let i = 0; i < NX * NY; i++) {
+      const [a, b] = [((i % NX) + 0.5) / FINE, (Math.floor(i / NX) + 0.5) / FINE];
       const e = evening(a, b);
-      const m = morning(a - x, b - y);
-      const inside = Math.hypot(a - x, (b - y - 2) / 1.12) < r;
+      const m = morning(a - px, b - py);
+      const inside = Math.hypot(a - px, (b - py - 2) / 1.12) < r;
       mask[i] = inside ? 1 : 0;
       for (let c = 0; c < 3; c++) {
         channels[c][i] = inside && way === 'cut' ? m[c] : e[c];
         patch[c][i] = m[c];
       }
     }
-    if (way !== 'cut') channels.forEach((q, c) => paste(q, W, H, mask, way === 'blend' ? patch[c] : null));
-    return picture(W, H, (d) => {
-      for (let i = 0; i < W * H; i++) d.set([255 * clamp(channels[0][i], 0, 1), 255 * clamp(channels[1][i], 0, 1), 255 * clamp(channels[2][i], 0, 1), 255], 4 * i);
+    if (way !== 'cut') channels.forEach((q, c) => paste(q, NX, NY, mask, way === 'blend' ? patch[c] : null));
+    return picture(NX, NY, (d) => {
+      for (let i = 0; i < NX * NY; i++) d.set([255 * clamp(channels[0][i], 0, 1), 255 * clamp(channels[1][i], 0, 1), 255 * clamp(channels[2][i], 0, 1), 255], 4 * i);
     });
-  }, [x, y, way, r]);
+  }, [px, py, way, r]);
   const to = (a: number, b: number) => setPlace([clamp(a, 20, W - 20), clamp(b, 20, H - 20)]);
   return (
     <DemoFrame>
@@ -78,7 +84,7 @@ export function PasteDemo() {
             fill: 'No patch at all: the hole is a sheet stretched over the colours at its rim. That is good enough for a smooth sky, and too smooth where hills or clouds should be.',
           }[way]}
         </Callout>
-        <DemoNote>Each of the three colours is a height. Inside the patch the program solves Δu = Δ(patch), with the evening’s colours held at the rim. Both pictures are drawn by formulas, {W} × {H} points. The method is by Pérez, Gangnet and Blake (2003), and photo editors use it to remove blemishes.</DemoNote>
+        <DemoNote>Each of the three colours is a height. Inside the patch the program solves Δu = Δ(patch), with the evening’s colours held at the rim. Both pictures are drawn by formulas, {NX} × {NY} points. The method is by Pérez, Gangnet and Blake (2003), and photo editors use it to remove blemishes.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

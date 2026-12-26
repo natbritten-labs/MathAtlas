@@ -92,6 +92,7 @@ export function ObstacleDemo() {
           }}
           height={366}
           distance={5.6}
+          wide={1.35}
           view={[-1.1, 0.55]}
         />
       </Pair>
@@ -140,7 +141,9 @@ export function ObstacleDemo() {
           <DemoStat value={fmt(Math.max(...sheet), 2)} label="highest point of the sheet" />
         </Stats>
         <Callout>
-          {contact === 0
+          {contact > 0 && !lumps.some((l) => l.kind === 'ball')
+            ? 'Where the sheet floats it obeys Laplace’s law, and where it touches it has to follow what lies under it. Nobody gives it the line between the two. Put a ball under it to see it leave without a kink.'
+            : contact === 0
             ? 'Nothing touches the sheet, so it obeys Laplace’s law everywhere, with the rain as a source.'
             : 'Where the sheet touches the ball it follows the ball, and where it leaves it does so without a kink. Nobody gives it the line where that happens. The line is part of the answer, and that makes the problem hard.'}
         </Callout>

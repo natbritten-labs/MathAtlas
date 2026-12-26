@@ -120,7 +120,8 @@ export function SoapFilmDemo() {
         }}
         wire
         height={420}
-        distance={5}
+        distance={4.2}
+        wide={1.4}
         view={[-1.1, 0.5]}
       />
       <Panel title="The wire unrolled: the handles can be dragged here too">

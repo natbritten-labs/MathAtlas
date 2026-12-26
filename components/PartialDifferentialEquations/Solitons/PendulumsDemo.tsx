@@ -55,38 +55,38 @@ export function PendulumsDemo() {
     }
     return { points: new Float32Array(30 * N), triangles };
   }, []);
+  const L = 0.85;
   const place = (i: number) => ((i / (N - 1)) * 2 - 1) * 2.7;
   const move = (points: Float32Array, colours: Float32Array) => {
     const u = chain.current!.now;
     for (let i = 0; i < N; i++) {
       const [s, c] = [Math.sin(u[i]), Math.cos(u[i])];
       const x = place(i);
-      const L = 0.72;
-      const r = 0.05;
+      const r = 0.07;
       const put = (k: number, a: number, along: number, across: number) => {
         const o = 3 * (10 * i + k);
         points[o] = x + a;
         points[o + 1] = along * s + across * c;
         points[o + 2] = -along * c + across * s;
       };
-      put(0, -0.009, 0, 0);
-      put(1, 0.009, 0, 0);
-      put(2, -0.009, L, 0);
-      put(3, 0.009, L, 0);
-      put(4, -0.021, L, 0);
-      put(5, 0.021, L, 0);
+      put(0, -0.012, 0, 0);
+      put(1, 0.012, 0, 0);
+      put(2, -0.012, L, 0);
+      put(3, 0.012, L, 0);
+      put(4, -0.024, L, 0);
+      put(5, 0.024, L, 0);
       put(6, 0, L - r, 0);
       put(7, 0, L + r, 0);
       put(8, 0, L, r);
       put(9, 0, L, -r);
-      const [p, g, b] = colourAt(NERVE, 0.45 + 0.27 * (1 - c));
+      const [p, g, b] = colourAt(NERVE, 0.56 + 0.21 * (1 - c));
       for (let k = 0; k < 10; k++) colours.set([(p / 255) ** 1.6, (g / 255) ** 1.6, (b / 255) ** 1.6], 3 * (10 * i + k));
     }
   };
   const threads = () => {
     const u = chain.current!.now;
     const tips: number[] = [];
-    for (let i = 0; i < N; i++) tips.push(place(i), 0.72 * Math.sin(u[i]), -0.72 * Math.cos(u[i]));
+    for (let i = 0; i < N; i++) tips.push(place(i), L * Math.sin(u[i]), -L * Math.cos(u[i]));
     return [{ points: [-2.8, 0, 0, 2.8, 0, 0], colour: INK.wall }, { points: tips, colour: INK.now }];
   };
   const turns = Array.from(c0.now, (v) => v / TURN);
@@ -96,7 +96,7 @@ export function PendulumsDemo() {
   return (
     <DemoFrame>
       <div ref={box}>
-        <Surface3D label="A row of pendulums on a rubber band" model={model} move={move} threads={threads} height={360} distance={6.2} view={[-1.3, 0.3]} />
+        <Surface3D label="A row of pendulums on a rubber band" model={model} move={move} threads={threads} height={360} distance={4.7} wide={1.9} view={[-1.28, 0.26]} />
         <Panel title="How far each pendulum has turned, along the row">
           <Stage label="Angle along the row, in whole turns" height={() => 160} draw={(ctx, w, h) => {
             const ticks = Array.from({ length: Math.floor(hi) - Math.ceil(lo) + 1 }, (_, i) => Math.ceil(lo) + i).filter((_, i, a) => i % Math.ceil(a.length / 6) === 0);
