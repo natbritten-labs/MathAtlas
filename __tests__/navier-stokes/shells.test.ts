@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Dyadic, Sabra, geometricLimit, logSlope } from '@/lib/navier-stokes/shells';
+import { Dyadic, Sabra, cascadeTimes, geometricLimit, logSlope, measureCascade } from '@/lib/navier-stokes/shells';
 
 describe('Sabra shell model', () => {
   it('conserves energy exactly without viscosity and forcing', () => {
@@ -33,6 +33,24 @@ describe('Sabra shell model', () => {
     const mid = flux.slice(3, 14);
     const mean = mid.reduce((a, b) => a + b, 0) / mid.length;
     for (const f of mid) expect(Math.abs(f / mean - 1)).toBeLessThan(0.1);
+  });
+
+  it('waits long enough to measure a true slope, at every strength of stirring', () => {
+    for (const forcing of [1e-3, 5e-3, 20e-3]) {
+      const { spinUp, settle } = cascadeTimes(forcing);
+      const m = new Sabra({ shells: 21, nu: 1e-5, forcing });
+      while (m.averagedTime < settle) {
+        const h = m.step();
+        if (m.t > spinUp) m.accumulate(h);
+      }
+      for (let check = 0; check < 4; check++) {
+        const { end, slope } = measureCascade(m);
+        expect(end).toBeLessThan(15);
+        expect(slope).toBeGreaterThan(-1.85);
+        expect(slope).toBeLessThan(-1.6);
+        for (const until = m.averagedTime + settle / 2; m.averagedTime < until; ) m.accumulate(m.step());
+      }
+    }
   });
 
   it('fits log-log slopes exactly for a power law', () => {

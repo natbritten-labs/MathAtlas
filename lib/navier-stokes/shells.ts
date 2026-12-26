@@ -240,6 +240,24 @@ export function logSlope(xs: ArrayLike<number>, ys: ArrayLike<number>, from: num
   return den !== 0 ? (m * sxy - sx * sy) / den : NaN;
 }
 
+/**
+ * How long to wait before averaging, and how long to average before reading off a slope. Stirred
+ * from near rest, the cascade first reaches the small scales at about t = 12/√forcing, whatever the
+ * viscosity. Averages that begin earlier, or that cover only one or two bursts, give no true slope.
+ */
+export const cascadeTimes = (forcing: number) => ({ spinUp: 14 / Math.sqrt(forcing), settle: 9.5 / Math.sqrt(forcing) });
+
+/**
+ * The inertial range in the averages of a Sabra model, from shell 3 to the last shell where at least
+ * nine tenths of the flux is left, and the slope of E(k) = |u|²/k over it. NaN if the range is short.
+ */
+export function measureCascade(model: Sabra): { end: number; slope: number } {
+  const { k, meanFlux: flux, meanSquare } = model;
+  let end = 3;
+  while (end + 1 < k.length && flux[end + 1] > 0.9 * flux[3]) end++;
+  return { end, slope: end >= 6 ? logSlope(k, meanSquare.map((v, n) => v / k[n]), 3, end) : NaN };
+}
+
 /* ------------------------------------------------------------------------------------------------
  * The dyadic model
  * ---------------------------------------------------------------------------------------------- */
