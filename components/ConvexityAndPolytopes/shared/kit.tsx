@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { polyline, SMALL, label, clamp } from '@/components/Relativity/shared/kit';
 
 export { arrow, Callout, clamp, disc, fmt, Grip, Keep, KeepPoint, Key, label, LabeledSlider, Legend, line, Pair, Panel, PlayButtons, polyline, SMALL, Stage, useRunning, useSimLoop } from '@/components/Relativity/shared/kit';
@@ -83,6 +83,27 @@ export const tiny = (v: number): string => {
   return `${(v / 10 ** e).toFixed(1)} × 10⁻${String(-e).split('').map((c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(c)]).join('')}`;
 };
 export const plural = (n: number, one: string, many = `${one}s`): string => `${n.toLocaleString('en-US')} ${n === 1 ? one : many}`;
+
+/**
+ * Long work in short slices, a few milliseconds in each frame, so that sliders and scrolling never wait for it.
+ * `step` does one piece and says whether that was the last; `show` is called after each slice. New work replaces old.
+ */
+export function useSlices(): (step: () => boolean, show: (ready: boolean) => void) => () => void {
+  const frame = useRef(0);
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
+  return useCallback((step, show) => {
+    cancelAnimationFrame(frame.current);
+    const slice = () => {
+      const end = performance.now() + 8;
+      let ready = step();
+      while (!ready && performance.now() < end) ready = step();
+      show(ready);
+      if (!ready) frame.current = requestAnimationFrame(slice);
+    };
+    frame.current = requestAnimationFrame(slice);
+    return () => cancelAnimationFrame(frame.current);
+  }, []);
+}
 
 /** A value that glides to its target. `now` is where it is; `go` starts it moving, or jumps for readers who want less motion. */
 export function useGlide(start: number, seconds = 0.9): { now: number; go: (to: number) => void; set: (to: number) => void; moving: boolean } {

@@ -1,11 +1,11 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { regular, type P2 } from '@/lib/polytopes/flat';
 import { BODIES, sample, type Body } from '@/lib/polytopes/many';
 import { direction, dot, mean, random, unit } from '@/lib/polytopes/vec';
-import { Callout, chart, disc, fmt, frame2, INK, Key, LabeledSlider, Legend, Pair, Panel, polygon, Stage } from '../shared/kit';
+import { Callout, chart, disc, fmt, frame2, INK, Key, LabeledSlider, Legend, Pair, Panel, polygon, Stage, useSlices } from '../shared/kit';
 
 const DIMS = [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 70, 100, 150, 200, 300, 500, 1000];
 const OUTLINE: Record<Body, P2[]> = {
@@ -30,7 +30,9 @@ export function PeelDemo() {
     const rnd = random(77);
     return Array.from({ length: DOTS }, () => ({ u: rnd(), at: rnd() * out.length }));
   }, [out]);
-  const counts = useMemo(() => {
+  const [counts, setCounts] = useState<readonly number[]>(() => new Array<number>(BINS).fill(0));
+  const slices = useSlices();
+  useEffect(() => {
     const rnd = random(d + 5);
     const n = d > 200 ? 3000 : 8000;
     const c = new Array<number>(BINS).fill(0);
@@ -40,13 +42,17 @@ export function PeelDemo() {
       const m = mean(way.map((v) => [v]))[0];
       way = unit(way.map((v) => v - m));
     }
-    for (let i = 0; i < n; i++) {
+    let done = 0;
+    return slices(() => {
       const x = dot(sample(body, d, rnd), way);
       const b = Math.floor(((x + WIDE) / (2 * WIDE)) * BINS);
       if (b >= 0 && b < BINS) c[b]++;
-    }
-    return c.map((v) => (v * BINS) / (n * 2 * WIDE));
-  }, [body, d]);
+      return ++done >= n;
+    }, (ready) => {
+      // A handful of points would only flicker.
+      if (ready || done > 400) setCounts(c.map((v) => (v * BINS) / (done * 2 * WIDE)));
+    });
+  }, [body, d, slices]);
   const skin = 1 - (1 - peel / 100) ** d;
   return (
     <DemoFrame>

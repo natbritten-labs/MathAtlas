@@ -5,7 +5,7 @@ import { ActionButton, DemoControls, DemoFrame, DemoNote, DemoStat } from '@/com
 import { stepBounds, stepsBetween, wayBetween } from '@/lib/polytopes/puzzles';
 import { meshFromWalls, type Mesh } from '@/lib/polytopes/solids';
 import { add, direction, norm, random, scale, unit } from '@/lib/polytopes/vec';
-import { Callout, chart, INK, Key, LabeledSlider, Legend, Pair, Panel, plural, Stage } from '../shared/kit';
+import { Callout, chart, INK, Key, LabeledSlider, Legend, Pair, Panel, plural, Stage, useSlices } from '../shared/kit';
 import { Scene3, type Shape3 } from '../shared/Scene3';
 import { solid } from '../shared/solid';
 
@@ -15,9 +15,15 @@ const build = (dirs: Dirs): Mesh | null => {
   const m = meshFromWalls(dirs.map((normal) => ({ normal, offset: 1 })));
   return m && m.faces.length === dirs.length && Math.max(...m.points.map(norm)) < 4.5 ? m : null;
 };
+/** Directions spread evenly and then shaken, as walls thrown quite at random hardly ever close up tightly. */
 const throwDirs = (n: number, rnd: () => number): Dirs => {
-  for (;;) {
-    const dirs = Array.from({ length: n }, () => direction(3, rnd));
+  for (let loose = 0.9; ; loose *= 0.9) {
+    const turn = 2 * Math.PI * rnd();
+    const dirs = Array.from({ length: n }, (_, i) => {
+      const z = 1 - (2 * i + 1) / n;
+      const [r, a] = [Math.sqrt(1 - z * z), turn + i * 2.399963];
+      return unit(add([r * Math.cos(a), r * Math.sin(a), z], scale(direction(3, rnd), loose * rnd())));
+    });
     if (build(dirs)) return dirs;
   }
 };
@@ -33,19 +39,31 @@ export function FarCornersDemo() {
   const m = useMemo(() => build(dirs)!, [dirs]);
   const g = useMemo(() => stepsBetween(m), [m]);
   const path = useMemo(() => wayBetween(g.near, g.steps, g.pair[0], g.pair[1]), [g]);
+  const slices = useSlices();
+  const [busy, setBusy] = useState(false);
   const search = () => {
     let best = dirs;
     // Count how many pairs are that far apart, so that the search can see it is getting warmer.
     const score = (s: ReturnType<typeof stepsBetween>) => s.across * 1000 + s.steps.flat().filter((v) => v === s.across).length;
     let mark = score(g);
-    for (let i = 0; i < TRIES; i++) {
+    let i = 0;
+    setBusy(true);
+    slices(() => {
       const next = Math.random() < 0.1 ? throwDirs(n, Math.random) : best.map((v) => (Math.random() < 0.25 ? unit(add(v, scale(direction(3, Math.random), 0.5 * Math.random()))) : v));
       const mesh = build(next);
-      if (!mesh) continue;
-      const s = score(stepsBetween(mesh));
-      if (s >= mark) [mark, best] = [s, next];
-    }
-    setFound({ n, dirs: best, tried: tried + TRIES });
+      if (mesh) {
+        const s = score(stepsBetween(mesh));
+        if (s >= mark) [mark, best] = [s, next];
+      }
+      return ++i >= TRIES;
+    }, (ready) => {
+      setFound({ n, dirs: best, tried: tried + i });
+      if (ready) setBusy(false);
+    });
+  };
+  const stop = () => {
+    slices(() => true, () => undefined);
+    setBusy(false);
   };
   const size = 1 / Math.max(...m.points.map(norm));
   const shape = useMemo<Shape3>(() => {
@@ -80,10 +98,10 @@ export function FarCornersDemo() {
         </Panel>
       </Pair>
       <DemoControls>
-        <LabeledSlider label="Faces of the solid" value={n} min={5} max={24} onValueChange={setN} />
+        <LabeledSlider label="Faces of the solid" value={n} min={5} max={24} onValueChange={(v) => { stop(); setN(v); }} />
         <div className="flex flex-wrap gap-2">
-          <ActionButton primary onClick={search}>Look for one that is longer to cross</ActionButton>
-          <ActionButton onClick={() => setFound({ n, dirs: throwDirs(n, Math.random), tried: 1 })}>Start from another solid</ActionButton>
+          <ActionButton primary disabled={busy} onClick={search}>Look for one that is longer to cross</ActionButton>
+          <ActionButton onClick={() => { stop(); setFound({ n, dirs: throwDirs(n, Math.random), tried: 1 }); }}>Start from another solid</ActionButton>
         </div>
         <LabeledSlider label="Dimension, for the second picture" value={d} min={2} max={60} onValueChange={setD} />
         <Legend>

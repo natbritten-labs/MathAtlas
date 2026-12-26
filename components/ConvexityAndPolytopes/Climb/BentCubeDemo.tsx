@@ -1,11 +1,11 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { climb, kleeMinty, kleeMintyStart, RULES, shake, startsAt, type Rule } from '@/lib/polytopes/climb';
 import { meshFromWalls } from '@/lib/polytopes/solids';
 import { gaussian, norm, random, scale } from '@/lib/polytopes/vec';
-import { Callout, chart, clamp, HUES, INK, Key, LabeledSlider, Legend, Pair, Panel, PlayButtons, Stage, useSimLoop } from '../shared/kit';
+import { Callout, chart, clamp, HUES, INK, Key, LabeledSlider, Legend, Pair, Panel, PlayButtons, Stage, useSimLoop, useSlices } from '../shared/kit';
 import { Scene3, type Shape3 } from '../shared/Scene3';
 import { solid } from '../shared/solid';
 
@@ -64,15 +64,22 @@ export function BentCubeDemo() {
     s.labels = small.path.slice(0, k + 1).map((p, i) => ({ at: scale(p, 1.16), text: String(i), colour: i ? INK.answer : INK.partner }));
     return s;
   }, [small, k]);
-  const table = useMemo(() => RULES.map((r) => ({
-    rule: r.id,
-    steps: Array.from({ length: MOST - 1 }, (_, i): [number, number] => {
-      const p = program(i + 2, lean, SHAKES[level], seed);
-      const run = p && climb(p, kleeMintyStart(i + 2), r.id, random(3), 5000);
-      return [i + 2, run && run.end === 'top' ? run.path.length - 1 : NaN];
-    }),
-  })), [lean, level, seed]);
-  const mine = table.find((t) => t.rule === rule)!.steps[n - 2][1];
+  // Thousands of steps for each rule: a slice at a time, with the old picture standing until the new one is done.
+  const [table, setTable] = useState<readonly { rule: Rule; steps: [number, number][] }[] | null>(null);
+  const slices = useSlices();
+  useEffect(() => {
+    const rows = RULES.map((r) => ({ rule: r.id, steps: [] as [number, number][] }));
+    let i = 0;
+    return slices(() => {
+      const row = rows[i % rows.length];
+      const dim = 2 + Math.floor(i / rows.length);
+      const p = program(dim, lean, SHAKES[level], seed);
+      const run = p && climb(p, kleeMintyStart(dim), row.rule, random(3), 5000);
+      row.steps.push([dim, run && run.end === 'top' ? run.path.length - 1 : NaN]);
+      return ++i >= rows.length * (MOST - 1);
+    }, (ready) => ready && setTable(rows));
+  }, [lean, level, seed, slices]);
+  const mine = table?.find((t) => t.rule === rule)!.steps[n - 2][1] ?? NaN;
   const name = RULES.find((r) => r.id === rule)!.name;
   return (
     <DemoFrame>
@@ -89,7 +96,7 @@ export function BentCubeDemo() {
                 const c = chart(ctx, w, h, { x: [1.8, MOST + 0.2], y: [-0.25, 3.6], xTicks: [2, 4, 6, 8, 10], yTicks: [0, 1, 2, 3], yText: (v) => (10 ** v).toLocaleString('en-US'), yName: 'steps (each line is ten times the last)', xName: 'dimension' });
                 c.curve(Array.from({ length: MOST - 1 }, (_, i): [number, number] => [i + 2, Math.log10(2 ** (i + 2) - 1)]), INK.law, 1.6, [6, 5]);
                 c.upright(n, INK.mute);
-                for (const t of [...table].reverse()) {
+                for (const t of [...table ?? []].reverse()) {
                   const pts = t.steps.map(([a, b]): [number, number] => [a, Math.log10(b)]);
                   c.curve(pts, tone(t.rule), t.rule === rule ? 3.2 : 1.6);
                   pts.forEach(([a, b]) => Number.isFinite(b) && c.dot(a, b, tone(t.rule), t.rule === rule ? 4.5 : 2.6));
@@ -115,7 +122,9 @@ export function BentCubeDemo() {
           <DemoStat value={(2 ** n).toLocaleString('en-US')} label="corners the unshaken cube has" />
         </div>
         <Callout>
-          {level === 0
+          {!table
+            ? 'Counting the steps of every rule…'
+            : level === 0
             ? mine === 2 ** n - 1
               ? `It visits all ${(2 ** n).toLocaleString('en-US')} corners. Every step climbs, but as little as it can. One more dimension doubles the work.`
               : 'This rule is not fooled by this cube. Others have been bent to fool it.'
