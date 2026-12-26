@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
 import { calibrationError, truth, type FactKind, type Person } from '@/lib/language-models/facts';
-import { Axes, Board, Caption, Key, ModelGate, Panels, PixelSvg, linear, probText } from '../shared/Kit';
+import { Axes, Board, Caption, Key, ModelGate, Panels, PixelSvg, linear, probText, Settled } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 import { STEPS, STOP, ask, grade, sampleGroups } from './factsKit';
@@ -90,13 +90,15 @@ export function WhyItMakesThingsUp() {
       <DemoControls>
         <OptionGroup aria-label="Question" value={kind} onValueChange={setKind} options={[{ value: 'town', label: 'Where do they live?' }, { value: 'trade', label: 'What is their trade?' }]} />
         <ActionButton onClick={() => setSeed((s) => s + 1)}>Ask a new sample of people</ActionButton>
-        <DemoCallout>
-          {!unseen || !top
-            ? 'Asking the village model…'
-            : `For people whose fact appeared ${top.g} times, the model is right ${Math.round(100 * top.acc)}% of the time. For people it never read about it is right ${Math.round(100 * unseen.acc)}% of the time, about chance, yet it never says it does not know: it always names a ${kind}, with ${Math.round(100 * unseen.conf)}% confidence on average. ${
-                unseen.conf < 2.5 / Math.max(1, options.length) ? 'Its confidence there is low, close to guessing among the options, so its probabilities are honest even though its words are not.' : 'Its confidence there is higher than its accuracy: it is overconfident about what it cannot know.'
-              }`}
-        </DemoCallout>
+        <Settled lm={lm}>
+          <DemoCallout>
+            {!unseen || !top
+              ? 'Asking the village model…'
+              : `For people whose fact appeared ${top.g} times, the model is right ${Math.round(100 * top.acc)}% of the time. For people it never read about it is right ${Math.round(100 * unseen.acc)}% of the time, about chance, yet it never says it does not know: it always names a ${kind}, with ${Math.round(100 * unseen.conf)}% confidence on average. ${
+                  unseen.conf < 2.5 / Math.max(1, options.length) ? 'Its confidence there is low, close to guessing among the options, so its probabilities are honest even though its words are not.' : 'Its confidence there is higher than its accuracy: it is overconfident about what it cannot know.'
+                }`}
+          </DemoCallout>
+        </Settled>
         <DemoNote>
           Confidence is the probability the model gives to the answer it writes, letter by letter. Its overall calibration error on these {graded.length} answers is {Number.isFinite(ece) ? `${(100 * ece).toFixed(1)} percentage points` : '…'}{' '}
           (the average gap between confidence and accuracy, weighted by how many answers fall in each band of confidence). The village, its people and its towns are made up.

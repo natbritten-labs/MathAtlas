@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, LabeledSlider } from '@/components/shared/DemoControls';
 import { note, question, type Person } from '@/lib/language-models/facts';
-import { Axes, Board, Caption, Ink, Key, ModelGate, PixelSvg, linear, pathThrough, probText, useSeen } from '../shared/Kit';
+import { Axes, Board, Caption, Ink, Key, ModelGate, PixelSvg, linear, pathThrough, probText, useSeen, Settled } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 import { CHARS } from '../Training/charData';
@@ -41,6 +41,7 @@ export function WindowForgets() {
     seen && group.length ? { kind: 'many', prompts: GAPS.flatMap((g) => group.map((_, i) => CHARS.encode(build(i, g)))), steps: STEPS, decoding: { temperature: 0 }, seed: 1, stop: STOP } : null,
     'window',
     600,
+    true,
   ).result;
   const rates = all ? GAPS.map((_, k) => grade(group, 'town', all.outputs.slice(k * PEOPLE, (k + 1) * PEOPLE), all.probs.slice(k * PEOPLE, (k + 1) * PEOPLE)).filter((x) => x.right).length / PEOPLE) : null;
 
@@ -102,17 +103,19 @@ export function WindowForgets() {
       <DemoControls>
         <LabeledSlider label="Characters of other notes before the question" value={gap} min={0} max={MOST} step={4} onValueChange={setGap} />
         <ActionButton onClick={() => setWho((k) => k + 1)}>Someone else</ActionButton>
-        <DemoCallout>
-          {answerJob.error
-            ? `The model could not run: ${answerJob.error}.`
-            : !person || !one
-              ? 'Asking the village model…'
-              : state === 'whole'
-                ? `The note is inside the window, and the model ${one.right ? 'reads the answer off it' : `still gets it wrong: it says ${one.answer}`}. Now put more text between the note and the question.`
-                : state === 'part'
-                  ? `The first ${lost} characters of the note have slid out of the window. ${one.right ? `What is left still gives ${person.town} away.` : `The model answers ${one.answer}, ${probText(one.confidence)} sure.`}`
-                  : `The note is gone${one.right ? `, and the model says ${one.answer}, right only by luck` : `. The model was told that ${person.name} lives in ${person.town}, and says ${one.answer}`}. It does not say it has forgotten, because nothing in the window tells it there was anything to remember.`}
-        </DemoCallout>
+        <Settled lm={lm}>
+          <DemoCallout>
+            {answerJob.error
+              ? `The model could not run: ${answerJob.error}.`
+              : !person || !one
+                ? 'Asking the village model…'
+                : state === 'whole'
+                  ? `The note is inside the window, and the model ${one.right ? 'reads the answer off it' : `still gets it wrong: it says ${one.answer}`}. Now put more text between the note and the question.`
+                  : state === 'part'
+                    ? `The first ${lost} characters of the note have slid out of the window. ${one.right ? `What is left still gives ${person.town} away.` : `The model answers ${one.answer}, ${probText(one.confidence)} sure.`}`
+                    : `The note is gone${one.right ? `, and the model says ${one.answer}, right only by luck` : `. The model was told that ${person.name} lives in ${person.town}, and says ${one.answer}`}. It does not say it has forgotten, because nothing in the window tells it there was anything to remember.`}
+          </DemoCallout>
+        </Settled>
         <DemoNote>
           Nothing in the model changes while it reads: its weights are fixed, and everything it knows about this conversation is in the window. Large models have windows of many thousands of tokens, some over a million, but the edge is just as
           sharp. Facts inside a long window can be missed too: Nelson Liu and colleagues (2023) found that several models used facts in the middle of a long text less well than facts at either end.

@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
 import { note, question, type Person } from '@/lib/language-models/facts';
 import { SearchIndex } from '@/lib/language-models/retrieval';
-import { Board, Caption, Ink, ModelGate, TextField, probText, useSeen } from '../shared/Kit';
+import { Board, Caption, Ink, ModelGate, TextField, probText, useSeen, Settled } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 import { CHARS } from '../Training/charData';
@@ -57,6 +57,7 @@ export function SearchThenAnswer() {
     seen && group.length ? { kind: 'many', prompts: tests.flatMap((t) => group.map((p, i) => CHARS.encode(build(t.spell ? misspell(p.name, i) : p.name, t.count)))), steps: STEPS, decoding: { temperature: 0 }, seed: 1, stop: STOP } : null,
     'search',
     600,
+    true,
   ).result;
   const scores = all ? tests.map((_, j) => grade(group, 'town', all.outputs.slice(j * N, (j + 1) * N), all.probs.slice(j * N, (j + 1) * N)).filter((x) => x.right).length) : null;
 
@@ -130,7 +131,9 @@ export function SearchThenAnswer() {
           <ActionButton onClick={() => setTyped(name.split(' ')[0])} disabled={!name.includes(' ')}>First name only</ActionButton>
         </div>
         <OptionGroup aria-label="Notes to give the model" value={k} onValueChange={setK} options={[{ value: 0, label: 'No notes' }, { value: 1, label: 'Best note' }, { value: 2, label: 'Best two' }]} />
-        <DemoCallout>{message}</DemoCallout>
+        <Settled lm={lm}>
+          <DemoCallout>{message}</DemoCallout>
+        </Settled>
         <DemoNote>
           Looking something up and putting it in front of the question is called retrieval-augmented generation (Patrick Lewis and colleagues, 2020). Large systems usually compare vectors of meaning, as in Meaning as Direction, and often
           ordinary word search as well. Either way the model can only use what the search hands it, and everything handed over takes up room in the window.

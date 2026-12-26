@@ -73,7 +73,9 @@ export function VectorArithmetic() {
           ))}
         </div>
         <DemoCallout>
-          {missing.length
+          {words.some((w) => !w.trim())
+            ? 'Fill in all three words.'
+            : missing.length
             ? `${missing.map((m) => `“${m}”`).join(' and ')} ${missing.length > 1 ? 'are' : 'is'} not a single token in this model’s vocabulary. Try common words from old stories.`
             : !out
               ? 'Loading the token vectors…'

@@ -119,7 +119,7 @@ export function FineTuneLive() {
             ? `Fine-tuning stopped: ${run.error}.`
             : !step
               ? 'Before fine-tuning, the story model treats the conversation as the start of a story: it carries on with whatever text seems likely, which is rarely an answer. Fine-tuning is starting.'
-              : `After ${step} steps on ${CHAT_TRAIN.length} conversations, ${formatted} of the 4 new requests get a one-line reply in the trained style. ${copied ? `${copied} of them copy the start of a training reply word for word: with only ${CHAT_TRAIN.length} examples the model is starting to memorise them rather than generalise. ` : ''}It has learned the shape of an answer, not new facts.${run.status === 'done' ? '' : ' Training continues…'}`}
+              : `After ${step} steps on ${CHAT_TRAIN.length} conversations, ${formatted} of the 4 new requests get a one-line reply in the trained style. ${copied ? `${copied} of them ${copied === 1 ? 'copies' : 'copy'} the start of a training reply word for word: with only ${CHAT_TRAIN.length} examples the model is starting to memorise them rather than generalise. ` : ''}It has learned the shape of an answer, not new facts: read the replies and check whether they are true.${run.status === 'done' ? '' : ' Training continues…'}`}
         </DemoCallout>
         <DemoNote>
           Only the top two of the four layers are trained, starting from the story model’s numbers, with the loss counted {maskUser ? 'only on the assistant’s words, so the model is not taught to write the user’s part' : 'on every token, the user’s words included'}.

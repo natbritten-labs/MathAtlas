@@ -47,7 +47,7 @@ export function KVCacheTiming() {
               const y = linear(0, top, b.bottom, b.top);
               return (
                 <>
-                  <Axes box={b} x={x} y={y} xTicks={[1, 25, 50, 75, 100].filter((v) => v <= n)} yTicks={[0, top / 2, top].map((v) => +v.toFixed(2))} xLabel="tokens written so far" yLabel="milliseconds per token" formatX={(v) => String(v)} />
+                  <Axes box={b} x={x} y={y} xTicks={[1, 25, 50, 75, 100].filter((v) => v <= n)} yTicks={[0, top / 2, top].map((v) => (top >= 10 ? Math.round(v) : +v.toFixed(1)))} xLabel="tokens written so far" yLabel="milliseconds per token" formatX={(v) => String(v)} />
                   {result && <path d={pathThrough(smooth(result.fullTimes).map((v, i) => [x(i + 1), y(v)]))} fill="none" stroke={INK.loss} strokeWidth={2.5} />}
                   {result && <path d={pathThrough(smooth(result.cachedTimes).map((v, i) => [x(i + 1), y(v)]))} fill="none" stroke={INK.right} strokeWidth={2.5} />}
                 </>

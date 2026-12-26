@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { UNSEEN } from '@/lib/language-models/data/unseen';
-import { STATS, Board, Caption, Key, ModelGate, PixelSvg, TextField, TokenStrip, bits, linear } from '../shared/Kit';
+import { STATS, Board, Caption, Key, ModelGate, PixelSvg, TextField, TokenStrip, bits, linear, Settled } from '../shared/Kit';
 import { INK, heat } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 import { useSample } from '../shared/useSample';
@@ -92,22 +92,24 @@ export function MemorisationProbe() {
         ) : (
           <OptionGroup aria-label="Passage" value={index} onValueChange={setIndex} options={Array.from({ length: 8 }, (_, i) => ({ value: i, label: String(i + 1) }))} />
         )}
-        <div className={STATS}>
-          <DemoStat value={Number.isFinite(mean(seenScores)) ? mean(seenScores).toFixed(2) : '–'} label="bits per token, trained on" tone="blue" />
-          <DemoStat value={Number.isFinite(mean(unseenScores)) ? mean(unseenScores).toFixed(2) : '–'} label="bits per token, never seen" tone="rose" />
-          <DemoStat value={truth.length ? `${same} of ${truth.length}` : '–'} label="continuation tokens matching the original" />
-        </div>
-        <DemoCallout>
-          {!scores || !gen
-            ? 'Scoring the passages…'
-            : `${gap > 0 ? `The model is ${gap.toFixed(2)} bits per token less surprised by text it trained on than by text it never saw: a little familiarity, not recall.` : 'The model is no less surprised by its training text than by new text here.'} ${
-                set === 'yours'
-                  ? 'If your opening is from a famous book in its library, compare its continuation with the real text.'
-                  : match >= 8
-                    ? `Its continuation repeats the original for ${match} tokens in a row: here it has memorised a stretch.`
-                    : `Its continuation matches the original at ${same} of ${truth.length} places${match ? `, ${match} in a row at the start` : ''}, so it has not memorised this passage; it writes something plausible instead.`
-              }`}
-        </DemoCallout>
+        <Settled lm={lm}>
+          <div className={STATS}>
+            <DemoStat value={Number.isFinite(mean(seenScores)) ? mean(seenScores).toFixed(2) : '–'} label="bits per token, trained on" tone="blue" />
+            <DemoStat value={Number.isFinite(mean(unseenScores)) ? mean(unseenScores).toFixed(2) : '–'} label="bits per token, never seen" tone="rose" />
+            <DemoStat value={truth.length ? `${same} of ${truth.length}` : '–'} label="continuation tokens matching the original" />
+          </div>
+          <DemoCallout>
+            {!scores || !gen
+              ? 'Scoring the passages…'
+              : `${gap > 0 ? `The model is ${gap.toFixed(2)} bits per token less surprised by text it trained on than by text it never saw: a little familiarity, not recall.` : 'The model is no less surprised by its training text than by new text here.'} ${
+                  set === 'yours'
+                    ? 'If your opening is from a famous book in its library, compare its continuation with the real text.'
+                    : match >= 8
+                      ? `Its continuation repeats the original for ${match} tokens in a row: here it has memorised a stretch.`
+                      : `Its continuation matches the original at ${same} of ${truth.length} places${match ? `, ${match} in a row at the start` : ''}, so it has not memorised this passage; it writes something plausible instead.`
+                }`}
+          </DemoCallout>
+        </Settled>
         <DemoNote>
           A model with 1.4 million numbers cannot store 28 million characters of books. Large models can store a lot: Nicholas Carlini and colleagues extracted verbatim passages from GPT-2 in 2021, and showed in 2022 that memorisation
           grows with model size, with how often a text is repeated in the training data, and with the length of the prompt. Memorisation matters for privacy and for copyright.

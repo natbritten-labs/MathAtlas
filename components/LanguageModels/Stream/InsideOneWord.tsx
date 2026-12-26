@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote } from '@/components/shared/DemoControls';
-import { Board, Caption, Ink, ModelGate, ProbBars, TextField, plain, probText } from '../shared/Kit';
+import { Board, Caption, Ink, ModelGate, ProbBars, TextField, plain, probText, Settled } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 import { ArcStrip } from './ArcStrip';
@@ -49,7 +49,7 @@ export function InsideOneWord() {
   useEffect(() => setPick(null), [seq]);
   const t = pick !== null && pick < T ? pick : T - 1;
   const { result, error } = useJob<TraceResult>(lm, T ? { kind: 'trace', ids, ablate: off, top: TOP } : null, `${seq}|${off.join(',')}`, 120);
-  const needs = useJob<{ target: number; p: number; without: Float32Array }>(lm, T ? { kind: 'needs', ids, position: t } : null, `needs${seq}|${t}`, 400).result;
+  const needs = useJob<{ target: number; p: number; without: Float32Array }>(lm, T ? { kind: 'needs', ids, position: t } : null, `needs${seq}|${t}`, 400, true).result;
   const r = result && result.ids.length === T && result.ids.every((x, i) => x === ids[i]) ? result : null;
 
   useEffect(() => {
@@ -202,7 +202,9 @@ export function InsideOneWord() {
           <ActionButton onClick={() => setOff(Array.from({ length: L * H }, (_, i) => i))} disabled={off.length === L * H}>All heads off</ActionButton>
           <ActionButton onClick={() => setOff([])} disabled={!off.length}>All heads on</ActionButton>
         </div>
-        <DemoCallout>{message}</DemoCallout>
+        <Settled lm={lm}>
+          <DemoCallout>{message}</DemoCallout>
+        </Settled>
         <DemoNote>
           Every arc and number comes from running our small model on your text. Reading the middle of the model with its final layer is called the logit lens, suggested in 2020 by a blogger writing as nostalgebraist. It is a rough instrument,
           since the middle layers were never trained to be read this way; the tuned lens (Belrose and others, 2023) fits a separate reader for each layer. An arc shows where a head reads from, not what it makes of it: switching it off tests that.

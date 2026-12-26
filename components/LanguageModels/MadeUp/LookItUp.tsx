@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote } from '@/components/shared/DemoControls';
 import { note, truth, type Person } from '@/lib/language-models/facts';
 import { makeRandom } from '@/lib/quantum-mechanics/random';
-import { Board, Caption, ModelGate, TextField, probText } from '../shared/Kit';
+import { Board, Caption, ModelGate, TextField, probText, Settled } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 import { CHARS } from '../Training/charData';
@@ -93,11 +93,13 @@ export function LookItUp() {
       <DemoControls>
         <TextField label="Your note (stays on this device)" value={shownNote} onChange={setNoteText} maxLength={120} />
         <TextField label="Who to ask about" value={name || person?.name || ''} onChange={setName} maxLength={40} />
-        <DemoCallout>
-          {!result
-            ? 'Asking the village model…'
-            : `With no note the model guesses and is right ${Math.round(100 * r('none').acc)}% of the time. With the correct note in front of the question it is right ${Math.round(100 * r('right').acc)}%, and with the correct note beside one about someone else, ${Math.round(100 * r('both').acc)}%. Given a wrong note it repeats the wrong town ${r('wrong').follows} times out of ${N}: it trusts what it reads, so retrieval is only as good as the documents it finds.`}
-        </DemoCallout>
+        <Settled lm={lm}>
+          <DemoCallout>
+            {!result
+              ? 'Asking the village model…'
+              : `With no note the model guesses and is right ${Math.round(100 * r('none').acc)}% of the time. With the correct note in front of the question it is right ${Math.round(100 * r('right').acc)}%, and with the correct note beside one about someone else, ${Math.round(100 * r('both').acc)}%. Given a wrong note it repeats the wrong town ${r('wrong').follows} times out of ${N}: it trusts what it reads, so retrieval is only as good as the documents it finds.`}
+          </DemoCallout>
+        </Settled>
         <DemoNote>
           This model learned to answer from notes on thousands of practice examples about other people. Systems that search documents and put the results before the question, retrieval-augmented generation (Patrick Lewis and colleagues,
           2020), work on the same principle at a vastly larger scale, and inherit the same weakness: a wrong or planted document produces a confident wrong answer.

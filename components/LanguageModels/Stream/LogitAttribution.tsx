@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote } from '@/components/shared/DemoControls';
-import { Board, Caption, Key, ModelGate, TextField, plain } from '../shared/Kit';
+import { Board, Caption, Key, ModelGate, TextField, plain, Settled } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 import type { TraceResult } from './InsideOneWord';
@@ -88,15 +88,17 @@ export function LogitAttribution() {
       </ModelGate>
       <DemoControls>
         <TextField label="Text (stays on this device)" value={text} onChange={setText} maxLength={400} />
-        <DemoCallout>
-          {!c
-            ? 'Adding up the parts…'
-            : `The ${pieces.length} bars add up to ${sum.toFixed(2)}, and the model’s score for ${name(target)} is ${c.logit.toFixed(2)}: the split is exact. The biggest single push comes from ${top.label} (+${top.value.toFixed(2)}).${
-                sel && Number.isFinite(total)
-                  ? ` Switching off ${sel.label} lowers the score by ${total.toFixed(2)}, against a direct share of ${direct.toFixed(2)}. ${Math.abs(total - direct) < 0.25 ? 'Here the two nearly agree: little of what this head writes is reused by later layers.' : 'They differ because later layers read what this head wrote and react to its absence, so a head’s direct share is not its whole effect.'}`
-                  : ' Press a head’s bar to test its share by switching it off.'
-              }`}
-        </DemoCallout>
+        <Settled lm={lm} empty={!ids.length && 'Type a few words to begin.'}>
+          <DemoCallout>
+            {!c
+              ? 'Adding up the parts…'
+              : `The ${pieces.length} bars add up to ${sum.toFixed(2)}, and the model’s score for ${name(target)} is ${c.logit.toFixed(2)}: the split is exact. The biggest single push comes from ${top.label} (+${top.value.toFixed(2)}).${
+                  sel && Number.isFinite(total)
+                    ? ` Switching off ${sel.label} ${Math.abs(total) < 0.005 ? 'leaves the score as it was' : `${total > 0 ? 'lowers' : 'raises'} the score by ${Math.abs(total).toFixed(2)}`}, against a direct share of ${(Math.abs(direct) < 0.005 ? 0 : direct).toFixed(2)}. ${Math.abs(total - direct) < 0.25 ? 'Here the two nearly agree: little of what this head writes is reused by later layers.' : 'They differ because later layers read what this head wrote and react to its absence, so a head’s direct share is not its whole effect.'}`
+                    : ' Press a head’s bar to test its share by switching it off.'
+                }`}
+          </DemoCallout>
+        </Settled>
         <DemoNote>
           The split holds the final normalisation’s scale fixed at its actual value, which makes the last layer linear. Only differences between scores affect the probabilities, so a part that pushes every token up equally changes
           nothing, however long its bar.

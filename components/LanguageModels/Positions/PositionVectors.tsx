@@ -30,7 +30,9 @@ export function PositionVectors() {
   const panel = w >= 640 ? (w - 16) / 2 : w;
   const cell = Math.max(2, Math.floor(Math.min(panel, 384) / ctx));
   const p = Math.min(pos, ctx - 1);
-  const near = sims ? sims[p * ctx + Math.min(ctx - 1, p + 1)] : NaN;
+  // The next position, or the one before at the end of the table.
+  const beside = p + 1 < ctx ? p + 1 : p - 1;
+  const near = sims ? sims[p * ctx + beside] : NaN;
   const far = sims ? sims[p * ctx + (p + 40 < ctx ? p + 40 : p - 40)] : NaN;
   const profile = useMemo(() => (sims ? Array.from({ length: ctx }, (_, j) => sims[p * ctx + j]) : []), [sims, p, ctx]);
   const halfWidth = useMemo(() => {
@@ -92,14 +94,14 @@ export function PositionVectors() {
       <DemoControls>
         <LabeledSlider label="Position" value={p} min={0} max={ctx - 1} step={1} onValueChange={setPos} />
         <div className={STATS}>
-          <DemoStat value={Number.isFinite(near) ? near.toFixed(2) : '–'} label={`similarity to position ${Math.min(ctx - 1, p + 1)}`} tone="violet" />
+          <DemoStat value={Number.isFinite(near) ? near.toFixed(2) : '–'} label={`similarity to position ${beside}`} tone="violet" />
           <DemoStat value={Number.isFinite(far) ? far.toFixed(2) : '–'} label={`similarity to position ${p + 40 < ctx ? p + 40 : p - 40}`} tone="violet" />
           <DemoStat value={sims ? `±${halfWidth}` : '–'} label="neighbours with similarity above 0.5" />
         </div>
         <DemoCallout>
           {!sims
             ? 'Reading the position table…'
-            : `Nobody told the model that position ${p} is next to ${Math.min(ctx - 1, p + 1)}: each of the ${ctx} vectors started as random numbers. Training made neighbours alike anyway (similarity ${near.toFixed(2)}), while position ${p + 40 < ctx ? p + 40 : p - 40}, forty places away, scores ${far.toFixed(2)}. ${p < 4 ? 'The first few positions stand apart from the rest: the start of a passage is special, because nothing comes before it.' : 'The bright band along the diagonal shows the same for every position.'}`}
+            : `Nobody told the model that position ${p} is next to ${beside}: each of the ${ctx} vectors started as random numbers. Training made neighbours alike anyway (similarity ${near.toFixed(2)}), while position ${p + 40 < ctx ? p + 40 : p - 40}, forty places away, scores ${far.toFixed(2)}. ${p < 4 ? 'The first few positions stand apart from the rest: the start of a passage is special, because nothing comes before it.' : 'The bright band along the diagonal shows the same for every position.'}`}
         </DemoCallout>
         <DemoNote>
           Tap a row of the first picture to choose a position. This model learns one vector per position, as GPT-2 did, so it cannot read text longer than {ctx} tokens. Many newer models use rotary positions instead, shown in the last demo

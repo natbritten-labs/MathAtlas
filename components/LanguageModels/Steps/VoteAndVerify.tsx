@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, LabeledSlider } from '@/components/shared/DemoControls';
 import { majority, workingChecks } from '@/lib/language-models/sums';
-import { Axes, Board, Caption, Key, ModelGate, Panels, PixelSvg, linear, pathThrough } from '../shared/Kit';
+import { Axes, Board, Caption, Key, ModelGate, Panels, PixelSvg, linear, pathThrough, Settled } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 import { STEPS, graded, prompt, questionSet } from './sumsKit';
@@ -23,7 +23,7 @@ export function VoteAndVerify() {
   const [seed, setSeed] = useState(3);
   const qs = useMemo(() => questionSet(seed, Q, [7]), [seed]);
   const prompts = useMemo(() => qs.flatMap((q) => Array.from({ length: K }, () => prompt('working', q))), [qs]);
-  const { result } = useJob<{ outputs: number[][] }>(lm, { kind: 'many', prompts, steps: STEPS, decoding: { temperature }, seed: seed * 1000 }, `${seed}|${temperature}`, 200);
+  const { result } = useJob<{ outputs: number[][] }>(lm, { kind: 'many', prompts, steps: STEPS, decoding: { temperature }, seed: seed * 1000 }, `${seed}|${temperature}`, 200, true);
   const replies = useMemo(() => (result ? qs.map((q, i) => result.outputs.slice(i * K, (i + 1) * K).map((o) => graded(o, q))) : null), [result, qs]);
   const curves = useMemo(() => {
     if (!replies) return null;
@@ -84,13 +84,15 @@ export function VoteAndVerify() {
       <DemoControls>
         <LabeledSlider label="Sampling temperature" value={temperature} min={0.4} max={1.6} step={0.1} onValueChange={setTemperature} displayValue={temperature.toFixed(1)} />
         <ActionButton onClick={() => setSeed((s) => s + 1)}>New questions</ActionButton>
-        <DemoCallout>
-          {!curves
-            ? 'Sampling 256 attempts…'
-            : `One attempt solves ${Math.round(100 * curves.single[0])}% of these sums. With 16 attempts, majority vote solves ${Math.round(100 * last(curves.vote))}% and checking the working solves ${Math.round(100 * last(curves.verify))}%; some attempt was right for ${Math.round(100 * last(curves.any))}%. ${
-                last(curves.verify) > last(curves.vote) ? 'A checker beats voting because it can pick out a rare right answer that the majority got wrong.' : last(curves.vote) > last(curves.verify) ? 'Here voting does better than the checker.' : 'Here the two do equally well.'
-              }${temperature < 0.7 ? ' At low temperature the attempts are nearly identical, so extra attempts add little.' : ''}`}
-        </DemoCallout>
+        <Settled lm={lm}>
+          <DemoCallout>
+            {!curves
+              ? 'Sampling 256 attempts…'
+              : `One attempt solves ${Math.round(100 * curves.single[0])}% of these sums. With 16 attempts, majority vote solves ${Math.round(100 * last(curves.vote))}% and checking the working solves ${Math.round(100 * last(curves.verify))}%; some attempt was right for ${Math.round(100 * last(curves.any))}%. ${
+                  last(curves.verify) > last(curves.vote) ? 'A checker beats voting because it can pick out a rare right answer that the majority got wrong.' : last(curves.vote) > last(curves.verify) ? 'Here voting does better than the checker.' : 'Here the two do equally well.'
+                }${temperature < 0.7 ? ' At low temperature the attempts are nearly identical, so extra attempts add little.' : ''}`}
+          </DemoCallout>
+        </Settled>
         <DemoNote>
           Majority voting over sampled reasoning was named self-consistency by Xuezhi Wang and colleagues (2022). Checking each step is easy here because every step is an addition; for real problems the checker is often another trained
           model, and spending more computation at answer time in such ways is a large part of how reasoning models improved in 2024 and 2025.

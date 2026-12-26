@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat } from '@/components/shared/DemoControls';
 import { cosine } from '@/lib/language-models/vectors';
-import { STATS, Axes, Board, Caption, Key, ModelGate, PixelSvg, TextField, linear, pathThrough } from '../shared/Kit';
+import { STATS, Axes, Board, Caption, Key, ModelGate, PixelSvg, TextField, linear, pathThrough, Settled } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 
@@ -83,16 +83,18 @@ export function ContextMeaning() {
         {texts.map((t, i) => (
           <TextField key={i} label={`Sentence ${i + 1}`} value={t} onChange={(v) => setTexts((s) => s.map((x, j) => (j === i ? v : x)) as [string, string, string])} maxLength={200} mono={false} />
         ))}
-        <div className={STATS}>
-          {last.map((v, i) => <DemoStat key={i} value={v.toFixed(2)} label={`last layer, sentences ${names[i]}`} />)}
-        </div>
-        <DemoCallout>
-          {!ok
-            ? `Each sentence must contain the word “${word}”.`
-            : !curves
-              ? 'Running the three sentences…'
-              : `At layer 0 the copies are nearly identical (${curves[0][0].toFixed(2)}): the same token vector, differing only by position. By the last layer the ${names[closest]} sentences are the most alike (${last[closest].toFixed(2)}). ${closest === 1 ? 'Here both are about light you can see, while the second sentence means not heavy, and the model’s context has pulled the two alike sentences together.' : 'Try sentences where two uses share a meaning and one does not, and see whether the model groups them.'}`}
-        </DemoCallout>
+        <Settled lm={lm}>
+          <div className={STATS}>
+            {last.map((v, i) => <DemoStat key={i} value={v.toFixed(2)} label={`last layer, sentences ${names[i]}`} />)}
+          </div>
+          <DemoCallout>
+            {!ok
+              ? word.trim() ? `Each sentence must contain the word “${word.trim()}”.` : 'Type the word to compare across the three sentences.'
+              : !curves
+                ? 'Running the three sentences…'
+                : `At layer 0 the copies are nearly identical (${curves[0][0].toFixed(2)}): the same token vector, differing only by position. By the last layer the ${names[closest]} sentences are the most alike (${last[closest].toFixed(2)}). ${closest === 1 ? 'Here both are about light you can see, while the second sentence means not heavy, and the model’s context has pulled the two alike sentences together.' : 'Try sentences where two uses share a meaning and one does not, and see whether the model groups them.'}`}
+          </DemoCallout>
+        </Settled>
         <DemoNote>
           Measured at the word’s last token. Each layer adds what attention and the feed-forward network computed to the word’s vector, so its direction comes to depend on the whole sentence before it, never on words after it.
         </DemoNote>

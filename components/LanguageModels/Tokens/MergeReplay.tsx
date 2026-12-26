@@ -60,7 +60,7 @@ export function MergeReplay() {
                 const y = linear(0, top, b.bottom, b.top);
                 return (
                   <>
-                    <Axes box={b} x={x} y={y} xTicks={[0, 200, 400, 600, 800]} yTicks={[0, Math.round(top / 2), top]} xLabel="merges learned" yLabel="tokens for your text" />
+                    <Axes box={b} x={x} y={y} xTicks={[0, 200, 400, 600, 800]} yTicks={top > 1 ? [0, Math.round(top / 2), top] : [0, 1]} xLabel="merges learned" yLabel="tokens for your text" />
                     <path d={pathThrough(curve.map(([a, c]) => [x(a), y(c)]))} fill="none" stroke={INK.token} strokeWidth={2.5} />
                     <circle cx={x(k)} cy={y(ids.length)} r={5} fill={INK.picked} />
                   </>
@@ -90,13 +90,15 @@ export function MergeReplay() {
           <DemoStat value={ids.length ? (text.length / ids.length).toFixed(2) : '–'} label="characters per token" />
         </div>
         <DemoCallout>
-          {k === 0
+          {!ids.length
+            ? 'Type some text to see the merges at work on it.'
+            : k === 0
             ? 'With no merges every character is its own token: the text is long, but any text at all can be written.'
             : k < 40
               ? `The first merges join the most frequent pairs in the training books: a space with a common letter, “th”, “he”, “in”. Already ${Math.round(100 * (1 - ids.length / Math.max(1, curve[0]?.[1] ?? 1)))}% fewer tokens.`
               : k >= n
                 ? `All ${n} merges: common words are now one token each, and rare ones are built from frequent pieces. Each merge was the most frequent pair in the training text at the moment it was chosen.`
-                : `After ${k} merges your text needs ${ids.length} tokens. Most of the saving comes from the early merges; later ones join rarer pairs and save less each.`}
+                : `After ${k} merges your text needs ${ids.length} ${ids.length === 1 ? 'token' : 'tokens'}. Most of the saving comes from the early merges; later ones join rarer pairs and save less each.`}
         </DemoCallout>
         <DemoNote>
           Byte-pair encoding began as a compression method (Philip Gage, 1994). Rico Sennrich, Barry Haddow and Alexandra Birch used it in 2016 to give translation models a fixed vocabulary that can still spell any word, and GPT-2 (2019) ran it on

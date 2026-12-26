@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import type { Person } from '@/lib/language-models/facts';
-import { STATS, Axes, Board, Caption, Key, ModelGate, PixelSvg, linear, pathThrough } from '../shared/Kit';
+import { STATS, Axes, Board, Caption, Key, ModelGate, PixelSvg, linear, pathThrough, Settled } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 import { STEPS, STOP, ask, grade, sampleGroups } from './factsKit';
@@ -68,16 +68,18 @@ export function GuessOrAbstain() {
       </ModelGate>
       <DemoControls>
         <LabeledSlider label="Confidence needed to answer" value={t} min={0} max={1} step={0.025} onValueChange={setT} displayValue={`${Math.round(100 * t)}%`} />
-        <div className={STATS}>
-          <DemoStat value={graded.length ? `${Math.round(100 * now.answered)}%` : '–'} label="questions answered" />
-          <DemoStat value={graded.length ? `${Math.round(100 * now.wrong)}%` : '–'} label="answered wrongly (made up)" alarming={now.wrong > 0.2} />
-          <DemoStat value={graded.length ? `${Math.round(100 * now.penalised)}%` : '–'} label="right minus wrong" tone="amber" />
-        </div>
-        <DemoCallout>
-          {!graded.length
-            ? 'Asking the village model…'
-            : `On the usual test score, the best policy is to answer whenever confidence is at least ${Math.round(100 * bestAcc[0])}%${bestAcc[0] === 0 ? ', that is, always guess' : ''}: saying “I don’t know” can never raise it. When a wrong answer costs a point, the best threshold is ${Math.round(100 * bestPen[0])}%, which cuts made-up answers to ${Math.round(100 * bestPen[1].wrong)}% of questions. A model tuned to do well on tests that only count right answers learns to guess.`}
-        </DemoCallout>
+        <Settled lm={lm}>
+          <div className={STATS}>
+            <DemoStat value={graded.length ? `${Math.round(100 * now.answered)}%` : '–'} label="questions answered" />
+            <DemoStat value={graded.length ? `${Math.round(100 * now.wrong)}%` : '–'} label="answered wrongly (made up)" alarming={now.wrong > 0.2} />
+            <DemoStat value={graded.length ? `${Math.round(100 * now.penalised)}%` : '–'} label="right minus wrong" tone="amber" />
+          </div>
+          <DemoCallout>
+            {!graded.length
+              ? 'Asking the village model…'
+              : `On the usual test score, the best policy is to answer whenever confidence is at least ${Math.round(100 * bestAcc[0])}%${bestAcc[0] === 0 ? ', that is, always guess' : ''}: saying “I don’t know” can never raise it. When a wrong answer costs a point, the best threshold is ${Math.round(100 * bestPen[0])}%, which cuts made-up answers to ${Math.round(100 * bestPen[1].wrong)}% of questions. A model tuned to do well on tests that only count right answers learns to guess.`}
+          </DemoCallout>
+        </Settled>
         <DemoNote>
           Adam Kalai and colleagues argued in 2025 that this is a main reason language models make things up: pre-training cannot reliably learn facts seen once or never, and most benchmarks then reward a confident guess over an
           admission of ignorance. Their proposed remedy is to change how answers are scored, as in the second curve.

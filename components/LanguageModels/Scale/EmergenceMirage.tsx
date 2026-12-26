@@ -30,7 +30,7 @@ export function EmergenceMirage() {
     <DemoFrame>
       <Board>
         <Caption>One invented family of models, scored two ways on {k}-token answers. Per-token accuracy rises smoothly; exact match counts an answer only if all {k} tokens are right.</Caption>
-        <PixelSvg height={240} label={`Exact match on ${k}-token answers jumps from 5% to 50% between about 10^${a.toFixed(1)} and 10^${b.toFixed(1)} parameters.`}>
+        <PixelSvg height={240} label={Number.isFinite(b) ? `Exact match on ${k}-token answers jumps from 5% to 50% between about 10^${a.toFixed(1)} and 10^${b.toFixed(1)} parameters.` : `Exact match on ${k}-token answers passes 5% near 10^${a.toFixed(1)} parameters and stays below 50% on this chart.`}>
           {(w, h) => {
             const bx = { left: 44, right: w - 12, top: 24, bottom: h - 32 };
             const x = linear(LO, HI, bx.left, bx.right);
@@ -40,7 +40,7 @@ export function EmergenceMirage() {
                 <Axes box={bx} x={x} y={y} xTicks={[6, 7, 8, 9, 10, 11, 12]} yTicks={[0, 0.25, 0.5, 0.75, 1]} xLabel="model size (parameters)" yLabel="accuracy" formatX={(v) => `10${superscript(v)}`} formatY={(v) => `${Math.round(v * 100)}%`} />
                 {metric !== 'exact' && <path d={pathThrough(xs.map((v) => [x(v), y(perToken(v))]))} fill="none" stroke={INK.predict} strokeWidth={2.5} />}
                 {metric !== 'token' && <path d={pathThrough(xs.map((v) => [x(v), y(exact(v))]))} fill="none" stroke={INK.attention} strokeWidth={2.5} />}
-                {metric !== 'token' && Number.isFinite(a) && Number.isFinite(b) && <rect x={x(a)} width={Math.max(1, x(b) - x(a))} y={bx.top} height={bx.bottom - bx.top} fill={INK.picked} opacity={0.12} />}
+                {metric !== 'token' && Number.isFinite(a) && <rect x={x(a)} width={Math.max(1, x(Number.isFinite(b) ? b : HI) - x(a))} y={bx.top} height={bx.bottom - bx.top} fill={INK.picked} opacity={0.12} />}
               </>
             );
           }}
@@ -55,7 +55,7 @@ export function EmergenceMirage() {
             ? `Measured per token, the family improves steadily, passing 50% near 10^${ta.toFixed(1)} parameters, with no jump anywhere. Now show exact match.`
             : k === 1
               ? 'With one-token answers the two measures are the same curve. Lengthen the answers.'
-              : `Scored by exact match, the ${k}-token task looks dead until about 10^${a.toFixed(1)} parameters, then goes from 5% to 50% within a factor of ${(10 ** (b - a)).toFixed(0)} in size, as if an ability had switched on. ${metric === 'exact' ? 'Seen alone, that looks like emergence. ' : ''}Underneath, per-token accuracy rose smoothly all along: the sharpness comes from the measure, since ${k} right tokens in a row happen with probability about p${superscript(k)}.`}
+              : `Scored by exact match, the ${k}-token task looks dead until about 10^${a.toFixed(1)} parameters, ${Number.isFinite(b) ? `then goes from 5% to 50% within a factor of ${Math.round(10 ** (b - a)).toLocaleString('en-US')} in size, as if an ability had switched on` : 'then starts to climb, and does not reach 50% even at the right-hand edge'}. ${metric === 'exact' ? 'Seen alone, that looks like emergence. ' : ''}Underneath, per-token accuracy rose smoothly all along: the sharpness comes from the measure, since ${k} right tokens in a row happen with probability about p${superscript(k)}.`}
         </DemoCallout>
         <DemoNote>
           The family is made up, and treating tokens as independent is a simplification. Jason Wei and colleagues (2022) catalogued abilities that appeared suddenly as models grew; Rylan Schaeffer, Brando Miranda and Sanmi Koyejo

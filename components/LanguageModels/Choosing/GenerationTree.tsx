@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
 import type { TreeNode } from '@/lib/language-models/jobs';
-import { Board, Caption, Key, ModelGate, TextField, plain, probText, shown } from '../shared/Kit';
+import { Board, Caption, Key, ModelGate, TextField, plain, probText, shown, Settled } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 
@@ -92,13 +92,15 @@ export function GenerationTree() {
           <OptionGroup aria-label="Branches" value={branch} onValueChange={setBranch} options={[2, 3, 4].map((b) => ({ value: b, label: `${b} branches` }))} />
           <ActionButton onClick={() => setText('The old woman opened the door and saw')}>Reset the text</ActionButton>
         </div>
-        <DemoCallout>
-          {!nodes.length || !tok
-            ? 'Growing the tree…'
-            : best === g
-              ? `Here greedy choice finds the likeliest path in the tree, “${plain(words(greedy))}”, with probability ${probText(pathP[g])}. That is still only one of thousands of possible continuations.`
-              : `Greedy choice gives “${plain(words(greedy))}” (whole path ${probText(pathP[g])}), but the likeliest path shown is “${plain(words(bestPath))}” (${probText(pathP[best])}): a less likely first token led somewhere more certain. Beam search keeps several paths open to catch such cases.`}
-        </DemoCallout>
+        <Settled lm={lm} empty={!ids.length && 'Type a few words to begin.'}>
+          <DemoCallout>
+            {!nodes.length || !tok
+              ? 'Growing the tree…'
+              : best === g
+                ? `Here greedy choice finds the likeliest path in the tree, “${plain(words(greedy))}”, with probability ${probText(pathP[g])}. That is still only one of thousands of possible continuations.`
+                : `Greedy choice gives “${plain(words(greedy))}” (whole path ${probText(pathP[g])}), but the likeliest path shown is “${plain(words(bestPath))}” (${probText(pathP[best])}): a less likely first token led somewhere more certain. Beam search keeps several paths open to catch such cases.`}
+          </DemoCallout>
+        </Settled>
         <DemoNote>
           Path probabilities multiply: three tokens of 50% each make a path of 12.5%. The tree shows only the top branches; there are {lm.info?.config.vocab.toLocaleString('en-US') ?? '1,024'} choices at every step, so three steps have over a
           billion paths, and a whole paragraph more paths than there are atoms in the universe.

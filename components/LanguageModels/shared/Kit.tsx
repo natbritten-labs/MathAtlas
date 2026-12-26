@@ -1,6 +1,7 @@
 'use client';
 
-import React from 'react';
+import React, { useRef } from 'react';
+import { DemoCallout } from '@/components/shared/DemoControls';
 import { INK } from './palette';
 import type { LM } from './useLM';
 
@@ -276,4 +277,21 @@ export function useSeen(): [(el: Element | null) => void, boolean] {
     return () => io.disconnect();
   }, [el, seen]);
   return [setEl, seen];
+}
+
+/**
+ * Words and numbers about the model's answer. While a newer answer is on its way these keep what they last said,
+ * dimmed, so they never describe an old answer with new settings. `empty` replaces them when there is nothing to ask.
+ */
+export function Settled({ lm, empty, children }: { lm: LM; empty?: string | false; children: React.ReactNode }) {
+  const kept = useRef<React.ReactNode>(null);
+  const waiting = lm.waiting.current.size > 0;
+  if (!waiting) kept.current = children;
+  if (empty && lm.status === 'ready') return <DemoCallout>{empty}</DemoCallout>;
+  const old = waiting && kept.current !== null;
+  return (
+    <div className={`space-y-4 transition-opacity ${old ? 'opacity-50 delay-150' : ''}`} aria-busy={waiting}>
+      {old ? kept.current : children}
+    </div>
+  );
 }

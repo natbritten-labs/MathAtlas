@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
-import { Board, Caption, Key, ModelGate, TextField, plain, shown, useSeen } from '../shared/Kit';
+import { Board, Caption, Key, ModelGate, TextField, plain, shown, useSeen, Settled } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 
@@ -52,6 +52,7 @@ export function PatchingMap() {
     if (!clean.length || !corrupt.length) error = 'Write both prompts.';
     else if (clean.length !== corrupt.length) error = `The prompts must have the same number of tokens (now ${clean.length} and ${corrupt.length}): swap a word for one of the same length in tokens.`;
     else if (clean.length > 40) error = 'Keep the prompts to 40 tokens or fewer.';
+    else if (!c.answer.trim() || !c.foil.trim()) error = 'Write both answers.';
     else if (answer.length !== 1 || foil.length !== 1) error = `Each answer must be a single token in this model’s vocabulary; ${answer.length !== 1 ? `“${c.answer.trim()}” is ${answer.length}` : `“${c.foil.trim()}” is ${foil.length}`}.`;
     else if (answer[0] === foil[0]) error = 'The two answers must differ.';
     return { clean, corrupt, target: answer[0], foil: foil[0], error };
@@ -151,19 +152,21 @@ export function PatchingMap() {
           <TextField label="Clean answer" value={c.answer} onChange={edit('answer')} maxLength={20} />
           <TextField label="Corrupted answer" value={c.foil} onChange={edit('foil')} maxLength={20} />
         </div>
-        <DemoCallout>
-          {enc?.error
-            ? 'Fix the prompts to draw the map.'
-            : !live
-              ? 'Patching…'
-              : `The model prefers “${c.answer.trim()}” over “${c.foil.trim()}” by ${live.cleanDiff.toFixed(1)} in score on the clean prompt, and by ${live.corruptDiff.toFixed(1)} on the corrupted one${works ? '' : ', so it does not really switch between them; try another pair'}. ${
-                works
-                  ? `Entering layer 1 the difference lives only where the prompts differ${changedCount === 1 ? `, at “${word(enc!.clean[firstChanged])}”, where patching restores ${Math.round(100 * live.restored[firstChanged])}%` : ''}. Entering layer ${L}, the most decisive position is “${word(enc!.clean[argmax(L - 1)])}” (${Math.round(100 * live.restored[(L - 1) * T + argmax(L - 1)])}%)${
-                      argmax(L - 1) === T - 1 ? ': by then attention has carried the information to the last token, where the next word is chosen.' : '.'
-                    }`
-                  : ''
-              }`}
-        </DemoCallout>
+        <Settled lm={lm}>
+          <DemoCallout>
+            {enc?.error
+              ? 'Fix the prompts to draw the map.'
+              : !live
+                ? 'Patching…'
+                : `The model prefers “${c.answer.trim()}” over “${c.foil.trim()}” by ${live.cleanDiff.toFixed(1)} in score on the clean prompt, and by ${live.corruptDiff.toFixed(1)} on the corrupted one${works ? '' : ', so it does not really switch between them; try another pair'}. ${
+                  works
+                    ? `Entering layer 1 the difference lives only where the prompts differ${changedCount === 1 ? `, at “${word(enc!.clean[firstChanged])}”, where patching restores ${Math.round(100 * live.restored[firstChanged])}%` : ''}. Entering layer ${L}, the most decisive position is “${word(enc!.clean[argmax(L - 1)])}” (${Math.round(100 * live.restored[(L - 1) * T + argmax(L - 1)])}%)${
+                        argmax(L - 1) === T - 1 ? ': by then attention has carried the information to the last token, where the next word is chosen.' : '.'
+                      }`
+                    : ''
+                }`}
+          </DemoCallout>
+        </Settled>
         <DemoNote>
           100% means the patched run gives the clean prompt’s preference; 0% means patching that vector changed nothing. Kevin Meng and colleagues (2022) used this method, which they called causal tracing, to locate where models
           recall facts; Fred Zhang and Neel Nanda (2024) showed that the choice of corruption and of measure can change the picture.

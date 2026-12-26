@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, ToggleButton } from '@/components/shared/DemoControls';
 import { makeRandom } from '@/lib/quantum-mechanics/random';
 import { UNSEEN } from '@/lib/language-models/data/unseen';
-import { Board, Caption, ModelGate, TextArea, TokenStrip, bits } from '../shared/Kit';
+import { Board, Caption, ModelGate, TextArea, TokenStrip, bits, Settled } from '../shared/Kit';
 import { INK, heat } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 
@@ -89,11 +89,13 @@ export function OrderMatters() {
           <ToggleButton pressed={!positions} onPressedChange={(p) => setPositions(!p)}>{positions ? 'Remove the position vectors' : 'Position vectors removed'}</ToggleButton>
           <ActionButton onClick={() => setSeed((s) => s + 1)}>Shuffle differently</ActionButton>
         </div>
-        <DemoCallout>
-          {!ready
-            ? 'Scoring the four versions…'
-            : `In order with positions: ${cells[0][0].toFixed(2)} bits per token. Shuffling the words costs ${(cells[1][0] - cells[0][0]).toFixed(2)} bits per token, because the same words in the wrong order are much less likely text. Removing the position vectors from the unshuffled text costs ${(cells[0][1] - cells[0][0]).toFixed(2)}: this model learned to rely on them.${cells[0][1] < cells[1][0] ? ' Even without them it still prefers the real order, since each token can only see earlier tokens and that alone leaks some information about where it is.' : ''}`}
-        </DemoCallout>
+        <Settled lm={lm} empty={a.length < 4 && 'Type a sentence of a few words to begin.'}>
+          <DemoCallout>
+            {!ready
+              ? 'Scoring the four versions…'
+              : `In order with positions: ${cells[0][0].toFixed(2)} bits per token. Shuffling the words costs ${(cells[1][0] - cells[0][0]).toFixed(2)} bits per token, because the same words in the wrong order are much less likely text. Removing the position vectors from the unshuffled text costs ${(cells[0][1] - cells[0][0]).toFixed(2)}: this model learned to rely on them.${cells[0][1] < cells[1][0] ? ' Even without them it still prefers the real order, since each token can only see earlier tokens and that alone leaks some information about where it is.' : ''}`}
+          </DemoCallout>
+        </Settled>
         <DemoNote>
           Removing the vectors from a model that was trained with them is a harsh test: the model never learned to work without them. Adi Haviv and colleagues (2022) found that language models trained from the start with no position
           information at all learn to infer positions, through the causal mask, and do almost as well.

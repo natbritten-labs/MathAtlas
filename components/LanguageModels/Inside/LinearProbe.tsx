@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
 import { insideQuotes, probeScores, type Probe } from '@/lib/language-models/probe';
-import { Axes, Board, Caption, Key, ModelGate, PixelSvg, TextField, linear, plain, shown, useSeen } from '../shared/Kit';
+import { Axes, Board, Caption, Key, ModelGate, PixelSvg, TextField, linear, plain, shown, useSeen, Settled } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 import { useSample } from '../shared/useSample';
@@ -131,13 +131,15 @@ export function LinearProbe() {
           options={Array.from({ length: L + 1 }, (_, l) => ({ value: l, label: l === 0 ? 'Start' : `Layer ${l}` }))}
         />
         <TextField label="Your text, with some quotation marks (stays on this device)" value={text} onChange={setText} maxLength={500} mono={false} />
-        <DemoCallout>
-          {!result
-            ? 'Training the probes…'
-            : `Before any layer, where each vector holds only its own token and position, the probe scores ${Math.round(100 * result.layers[0].test)}%: some words, like “I” and “you”, are simply commoner in speech. ${
-                best === 0 ? 'Later stages do no better here.' : `It does best ${stage(best)}, at ${Math.round(100 * result.layers[best].test)}%: the layers have worked out from the quote marks earlier in the text whether a token is being spoken, and written that where a straight line can read it.`
-              }${scores && judged ? ` On your text, the probe ${stage(layer)} is right about ${right} of the ${judged} tokens it can judge.` : ''}`}
-        </DemoCallout>
+        <Settled lm={lm}>
+          <DemoCallout>
+            {!result
+              ? 'Training the probes…'
+              : `Before any layer, where each vector holds only its own token and position, the probe scores ${Math.round(100 * result.layers[0].test)}%: some words, like “I” and “you”, are simply commoner in speech. ${
+                  best === 0 ? 'Later stages do no better here.' : `It does best ${stage(best)}, at ${Math.round(100 * result.layers[best].test)}%: the layers have worked out from the quote marks earlier in the text whether a token is being spoken, and written that where a straight line can read it.`
+                }${scores && judged ? ` On your text, the probe ${stage(layer)} is right about ${right} of the ${judged} tokens it can judge.` : ''}`}
+          </DemoCallout>
+        </Settled>
         <DemoNote>
           A probe shows that information can be read from the stream, not that the model uses it: John Hewitt and Percy Liang (2019) showed that a flexible enough probe can learn almost anything itself, which is why this one is a
           straight line. Tokens that contain a quote mark are left out, since they are half in and half out. The passages come from the model’s training books; the score is on passages the probe, not the model, never saw.

@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import type { Decoding } from '@/lib/language-models/sampling';
-import { Board, Caption, ModelGate, TextField, TokenStrip } from '../shared/Kit';
+import { Board, Caption, ModelGate, TextField, TokenStrip, Settled } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 
@@ -59,15 +59,17 @@ export function RepetitionTrap() {
           <DemoStat value={result ? `${Math.round(100 * share)}%` : '–'} label="tokens repeating an earlier run" alarming={share > 0.3} />
           <DemoStat value={Number.isFinite(meanP) ? `${Math.round(100 * meanP)}%` : '–'} label="average probability of each chosen token" tone="cyan" />
         </div>
-        <DemoCallout>
-          {!result
-            ? 'Writing…'
-            : share > 0.3
-              ? `${Math.round(100 * share)}% of these tokens repeat an earlier run: the text has fallen into a loop. Each chosen token was, on average, ${Math.round(100 * meanP)}% likely, so the model is confident while going round in circles.`
-              : share > 0.05
-                ? `${Math.round(100 * share)}% of these tokens repeat an earlier run: some phrases recur but the text keeps moving.`
-                : `Almost nothing repeats (${Math.round(100 * share)}%). ${method === 'hot' ? 'At this temperature the price is coherence: the chosen tokens averaged only ' + Math.round(100 * meanP) + '% probability.' : method === 'greedy' ? 'With this opening, even always taking the top token avoided a loop; try another opening.' : 'Sampling, rather than always taking the top token, keeps the text from settling into a loop.'}`}
-        </DemoCallout>
+        <Settled lm={lm} empty={!ids.length && 'Type a few words to begin.'}>
+          <DemoCallout>
+            {!result
+              ? 'Writing…'
+              : share > 0.3
+                ? `${Math.round(100 * share)}% of these tokens repeat an earlier run: the text has fallen into a loop. Each chosen token was, on average, ${Math.round(100 * meanP)}% likely, so the model is confident while going round in circles.`
+                : share > 0.05
+                  ? `${Math.round(100 * share)}% of these tokens repeat an earlier run: some phrases recur but the text keeps moving.`
+                  : `Almost nothing repeats (${Math.round(100 * share)}%). ${method === 'hot' ? 'At this temperature the price is coherence: the chosen tokens averaged only ' + Math.round(100 * meanP) + '% probability.' : method === 'greedy' ? 'With this opening, even always taking the top token avoided a loop; try another opening.' : 'Sampling, rather than always taking the top token, keeps the text from settling into a loop.'}`}
+          </DemoCallout>
+        </Settled>
         <DemoNote>
           Holtzman and colleagues (2019) found that text from always taking the likeliest token is far more repetitive than human writing, and that human text often uses tokens the model rates unlikely. Real systems also add explicit
           penalties for repeating tokens.

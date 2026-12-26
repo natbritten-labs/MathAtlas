@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat } from '@/components/shared/DemoControls';
 import { chatText } from '@/lib/language-models/data/chat';
-import { Board, Caption, Key, ModelGate, TextField, TokenStrip, shown } from '../shared/Kit';
+import { Board, Caption, Key, ModelGate, TextField, TokenStrip, shown, Settled } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 
@@ -50,13 +50,15 @@ export function ChatTemplate() {
           <DemoStat value={ids.length} label="tokens in the conversation" />
           <DemoStat value={counted} label="tokens the loss would count" tone="emerald" />
         </div>
-        <DemoCallout>
-          {!gen
-            ? 'Reading the conversation…'
-            : writesUser
-              ? 'The untuned model does not know it is meant to be the assistant: it has written a “User:” line of its own, carrying on the whole document. Fine-tuning teaches it to stop at the end of its turn.'
-              : 'The untuned model has carried on the text, but nothing makes it answer as the assistant or stop at the end of its turn; it treats the conversation as one more document to continue.'}
-        </DemoCallout>
+        <Settled lm={lm}>
+          <DemoCallout>
+            {!gen
+              ? 'Reading the conversation…'
+              : writesUser
+                ? 'The untuned model does not know it is meant to be the assistant: it has written a “User:” line of its own, carrying on the whole document. Fine-tuning teaches it to stop at the end of its turn.'
+                : 'The untuned model has carried on the text, but nothing makes it answer as the assistant or stop at the end of its turn; it treats the conversation as one more document to continue.'}
+          </DemoCallout>
+        </Settled>
         <DemoNote>
           Real chat models mark turns with special tokens that never appear in ordinary text, and usually begin with a system message the user does not see. Everything typed here stays on this device. To the model, a chat is
           still a document it continues; the assistant is a role it has been trained to play.

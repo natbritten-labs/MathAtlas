@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
-import { Board, Caption, ModelGate, TextField, TokenStrip, plain, shown } from '../shared/Kit';
+import { Board, Caption, ModelGate, TextField, TokenStrip, plain, shown, Settled } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 import { useSample } from '../shared/useSample';
@@ -124,15 +124,17 @@ export function NeuronExplorer() {
       <DemoControls>
         <TextField label="Text (stays on this device)" value={text} onChange={setText} maxLength={300} />
         <OptionGroup aria-label="Layer" value={layer} onValueChange={setLayer} options={Array.from({ length: L }, (_, i) => ({ value: i, label: `Layer ${i + 1}` }))} />
-        <DemoCallout>
-          {!contexts.length || !common
-            ? 'Looking for where this neuron fires…'
-            : common[1] >= Math.ceil(0.75 * contexts.length)
-              ? `Neuron #${n} of layer ${layer + 1} looks like a detector: ${common[1]} of its ${contexts.length} strongest places are the token ${word(common[0])}. Check the text around them too; neurons often care about the context as well as the token.`
-              : common[1] >= 3
-                ? `Neuron #${n} fires hardest on ${word(common[0])} (${common[1]} of ${contexts.length} places) but also on other tokens. A single label would be a guess; look for what the contexts share.`
-                : `Neuron #${n}’s strongest places are ${contexts.length} different-looking tokens. Many neurons respond to several unrelated things, which is one reason single neurons are a hard place to look for meaning.`}
-        </DemoCallout>
+        <Settled lm={lm}>
+          <DemoCallout>
+            {!contexts.length || !common
+              ? 'Looking for where this neuron fires…'
+              : common[1] >= Math.ceil(0.75 * contexts.length)
+                ? `Neuron #${n} of layer ${layer + 1} looks like a detector: ${common[1]} of its ${contexts.length} strongest places are the token ${word(common[0])}. Check the text around them too; neurons often care about the context as well as the token.`
+                : common[1] >= 3
+                  ? `Neuron #${n} fires hardest on ${word(common[0])} (${common[1]} of ${contexts.length} places) but also on other tokens. A single label would be a guess; look for what the contexts share.`
+                  : `Neuron #${n}’s strongest places are ${contexts.length} different-looking tokens. Many neurons respond to several unrelated things, which is one reason single neurons are a hard place to look for meaning.`}
+          </DemoCallout>
+        </Settled>
         <DemoNote>
           Each layer’s MLP has {N} neurons, and a token’s activation is the GELU of a weighted sum of its stream. Labels found this way are hypotheses: the strongest examples can hide what a neuron does at moderate activations, which is
           most of the time. Work in 2023 by Hoagy Cunningham and colleagues and by a team at Anthropic instead looked for directions that combine many neurons, and found them more often to be about one thing.

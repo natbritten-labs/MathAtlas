@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
-import { STATS, Board, Caption, ModelGate, TextField, TokenStrip, plain } from '../shared/Kit';
+import { STATS, Board, Caption, ModelGate, TextField, TokenStrip, plain, Settled } from '../shared/Kit';
 import { INK, heat } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 
@@ -100,22 +100,26 @@ export function OneHead() {
           <OptionGroup aria-label="Layer" value={layer} onValueChange={setLayer} options={Array.from({ length: L }, (_, i) => ({ value: i, label: `Layer ${i + 1}` }))} />
           <OptionGroup aria-label="Head" value={head} onValueChange={setHead} options={Array.from({ length: H }, (_, i) => ({ value: i, label: `Head ${i + 1}` }))} />
         </div>
-        <div className={STATS}>
-          <DemoStat value={best ? name(best.s) : '–'} label="gets the most attention" tone="amber" />
-          <DemoStat value={best ? `${(100 * best.w).toFixed(0)}%` : '–'} label="of the weight" />
-          <DemoStat value={rows.length ? rows.length : '–'} label="tokens it can see" />
-        </div>
-        <DemoCallout>
-          {!best
-            ? 'Running the model…'
-            : best.s === 0 && qi > 0
-              ? `This head puts ${(100 * best.w).toFixed(0)}% of its weight on the very first token. Heads often park attention there when nothing else is useful, a pattern researchers call an attention sink.`
-              : behind === 1
-                ? `This head looks mostly one token back, at ${name(best.s)}: a previous-token head, which hands each position a copy of its neighbour. Other heads build on that.`
-                : behind === 0
-                  ? `This head looks mostly at the token itself, keeping ${(100 * best.w).toFixed(0)}% of the weight there. Choose a later token or another head to see it reach further back.`
-                  : `From ${name(qi)}, this head looks back ${behind} tokens to ${name(best.s)}. The top score beat the others by enough that the softmax gives it ${(100 * best.w).toFixed(0)}% of the weight.`}
-        </DemoCallout>
+        <Settled lm={lm} empty={!ids.length && 'Type a few words to begin.'}>
+          <div className={STATS}>
+            <DemoStat value={best ? name(best.s) : '–'} label="gets the most attention" tone="amber" />
+            <DemoStat value={best ? `${(100 * best.w).toFixed(0)}%` : '–'} label="of the weight" />
+            <DemoStat value={rows.length ? rows.length : '–'} label="tokens it can see" />
+          </div>
+          <DemoCallout>
+            {!best
+              ? 'Running the model…'
+              : best.s === 0 && qi > 0 && best.w < 0.4
+                ? `This head spreads its attention over the text so far. The largest share, ${(100 * best.w).toFixed(0)}%, goes to the very first token, a common resting place when nothing stands out.`
+                : best.s === 0 && qi > 0
+                ? `This head puts ${(100 * best.w).toFixed(0)}% of its weight on the very first token. Heads often park attention there when nothing else is useful, a pattern researchers call an attention sink.`
+                : behind === 1
+                  ? `This head looks mostly one token back, at ${name(best.s)}: a previous-token head, which hands each position a copy of its neighbour. Other heads build on that.`
+                  : behind === 0
+                    ? `This head looks mostly at the token itself, keeping ${(100 * best.w).toFixed(0)}% of the weight there. ${qi === 0 ? 'The first token has nothing before it to look at; choose a later one.' : 'Choose a later token or another head to see it reach further back.'}`
+                    : `From ${name(qi)}, this head looks back ${behind} tokens to ${name(best.s)}. The top score beat the others by enough that the softmax gives it ${(100 * best.w).toFixed(0)}% of the weight.`}
+          </DemoCallout>
+        </Settled>
         <DemoNote>
           Queries, keys and values are made from the token’s vector by three learned matrices, one set per head. The head then mixes the values of the tokens it attends to, in these proportions, and passes the result on.
         </DemoNote>

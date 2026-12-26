@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, LabeledSlider, ToggleButton } from '@/components/shared/DemoControls';
 import { WEB_PAGES } from '@/lib/language-models/data/web';
 import { alphabeticShare, exactDuplicates, repeatedTrigramShare, sentenceLineShare, words } from '@/lib/language-models/filters';
-import { Board, Caption, ModelGate } from '../shared/Kit';
+import { Board, Caption, ModelGate, Settled } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 
@@ -71,15 +71,17 @@ export function QualityFilter() {
             <ToggleButton pressed={dedupe} onPressedChange={setDedupe}>Remove exact copies</ToggleButton>
           </div>
         </div>
-        <DemoCallout>
-          {`Kept ${kept.length} of ${rows.length}: ${kept.map((r) => r.p.kind).join('; ') || 'nothing'}.${
-            byModelOnly.length
-              ? ` The model-based filter alone removed ${byModelOnly.map((r) => r.p.kind).join('; ')}: the rules had no objection, but the text is unlike old stories. A filter trained on one kind of writing judges every other kind as worse.`
-              : maxBits >= OFF
-                ? ' Move the last slider to add a filter that keeps only text the story model finds unsurprising.'
-                : ''
-          }`}
-        </DemoCallout>
+        <Settled lm={lm}>
+          <DemoCallout>
+            {`Kept ${kept.length} of ${rows.length}: ${kept.map((r) => r.p.kind).join('; ') || 'nothing'}.${
+              byModelOnly.length
+                ? ` The model-based filter alone removed ${byModelOnly.map((r) => r.p.kind).join('; ')}: the rules had no objection, but the text is unlike old stories. A filter trained on one kind of writing judges every other kind as worse.`
+                : maxBits >= OFF
+                  ? ' Move the last slider to add a filter that keeps only text the story model finds unsurprising.'
+                  : ''
+            }`}
+          </DemoCallout>
+        </Settled>
         <DemoNote>
           The rules follow ones published for the C4 corpus (Colin Raffel and others, 2020) and Gopher’s MassiveText (Jack Rae and others, 2021), simplified. Real pipelines also remove near-copies, not only exact ones, filter by
           language, remove personal information, and increasingly score pages with a trained classifier. Every threshold is a choice about what text counts as good.

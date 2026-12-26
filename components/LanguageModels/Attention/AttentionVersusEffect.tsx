@@ -5,7 +5,7 @@ import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat } from '@/comp
 import { rankCorrelation } from '@/lib/language-models/heads';
 import { softmax } from '@/lib/language-models/model';
 import { topIndices } from '@/lib/language-models/sampling';
-import { STATS, Axes, Board, Caption, Key, ModelGate, PixelSvg, TextField, TokenStrip, linear, plain, probText } from '../shared/Kit';
+import { STATS, Axes, Board, Caption, Key, ModelGate, PixelSvg, TextField, TokenStrip, linear, plain, probText, Settled } from '../shared/Kit';
 import { INK, heat } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 
@@ -67,18 +67,22 @@ export function AttentionVersusEffect() {
       </ModelGate>
       <DemoControls>
         <TextField label="Your text (the last 40 tokens are used; stays on this device)" value={text} onChange={setText} maxLength={300} mono={false} />
-        <div className={STATS}>
-          <DemoStat value={ok ? name(mostAtt) : '–'} label="most attended" tone="amber" />
-          <DemoStat value={ok ? name(mostEff) : '–'} label="most effect when left out" tone="rose" />
-          <DemoStat value={Number.isFinite(rho) ? rho.toFixed(2) : '–'} label="rank correlation" />
-        </div>
-        <DemoCallout>
-          {!ok
-            ? 'Leaving out each token in turn and running the model again…'
-            : mostAtt === mostEff
-              ? `Here attention and effect agree on the top token, ${name(mostEff)}, and their rank correlation is ${rho.toFixed(2)}. Try other sentences: they often disagree.`
-              : `The most attended token is ${name(mostAtt)}, but leaving out ${name(mostEff)} changes the guess most (${result.effect[mostEff].toFixed(2)} bits against ${result.effect[mostAtt].toFixed(2)}). Attention weights say where information was read from, not how much it mattered.`}
-        </DemoCallout>
+        <Settled lm={lm} empty={ids.length < 3 && 'Type a sentence of a few words to begin.'}>
+          <div className={STATS}>
+            <DemoStat value={ok ? name(mostAtt) : '–'} label="most attended" tone="amber" />
+            <DemoStat value={ok ? name(mostEff) : '–'} label="most effect when left out" tone="rose" />
+            <DemoStat value={Number.isFinite(rho) ? rho.toFixed(2) : '–'} label="rank correlation" />
+          </div>
+          <DemoCallout>
+            {!ok
+              ? 'Leaving out each token in turn and running the model again…'
+              : mostAtt === mostEff
+                ? `Here attention and effect agree on the top token, ${name(mostEff)}, and their rank correlation is ${rho.toFixed(2)}. Try other sentences: they often disagree.`
+                : result.effect[mostEff] < 1.5 * result.effect[mostAtt]
+                  ? `The most attended token, ${name(mostAtt)}, matters nearly as much as any: leaving it out changes the guess by ${result.effect[mostAtt].toFixed(2)} bits, against ${result.effect[mostEff].toFixed(2)} for ${name(mostEff)}. Try other sentences: attention and effect often disagree more than this.`
+                  : `The most attended token is ${name(mostAtt)}, but leaving out ${name(mostEff)} changes the guess most (${result.effect[mostEff].toFixed(2)} bits against ${result.effect[mostAtt].toFixed(2)}). Attention weights say where information was read from, not how much it mattered.`}
+          </DemoCallout>
+        </Settled>
         <DemoNote>
           Leaving a token out also shifts the positions of those after it, which is part of its effect. Sarthak Jain and Byron Wallace argued in 2019 that attention weights often fail to identify the inputs that matter; Sarah Wiegreffe and
           Yuval Pinter replied the same year that it depends on what is meant by explanation. Both sides agree that weights alone are not a measurement of influence.

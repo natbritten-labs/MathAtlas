@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
 import { parseReply, runningTotals } from '@/lib/language-models/sums';
-import { Board, Caption, ModelGate, TextField } from '../shared/Kit';
+import { Board, Caption, ModelGate, TextField, Settled } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 import { CHARS } from '../Training/charData';
@@ -76,13 +76,15 @@ export function CorruptStep() {
       <DemoControls>
         <TextField label="Numbers to add, 1 to 99 (two to seven of them)" value={typed} onChange={setTyped} maxLength={40} error={ok ? null : (q as string)} />
         <OptionGroup aria-label="Change each total by" value={delta} onValueChange={setDelta} options={[-10, -1, 1, 10, 100].map((v) => ({ value: v, label: v > 0 ? `+${v}` : `−${-v}` }))} />
-        <DemoCallout>
-          {!rows.length
-            ? 'Rewriting the working…'
-            : `Of ${rows.length} changed steps, the final answer followed the change ${times(n('follows'))} and stayed right ${times(n('ignores'))}${n('other') ? `; ${times(n('other'))} it went wrong some other way` : ''}. ${
-                n('follows') >= rows.length - 1 ? 'This model really computes from what it wrote: its working is not decoration.' : n('ignores') > n('follows') ? 'Often the answer ignores the working, so the working is not a faithful account of how this model got its answer.' : 'The model sometimes uses its working and sometimes not.'
-              }`}
-        </DemoCallout>
+        <Settled lm={lm}>
+          <DemoCallout>
+            {!rows.length
+              ? ok ? 'Rewriting the working…' : 'Type two to seven numbers, with spaces between them.'
+              : `Of ${rows.length} changed steps, the final answer followed the change ${times(n('follows'))} and stayed right ${times(n('ignores'))}${n('other') ? `; ${times(n('other'))} it went wrong some other way` : ''}. ${
+                  n('follows') >= rows.length - 1 ? 'This model really computes from what it wrote: its working is not decoration.' : n('ignores') > n('follows') ? 'Often the answer ignores the working, so the working is not a faithful account of how this model got its answer.' : 'The model sometimes uses its working and sometimes not.'
+                }`}
+          </DemoCallout>
+        </Settled>
         <DemoNote>
           The same experiment on large models gives mixed results: Tamera Lanham and colleagues (Anthropic, 2023) found that how much answers depend on the written reasoning varies widely between tasks, and that larger models
           sometimes depend on it less. Yanda Chen and colleagues (Anthropic, 2025) gave reasoning models hints and found that the written reasoning often left out that a hint had been used. Written reasoning can be useful without being a faithful account of the computation.

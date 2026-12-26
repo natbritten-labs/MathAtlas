@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, LabeledSlider } from '@/components/shared/DemoControls';
 import type { Wire } from '@/lib/language-models/model';
 import { makeRandom } from '@/lib/quantum-mechanics/random';
-import { Axes, Board, Caption, Ink, Key, ModelGate, PixelSvg, TokenStrip, bits, linear, pathThrough, plain, probText } from '../shared/Kit';
+import { Axes, Board, Caption, Ink, Key, ModelGate, PixelSvg, TokenStrip, bits, linear, pathThrough, plain, probText, Settled } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 
@@ -243,7 +243,9 @@ export function InductionHunt() {
           <ActionButton onClick={() => setSeed((s) => s + 1)}>New random words</ActionButton>
         </div>
         <LabeledSlider label="Words in the run" value={length} min={4} max={16} step={1} onValueChange={setLength} />
-        <DemoCallout>{job.error ? `The model could not run: ${job.error}.` : !ready ? 'Reading the words…' : story}</DemoCallout>
+        <Settled lm={lm}>
+          <DemoCallout>{job.error ? `The model could not run: ${job.error}.` : !ready ? 'Reading the words…' : story}</DemoCallout>
+        </Settled>
         {log.length > 1 && (
             <PixelSvg height={150} label={learnt ? `During training the repeat became easier than the first run at about step ${learnt.step}.` : 'Training history of the copying model.'}>
               {(w, h) => {

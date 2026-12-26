@@ -72,7 +72,7 @@ export function ComputeBudget() {
           <DemoStat value={(C / (6 * best) / best).toFixed(0)} label="tokens per parameter" />
         </div>
         <DemoCallout>
-          {`${shift === 0 ? 'Your split is the best one.' : `Your model, ${big(n)} parameters trained on ${big(d)} tokens, is predicted to reach ${loss.toFixed(3)} nats per token, ${(loss - bestLoss).toFixed(3)} worse than the best split for the same cost.`} The published model closest to this budget is ${match.name}: ${big(match.n)}${match.name.includes('DeepSeek') ? ' active' : ''} parameters on ${big(match.d)} tokens, ${(match.d / match.n).toFixed(0)} tokens per parameter.${
+          {`${shift === 0 ? 'Your split is the best one.' : `Your model, ${big(n)} parameters trained on ${big(d)} tokens, is predicted to reach ${loss.toFixed(3)} nats per token, ${(loss - bestLoss).toFixed(3)} worse than the best split for the same cost.`} The published model closest to this budget${Math.abs(Math.log10((6 * match.n * match.d) / C)) > 1 ? ` (though it used ${6 * match.n * match.d > C ? 'over ten times more' : 'less than a tenth as much'})` : ''} is ${match.name}: ${big(match.n)}${match.name.includes('DeepSeek') ? ' active' : ''} parameters on ${big(match.d)} tokens, ${(match.d / match.n).toFixed(0)} tokens per parameter.${
             ` ${Math.round(ratio(law)) === Math.round(ratio(LAWS[1 - lawIndex])) ? "The two fits agree here" : "The two fits disagree"}: for this budget the ${law.name.split(' ')[0]} fit gives ${ratio(law).toFixed(0)} tokens per parameter, the ${LAWS[1 - lawIndex].name.split(' ')[0]} fit ${ratio(LAWS[1 - lawIndex]).toFixed(0)}.`
           }`}
         </DemoCallout>

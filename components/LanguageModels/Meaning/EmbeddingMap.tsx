@@ -146,7 +146,7 @@ export function EmbeddingMap() {
           {!tok || !result
             ? 'Loading the token vectors…'
             : sel === null
-              ? `“${query.trim()}” is not a single token in this vocabulary, so it has no vector of its own. Try a common word: king, mother, ran, green, said.`
+              ? !query.trim() ? 'Type a word to find its neighbours.' : `“${query.trim()}” is not a single token in this vocabulary, so it has no vector of its own. Try a common word: king, mother, ran, green, said.`
               : `Nearest to “${selText}”: ${near.slice(0, 6).map((n) => `${plain(tok.text(n.id)).trim()} (${n.similarity.toFixed(2)})`).join(', ')}. Nobody told the model these belong together; tokens used in similar places in the books ended up pointing in similar directions.`}
         </DemoCallout>
         <DemoNote>

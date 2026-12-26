@@ -109,13 +109,13 @@ export function HistoryTimeline() {
         <OptionGroup aria-label="Show" value={theme} onValueChange={setTheme} options={THEMES.map((t) => ({ value: t, label: t === 'all' ? 'Everything' : THEME_NAME[t][0].toUpperCase() + THEME_NAME[t].slice(1) }))} />
         <DemoCallout>
           {before
-            ? `${current.title} (${current.year}) came ${current.year - before.year === 0 ? 'the same year as' : `${current.year - before.year} years after`} the previous step in ${THEME_NAME[current.theme]}, ${before.title.toLowerCase()} (${before.year}).`
-            : `${current.title} (${current.year}) is the first step in ${THEME_NAME[current.theme]} on this list.`}{' '}
+            ? `“${current.title}” (${current.year}) came ${current.year - before.year === 0 ? 'the same year as' : `${current.year - before.year} ${current.year - before.year === 1 ? 'year' : 'years'} after`} the previous step in ${THEME_NAME[current.theme]}, “${before.title}” (${before.year}).`
+            : `“${current.title}” (${current.year}) is the first step in ${THEME_NAME[current.theme]} on this list.`}{' '}
           {current.year < 2000
             ? 'The idea that predicting text measures how much you know about it is older than computers that could do it well.'
             : current.year >= 2022
               ? 'Steps this recent are still being judged; which of them matter most is not yet settled.'
-              : 'Each step here was published openly, which is how others could build on it.'}
+              : 'The method was described in a published paper, which is how others could build on it.'}
         </DemoCallout>
         <DemoNote>
           A short list, chosen for this module’s story, and not a ranking of people or companies; many other groups and papers contributed to each step. It was last checked in December 2026. The entries from 2025 and 2026 rest on what the groups themselves reported, and it is too early to say which will last.

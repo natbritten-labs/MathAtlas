@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider } from '@/components/shared/DemoControls';
 import { entropyBits, reshape, topIndices } from '@/lib/language-models/sampling';
 import { softmax } from '@/lib/language-models/model';
-import { STATS, Board, Caption, Key, ModelGate, Panels, ProbBars, TextField, shown } from '../shared/Kit';
+import { STATS, Board, Caption, Key, ModelGate, Panels, ProbBars, TextField, shown, Settled } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 
@@ -62,24 +62,28 @@ export function TemperatureLab() {
         <LabeledSlider label="Temperature" value={temperature} min={0} max={2} step={0.1} onValueChange={setTemperature} displayValue={temperature === 0 ? '0 (greedy)' : temperature.toFixed(1)} />
         <LabeledSlider label="Top-p" value={topP} min={0.05} max={1} step={0.05} onValueChange={setTopP} displayValue={topP >= 1 ? '1 (off)' : topP.toFixed(2)} />
         <ActionButton onClick={() => setSeed((s) => s + 1)}>Draw again</ActionButton>
-        <div className={STATS}>
-          <DemoStat value={Number.isFinite(hRaw) ? hRaw.toFixed(2) : '–'} label="bits of uncertainty, model" tone="cyan" />
-          <DemoStat value={Number.isFinite(hShaped) ? hShaped.toFixed(2) : '–'} label="bits of uncertainty, sampled" tone="amber" />
-          <DemoStat value={kept.toLocaleString('en-US')} label="tokens that can be chosen" />
-        </div>
-        <DemoCallout>
-          {!raw
-            ? 'Reading the model…'
-            : temperature === 0
-              ? 'Temperature 0 always takes the top token: all three continuations are identical, and the uncertainty is 0 bits.'
-              : temperature < 1
-                ? `Temperature ${temperature.toFixed(1)} sharpens the distribution, from ${hRaw.toFixed(2)} to ${hShaped.toFixed(2)} bits: likely tokens get likelier. Text stays safer and duller.`
+        <Settled lm={lm} empty={!ids.length && 'Type a few words to begin.'}>
+          <div className={STATS}>
+            <DemoStat value={Number.isFinite(hRaw) ? hRaw.toFixed(2) : '–'} label="bits of uncertainty, model" tone="cyan" />
+            <DemoStat value={Number.isFinite(hShaped) ? hShaped.toFixed(2) : '–'} label="bits of uncertainty, sampled" tone="amber" />
+            <DemoStat value={kept.toLocaleString('en-US')} label="tokens that can be chosen" />
+          </div>
+          <DemoCallout>
+            {!raw
+              ? 'Reading the model…'
+              : temperature === 0
+                ? 'Temperature 0 always takes the top token: all three continuations are identical, and the uncertainty is 0 bits.'
+                : temperature < 1
+                  ? `Temperature ${temperature.toFixed(1)} sharpens the distribution, from ${hRaw.toFixed(2)} to ${hShaped.toFixed(2)} bits: likely tokens get likelier. Text stays safer and duller.`
+                  : temperature > 1 && hShaped < hRaw
+                  ? `Temperature ${temperature.toFixed(1)} would flatten the distribution, but top-p ${topP.toFixed(2)} then keeps only the ${kept} likeliest ${kept === 1 ? 'token' : 'tokens'}, so the uncertainty falls from ${hRaw.toFixed(2)} to ${hShaped.toFixed(2)} bits.`
                 : temperature > 1
-                  ? `Temperature ${temperature.toFixed(1)} flattens it, from ${hRaw.toFixed(2)} to ${hShaped.toFixed(2)} bits: rare tokens get a real chance${topP < 1 ? ', though top-p still cuts off the long tail' : temperature >= 1.5 ? ', and the long tail of odd tokens starts to turn the text to nonsense' : ''}.`
-                  : topP < 1
-                    ? `At temperature 1 the model’s own distribution is used, but top-p ${topP.toFixed(2)} keeps only the ${kept} likeliest tokens and shares their probability out among them.`
-                    : `Temperature 1 with top-p off samples exactly from the model’s own distribution, ${hRaw.toFixed(2)} bits of uncertainty over ${kept.toLocaleString('en-US')} tokens.`}
-        </DemoCallout>
+                    ? `Temperature ${temperature.toFixed(1)} flattens it, from ${hRaw.toFixed(2)} to ${hShaped.toFixed(2)} bits: rare tokens get a real chance${topP < 1 ? ', though top-p still cuts off the long tail' : temperature >= 1.5 ? ', and the long tail of odd tokens starts to turn the text to nonsense' : ''}.`
+                    : topP < 1
+                      ? `At temperature 1 the model’s own distribution is used, but top-p ${topP.toFixed(2)} keeps only the ${kept} likeliest tokens and shares their probability out among them.`
+                      : `Temperature 1 with top-p off samples exactly from the model’s own distribution, ${hRaw.toFixed(2)} bits of uncertainty over ${kept.toLocaleString('en-US')} tokens.`}
+          </DemoCallout>
+        </Settled>
         <DemoNote>
           With temperature T each probability becomes proportional to p<sup>1/T</sup>. Top-p, or nucleus sampling, was proposed by Ari Holtzman and colleagues in 2019 to cut off the unreliable tail while keeping variety. Chat
           products choose these settings for you, which is one reason the same question can get different answers.

@@ -12,6 +12,9 @@ interface ModelInfo {
   meta: Record<string, unknown>;
 }
 
+/** Prompts sent to the worker at once. */
+const BATCH = 8;
+
 type Pending = { resolve: (v: unknown) => void; reject: (e: Error) => void };
 
 /**
@@ -79,6 +82,16 @@ class Runner {
   }
 
   async run<T>(name: ModelName, job: Job): Promise<T> {
+    // A long list of prompts goes in batches, so that an answer the reader is waiting for can run in between.
+    if (job.kind === 'many' && job.prompts.length > BATCH) {
+      const all: { outputs: number[][]; probs: number[][] } = { outputs: [], probs: [] };
+      for (let i = 0; i < job.prompts.length; i += BATCH) {
+        const part = await this.run<typeof all>(name, { ...job, prompts: job.prompts.slice(i, i + BATCH), seed: job.seed + i });
+        all.outputs.push(...part.outputs);
+        all.probs.push(...part.probs);
+      }
+      return all as T;
+    }
     const w = this.start();
     if (w) {
       try {
@@ -121,6 +134,8 @@ export interface LM {
   info?: ModelInfo;
   tokenizer?: Tokenizer;
   run: <T>(job: Job) => Promise<T>;
+  /** Requests whose newest answer has not arrived, for `Settled`. */
+  waiting: { current: Set<object> };
   /** Try again after a failed download. */
   retry: () => void;
 }
@@ -150,18 +165,22 @@ export function useLM(name: ModelName): LM {
     setAttempt((a) => a + 1);
   }).current;
   const run = useRef(<T,>(job: Job) => r.run<T>(name, job)).current;
-  return { ...state, where, run, retry };
+  const waiting = useRef(new Set<object>());
+  return { ...state, where, run, retry, waiting };
 }
 
 const NOTHING = { result: null, busy: false, error: null };
 
 /**
  * The result of a request that depends on the reader's input. Only the latest request's answer is kept, requests
- * wait `delay` ms for typing to settle, and `busy` is true while one is running.
+ * wait `delay` ms for typing to settle, and `busy` is true while one is running. Until the new answer arrives the
+ * last one stays, so pictures do not blink; words about the answer go inside `Settled`, which waits for the new one.
+ * A `side` request is not waited for, and gives nothing rather than an old answer.
  */
-export function useJob<T>(lm: LM, job: Job | null, key: string, delay = 120): { result: T | null; busy: boolean; error: string | null } {
+export function useJob<T>(lm: LM, job: Job | null, key: string, delay = 120, side = false): { result: T | null; busy: boolean; error: string | null } {
   const [out, setOut] = useState<{ key: string; result: T | null; error: string | null }>({ key: '', result: null, error: null });
   const [busy, setBusy] = useState(false);
+  const me = useRef({}).current;
   const latest = useRef(key);
   latest.current = key;
   const ready = lm.status === 'ready';
@@ -191,6 +210,9 @@ export function useJob<T>(lm: LM, job: Job | null, key: string, delay = 120): { 
     // The job is described completely by its key, and whether there is one.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, key, has]);
+  const stale = has && out.key !== key;
+  if (stale && !side) lm.waiting.current.add(me);
+  else lm.waiting.current.delete(me);
   // With nothing to ask, the last answer is about some earlier input, so it is not shown.
-  return has ? { result: out.result, busy, error: out.error } : NOTHING;
+  return has && !(side && stale) ? { result: out.result, busy, error: out.error } : NOTHING;
 }

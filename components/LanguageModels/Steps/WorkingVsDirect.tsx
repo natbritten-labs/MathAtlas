@@ -13,7 +13,7 @@ const PER = 12;
 
 function useAnswers(lm: LM, style: Style, qs: SumQuestion[] | null, key: string) {
   const job = qs ? { kind: 'many' as const, prompts: qs.map((q) => prompt(style, q)), steps: STEPS, decoding: { temperature: 0 }, seed: 1 } : null;
-  return useJob<{ outputs: number[][] }>(lm, job, `${style}|${key}`, 100).result;
+  return useJob<{ outputs: number[][] }>(lm, job, `${style}|${key}`, 100, true).result;
 }
 
 /**

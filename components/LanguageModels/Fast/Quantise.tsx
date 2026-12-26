@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { parameterShapes } from '@/lib/language-models/model';
 import { UNSEEN } from '@/lib/language-models/data/unseen';
-import { STATS, Board, Caption, ModelGate, bits as toBits, shown } from '../shared/Kit';
+import { STATS, Board, Caption, ModelGate, bits as toBits, shown, Settled } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 
@@ -38,8 +38,9 @@ export function Quantise() {
   const wouldWrite = plainSample?.samples[0].ids ?? [];
   const agree = wrote.findIndex((id, i) => id !== wouldWrite[i]);
   // A loop: the last six tokens have already been written earlier in the reply.
-  const tail = wrote.slice(-6).join();
-  const looping = wrote.length > 12 && wrote.slice(0, -1).some((_, i) => wrote.slice(i, i + 6).join() === tail);
+  const loops = (ids: number[]) => ids.length > 12 && ids.slice(0, -6).some((_, i) => ids.slice(i, i + 6).join() === ids.slice(-6).join());
+  const looping = loops(wrote);
+  const plainLoops = loops(plainSample?.samples[0].ids ?? []);
   const f = mean(full);
   const q = mean(now);
 
@@ -56,18 +57,20 @@ export function Quantise() {
       </ModelGate>
       <DemoControls>
         <OptionGroup aria-label="Bits per weight" value={b} onValueChange={setB} options={LEVELS.map((v) => ({ value: v, label: v === 32 ? 'as downloaded' : `${v} bits` }))} />
-        <div className={STATS}>
-          <DemoStat value={Number.isFinite(size(b)) ? `${(size(b) / 1e6).toFixed(2)} MB` : '–'} label="size of the weights" />
-          <DemoStat value={Number.isFinite(q) ? q.toFixed(3) : '–'} label="bits per token on held-back text" tone="cyan" />
-          <DemoStat value={Number.isFinite(q) && Number.isFinite(f) ? `+${(q - f).toFixed(3)}` : '–'} label="worse than as downloaded" alarming={q - f > 0.5} />
-        </div>
-        <DemoCallout>
-          {!now || !full
-            ? 'Scoring…'
-            : b === 32
-              ? `As downloaded, held as 32-bit numbers, the weights take ${(size(32) / 1e6).toFixed(2)} MB of memory and the model scores ${f.toFixed(3)} bits per token on text it never saw. Choose fewer bits.`
-              : `At ${b} bits the weights shrink to ${(size(b) / 1e6).toFixed(2)} MB, ${(size(32) / size(b)).toFixed(1)} times smaller, and the score worsens by ${(q - f).toFixed(3)} bits per token. ${q - f < 0.05 ? 'Almost nothing is lost: the weights carry far more precision than the model needs.' : `The right next token now gets about ${Math.round(100 * (1 - 2 ** (f - q)))}% less probability than before${q - f < 0.5 ? ', a cost you can see' : ': too few levels remain to tell useful weights apart'}.`} ${!sample || !plainSample ? '' : agree < 0 ? 'Its sample is word for word the same as at full precision.' : `Its sample leaves the full-precision one after ${agree} ${agree === 1 ? 'token' : 'tokens'}${looping ? ' and falls into a loop' : ''}.`}`}
-        </DemoCallout>
+        <Settled lm={lm}>
+          <div className={STATS}>
+            <DemoStat value={Number.isFinite(size(b)) ? `${(size(b) / 1e6).toFixed(2)} MB` : '–'} label="size of the weights" />
+            <DemoStat value={Number.isFinite(q) ? q.toFixed(3) : '–'} label="bits per token on held-back text" tone="cyan" />
+            <DemoStat value={Number.isFinite(q) && Number.isFinite(f) ? `+${(q - f).toFixed(3)}` : '–'} label="worse than as downloaded" alarming={q - f > 0.5} />
+          </div>
+          <DemoCallout>
+            {!now || !full
+              ? 'Scoring…'
+              : b === 32
+                ? `As downloaded, held as 32-bit numbers, the weights take ${(size(32) / 1e6).toFixed(2)} MB of memory and the model scores ${f.toFixed(3)} bits per token on text it never saw. Choose fewer bits.`
+                : `At ${b} bits the weights shrink to ${(size(b) / 1e6).toFixed(2)} MB, ${(size(32) / size(b)).toFixed(1)} times smaller, and the score ${q - f < 0.0005 ? 'does not change to three decimal places' : `worsens by ${(q - f).toFixed(3)} bits per token`}. ${q - f < 0.05 ? 'Almost nothing is lost: the weights carry far more precision than the model needs.' : `The right next token now gets ${2 ** (f - q) < 0.005 ? 'less than a hundredth of the' : `about ${Math.round(100 * (1 - 2 ** (f - q)))}% less`} probability ${2 ** (f - q) < 0.005 ? 'it had before' : 'than before'}${q - f < 0.5 ? ', a cost you can see' : ': too few levels remain to tell useful weights apart'}.`} ${!sample || !plainSample ? '' : agree < 0 ? 'Its sample is word for word the same as at full precision.' : `Its sample ${agree === 0 ? 'differs from the full-precision one from the first token' : `leaves the full-precision one after ${agree} ${agree === 1 ? 'token' : 'tokens'}`}${looping ? (plainLoops ? '; both fall into loops' : ' and falls into a loop') : ''}.`}`}
+          </DemoCallout>
+        </Settled>
         <DemoNote>
           This is the simplest method, rounding to nearest with one scale per row. Practical methods choose the rounding to protect the outputs, keep a few troublesome numbers at higher precision, and pack weights in small groups, which
           is how 4-bit versions of large open models run on laptops. The model in these demos is downloaded at 8 bits per weight.
