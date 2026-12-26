@@ -3,7 +3,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { BOARD, difference, plantSeed, stepTissue, wound } from '@/lib/cellular-automata/nca';
 import { mulberry } from '@/lib/cellular-automata/random';
-import { ActionButton, CellBoard, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup, PlayButtons, Stats, count, share, useStepper, useStill, useTick } from '../shared/Kit';
+import { ActionButton, CellBoard, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, INK, LabeledSlider, OptionGroup, PlayButtons, Stats, count, share, useStepper, useStill, useTick } from '../shared/Kit';
 import { drawingOf, likeness, liveCells, paintTissue, seedling, weightsOf } from './tissue';
 
 type Shape = 'heal' | 'tree';
@@ -40,7 +40,15 @@ export function GrowAndHeal() {
   return (
     <DemoFrame>
       <div className="mx-auto w-full max-w-[520px]">
-        <CellBoard width={BOARD} height={BOARD} read={() => r.t.cells} colours={paintTissue(r.t)} redraw={[tick, tag].join()} label={`A ${shape === 'tree' ? 'tree' : 'butterfly'} grown from one cell. Draw to tear it.`} boxRef={box} onPaint={(x, y, start) => {
+        <CellBoard width={BOARD} height={BOARD} read={() => r.t.cells} colours={paintTissue(r.t)} redraw={[tick, tag].join()} label={`A ${shape === 'tree' ? 'tree' : 'butterfly'} grown from one cell. Draw to tear it.`} boxRef={box} overlay={(ctx, s) => {
+          // The first cell is dark on dark, so it gets a ring until it has divided a few times.
+          if (r.t.step >= 14 || live === 0) return;
+          ctx.strokeStyle = INK.live;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc((BOARD / 2 + 0.5) * s, (BOARD / 2 + 0.5) * s, s * (2 + r.t.step / 4), 0, 7);
+          ctx.stroke();
+        }} onPaint={(x, y, start) => {
           if (tool === 'plant') {
             if (start) plantSeed(r.t, x, y);
             redraw();

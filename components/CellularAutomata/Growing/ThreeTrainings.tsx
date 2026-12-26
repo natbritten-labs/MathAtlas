@@ -23,7 +23,8 @@ export function ThreeTrainings() {
   const picture = drawingOf('heal');
   const make = () => {
     const r = { again, all: KINDS.map((k, i) => ({ id: k.id, t: seedling(), random: mulberry(again * 10 + i + 5), seen: [] as [number, number][] })), step: 0, wounds: [] as number[] };
-    if (still) for (let k = 0; k < 90; k++) advance(r);
+    // Begin a little way in: the first cell alone is dark on dark.
+    for (let k = 0; k < (still ? 90 : 30); k++) advance(r);
     return r;
   };
   const advance = (r: { all: { id: Training; t: ReturnType<typeof seedling>; random: () => number; seen: [number, number][] }[]; step: number }) => {

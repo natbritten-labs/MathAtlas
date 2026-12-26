@@ -65,7 +65,9 @@ export function LoopColony() {
               : kind === 'langton'
                 ? g < 151
                   ? 'The signals run round the loop and drive the arm forward. After four turns the arm closes, and the new loop gets its own copy of the signals.'
-                  : 'Loops in the crowd find no room for another arm, lose their signals and stay behind as empty shells. Only the rim goes on growing, a little like a coral.'
+                  : loops.length === alive.length
+                    ? 'There are several loops now, and each sends out arms of its own. So far all of them are running.'
+                    : 'Loops in the crowd find no room for another arm, lose their signals and stay behind as empty shells. Only the rim goes on growing, a little like a coral.'
                 : g < 2000
                   ? 'These loops can also dissolve. When two collide, the wreck is cleared away, and sometimes a loop of another size comes out of it.'
                   : 'Collisions produce variants, and small loops copy themselves faster. In the long run they tend to take over. Nobody wrote that aim into the rule.'}

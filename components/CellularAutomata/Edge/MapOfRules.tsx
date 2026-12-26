@@ -78,6 +78,8 @@ export function MapOfRules() {
       for (const r of [30, 90, 184, 4, 54]) {
         if (kin.includes(r)) continue;
         const [a, b] = place(w, h, all[r]);
+        // The name of the chosen rule comes first.
+        if (Math.abs(a - x) < 80 && Math.abs(b - y) < 34) continue;
         const side = a > w - 60;
         label(ctx, String(r), a + (side ? -8 : 8), b + 2, INK.dim, side ? 'right' : 'left');
       }

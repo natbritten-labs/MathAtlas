@@ -23,7 +23,7 @@ export function CreatureSearch() {
   const [tick, redraw] = useTick();
   const box = useRef<HTMLDivElement>(null);
   const tag = [size, again].join();
-  const make = () => ({ tag, tried: 0, fates: { dies: 0, spreads: 0, stays: 0, swims: 0 }, found: [] as Found[], last: new Float32Array(0), lastFate: 'dies' as Fate });
+  const make = () => ({ tag, tried: 0, fates: { dies: 0, spreads: 0, stays: 0, swims: 0 }, found: [] as Found[], last: new Float32Array(0) as Float32Array, lastFate: 'dies' as Fate });
   const first = useMemo(make, []); // eslint-disable-line react-hooks/exhaustive-deps
   const held = useRef(first);
   if (held.current.tag !== tag) held.current = make();

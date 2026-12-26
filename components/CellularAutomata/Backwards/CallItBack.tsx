@@ -73,7 +73,7 @@ export function CallItBack() {
         </Legend>
         <PlayButtons running={running && !home} onToggle={() => { if (home) setBack(false); setRunning(home || !running); }} onReset={reset} resetLabel="Start again">
           <ActionButton primary onClick={() => { setBack(!back); setRunning(true); }}>{back ? 'Run forwards' : 'Turn time round'}</ActionButton>
-          <ActionButton onClick={() => { const i = r.g.cells.findIndex((v, k) => v && k > (w * h) / 2); touch(i % w, Math.floor(i / w)); }} disabled={!live}>Change one cell</ActionButton>
+          <ActionButton onClick={() => { const i = r.g.cells.findIndex((v, k) => v > 0 && k > (w * h) / 2); touch(i % w, Math.floor(i / w)); }} disabled={!live}>Change one cell</ActionButton>
         </PlayButtons>
         <OptionGroup aria-label="Rule" value={rule} onValueChange={(v) => { setRule(v); setBack(false); setHurt(false); setRunning(!still); }} options={RULES} />
         <LabeledSlider label="Steps a second" min={2} max={300} value={speed} onValueChange={setSpeed} />
