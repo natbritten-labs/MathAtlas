@@ -27,10 +27,16 @@ const fraction = (s: (typeof SHIPS)[number]) => {
 };
 const ORDER = SHIPS.map((s, i) => ({ s, i, v: s.along / s.period })).sort((a, b) => b.v - a.v || a.i - b.i);
 const LANE = 62;
+const HEAD_START = 126;
 
 export function SpaceshipRace() {
   const fresh = () => facing.map((f) => new Tiles(f.cells));
-  const first = useMemo(fresh, []);
+  // The race is under way when the page opens, so that the field has already spread out.
+  const first = useMemo(() => {
+    const all = fresh();
+    for (const l of all) l.step(HEAD_START);
+    return all;
+  }, []);
   const ships = useRef(first);
   const [box, width] = useWidth<HTMLDivElement>(800);
   const still = useStill();
@@ -58,9 +64,17 @@ export function SpaceshipRace() {
         const far = t * v;
         const b = bounds(ships.current[i].cells())!;
         const x = 4 + Math.min(far, track + 60) * scale;
+        // A trail from the start to the ship, so that lengths can be compared at a glance.
+        const colour = i === pick ? INK.live : INK.other;
+        const trail = ctx.createLinearGradient(4, 0, Math.max(5, x), 0);
+        trail.addColorStop(0, 'rgba(0, 0, 0, 0)');
+        trail.addColorStop(1, `${colour}55`);
+        ctx.fillStyle = trail;
+        ctx.fillRect(4, y + 22, Math.max(0, x - 6), LANE - 30);
         const own = Math.min(scale, (LANE - 24) / (b.y1 - b.y0 + 1));
         ctx.fillStyle = i === pick ? INK.live : INK.other;
         for (const [a, c] of ships.current[i].cells()) ctx.fillRect(x + (a - b.x0) * own, y + 18 + (c - b.y0) * own, Math.max(0.8, own * 0.9), Math.max(0.8, own * 0.9));
+        if (x > 60) label(ctx, count(Math.floor(far)), x - 10, y + 22 + (LANE - 30) / 2, INK.text, 'right', '600 11px ui-sans-serif, system-ui, sans-serif');
         label(ctx, `${s.name}, ${fraction(s)}${s.across ? (s.across === s.along ? ' diagonally' : ' and half as fast sideways') : ''}`, 6, y + 9, INK.text, 'left', '11px ui-sans-serif, system-ui, sans-serif');
       });
     },
@@ -86,7 +100,7 @@ export function SpaceshipRace() {
         <DemoCallout>
           <strong>{s.name}</strong> ({s.who}) has {count(facing[pick].cells.length)} cells in this position. Every {s.period} generations it is itself again, {s.along} {s.along === 1 ? 'cell' : 'cells'} further on{s.across ? ` and ${s.across} to the side` : ''}. After {several(t, 'generation')} it has gone {count(Math.floor(t / s.period) * s.along)} {Math.floor(t / s.period) * s.along === 1 ? 'cell' : 'cells'}.
         </DemoCallout>
-        <DemoNote>c is one cell per generation, the most any influence can travel in Life. The race counts distance along the lane only. Large ships are drawn smaller to fit.</DemoNote>
+        <DemoNote>The number in each lane counts the cells covered so far, on average over a period. c is one cell per generation, the most any influence can travel in Life. The race counts distance along the lane only. Large ships are drawn smaller to fit.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

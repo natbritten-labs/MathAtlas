@@ -138,7 +138,9 @@ export function ForestFires() {
             ? 'Choose “Just count them” to collect a few thousand fires.'
             : small
               ? `The brigade has stopped ${count(r.stopped)} small fires. Compare the trees lost per stroke with and without it: the loss stays much the same, because the trees that were saved burn in the next large fire.`
-              : `Fires of all sizes, from one tree to ${count(big)}. The forest is never planned, yet it stays near the same density: growth joins the stands of trees together and fire breaks them up.`}
+              : big > 0.6 * W * H
+                ? `Lightning is so rare that the trees close up between strokes. On a board this small one fire then takes nearly everything, up to ${count(big)} trees, and the forest starts again from bare ground.`
+                : `Fires of all sizes, from one tree to ${count(big)}. The forest is never planned, yet it stays near the same density: growth joins the stands of trees together and fire breaks them up.`}
         </DemoCallout>
         <DemoNote>After Barbara Drossel and Franz Schwabl, 1992. Fire spreads to the four neighbours and always burns the whole stand. Real fires also depend on wind, weather, slope and the kind of forest, so this says little about how to manage one.</DemoNote>
       </DemoControls>

@@ -8,10 +8,11 @@ import { GROWERS } from '@/lib/cellular-automata/patterns';
 import { PARTS } from '@/lib/cellular-automata/parts';
 import { readPattern } from '@/lib/cellular-automata/rle';
 import { LIFE } from '@/lib/cellular-automata/rules';
-import { CellBoard, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, GROUND, INK, OptionGroup, Stats, count, rgb, share } from '../shared/Kit';
+import { CellBoard, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, GROUND, INK, OptionGroup, Stats, count, rgb, share, type Rgb } from '../shared/Kit';
 
 const N = 128;
 const LIVE = rgb(INK.live);
+const CHOSEN: Rgb = [38, 62, 124];
 const PATTERNS = {
   ten: { name: 'A trail of blocks', cells: () => readPattern(GROWERS[0].rle).cells, time: 1536 },
   gun: { name: 'A stream of gliders', cells: () => readPattern(PARTS.gosper.rle).cells, time: 480 },
@@ -39,10 +40,35 @@ function boardOf(id: Id): Uint8Array {
   return out;
 }
 
+const futureOf = (square: string, size: number): Uint8Array => {
+  const b = newBoard(size, size);
+  b.cells = Uint8Array.from(square, Number);
+  for (let t = 0; t < size / 4; t++) stepBoard(b, LIFE, false);
+  return b.cells;
+};
+const inMiddle = (i: number, size: number) => {
+  const [x, y] = [i % size, Math.floor(i / size)];
+  return x >= size / 4 && y >= size / 4 && x < (3 * size) / 4 && y < (3 * size) / 4;
+};
+/** The square to open on: the one with the most twins among those whose middle has something in it later. */
+function telling(names: readonly string[], kinds: ReadonlyMap<string, number>, size: number): number {
+  let [best, most] = [0, -1];
+  for (const [square, n] of kinds) {
+    if (!square.includes('1')) continue;
+    const later = futureOf(square, size).reduce((s, v, i) => s + (inMiddle(i, size) ? v : 0), 0);
+    const worth = (later ? 1e6 : 0) + n * 1000 + later;
+    if (worth > most) [best, most] = [names.indexOf(square), worth];
+  }
+  return best;
+}
+/** Dark tints for squares that occur more than once, so that twins can be seen all at the same time. */
+const TINTS: Rgb[] = [[70, 38, 92], [22, 74, 78], [96, 44, 52], [34, 78, 44], [84, 66, 24], [44, 56, 110], [92, 36, 80], [30, 66, 100]];
+
 export function SquaresWithinSquares() {
   const [id, setId] = useState<Id>('ten');
-  const [size, setSize] = useState(16);
-  const [pick, setPick] = useState<[number, number]>([64, 64]);
+  const [size, setSize] = useState(8);
+  /** The cell that was tapped, on the board it was tapped on. */
+  const [tapped, setTapped] = useState<{ of: string; x: number; y: number } | null>(null);
   const cells = useMemo(() => boardOf(id), [id]);
   const per = N / size;
   const { names, kinds } = useMemo(() => {
@@ -58,21 +84,15 @@ export function SquaresWithinSquares() {
     }
     return { names, kinds: known };
   }, [cells, size, per]);
+  const opening = useMemo(() => telling(names, kinds, size), [names, kinds, size]);
+  const tints = useMemo(() => new Map([...kinds].filter(([s, n]) => n > 1 && s.includes('1')).map(([s], k) => [s, TINTS[k % TINTS.length]])), [kinds]);
+  const pick = tapped?.of === id ? [tapped.x, tapped.y] : [(opening % per) * size, Math.floor(opening / per) * size];
   const [pi, pj] = [Math.min(per - 1, Math.floor(pick[0] / size)), Math.min(per - 1, Math.floor(pick[1] / size))];
   const chosen = names[pj * per + pi];
   const same = kinds.get(chosen)!;
   const empty = !chosen.includes('1');
-  const future = useMemo(() => {
-    const b = newBoard(size, size);
-    b.cells = Uint8Array.from(chosen, Number);
-    for (let t = 0; t < size / 4; t++) stepBoard(b, LIFE, false);
-    return b.cells;
-  }, [chosen, size]);
+  const future = useMemo(() => futureOf(chosen, size), [chosen, size]);
   const now = useMemo(() => Uint8Array.from(chosen, Number), [chosen]);
-  const middle = (i: number) => {
-    const [x, y] = [i % size, Math.floor(i / size)];
-    return x >= size / 4 && y >= size / 4 && x < (3 * size) / 4 && y < (3 * size) / 4;
-  };
   const paint = (v: number, data: Uint8ClampedArray, at: number, dim: boolean) => {
     const c = v ? LIVE : GROUND;
     for (let k = 0; k < 3; k++) data[at + k] = dim ? 30 : c[k];
@@ -86,13 +106,12 @@ export function SquaresWithinSquares() {
           read={() => cells}
           colours={(v, data, at, i) => {
             const here = names[Math.floor(Math.floor(i / N) / size) * per + Math.floor((i % N) / size)];
-            const lit = here === chosen;
-            const c = v ? LIVE : lit ? [38, 52, 92] : GROUND;
+            const c = v ? LIVE : here === chosen ? CHOSEN : (tints.get(here) ?? GROUND);
             for (let k = 0; k < 3; k++) data[at + k] = c[k];
           }}
           redraw={[id, size, pi, pj].join()}
           label="A pattern cut into equal squares. Choose a square to mark all that match it."
-          onPaint={(x, y) => setPick([x, y])}
+          onPaint={(x, y) => setTapped({ of: id, x, y })}
           overlay={(ctx, cell, w) => {
             ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
             ctx.lineWidth = 1;
@@ -115,8 +134,9 @@ export function SquaresWithinSquares() {
         />
       </div>
       <DemoControls>
-        <OptionGroup aria-label="Pattern" value={id} onValueChange={(v) => { setId(v); setPick([64, 64]); }} options={(Object.keys(PATTERNS) as Id[]).map((k) => ({ value: k, label: PATTERNS[k].name }))} />
-        <OptionGroup aria-label="Size of the squares" value={size} onValueChange={setSize} options={[4, 8, 16, 32].map((s) => ({ value: s, label: `${s} × ${s}` }))} />
+        <OptionGroup aria-label="Pattern" value={id} onValueChange={setId} options={(Object.keys(PATTERNS) as Id[]).map((k) => ({ value: k, label: PATTERNS[k].name }))} />
+        <OptionGroup aria-label="Size of the squares" value={size} onValueChange={(s) => { setSize(s); setTapped(null); }} options={[4, 8, 16, 32].map((s) => ({ value: s, label: `${s} × ${s}` }))} />
+        <p className="text-xs text-muted-foreground">Squares with the same tint are equal. A dark square is empty or has no twin.</p>
         <Stats>
           <DemoStat value={count(per * per)} label="squares on the board" />
           <DemoStat value={count(kinds.size)} label="different ones" />
@@ -130,7 +150,7 @@ export function SquaresWithinSquares() {
           </div>
           <div>
             <p className="mb-1 text-xs text-muted-foreground">Its middle, {size / 4} {size === 4 ? 'generation' : 'generations'} on</p>
-            <CellBoard width={size} height={size} read={() => future} colours={(v, d, at, i) => paint(v, d, at, !middle(i))} redraw={chosen} label={`The middle of that square ${size / 4} generations later`} />
+            <CellBoard width={size} height={size} read={() => future} colours={(v, d, at, i) => paint(v, d, at, !inMiddle(i, size))} redraw={chosen} label={`The middle of that square ${size / 4} generations later`} />
           </div>
         </div>
         <DemoCallout>

@@ -4,6 +4,6 @@ The first demo shows a much smaller answer, found by Christopher Langton in nine
 
 The second demo copies anything you draw. After sixteen steps there are four copies of your picture. It looks impressive, but nothing in the drawing takes any part in it. The copying is pure arithmetic with odd and even. Von Neumann wanted more than that.
 
-The third demo shows what he had in mind. A machine has a body and a tape with a description of the body. A builder reads the tape and makes a new body. A copier duplicates the tape without reading it. Now damage a cell of the first body. The child is fine. Then change one bit on the tape. All descendants have the change. And if the damage hits the plan of the copier, the line dies out.
+The third demo shows what he had in mind. A machine has a body and a tape with a description of the body. A builder reads the tape and makes a new body. A copier duplicates the tape without reading it. The machine on the page has a scar on its body and one wrong bit on its tape. The scar isn't passed on. The wrong bit reaches every descendant. Below it are two simpler plans. In one, nobody copies the tape, and the line ends with the first child. In the other there's no tape at all. The machine copies what it sees, scars included.
 
 Von Neumann presented that plan in nineteen forty-eight. Five years later the structure of DNA was found, and living cells turned out to use their description in the same two ways. They read it, and they copy it.

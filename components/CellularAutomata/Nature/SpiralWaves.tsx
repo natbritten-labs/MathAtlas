@@ -1,11 +1,18 @@
 'use client';
 
 import React, { useMemo, useRef, useState } from 'react';
-import { brokenWave, litCells, newSheet, stepSheet } from '@/lib/cellular-automata/media';
+import { brokenWave, litCells, newSheet, stepSheet, type Sheet } from '@/lib/cellular-automata/media';
 import { mulberry } from '@/lib/cellular-automata/random';
 import { ActionButton, CellBoard, DemoCallout, DemoControls, DemoFrame, DemoNote, GROUND, INK, LabeledSlider, Legend, OptionGroup, PlayButtons, Swatch, rgb, useStepper, useStill, useTick, useWide } from '../shared/Kit';
 
 const [LIT, REST, WALL, LATE] = [rgb(INK.live), rgb('#0284c7'), rgb(INK.wall), GROUND];
+/** Lays a broken wave and gives its loose end time to curl. */
+const curl = (s: Sheet) => {
+  const walls = s.cells.slice();
+  brokenWave(s);
+  walls.forEach((v, i) => { if (v === 255) s.cells[i] = 255; });
+  for (let k = 0; k < 60; k++) stepSheet(s);
+};
 type Tool = 'poke' | 'wall' | 'clear';
 
 export function SpiralWaves() {
@@ -21,10 +28,8 @@ export function SpiralWaves() {
   const box = useRef<HTMLDivElement>(null);
   const tag = `${w} ${again}`;
   const make = () => {
-    const s = newSheet(w, h, { lit: 3, tired: 7, need: 2, reach: 2.3 });
-    brokenWave(s);
-    // The picture opens when the loose end has had time to curl.
-    for (let k = 0; k < 60; k++) stepSheet(s);
+    const s = newSheet(w, h, { lit: 3, tired, need: 2, reach: 2.3 });
+    curl(s);
     return { tag, s };
   };
   const first = useMemo(make, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -34,13 +39,12 @@ export function SpiralWaves() {
   s.need = need;
   useStepper(20, running, box, () => stepSheet(s), redraw, 3);
   const lit = litCells(s);
+  /** Waves made for one recovery time mostly die out under another, so a new broken wave is laid. Walls stay. */
   const set = (t: number) => {
-    // A cell past the new end of its recovery is rested.
-    for (let i = 0; i < s.cells.length; i++) if (s.cells[i] !== 255 && s.cells[i] > s.lit + t) s.cells[i] = 0;
     s.tired = t;
+    curl(s);
     setTired(t);
   };
-  if (s.tired !== tired) s.tired = tired;
   return (
     <DemoFrame>
       <CellBoard

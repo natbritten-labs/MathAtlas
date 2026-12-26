@@ -4,7 +4,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { mirrorLoop, SNARK_RECOVERS } from '@/lib/cellular-automata/circuits';
 import { bounds } from '@/lib/cellular-automata/rle';
 import { Tiles } from '@/lib/cellular-automata/tiles';
-import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, INK, LabeledSlider, PlayButtons, Stats, count, disc, label, useStepper, useStill, useTick } from '../shared/Kit';
+import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, INK, LabeledSlider, PlayButtons, Stats, count, disc, label, useStepper, useStill, useTick, useWidth } from '../shared/Kit';
 import { LifeView, cameraFor, type Camera } from '../shared/LifeView';
 import { gliderCells, sortOut } from '@/lib/cellular-automata/gliders';
 
@@ -20,11 +20,11 @@ export function MirrorLoops() {
   const [tick, redraw] = useTick();
   const [camera, setCamera] = useState<Camera | null>(null);
   const [broken, setBroken] = useState(false);
-  const box = useRef<HTMLDivElement>(null);
+  const [box, width] = useWidth<HTMLDivElement>(700);
   useStepper(speed, running, box, () => l.step(1), redraw, 6);
   const b = useMemo(() => loop && bounds(loop.cells), [loop]);
   const phase = l.generation % period;
-  const fit = cameraFor(b, box.current?.clientWidth || 700, 420, 1.05);
+  const fit = cameraFor(b, width, 420, 1.05);
   return (
     <DemoFrame>
       <LifeView

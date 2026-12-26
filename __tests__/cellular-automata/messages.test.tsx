@@ -8,6 +8,11 @@ import { ReadItTwice } from '@/components/CellularAutomata/Copy/ReadItTwice';
 import { TimeMachine } from '@/components/CellularAutomata/Forever/TimeMachine';
 import { LangtonsAnt } from '@/components/CellularAutomata/Limits/LangtonsAnt';
 import { OneRowDecided } from '@/components/CellularAutomata/Limits/OneRowDecided';
+import { SquaresWithinSquares } from '@/components/CellularAutomata/Forever/SquaresWithinSquares';
+import { RuleInsideRule } from '@/components/CellularAutomata/Edge/RuleInsideRule';
+import { AddPiles } from '@/components/CellularAutomata/Sand/AddPiles';
+import { HowManyCars } from '@/components/CellularAutomata/Traffic/HowManyCars';
+import { grainsIn, identityPile } from '@/lib/cellular-automata/sandpile';
 import { GrowAndHeal } from '@/components/CellularAutomata/Growing/GrowAndHeal';
 import { pretendCanvas } from './canvas';
 
@@ -42,14 +47,14 @@ describe('what the demos say', () => {
   });
   it('lets the keyboard change the ant’s start', () => {
     render(<LangtonsAnt />);
-    expect(page()).toContain('From these ten squares there is no highway');
+    expect(page()).toContain('From these ten squares, it is claimed, no highway ever comes');
     pick('Empty plane');
     const board = screen.getByRole('application');
     fireEvent.keyDown(board, { key: 'ArrowRight' });
     fireEvent.keyDown(board, { key: 'Enter' });
     expect(page()).toContain('Yours');
     expect(page()).toMatch(/1\s*black squares at the start/);
-    expect(page()).not.toContain('From these ten squares there is no highway');
+    expect(page()).not.toContain('From these ten squares');
   });
   it('finds a past for the face and none for an orphan', () => {
     render(<FindThePast />);
@@ -69,13 +74,14 @@ describe('what the demos say', () => {
   });
   it('lets a scar die with its owner and a changed tape live on', () => {
     render(<ReadItTwice />);
-    const before = page();
-    press('Scar the first body');
-    const scar = page();
-    expect(scar).not.toBe(before);
+    expect(page()).toContain('The scar on the first body is gone in the child. The change on the tape is inherited by all.');
+    expect(page()).toContain('Every descendant carries the scar');
+    press('Change on the tape');
+    expect(page()).toContain('The scar is not inherited');
     press('Mend everything');
-    press('Change its tape');
-    expect(page()).not.toBe(scar);
+    expect(page()).toContain('Every descendant is whole');
+    press('Change on the tape');
+    expect(page()).toContain('an inherited mutation');
   });
   it('refuses a generation it cannot read', () => {
     render(<TimeMachine />);
@@ -84,6 +90,28 @@ describe('what the demos say', () => {
       fireEvent.change(box, { target: { value: text } });
       expect(page(), text).not.toMatch(/NaN|undefined/);
     }
+  });
+  it('counts the grains it speaks of, on the smallest table too', () => {
+    render(<AddPiles />);
+    slide('Size of the table', 9);
+    expect(page()).toContain(`${grainsIn(identityPile(9, 9))} grains were added`);
+  });
+  it('blames no jam on a road where nobody dawdles', () => {
+    render(<HowManyCars />);
+    slide('Chance that a driver dawdles', 0);
+    expect(page()).not.toContain('enough to start a jam');
+  });
+  it('opens on a square that has something to look at', () => {
+    render(<SquaresWithinSquares />);
+    expect(page()).toMatch(/The same square appears \d+ times/);
+    for (const size of ['4 × 4', '16 × 16', '32 × 32']) {
+      pick(size);
+      expect(page()).not.toContain('You have chosen an empty square');
+    }
+  });
+  it('compares a rule with the one inside it, row by row', () => {
+    render(<RuleInsideRule />);
+    expect(page()).toContain('The page has checked this for every row here');
   });
   it('knows a dead board from a healing one', () => {
     render(<GrowAndHeal />);

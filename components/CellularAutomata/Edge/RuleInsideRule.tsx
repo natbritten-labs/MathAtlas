@@ -3,10 +3,17 @@
 import React, { useMemo, useState } from 'react';
 import { blockCodes, historyRing, type Row } from '@/lib/cellular-automata/elementary';
 import { mulberry } from '@/lib/cellular-automata/random';
-import { CellBoard, DemoCallout, DemoControls, DemoFrame, DemoNote, GROUND, INK, LabeledSlider, OptionGroup, ToggleButton, rgb } from '../shared/Kit';
+import { CellBoard, DemoCallout, DemoControls, DemoFrame, DemoNote, GROUND, INK, LabeledSlider, OptionGroup, count, rgb } from '../shared/Kit';
 
 const COLOURS = [GROUND, rgb(INK.live), rgb(INK.other)];
 const PICKS: [number, number, number][] = [[94, 4, 90], [122, 2, 90], [148, 2, 184], [54, 4, 128], [161, 2, 165]];
+/** Marks one row of cells. Thin rows get a little room above and below. */
+const frameRow = (ctx: CanvasRenderingContext2D, y: number, cell: number, w: number) => {
+  const pad = cell < 8 ? 2 : 0;
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(1, y - pad + 0.5, w - 2, cell + 2 * pad - 1);
+};
 const DULL = new Set([0, 255]);
 const bitsOf = (v: number, size: number) => Array.from({ length: size }, (_, i) => (v >> (size - 1 - i)) & 1);
 
@@ -14,7 +21,7 @@ export function RuleInsideRule() {
   const [host, setHost] = useState(94);
   const [size, setSize] = useState(4);
   const [want, setWant] = useState(90);
-  const [reduce, setReduce] = useState(false);
+  const [row, setRow] = useState(6);
   const codes = useMemo(() => blockCodes(host, size).filter((c) => !DULL.has(c.guest)), [host, size]);
   const guests = [...new Set(codes.map((c) => c.guest))].sort((a, b) => a - b);
   const guest = guests.includes(want) ? want : guests[0];
@@ -38,16 +45,23 @@ export function RuleInsideRule() {
     };
     return { small: flat(small, blocks), big: flat(big, width), agree };
   }, [host, size, guest, code, width, rows]);
-  const shown = useMemo(() => {
-    if (!reduce || !code) return seen.big;
-    return seen.big.map((_, i) => {
-      const [x, y] = [i % width, Math.floor(i / width)];
-      return seen.small[Math.min(guestRows - 1, Math.floor(y / size)) * blocks + Math.floor(x / size)] ? 2 : 0;
-    });
-  }, [reduce, code, seen, width, size]);
+  const line = Math.min(row, guestRows - 1);
   return (
     <DemoFrame>
-      <CellBoard width={width} height={rows} read={() => shown} colours={COLOURS} redraw={shown} label={reduce ? `Rule ${guest} read from the blocks` : `Rule ${host}`} />
+      <div className="grid gap-3 p-3 sm:grid-cols-2" style={{ background: INK.background }}>
+        <div>
+          <p className="mb-1 text-xs text-muted-foreground">First picture: rule {host} at work, {code ? `started from blocks of ${size}` : 'started at random'}</p>
+          <CellBoard width={width} height={rows} read={() => seen.big} colours={COLOURS} redraw={[host, size, guest, line].join()} label={`Rule ${host}`} overlay={code && ((ctx, cell, w) => frameRow(ctx, line * size * cell, cell, w))} />
+        </div>
+        <div>
+          <p className="mb-1 text-xs text-muted-foreground">Second picture: {code ? `one square for each block, every ${size} steps` : 'no rule to show'}</p>
+          {code ? (
+            <CellBoard width={blocks} height={guestRows} read={() => seen.small.map((v) => 2 * v)} colours={COLOURS} redraw={[host, size, guest, line].join()} label={`Rule ${guest}, read from the blocks`} overlay={(ctx, cell, w) => frameRow(ctx, line * cell, cell, w)} />
+          ) : (
+            <div className="flex items-center justify-center rounded border border-dashed text-sm text-muted-foreground" style={{ aspectRatio: `${blocks} / ${guestRows}` }}>nothing found</div>
+          )}
+        </div>
+      </div>
       <DemoControls>
         <OptionGroup aria-label="Examples" value={`${host}/${size}/${guest}`} onValueChange={(v) => { const [h, s, g] = v.split('/').map(Number); setHost(h); setSize(s); setWant(g); }} options={PICKS.map(([h, s, g]) => ({ value: `${h}/${s}/${g}`, label: `${g} in ${h}` }))} />
         <LabeledSlider label="Host rule" min={0} max={255} value={host} onValueChange={setHost} />
@@ -60,7 +74,7 @@ export function RuleInsideRule() {
             </select>
           </label>
         )}
-        <ToggleButton pressed={reduce} onPressedChange={setReduce} disabled={!code}>Show one square per block</ToggleButton>
+        {code && <LabeledSlider label="Row to compare, framed in both pictures" min={0} max={guestRows - 1} value={line} displayValue={count(line)} onValueChange={setRow} />}
         {code && (
           <p className="text-sm">
             0 is written <code className="font-mono text-amber-300">{bitsOf(code.zero, size).join('')}</code> and 1 is written <code className="font-mono text-amber-300">{bitsOf(code.one, size).join('')}</code>
@@ -68,9 +82,7 @@ export function RuleInsideRule() {
         )}
         <DemoCallout>
           {code
-            ? reduce
-              ? `Each square now stands for ${size} cells of rule ${host} and ${size} of its steps. What you see is rule ${guest}${seen.agree ? ', and every block agrees with it' : ''}.`
-              : `This is rule ${host}, started from a row written in blocks of ${size}. Squint, or press the button below the controls, and rule ${guest} appears.`
+            ? `Rule ${host} does ${size} steps while rule ${guest} does one. Read the framed row of the first picture in blocks of ${size}, and you get the framed row of the second${seen.agree ? '. The page has checked this for every row here' : ''}.`
             : `The search tried every pair of blocks of ${size} cells and found no rule inside rule ${host}, apart from ones that turn everything to one colour.`}
         </DemoCallout>
         <DemoNote>The code has to work for all eight neighbourhoods of the guest, and the search checks every one. Ends joined.</DemoNote>

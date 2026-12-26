@@ -32,7 +32,7 @@ export default function CopyPage() {
         </Drawer>
       </Part>
 
-      <Part title="Use the Tape Twice" intro={<>A body, a builder, a copier and a tape. Damage one of them and see what the descendants inherit.</>} demo={<ReadItTwice />} minHeight={760}>
+      <Part title="Use the Tape Twice" intro={<>A body, a builder, a copier and a tape. Change them and see what the descendants inherit under three plans.</>} demo={<ReadItTwice />} minHeight={1000}>
         <Drawer title="The same plan in living cells">
           <p>There seems to be a catch: a description of the machine would have to contain a description of the description, and so on without end. Von Neumann’s way out was to use the tape in two ways. The builder reads it as instructions. The copier duplicates it without asking what it means.</p>
           <p>He presented the idea in 1948. In 1953 James Watson and Francis Crick described the structure of DNA, and it turned out that cells do the same two things with it: they read it to make proteins, and they copy it when they divide. The parallel is in the plan. The machinery of a living cell is another matter.</p>

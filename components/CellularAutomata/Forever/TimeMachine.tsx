@@ -5,7 +5,7 @@ import { Hashlife } from '@/lib/cellular-automata/hashlife';
 import { GROWERS, LONG_LIVED } from '@/lib/cellular-automata/patterns';
 import { PARTS } from '@/lib/cellular-automata/parts';
 import { readPattern } from '@/lib/cellular-automata/rle';
-import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup, Stats, count, useSimLoop, useTick } from '../shared/Kit';
+import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup, Stats, count, useSimLoop, useTick, useWidth } from '../shared/Kit';
 import { LifeView, cameraFor, type Camera } from '../shared/LifeView';
 
 const PATTERNS = [
@@ -34,7 +34,7 @@ export function TimeMachine() {
   const [note, setNote] = useState<string | null>(null);
   const [camera, setCamera] = useState<Camera | null>(null);
   const [tick, redraw] = useTick();
-  const box = useRef<HTMLDivElement>(null);
+  const [box, width] = useWidth<HTMLDivElement>(700);
   const l = life.current;
   useSimLoop(
     () => {
@@ -76,7 +76,7 @@ export function TimeMachine() {
   useEffect(() => ask(), []); // eslint-disable-line react-hooks/exhaustive-deps
   const b = l.bounds();
   const across = b ? Math.max(b.x1 - b.x0, b.y1 - b.y0) + 1 : 0;
-  const view = camera ?? cameraFor(b, box.current?.clientWidth || 700, 380);
+  const view = camera ?? cameraFor(b, width, 380);
   return (
     <DemoFrame>
       <LifeView read={() => life.current} camera={view} onCamera={setCamera} redraw={tick} boxRef={box} height={380} label={`The pattern at generation ${count(l.generation)}`} buttons={<ActionButton onClick={() => setCamera(null)}>Fit</ActionButton>} />

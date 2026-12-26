@@ -5,7 +5,7 @@ import { burnOut } from '@/lib/cellular-automata/census';
 import { mulberry } from '@/lib/cellular-automata/random';
 import { bounds } from '@/lib/cellular-automata/rle';
 import { Tiles } from '@/lib/cellular-automata/tiles';
-import { ActionButton, Chart, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, INK, Key, LabeledSlider, Legend, PlayButtons, Stats, count, useSimLoop, useStepper, useStill, useTick } from '../shared/Kit';
+import { ActionButton, Chart, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, INK, Key, LabeledSlider, Legend, PlayButtons, Stats, count, useSimLoop, useStepper, useStill, useTick, useWidth } from '../shared/Kit';
 import { LifeView, cameraFor, type Camera } from '../shared/LifeView';
 
 type Cell = [number, number];
@@ -24,7 +24,7 @@ export function HowLong() {
   const [hunting, setHunting] = useState(true);
   const [watch, setWatch] = useState(!still);
   const [tick, redraw] = useTick();
-  const box = useRef<HTMLDivElement>(null);
+  const [box, width] = useWidth<HTMLDivElement>(700);
   const [camera, setCamera] = useState<Camera | null>(null);
   const first = useMemo(() => ({ random: mulberry(6), tried: 0, best: new Map<number, Best>(), open: 0 }), []);
   const r = useRef(first).current;
@@ -57,7 +57,7 @@ export function HowLong() {
   const points = SIZES.flatMap((n): [number, number][] => (r.best.has(n) ? [[n, Math.max(1, r.best.get(n)!.life)]] : []));
   return (
     <DemoFrame>
-      <LifeView read={() => t} camera={camera ?? cameraFor(b && { x0: Math.min(b.x0, -14), y0: Math.min(b.y0, -9), x1: Math.max(b.x1, 20), y1: Math.max(b.y1, 14) }, box.current?.clientWidth || 700, 300)} onCamera={setCamera} redraw={[tick, pick].join()} boxRef={box} height={300} label="A small pattern running" />
+      <LifeView read={() => t} camera={camera ?? cameraFor(b && { x0: Math.min(b.x0, -14), y0: Math.min(b.y0, -9), x1: Math.max(b.x1, 20), y1: Math.max(b.y1, 14) }, width, 300)} onCamera={setCamera} redraw={[tick, pick].join()} boxRef={box} height={300} label="A small pattern running" />
       <Chart label="Longest life found for each number of cells" redraw={tick} logY x={[2.5, 10.5]} y={[1, 5e4]} height={230} xName="cells at the start" yName="generations until it settles" series={[{ points: [[5, 1103], [7, 5206]], colour: INK.exact, dots: true, width: 4 }, { points, colour: INK.live, dots: true, width: 5.5 }]} mark={{ x: size }} />
       <DemoControls>
         <Legend>

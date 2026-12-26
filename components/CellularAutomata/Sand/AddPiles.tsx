@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { addPiles, identityPile, isRecurrent, logRecurrent, newPile, samePile, settleFast, type Pile } from '@/lib/cellular-automata/sandpile';
+import { addPiles, grainsIn, identityPile, isRecurrent, logRecurrent, newPile, samePile, settleFast, type Pile } from '@/lib/cellular-automata/sandpile';
 import { mulberry } from '@/lib/cellular-automata/random';
 import { ActionButton, CellBoard, DemoCallout, DemoControls, DemoFrame, DemoNote, LabeledSlider, OptionGroup, count } from '../shared/Kit';
 import { paintSand } from './colours';
@@ -55,7 +55,7 @@ export function AddPiles() {
         <DemoCallout>
           {b === 'zero'
             ? kept
-              ? 'Thousands of grains were added, and after the avalanches the first pile is back, grain for grain. The patterned pile plays the part of zero.'
+              ? `${count(grainsIn(B))} grains were added, and after the avalanches the first pile is back, grain for grain. The patterned pile plays the part of zero.`
               : 'The first pile has changed. The patterned pile acts as zero only for piles that turn up again and again when sand keeps falling, and this one is not among them.'
             : both ? 'The sum is the second pile again. So here the first pile acts as zero.' : `Put the piles on top of each other and let them topple. ${back ? 'The first pile is one that turns up again and again when sand keeps falling.' : 'The first pile is one that never comes back once enough sand has fallen.'}`}
         </DemoCallout>

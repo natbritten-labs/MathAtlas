@@ -60,7 +60,7 @@ export function HowManyCars() {
               ? 'There is room on your road. Every additional car also gets through.'
               : near[0] > best[0] * 1.3
                 ? `Your road is past its best. With more cars on it, fewer get through: it carries ${share(near[1] / best[1])} of what it could.`
-                : 'Your road is close to the most it can carry. In this state a small disturbance is enough to start a jam.'}
+                : `Your road is close to the most it can carry. ${dawdle ? 'In this state a small disturbance is enough to start a jam.' : 'Since nobody dawdles, no jam starts by itself.'}`}
         </DemoCallout>
         <DemoNote>Each dot is the average over 400 seconds on a road with that many cars. Without dawdling the flow is the smaller of density × top speed and the share of empty cells.</DemoNote>
       </DemoControls>

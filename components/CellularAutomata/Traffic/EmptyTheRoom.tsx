@@ -53,6 +53,8 @@ export function EmptyTheRoom() {
   const [plain, post] = [mean(t.plain), mean(t.post)];
   const here = plain[door - 1]?.[1];
   const other = post[door - 1]?.[1];
+  /** Share of the time that a door one place wider saves. */
+  const gain = t.done >= DOORS.length * 3 && here ? (door < 7 ? 1 - plain[door][1] / here : 0) : null;
   const high = Math.max(100, ...plain.map((q) => q[1]), ...post.map((q) => q[1])) * 1.1;
   return (
     <DemoFrame>
@@ -79,8 +81,8 @@ export function EmptyTheRoom() {
           <DemoStat value={other ? count(Math.round(other)) : '–'} label="with a pillar" />
         </Stats>
         <DemoCallout>
-          {push === 0 ? 'Nobody loses time in quarrels, so the door is the only limit.' : `When several people want the same place, a quarrel blocks it in ${share(push)} of cases. The more they shove, the longer everybody waits.`}{' '}
-          {here && plain[0] && door < 3 ? 'A slightly wider door helps most here, at the narrow end of the curve.' : 'Beyond a certain width a wider door hardly helps, because people first have to walk there.'}
+          {push === 0 ? 'Nobody loses time in quarrels.' : `When several people want the same place, a quarrel blocks it in ${share(push)} of cases. The more they shove, the longer everybody waits.`}{' '}
+          {gain === null ? '' : door === 7 ? 'This is the widest door you can have here.' : gain >= 0.05 ? `One more place in the door would save about ${share(gain)} of the time.` : 'A wider door would hardly help, because people first have to walk there.'}
           {pillar && here && other ? ` The pillar ${Math.abs(other - here) < 0.05 * here ? 'makes no clear difference' : other < here ? 'helps a little' : 'costs a little time'} in this model.` : ''}
         </DemoCallout>
         <DemoNote>{n ? `Averages of ${several(n, 'room')} per point.` : 'The first rooms are still being timed.'} Some experiments and other models have found that an obstacle near an exit can speed people up; this simple rule does not show it, and it is no guide to the safety of a real building.</DemoNote>
