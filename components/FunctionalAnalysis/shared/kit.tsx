@@ -119,6 +119,9 @@ export function SketchPad({ f, onDraw, name, colour = INK.one, axes, height = (w
   const [marker, setMarker] = useState<number | null>(null);
   const o = { ...PAD, ...(axes?.xName ? { bottom: 42 } : {}), ...axes };
   const [lo, hi] = o.y;
+  const [from, to] = o.x;
+  const share = (x: number) => (x - from) / (to - from);
+  const place = (t: number) => from + t * (to - from);
   const hold = (g: Curve) => g.map((v) => clamp(v, lo, hi));
   const key = (e: KeyboardEvent) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
@@ -141,14 +144,14 @@ export function SketchPad({ f, onDraw, name, colour = INK.one, axes, height = (w
       pointer={{
         start: (px, py, w, h) => {
           const p = layout(w, h, o);
-          const [x, y] = [p.atX(px), p.atY(py)];
+          const [x, y] = [share(p.atX(px)), p.atY(py)];
           setMarker(null);
           onDraw((g) => stroke(g, x, y, x, y));
           return { x, y };
         },
         move: (px, py, s, w, h) => {
           const p = layout(w, h, o);
-          const [x, y] = [p.atX(px), p.atY(py)];
+          const [x, y] = [share(p.atX(px)), p.atY(py)];
           const { x: x0, y: y0 } = s;
           onDraw((g) => stroke(g, x0, y0, x, y));
           s.x = x;
@@ -159,12 +162,12 @@ export function SketchPad({ f, onDraw, name, colour = INK.one, axes, height = (w
         const c = chart(ctx, w, h, o);
         if (lo < 0 && hi > 0) line(ctx, c.left, c.Y(0), c.right, c.Y(0), INK.axis);
         under?.(ctx, c, w, h);
-        if (bars) c.inside(() => f.forEach((v, i) => line(ctx, c.X((i + 0.5) / f.length), c.Y(0), c.X((i + 0.5) / f.length), c.Y(v), INK.oneSoft, 1)));
-        c.curve(pointsOf(f), colour, 2.6);
+        if (bars) c.inside(() => f.forEach((v, i) => line(ctx, c.X(place((i + 0.5) / f.length)), c.Y(0), c.X(place((i + 0.5) / f.length)), c.Y(v), INK.oneSoft, 1)));
+        c.curve(pointsOf(f, from, to), colour, 2.6);
         over?.(ctx, c, w, h);
         if (marker !== null) {
-          c.upright(marker, INK.exact);
-          disc(ctx, c.X(marker), c.Y(f[Math.min(f.length - 1, Math.floor(marker * f.length))]), 4, INK.exact);
+          c.upright(place(marker), INK.exact);
+          disc(ctx, c.X(place(marker)), c.Y(f[Math.min(f.length - 1, Math.floor(marker * f.length))]), 4, INK.exact);
         }
       }}
       overlay={overlay}
