@@ -72,6 +72,7 @@ export function parameterCount(c: ModelConfig): number {
 const EPS = 1e-5;
 const GELU_C = Math.sqrt(2 / Math.PI);
 
+/** The smooth ramp x·Φ(x), by the usual tanh approximation (as in GPT-2). */
 export function gelu(x: number): number {
   return 0.5 * x * (1 + Math.tanh(GELU_C * (x + 0.044715 * x * x * x)));
 }

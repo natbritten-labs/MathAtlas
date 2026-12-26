@@ -7,7 +7,7 @@ describe('the module', () => {
   it('mounts as many demos in each lesson as it advertises', () => {
     const mounted = (slug: string) => ids.filter((id) => id.startsWith(`how-language-models-work--${slug}--`)).length;
     for (const p of PAGES) expect(mounted(p.slug), p.slug).toBe(p.demoCount);
-    expect(PAGES).toHaveLength(16);
+    expect(PAGES).toHaveLength(17);
   });
 
   it('has a page and a narration of 200 to 400 words for every lesson', () => {

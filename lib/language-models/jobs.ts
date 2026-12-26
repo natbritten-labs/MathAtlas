@@ -335,9 +335,7 @@ function headsJob(m: Model, run: number[], gap: number[]) {
     firstOff[k] = f;
     secondOff[k] = s;
   }
-  const attention = new Float32Array(L * H * T * T);
-  trace!.attention.forEach((layer, l) => layer.forEach((P, h) => attention.set(P, (l * H + h) * T * T)));
-  return { ids, n, shift, attention, prev, induction, duplicate, first: base[0], second: base[1], firstOff, secondOff };
+  return { ids, n, shift, prev, induction, duplicate, first: base[0], second: base[1], firstOff, secondOff };
 }
 
 /** Time generating `steps` tokens with and without the key–value cache. */

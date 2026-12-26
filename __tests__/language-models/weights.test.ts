@@ -103,3 +103,15 @@ describe('the bundled copying model', () => {
     }
   });
 });
+
+describe('the bundled tool model', () => {
+  const { model, header } = load('tool.bin');
+  it('gives the same logits as the training script', () => {
+    for (const c of fixture('tool.json').logits) {
+      const { logits } = model.forward(c.ids);
+      const V = header.config.vocab;
+      const last = (c.ids.length - 1) * V;
+      for (const [id, value] of c.top) expect(Math.abs(logits[last + id] - value), `token ${id}`).toBeLessThan(2e-3);
+    }
+  });
+});
