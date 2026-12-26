@@ -1,0 +1,11 @@
+Take five from two. For a long time, people would have told you that it cannot be done. Now we say minus three without blinking. Where did that number come from?
+
+The first demo builds negative numbers without using a single minus sign. Each dot on the grid is a pair: what came in, and what went out. Two in and five out leaves you in the same position as three in and six out. All the pairs in that position lie on one slanting line. The line is the number.
+
+Now add two numbers. The cyan dot comes from one line and the amber dot from another. Press the button that gives them other names, and watch the pink dot. It jumps, but it never leaves its line. So the answer depends only on the numbers, and not on the pairs we happened to pick.
+
+And minus times minus? In the second demo, you make the rule. Say that minus one times minus one is minus one. It sounds fair enough. But then look at the graph. It has a kink at zero. And below it, two ways of working out the same thing give different answers. Try zero, or two. Something always breaks, until you choose one. If you want to be able to multiply out a sum, minus times minus has to be plus.
+
+The last demo shows it with areas. Let the sides of a rectangle have a direction. If one side points backwards, the sheet has been turned over, and its area counts as negative. That is the rose colour. Turn it over once more, and you see the front again, in green.
+
+In the year six hundred and twenty-eight, Brahmagupta wrote it down in terms of money. The product of two debts, he said, is a fortune.
