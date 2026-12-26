@@ -75,6 +75,59 @@ export const inwardOf = (c: Curve, K: number): Curve => ({
   // Running time backwards swaps (q, p) with (−q, p + K sin q); shifted by a whole turn.
   points: c.points.map(([q, p]) => [2 * Math.PI - q, p + K * Math.sin(q)]),
 });
+/** The patch shut in by the two curves between the crossing half a turn on and the next one, as a closed ring of points. */
+export function firstPatch(out: Curve, into: Curve): Place[] {
+  const a = out.points;
+  const b = into.points;
+  const from = a.findIndex(([q]) => q >= Math.PI);
+  if (from < 1) return [];
+  // The two curves are mirror images, so both reach half a turn at the same point of their lists.
+  for (let i = from + 1; i + 1 < a.length; i++)
+    for (let j = from - 1; j > 0; j--) {
+      const hit = meeting(a[i], a[i + 1], b[j], b[j - 1]);
+      if (hit) return [...a.slice(from, i + 1), hit, ...b.slice(j, from)];
+    }
+  return [];
+}
+/** Where two short lines cross, if they do. */
+function meeting(p: Place, q: Place, r: Place, s: Place): Place | null {
+  const d = (q[0] - p[0]) * (s[1] - r[1]) - (q[1] - p[1]) * (s[0] - r[0]);
+  if (d === 0) return null;
+  const u = ((r[0] - p[0]) * (s[1] - r[1]) - (r[1] - p[1]) * (s[0] - r[0])) / d;
+  const v = ((r[0] - p[0]) * (q[1] - p[1]) - (r[1] - p[1]) * (q[0] - p[0])) / d;
+  return u >= 0 && u < 1 && v >= 0 && v < 1 ? [p[0] + u * (q[0] - p[0]), p[1] + u * (q[1] - p[1])] : null;
+}
+/** A closed ring after some kicks, with points put in wherever its sides grow longer than `gap`. */
+export function kickRing(ring: readonly Place[], K: number, kicks: number, gap = 0.05, limit = 20000): Place[] {
+  const go = ([q, p]: Place): Place => {
+    for (let i = 0; i < kicks; i++) [q, p] = step(q, p, K);
+    return [q, p];
+  };
+  const out: Place[] = [];
+  const side = (a: Place, b: Place, A: Place, B: Place, deep: number) => {
+    if (deep < 14 && out.length < limit && Math.hypot(A[0] - B[0], A[1] - B[1]) > gap) {
+      const m: Place = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      const M = go(m);
+      side(a, m, A, M, deep + 1);
+      side(m, b, M, B, deep + 1);
+    } else out.push(B);
+  };
+  ring.forEach((a, i) => {
+    const b = ring[(i + 1) % ring.length];
+    side(a, b, go(a), go(b), 0);
+  });
+  return out;
+}
+/** Area and length of the edge of a closed ring. */
+export function measureRing(ring: readonly Place[]): { area: number; edge: number } {
+  let [area, edge] = [0, 0];
+  ring.forEach(([x, y], i) => {
+    const [u, v] = ring[(i + 1) % ring.length];
+    area += (x * v - u * y) / 2;
+    edge += Math.hypot(u - x, v - y);
+  });
+  return { area: Math.abs(area), edge };
+}
 /** Counts the places where two curves cross, with a grid so that long curves stay cheap. */
 export function crossings(a: readonly Place[], b: readonly Place[], limit = 4000): Place[] {
   const size = 0.06;

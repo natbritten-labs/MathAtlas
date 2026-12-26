@@ -16,7 +16,7 @@ function digitsOf(text: string): number[] | { problem: string } {
   const t = text.replace(/[\s,.]/g, '');
   if (!t) return { problem: 'Type some digits from 1 to 9.' };
   if (/[^0-9]/.test(t)) return { problem: 'Only digits from 1 to 9, please.' };
-  if (t.includes('0')) return { problem: 'No zeros: with these suns, every trip that comes after a long one takes at least a year.' };
+  if (t.includes('0')) return { problem: 'No zeros, please: every trip has to last at least a year.' };
   if (t.length > LIMIT) return { problem: `Keep it to ${LIMIT} digits: more would need a finer speed than the computer can hold.` };
   return [...t].map(Number);
 }
