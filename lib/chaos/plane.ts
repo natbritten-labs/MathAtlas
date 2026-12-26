@@ -73,6 +73,42 @@ export function restPoints(pieces: readonly Piece[]): Rest[] {
     }
   return out;
 }
+/** The four special curves of each crossroads: two along which the flow leaves it and two along which it comes in. */
+export function dividers(pieces: readonly Piece[], rests: readonly Rest[]): { out: boolean; points: [number, number][] }[] {
+  const lines: { out: boolean; points: [number, number][] }[] = [];
+  const unit = (x: number, y: number, way: number): [number, number] => {
+    const [u, v] = flowAt(pieces, x, y);
+    const s = Math.hypot(u, v) || 1;
+    return [(way * u) / s, (way * v) / s];
+  };
+  for (const r of rests) {
+    if (r.kind !== 'saddle') continue;
+    const [a, b, c, d] = slopes(pieces, r.x, r.y);
+    const half = (a + d) / 2;
+    const root = Math.sqrt(Math.max(0, half * half - (a * d - b * c)));
+    for (const [rate, way] of [[half + root, 1], [half - root, -1]]) {
+      // Whichever row of the matrix gives the longer vector.
+      const [p, q] = [[b, rate - a], [rate - d, c]];
+      const e = Math.hypot(...p) > Math.hypot(...q) ? p : q;
+      const s = Math.hypot(...e);
+      if (!s) continue;
+      for (const side of [1, -1]) {
+        let [x, y] = [r.x + (0.02 * side * e[0]) / s, r.y + (0.02 * side * e[1]) / s];
+        const points: [number, number][] = [[r.x, r.y], [x, y]];
+        for (let i = 0; i < 700; i++) {
+          const [u, v] = unit(x, y, way);
+          const [u2, v2] = unit(x + 0.015 * u, y + 0.015 * v, way);
+          x += 0.03 * u2;
+          y += 0.03 * v2;
+          points.push([x, y]);
+          if (Math.abs(x) > 1.05 * HALF_WIDTH || Math.abs(y) > 1.05 * HALF_HEIGHT || rests.some((o) => o !== r && Math.hypot(o.x - x, o.y - y) < 0.03)) break;
+        }
+        lines.push({ out: way > 0, points });
+      }
+    }
+  }
+  return lines;
+}
 /** Whole turns the flow's arrow makes on a walk once round the edge of the window. */
 export function edgeTurns(pieces: readonly Piece[], n = 4000): number {
   let total = 0;
@@ -100,7 +136,7 @@ export function edgeTurns(pieces: readonly Piece[], n = 4000): number {
 // ---------------------------------------------------------------------------
 
 export type Spot = readonly [number, number];
-function segmentsCross(a: Spot, b: Spot, c: Spot, d: Spot): boolean {
+export function segmentsCross(a: Spot, b: Spot, c: Spot, d: Spot): boolean {
   const side = (p: Spot, q: Spot, r: Spot) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
   return side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0;
 }
@@ -110,8 +146,8 @@ export function crossing(path: readonly Spot[], next: Spot): number | null {
   for (let i = 0; i + 2 < path.length; i++) if (segmentsCross(path[i], path[i + 1], end, next)) return i;
   return null;
 }
-export const ROOM_W = 120;
-export const ROOM_H = 80;
+export const ROOM_W = 240;
+export const ROOM_H = 160;
 /**
  * The cells that the end of a path can still reach. The path is a wall two cells thick; positions
  * run from 0 to 1 both ways. `gates` are further walls. Returns the reachable cells and their share of the whole.
@@ -177,7 +213,8 @@ export function oneWayBars(path: readonly Spot[], width: number): [Spot, Spot][]
     const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
     return [(b[0] - a[0]) / d, (b[1] - a[1]) / d];
   };
-  for (let i = path.length - 5; i > 0; i -= 2) {
+  // Always the same points, so that bars once set stay where they are as the path goes on.
+  for (let i = 2 * Math.floor((path.length - 5) / 2); i > 0; i -= 2) {
     const u = way(i);
     let best = width;
     let at = -1;
