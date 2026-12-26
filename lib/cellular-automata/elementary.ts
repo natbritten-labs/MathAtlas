@@ -1,5 +1,5 @@
 /** Rows of cells, each 0 or 1. A cell looks at itself and its two neighbours, so a rule is a number from 0 to 255: bit 4l + 2c + r is the answer for the cells l, c, r. */
-export type Row = Uint8Array;
+export type Row = Uint8Array<ArrayBuffer>;
 export const answer = (rule: number, l: number, c: number, r: number) => (rule >> (4 * l + 2 * c + r)) & 1;
 
 /** One step on a ring, where the two ends are neighbours. */

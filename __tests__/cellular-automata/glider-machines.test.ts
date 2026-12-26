@@ -127,7 +127,7 @@ describe('the Rule 110 machine', () => {
       const life = new Hashlife(machine.cells);
       const rows = 6;
       const want = spiral110(row, rows).flat();
-      const got: number[] = [];
+      const got: (number | null)[] = [];
       for (let i = 0; i < width * rows; i++) {
         const at = machine.first + i * GROUP;
         jump(life, at - life.generation);
