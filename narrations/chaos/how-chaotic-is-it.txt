@@ -1,0 +1,9 @@
+How chaotic is chaotic? A tumbling pendulum loses track of an error within seconds. The planets take millions of years. One number tells them apart, and in this lesson you can watch it appear.
+
+Begin with a small yellow disc. Every point in it is a possible start, and they are all nearly the same. Now apply the rule. The disc becomes an ellipse. Apply it again, and the ellipse gets longer and thinner, until it is a purple thread. In the second picture, its length climbs along a straight line. That means it is multiplied by about the same factor every step. The logarithm of that factor is called the Lyapunov exponent. Above zero, errors grow. Below zero, they die away.
+
+The second demo turns this number into pictures. Type a word made of the letters A and B. The word tells the logistic rule which of two dials to use at each step, and every point of the picture is one setting of the two dials. Blue means order. Purple means chaos. Each word has a picture of its own, and you can zoom into the shores between the colours.
+
+The last demo asks a practical question. Suppose you could measure the weather ten times better. How much more forecast would you get? In this small model, about one more week. Ten times better again, and you get one more week again. Each correct digit buys the same amount of time.
+
+But the real air may be harsher than that. It is full of small whirls that turn over quickly, so each new digit may buy less than the one before. Switch on the orange curve to see where that leads. It bends over, and it never gets past about two weeks. That is an estimate, not a theorem. But it is the best answer we have to an old question: how far ahead could anyone ever see?
