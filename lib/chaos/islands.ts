@@ -245,3 +245,13 @@ function j2(v: number): number {
 }
 /** With the memory between kicks put back in (Rechester and White, Phys. Rev. Lett. 44, 1586, 1980), leading terms. */
 export const betterSpread = (K: number): number => blindSpread(K) * (1 - 2 * j2(K) + 2 * j2(K) ** 2);
+/** The picture worked out pixel by pixel, for browsers without a graphics card. */
+export function coarseFates(v: Window, K: number, steps: number, side: number): Uint8ClampedArray {
+  const out = new Uint8ClampedArray(4 * side * side);
+  for (let j = 0; j < side; j++)
+    for (let i = 0; i < side; i++) {
+      const f = fateOf(v.x + ((i + 0.5) / side - 0.5) * v.span, v.y + (0.5 - (j + 0.5) / side) * v.span, K, steps);
+      out.set([...fateColour(f, steps), 255], 4 * (j * side + i));
+    }
+  return out;
+}

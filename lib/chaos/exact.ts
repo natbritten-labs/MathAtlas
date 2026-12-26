@@ -19,24 +19,24 @@ export function parseStart(text: string): Exact | string {
   const f = /^(\d+)\/(\d+)$/.exec(t);
   if (f) {
     const [n, d] = [BigInt(f[1]), BigInt(f[2])];
-    if (d === 0n) return 'Nothing can be divided by zero.';
+    if (d === BigInt(0)) return 'Nothing can be divided by zero.';
     if (n >= d) return 'The fraction has to be less than 1.';
     return { n, d };
   }
   const m = /^(?:0+)?\.(\d+)$/.exec(t) ?? (/^0+$/.test(t) ? ['', '0'] : null);
-  if (m) return { n: BigInt(m[1]), d: 10n ** BigInt(m[1].length) };
+  if (m) return { n: BigInt(m[1]), d: BigInt(10) ** BigInt(m[1].length) };
   if (/^\d*\.?\d*$/.test(t)) return 'It has to be at least 0 and less than 1.';
   return 'Type a number such as 0.3, or a fraction such as 1/7.';
 }
 
-export const toNumber = ({ n, d }: Exact): number => Number((n * 10n ** 18n) / d) / 1e18;
+export const toNumber = ({ n, d }: Exact): number => Number((n * BigInt(10) ** BigInt(18)) / d) / 1e18;
 
 /** Binary digits of x after the point: each doubling moves one of them in front of the point. */
 export function binaryDigits({ n, d }: Exact, count: number): number[] {
   const out: number[] = [];
   let r = n;
   for (let i = 0; i < count; i++) {
-    r *= 2n;
+    r *= BigInt(2);
     out.push(r >= d ? 1 : 0);
     if (r >= d) r -= d;
   }
@@ -54,7 +54,7 @@ export function doublingOrbit(x: Exact, steps: number): DoublingRow[] {
   const out: DoublingRow[] = [];
   for (let i = 0; i <= steps; i++) {
     out.push({ exact: toNumber({ n: r, d: x.d }), float: f });
-    r = (2n * r) % x.d;
+    r = (BigInt(2) * r) % x.d;
     f = (2 * f) % 1;
   }
   return out;
@@ -68,7 +68,7 @@ export function exactCycle({ n, d }: Exact, limit = 5000): { lead: number; perio
     const at = seen.get(r);
     if (at !== undefined) return { lead: at, period: i - at };
     seen.set(r, i);
-    r = (2n * r) % d;
+    r = (BigInt(2) * r) % d;
   }
   return null;
 }
