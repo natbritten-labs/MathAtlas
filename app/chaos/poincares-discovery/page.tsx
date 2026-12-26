@@ -24,7 +24,7 @@ export default function PoincaresDiscoveryPage() {
         <p>In 1889 Henri Poincaré won a prize from King Oscar II of Sweden and Norway for a memoir on the motion of three bodies. It had already been printed when he found a mistake in it. In repairing the mistake, he became the first person to see chaos.</p>
       </PageHeader>
 
-      <DemoSection title="The Tangle" try="Start from 0 kicks and add them one by one. Then look closer near the second rest state." demo={<TangleDemo />} minHeight={1050}>
+      <DemoSection title="The Tangle" try="Start from 0 kicks and add them one by one. Then kick the teal patch, and look closer near the second rest state." demo={<TangleDemo />} minHeight={1050}>
         <Prose>
           A pendulum balanced upside down can fall, swing once round and come back up to balance again. Without disturbance, the curve that leaves the balance is the same as the curve that arrives. Poincaré had assumed that this stays so for three bodies. It does not. A small disturbance splits the curve in two, and the two halves cross.
         </Prose>

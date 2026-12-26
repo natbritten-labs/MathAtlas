@@ -38,10 +38,10 @@ export default function OrderInsideChaosPage() {
 
       <DemoSection title="The Last Curve" try="Raise the kicks from 0.95 to 0.98 with the digit 1. Then look for digits that hold out longer." demo={<LastCurveDemo />} minHeight={1250}>
         <Prose>
-          A curve that runs all the way round the picture is a fence: nothing below it can ever get above it. As the kicks grow, the fences fall one by one. The hardest to break is the one whose turns per kick are hardest to approximate by fractions. Written as a continued fraction, that number consists of ones only, and it is the golden ratio.
+          A curve that runs all the way round the picture is a fence: nothing below it can ever get above it. As the kicks grow, the fences fall one by one. The last to go seems to be the one whose turns per kick are hardest to approximate by fractions. Written as a continued fraction, that number consists of ones only, and it is the golden ratio.
         </Prose>
         <Prose>
-          John Greene found a way to tell when a curve breaks. Look at the closed orbits whose fractions approach its number, and measure how unstable each one is. If this measure sinks along the row, the curve is whole. If it grows, the curve is gone.
+          John Greene found a way to tell when a curve breaks. Look at the closed orbits whose fractions approach its number, and measure how unstable each one is. If this measure sinks along the row, the curve should be whole. If it grows, the curve should be gone. In 1979 that put the end of the golden curve at a strength of 0.9716. His rule rests on very careful numerical work. What has been proved is close to it: up to a strength of 0.9716 the golden curve is whole (Jordi-Lluís Figueras, Àlex Haro and Alejandro Luque, 2017), and above 63/64 no fence of any kind is left (Robert MacKay and Ian Percival, 1985).
         </Prose>
       </DemoSection>
 
@@ -60,7 +60,7 @@ export default function OrderInsideChaosPage() {
       <SummaryCard title="Key Takeaways" theme="fuchsia">
         <ul className="space-y-2 text-sm">
           <li>In systems without friction, regular and chaotic starts are mixed together at every scale.</li>
-          <li>Smooth curves act as fences. The one that turns by the golden ratio falls last, at a kick strength of about 0.9716.</li>
+          <li>Smooth curves act as fences. By all the evidence, the one that turns by the golden ratio falls last, at a kick strength of about 0.9716.</li>
           <li>Beyond that, an exact rule can spread a cloud just as chance would.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">

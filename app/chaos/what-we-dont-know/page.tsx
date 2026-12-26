@@ -20,7 +20,7 @@ const STATUS = [
   {
     title: 'The chaotic sea of the standard map has area, if the kicks are strong enough',
     status: 'Lean proof, re-checked independently (MathVet), not yet refereed',
-    text: 'A preprint from OpenAI of 23 September 2026 says that the average exponent is positive for every sufficiently large K. MathVet gave the Lean proof its “full” verdict on 8 October 2026. The result does not say how large K must be.',
+    text: 'A preprint from OpenAI of 23 September 2026 says that the average exponent is positive for every sufficiently large K. MathVet, an outside reviewer run by Tejpal Virk, ran the Lean proof again and judged that it proves the full statement (8 October 2026). Its reading was done with AI help and does not replace a referee. The result does not say how large K must be.',
   },
   {
     title: 'An explicit strength of the kicks',
@@ -53,7 +53,7 @@ export default function WhatWeDontKnowPage() {
   return (
     <ChaosPageLayout slug="what-we-dont-know">
       <PageHeader title="What We Don’t Know" theme="fuchsia">
-        <p>You have seen chaos with your own eyes many times by now. Proving that it is there is another matter. For some of the most famous pictures in the subject, nobody can rule out that they show a very long calm orbit after all.</p>
+        <p>Any computer can show you chaos. Proving that it is there is another matter. For some of the most famous pictures in the subject, nobody can rule out that they show a very long calm orbit after all.</p>
       </PageHeader>
 
       <DemoSection title="Seen, but Not Proved" try="Move K from 1 to 20 and compare the dots with the dashed line. Look for islands near 6.5." demo={<SeenAndProvedDemo />} minHeight={1150}>

@@ -47,7 +47,7 @@ export default function StretchAndFoldPage() {
         </TheoremProof>
         <DeepDive title="Why one horseshoe is enough" accentColor="fuchsia">
           <p>If you find a horseshoe anywhere in a system, you have found closed orbits of every length, orbits that never repeat, and orbits as irregular as any series of coin tosses. Better still, a horseshoe survives small changes of the rule: strips that cross cleanly go on crossing cleanly. So it can be found in a system that is only known roughly.</p>
-          <p>A warning belongs to it. Almost every start leaves the square. A horseshoe proves that chaotic orbits exist. It does not say that a typical start will follow one for long. Finding out whether typical starts do is much harder, and the last lesson, <Link href="/chaos/what-we-dont-know" className={LINK}>What We Don’t Know</Link>, comes back to it.</p>
+          <p>A warning belongs to it. Almost every start leaves the square. A horseshoe proves that chaotic orbits exist. It does not say that a typical start will follow one for long. Finding out whether typical starts do is much harder. <Link href="/chaos/what-we-dont-know" className={LINK}>What We Don’t Know</Link> is about that question.</p>
         </DeepDive>
       </DemoSection>
 

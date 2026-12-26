@@ -1,6 +1,6 @@
 If we cannot say whether it will rain three weeks from now, how can anybody talk about the climate in fifty years? It is a fair question, and it has a good answer.
 
-In the first demo there are two toy planets. Their weathers began almost the same, and that was long ago, so by now the yellow line and the dashed purple line have nothing in common. But look at the picture below. How often is it hot? How often is it cold? There, the two curves lie on top of each other. The weather depends on the start, and the start is soon forgotten. The climate depends on the push from the Sun. Turn that up, and the purple curve moves, every time, in the same way.
+In the first demo there are two toy planets. Their weathers began almost the same, and that was long ago, so by now the yellow line and the dashed purple line have nothing in common. But look at the picture below. How often is it hot? How often is it cold? There, the two curves lie on top of each other. The weather depends on the start, and the start is soon forgotten. The climate depends on the push from the Sun. Turn that up, and the purple curve moves, every time, in the same way. The average shifts only a little, but the rare hot days, in the shaded tail, become much more common.
 
 In the second demo you make the rule yourself. Drag the corners about. The blue bars show where one orbit spends its time, over forty thousand steps. The white line was worked out from the rule, without following any orbit. They agree. So you can have a rule that is hopeless to forecast, and know its long run in advance.
 

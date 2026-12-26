@@ -30,7 +30,7 @@ export default function FiftyTomorrowsPage() {
           No one knows the present weather exactly. So take fifty versions of it, all of which agree with the measurements within their errors, and let each run on. If the fifty stay together, the forecast is safe. If they scatter, it is not. Counting them gives a chance: when 35 of 50 runs bring rain, say 70%.
         </Prose>
         <Prose>
-          Since 1992 the large weather centres have done this every day. The European Centre runs 50 disturbed forecasts and one that is not. A forecast of 70% is a good one if it rains on about 70 of 100 such days, and that can be checked.
+          The American and European weather centres began to do this in December 1992, and today it is done several times a day. The European Centre runs 50 disturbed forecasts and one that is not. A forecast of 70% is a good one if it rains on about 70 of 100 such days, and that can be checked.
         </Prose>
       </DemoSection>
 

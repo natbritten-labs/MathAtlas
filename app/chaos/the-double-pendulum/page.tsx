@@ -33,7 +33,7 @@ export default function TheDoublePendulumPage() {
         </Prose>
         <DeepDive title="What the picture can and cannot show" accentColor="fuchsia">
           <p>Graphics cards keep about seven digits. For a wild swing these are used up after some fifteen to twenty seconds, and then the colour of a point in the dust is no longer the colour that the exact equations would give it. What survives is the pattern: which regions are smooth, which are dust, and how fine the threads are.</p>
-          <p>Energy tells part of the story. If both arms start low enough, neither can ever turn over, since there is not enough energy to get to the top. Those starts form the calm region in the middle, and it stays calm for as long as anyone has cared to compute. The <ModuleLink href="/classical-mechanics/chaos">mechanics lesson on chaos</ModuleLink> maps when each pendulum first flips.</p>
+          <p>Energy tells part of the story. If both arms start low enough, neither can ever turn over, since there is not enough energy to get to the top. Those starts form the calm region in the middle, and it is still calm when the picture ends after a minute. The <ModuleLink href="/classical-mechanics/chaos">mechanics lesson on chaos</ModuleLink> maps when each pendulum first flips.</p>
         </DeepDive>
       </DemoSection>
 

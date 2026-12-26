@@ -2,7 +2,7 @@ Hang one pendulum from the end of another, lift them, and let go. You have built
 
 One of them shows you a wild dance. Here you can let go of a million at once. Every point in the square is its own pendulum. How far across it lies tells you the starting angle of the upper arm, and how far up, the angle of the lower one. The colour shows where the arms are now. Watch the middle first. Those pendulums started low, and they only sway, so their colours stay smooth. Farther out, the colours are wound into threads, and then ground to dust.
 
-Drag the marker around. On the right you see the pendulum at that point, in purple, and its closest neighbour, dashed in yellow. In the smooth regions the two swing together. In the dust they part within seconds, although you could never have told their starts apart by eye.
+Drag the marker around. In the second picture you see the pendulum at that point, in purple, and its closest neighbour, dashed in yellow. In the smooth regions the two swing together. In the dust they part within seconds, although you could never have told their starts apart by eye.
 
 Does a real one behave like this? The next demo uses recordings of a metal pendulum filmed in a laboratory. The green arms are what the camera saw. The dashed purple arms are what the equations foretold. For a second or more the forecast is excellent. Then it fails, and quite suddenly.
 

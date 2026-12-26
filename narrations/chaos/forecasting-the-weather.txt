@@ -2,7 +2,7 @@ Weather forecasters have lived with chaos for longer than anyone else. They have
 
 The first trick is to run tomorrow fifty times. Nobody knows today's weather exactly, so take fifty versions of it, all of them close to what was measured, and let each one run on. Those are the blue lines. On some dates they stay together for a week. On others they burst apart after three days. Count how many end up above your orange line, and you have a chance, in percent. The chart below checks hundreds of such forecasts, to see whether seventy percent really means seventy times in a hundred.
 
-The second trick is to keep correcting. Here is a ring of forty places. The yellow line is the real weather, and the blue cloud is the forecast. Tap a place to put a weather station there. With too few stations, the forecast loses its way. Add a few more, in the right places, and it suddenly locks on, with an error smaller than that of a single reading.
+The second trick is to keep correcting. Here is a ring of forty places. The yellow line is the real weather, and the blue cloud is the forecast. Fourteen of them have a weather station, and that is enough. The forecast has locked on, with an error smaller than that of a single reading. Now move all fourteen stations to one side, and it loses its way. Tap the places to build a network of your own.
 
 Then you can judge the professionals. The third demo holds a year of real forecasts for London, from three models. Two of them solve equations. One has only studied past weather. See how far they miss, one day ahead, and seven.
 

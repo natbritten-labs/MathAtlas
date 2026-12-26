@@ -29,7 +29,7 @@ export default function SolarSystemPage() {
           Daniel Kirkwood noticed the gaps in the 1860s, when fewer than a hundred asteroids had been found. An asteroid at 2.50 times the Earth’s distance from the Sun goes round three times while Jupiter goes round once. For a long time no one could explain why that should empty the place.
         </Prose>
         <Prose>
-          In 1982 Jack Wisdom followed such orbits with a fast new method. They looked calm for a hundred thousand years, and then their shape suddenly changed from nearly round to long and thin, so that they crossed the path of Mars. It was one of the first cases in which chaos explained something that anyone can see in the sky. Some of the lost asteroids come to the Earth as meteorites.
+          In 1982 Jack Wisdom followed such orbits with a fast new method. Some looked calm for a million years, and then their shape suddenly changed from nearly round to long and thin, so that they crossed the path of Mars. It was one of the first cases in which chaos explained something that anyone can see in the sky. Some of the lost asteroids come to the Earth as meteorites.
         </Prose>
         <Formula>
           distance of the p : q gap = Jupiter’s distance × (q / p)<sup>2/3</sup>
