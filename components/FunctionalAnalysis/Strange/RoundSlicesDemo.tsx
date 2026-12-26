@@ -67,12 +67,12 @@ export function RoundSlicesDemo() {
         </div>
         <div className="grid grid-cols-2 gap-3">
           <DemoStat value={fmt(off, 3)} label="longest radius ⁄ shortest" />
-          <DemoStat value={kind === 'cube' ? 2 * n : n < 10 ? 2 ** n : n < 20 ? 1024 : `2^{${n}}`} label={`flat sides of the ${kind}`} />
+          <DemoStat value={kind === 'cube' ? 2 * n : n < 10 ? 2 ** n : n < 20 ? 1024 : <>2<sup>{n}</sup></>} label={`flat sides of the ${kind}`} />
         </div>
         <Callout tone={off < 1.1 ? 'teal' : undefined}>
           {off < 1.1
             ? <>Not a curve anywhere in the {kind}, and yet this slice is within {fmt(100 * (off - 1), 1)}% of a circle.</>
-            : <>The slice still shows its corners. Raise the dimension: random cuts through a shape with a great many corners come out rounder.</>}{' '}
+            : <>The slice still shows its corners. Raise the dimension: random cuts through a shape with a great many corners or sides come out rounder.</>}{' '}
           {kind === 'cube' ? 'The cube is the slowest shape of all; its slices round off only like the logarithm of the dimension.' : 'The diamond rounds off fast.'}
         </Callout>
         <DemoNote>Dvoretzky’s theorem says that the unit ball of any infinite-dimensional Banach space has slices, of any finite dimension you like, as close to round as you like. The circle, and with it Hilbert’s geometry, is hidden in every one of them.</DemoNote>

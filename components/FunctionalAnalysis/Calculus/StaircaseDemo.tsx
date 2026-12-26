@@ -25,6 +25,8 @@ export function StaircaseDemo() {
   // The mean value of the operator: the sum of λ times each rise.
   const mean = steps.slice(1).reduce((s, [v, y], i) => s + (y - steps[i][1]) * (id === 'string' ? (Math.round(v - 0.05) * Math.PI) ** 2 : v - range[1] / 520), 0);
   const jump = steps.slice(1).reduce((m, [, y], i) => Math.max(m, y - steps[i][1]), 0);
+  // How much of f sits on the level stretch itself.
+  const onTerrace = whole ? (portion('terrace', f, 0.5 + 1e-6) - portion('terrace', f, 0.5 - 1e-6)) / whole : 0;
   const pick = (px: number, w: number) => setShare(clamp((px - 40) / (w - 54), 0, 1));
   return (
     <DemoFrame>
@@ -57,7 +59,7 @@ export function StaircaseDemo() {
           <DemoStat value={whole ? `${fmt(100 * jump, 1)}%` : '—'} label="largest single rise shown" />
           <DemoStat value={whole ? fmt(mean, 2) : '—'} label={`average of the operator in f${id === 'string' ? ', tones to 26' : ''}`} />
         </div>
-        <Callout>{whole ? SAYS[id] : 'f is 0, so there is nothing to share out. Draw something.'}</Callout>
+        <Callout>{whole ? (id === 'terrace' && onTerrace < 0.05 ? 'Your f is almost 0 where the terrace is level, so the jump at 0.5 has all but gone. The eigenvalue is still there, but f has next to nothing in it. Draw something in the middle and the jump comes back.' : SAYS[id]) : 'f is 0, so there is nothing to share out. Draw something.'}</Callout>
         <DemoNote>For each level, E(λ) is a projection: doing it twice changes nothing. Knowing all of them is knowing the operator, since it is the sum of λ times each small rise of E. On 128 samples the smooth climbs are really made of tiny steps.</DemoNote>
       </DemoControls>
     </DemoFrame>

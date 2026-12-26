@@ -11,7 +11,7 @@ const share = (k: number) => 1 / (k + 1) ** 2;
 /** Sizes 2^a, one for each hump. */
 const START = [2, 3, 4];
 /** The smallest power of two that makes hump k rise to `height`. */
-const reaching = (k: number, height: number) => Math.min(4000, Math.ceil((height / share(k) - 0.5772) / Math.LN2));
+const reaching = (k: number, height: number) => Math.min(1e5, Math.ceil((height / share(k) - 0.5772) / Math.LN2));
 export function GlidingHumpDemo() {
   const [sizes, setSizes] = useState<number[]>(START);
   const [open, setOpen] = useState(2);

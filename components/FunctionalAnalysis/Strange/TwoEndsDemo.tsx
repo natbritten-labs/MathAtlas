@@ -87,7 +87,7 @@ export function TwoEndsDemo() {
           <DemoStat value={fmt(errors[k], 3)} label="total error, as a share of the block’s own size" />
         </div>
         <Callout>
-          One polynomial, applied to one operator, does {fmt(minus, 1)} times a thing at one end and {fmt(plus, 1)} times the same thing at the other, and next to nothing between. Choose any two numbers. {tau > 0.4 ? 'With couplings this large there is still a good deal of spill: make them smaller.' : 'The smaller the couplings, the cleaner the split, and the more copies it takes.'}
+          One polynomial, applied to one operator, does {fmt(minus, 1)} times a thing at one end and {fmt(plus, 1)} times the same thing at the other, and {worst < 0.1 ? 'next to nothing between' : <>up to {fmt(worst, 2)} times it on the copies between</>}. Choose any two numbers. {tau > 0.4 ? 'With couplings this large there is still a good deal of spill: make them smaller.' : 'The smaller the couplings, the cleaner the split, and the more copies it takes.'}
         </Callout>
         <DemoNote>This is the splitting step of the December 2026 paper for the smallest interesting block, a 3 × 3 matrix, with a simplification: its tiny perturbation is taken to its limit. The couplings are chosen so that ∏(1 − u<sub>j</sub>z) = 1 + O(z³). The construction repeats the step for ever, each time with the whole of the last one as its block. This picture shows an idea in the proof and checks nothing about the theorem.</DemoNote>
       </DemoControls>

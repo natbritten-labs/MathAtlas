@@ -28,7 +28,7 @@ export function EdgeDemo() {
           between(ctx, c, f.slice(0, 64), 0, INK.outSoft, 0, 0.5);
           between(ctx, c, f.slice(64), 0, INK.gapSoft, 0.5, 1);
           c.upright(0.5, INK.dim);
-          label(ctx, 'counts as it is', c.X(0.25), c.top + 8, INK.out, 'center', SMALL);
+          label(ctx, 'counts as it is', c.X(0.25), c.bottom - 10, INK.out, 'center', SMALL);
           label(ctx, 'counts upside down', c.X(0.75), c.top + 8, INK.gap, 'center', SMALL);
         }}
       />
@@ -63,10 +63,14 @@ export function EdgeDemo() {
           <DemoStat value={fmt(1 - score, 4)} label="short of 1 by" />
           <DemoStat value={fmt(top, 4)} label="your best" />
         </div>
-        <Callout tone={score > 1 - 1e-9 ? 'orange' : undefined}>
-          {score > 1 - 1e-9
+        <Callout tone={rule === 'square' ? 'teal' : score > 1 - 1e-9 ? 'orange' : undefined}>
+          {rule === 'square'
+            ? score > 1 - 1e-9
+              ? <>A score of 1, and this time it counts. With the root of the average square as length, functions with a jump belong to the space, L<sup>2</sup>. The functional attains its norm, at its own representer: +1 on the first half and −1 on the second.</>
+              : <>With this length the space is L<sup>2</sup>, and functions in it may jump. So one of them does score 1. Allow the jump, and see what it looks like.</>
+            : score > 1 - 1e-9
             ? <>A score of 1, but with a jump in the middle. This function isn’t continuous, so it isn’t in the space C[0, 1]. The jump is the price of reaching the edge.</>
-            : <>The score is the first half’s average area minus the second’s. To score 1 you need height +1 all along the first half and −1 all along the second. A continuous function can come as close as you like and never get there: a functional of norm 1 that no function of length 1 brings to 1.</>}
+            : <>The score is the area under the first half minus the area under the second. To score 1 you need height +1 all along the first half and −1 all along the second. A continuous function can come as close as you like and never get there: a functional of norm 1 that no function of length 1 brings to 1.</>}
         </Callout>
         <DemoNote>In a Hilbert space this can’t happen: every bounded functional attains its norm, at its own representer. James’s theorem says that among Banach spaces the reflexive ones are exactly those where every functional attains its norm on the unit ball. Your curve is 128 samples joined up, so “no jump” is a matter of trust here.</DemoNote>
       </DemoControls>

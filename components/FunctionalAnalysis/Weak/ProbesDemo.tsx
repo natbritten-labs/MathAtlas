@@ -11,7 +11,7 @@ const MOST: Record<EscapeId, number> = { ripple: 40, narrow: 9, slide: 11 };
 const SAYS: Record<EscapeId, string> = {
   ripple: 'its ups and downs cancel against anything that changes slowly',
   narrow: 'it grows taller, but over so short a stretch that an average hardly notices',
-  slide: 'it moves off to where the probe has nothing left',
+  slide: 'it moves off to where the probe has nothing left (yours ends at 12, and any probe of finite length fades out somewhere)',
 };
 export function ProbesDemo() {
   const [id, setId] = useState<EscapeId>('ripple');

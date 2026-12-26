@@ -89,6 +89,7 @@ export function LandscapeDemo() {
   const far = Math.min(...own.map(([x, y]) => Math.hypot(x - z[0], y - z[1])));
   const strayed = Math.max(...shaken.map(([x, y]) => Math.min(...own.map(([a, b]) => Math.hypot(a - x, b - y)))));
   const normal = least > 0.98 * far;
+  const close = far < 0.05;
   const terrain = () => {
     const group = new THREE.Group();
     if (!field) return group;
@@ -112,7 +113,7 @@ export function LandscapeDemo() {
   return (
     <DemoFrame>
       <Pair>
-        <Panel title="From above: drag the white ring" tone={INK.crowd}>
+        <Panel title="From above: drag z, the white circle" tone={INK.crowd}>
           <Stage
             label={`Map of the size of the resolvent of ${name}, with its eigenvalues and those of shaken copies`}
             height={(w) => Math.min(w, 400)}
@@ -148,16 +149,18 @@ export function LandscapeDemo() {
         <OptionGroup aria-label="Matrix" value={id} onValueChange={(v) => { setId(v); setZ([Math.min(z[0], CHOICES[v].half), Math.min(z[1], CHOICES[v].half)]); }} options={(Object.keys(CHOICES) as Id[]).map((k) => ({ value: k, label: CHOICES[k].name }))} />
         <LabeledSlider label="Size of the shaking" value={power} min={-14} max={-1} onValueChange={setPower} displayValue={<>10<sup>{power}</sup></>} />
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          <DemoStat value={fmt(far, 2)} label="from the ring to the nearest eigenvalue" />
-          <DemoStat value={height > 15 ? 'over 10¹⁵' : height < 4 ? fmt(10 ** height, 1) : <>10<sup>{fmt(height, 1)}</sup></>} label="size of the resolvent there" />
+          <DemoStat value={fmt(far, 2)} label="from z to the nearest eigenvalue" />
+          <DemoStat value={height > 15 ? <>over 10<sup>15</sup></> : height < 4 ? fmt(10 ** height, 1) : <>10<sup>{fmt(height, 1)}</sup></>} label="size of the resolvent there" />
           <DemoStat value={strayed < 0.005 ? 'under 0.01' : fmt(strayed, 2)} label="how far shaken eigenvalues stray" />
         </div>
-        <Callout tone={normal ? 'teal' : 'orange'}>
+        <Callout tone={normal || close ? 'teal' : 'orange'}>
           {id === 'ring'
             ? <>Every row of the ring is like every other, and its eigenvalues stand on the unit circle. The mountains are plain cones: the height at z depends only on the distance to the nearest eigenvalue, and shaking moves nothing by more than its own size.</>
-            : height > 3
-              ? <>The ring is {fmt(far, 2)} from the nearest eigenvalue, yet z comes within 10<sup>{fmt(-Math.min(height, 15), 1)}</sup> of being one: changing the matrix by that little would make it so. {id === 'shift' ? 'One entry was removed to cut the ring open, and all 32 eigenvalues fell to 0.' : 'The eigenvalues alone would never have told you.'}</>
-              : <>Here z is well away from trouble. Move the ring up the slopes, and compare the height with the distance to the nearest eigenvalue.</>}
+            : close
+              ? <>Here z is all but on an eigenvalue, where any matrix has a peak without end. Move z away, and see how far out the ground stays high.</>
+              : height > 3
+                ? <>z is {fmt(far, 2)} from the nearest eigenvalue, yet it comes within 10<sup>{fmt(-Math.min(height, 15), 1)}</sup> of being one: changing the matrix by that little would make it so. {id === 'shift' ? 'One entry was removed to cut the ring open, and all 32 eigenvalues fell to 0.' : 'The eigenvalues alone would never have told you.'}</>
+                : <>Here the slopes are still gentle. Move z uphill, and compare the height with the distance to the nearest eigenvalue.</>}
         </Callout>
         <DemoNote>The height at z is the largest stretch of (z − A)<sup>−1</sup>, for matrices with {SIZE} rows: the reciprocal of the smallest singular value of z − A, on a grid of {CELLS} × {CELLS} points. Heights are cut off at 10<sup>16</sup>, where the arithmetic of a computer ends. Dark lines mark whole powers of ten.</DemoNote>
         <KeepPoint name="z" x={z[0]} y={z[1]} max={5.2} onRestore={(x, y) => setZ([x, y])} />

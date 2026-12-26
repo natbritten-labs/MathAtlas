@@ -72,7 +72,7 @@ export function ResonanceDemo() {
             ? <>λ has hit an eigenvalue, and g contains some of the wave that belongs to it. No f solves the equation. Take that wave out of g, or move λ a little.</>
             : resonance
               ? <>λ has hit an eigenvalue, but g contains nothing of its wave. So there is a solution, and adding any amount of the wave gives another.</>
-              : <>There is exactly one solution, whatever g you draw. {Math.abs(s - near) < 0.25 && s > 0.5 ? `But resonance is near: wave ${near} comes out ${fmt(Math.abs(factor(near)), 1)} times as large.` : 'Move λ towards a whole number to see it swell.'}</>}
+              : <>There is exactly one solution, whatever g you draw. {Math.abs(s - near) < 0.25 && s > 0.5 ? `But resonance is near: wave ${near} comes out ${fmt(Math.abs(factor(near)), 1)} times as large.` : 'Move √λ ⁄ π towards a whole number to see a wave swell.'}</>}
         </Callout>
         <DemoNote>K is the operator with kernel min(x, y) − xy, which bends a string under a load; its eigenvalues are 1 ⁄ (kπ)², so resonance comes at whole numbers. Either there is one solution for every g, or the equation with g = 0 has solutions other than 0: that is Fredholm’s alternative. Waves up to number 60 are solved for and the faint rest of g is passed on unchanged.</DemoNote>
       </DemoControls>

@@ -5,11 +5,13 @@ import { DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/comp
 import { allowedAt, pNormOf, polygonNorm, type Vec } from '@/lib/functional-analysis/planes';
 import { Callout, fmt, INK, Key, label, LabeledSlider, Legend, line, mapped, Pair, Panel, planeAxes, planeOf, region, SMALL, Stage, tags } from '../shared/kit';
 
+/** At angles that the slider for the line can reach. */
+const corner = (degrees: number, far: number): Vec => [far * Math.cos((degrees * Math.PI) / 180), far * Math.sin((degrees * Math.PI) / 180)];
 const BALLS = {
   round: { name: 'Round', norm: pNormOf(2) },
   diamond: { name: 'Diamond', norm: pNormOf(1) },
   square: { name: 'Square', norm: pNormOf(Infinity) },
-  six: { name: 'Six corners', norm: polygonNorm([[1, 0.2], [0.35, 0.95], [-0.7, 0.75]])! },
+  six: { name: 'Six corners', norm: polygonNorm([corner(10, 1.02), corner(70, 1.01), corner(135, 1.03)])! },
 } as const;
 type Ball = keyof typeof BALLS;
 export function ExtendDemo() {

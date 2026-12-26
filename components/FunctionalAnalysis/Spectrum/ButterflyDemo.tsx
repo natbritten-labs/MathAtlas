@@ -44,7 +44,13 @@ export function ButterflyDemo() {
   const [p, q] = LIST[at];
   const bands = useMemo(() => harperBands(p, q, strength), [p, q, strength]);
   // Bands that only touch are one piece to the eye.
-  const pieces = bands.reduce((n, b, i) => n + (i === 0 || b[0] - bands[i - 1][1] > 1e-6 ? 1 : 0), 0);
+  const joined = bands.reduce<[number, number][]>((out, [from, to]) => {
+    const last = out[out.length - 1];
+    if (last && from - last[1] <= 1e-6) last[1] = to;
+    else out.push([from, to]);
+    return out;
+  }, []);
+  const pieces = joined.length;
   const total = bands.reduce((s, [a, b]) => s + b - a, 0);
   const pick = (py: number, w: number, h: number) => {
     const y = layout(w, h, AXES).atY(py);
@@ -76,7 +82,7 @@ export function ButterflyDemo() {
         draw={(ctx, w) => {
           const c = layout(w, 66, AXES);
           line(ctx, c.left, 36, c.right, 36, INK.grid, 20);
-          for (const [a, b] of bands) line(ctx, c.X(a / top), 36, Math.max(c.X(a / top) + 1, c.X(b / top)), 36, INK.two, 20);
+          for (const [a, b] of joined) line(ctx, c.X(a / top), 36, Math.max(c.X(a / top) + 1, c.X(b / top)), 36, INK.two, 20);
           label(ctx, `the bands at ${p}/${q}`, 10, 13, INK.dim, 'left', SMALL);
         }}
       />
@@ -93,11 +99,13 @@ export function ButterflyDemo() {
           <DemoStat value={fmt(total, 3)} label="total length of the bands" />
         </div>
         <Callout>
-          {q < 6
-            ? <>With a field of {p}/{q} the pattern repeats after {q} cell{q === 1 ? '' : 's'}, and the spectrum falls into {q} band{q === 1 ? '' : 's'}. Move to a fraction with a larger denominator.</>
-            : <>With a field of {p}/{q} the spectrum is {q} narrow bands. {strength === 1 ? 'Their total length shrinks towards 0 as denominators grow. At an irrational field nothing is left but a Cantor set: closed, full of holes everywhere, and without length.' : `For large denominators their total length comes close to 4 × |1 − ${fmt(strength, 1)}| = ${fmt(4 * Math.abs(1 - strength), 1)}. At an irrational field ${strength ? 'the spectrum is still a Cantor set, but one with length' : 'and strength 0 there is no pattern, and one band from −2 to 2'}.`}</>}
+          {strength === 0
+            ? <>With strength 0 there is no pattern at all. The spectrum is one unbroken band from −2 to 2, whatever the field. Turn up the strength and it breaks.</>
+            : q < 6
+              ? <>With a field of {p}/{q} the pattern repeats after {q} cell{q === 1 ? '' : 's'}, and the spectrum is made of {q} band{q === 1 ? '' : 's'}{pieces < q ? `, some of them touching: ${pieces} separate piece${pieces === 1 ? '' : 's'}` : ''}. Move to a fraction with a larger denominator.</>
+              : <>With a field of {p}/{q} the spectrum is made of {q} bands{pieces < q ? `, in ${pieces} separate pieces` : ''}. {strength === 1 ? 'Their total length shrinks towards 0 as denominators grow. At an irrational field nothing is left but a Cantor set: closed, full of holes everywhere, and without length.' : `For large denominators their total length comes close to 4 × |1 − ${fmt(strength, 1)}| = ${fmt(4 * Math.abs(1 - strength), 1)}. At an irrational field the spectrum is still a Cantor set, but one with length.`}</>}
         </Callout>
-        <DemoNote>The operator is u(n + 1) + u(n − 1) + 2s cos(2πnα + θ) u(n), with s the strength and α the field, for all θ together. Douglas Hofstadter drew the picture for s = 1 in 1976. That the spectrum is a Cantor set for every irrational α, whenever s is not 0, was proved by Artur Avila and Svetlana Jitomirskaya in a paper published in 2009. The picture has {LIST.length} rational fields only, and each colours the strip around it.</DemoNote>
+        <DemoNote>The operator is u(n + 1) + u(n − 1) + 2s cos(2πnα + θ) u(n), with s the strength and α the field, for all θ together. Douglas Hofstadter drew the picture for s = 1 in 1976. That the spectrum is a Cantor set for every irrational α, whenever s is not 0, was proved by Artur Avila and Svetlana Jitomirskaya in a paper published in 2009. The picture has {LIST.length} rational fields only, and each colours the strip around it. Gaps narrower than a millionth are counted as closed.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

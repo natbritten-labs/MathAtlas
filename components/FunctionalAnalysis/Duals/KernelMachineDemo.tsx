@@ -36,7 +36,17 @@ export function KernelMachineDemo() {
     const k = bend / Math.sqrt(free);
     return { at: (x: number) => fit.at(x) + k * (KINDS[kind].at(c, x, w0) - exact.at(x)), length: Math.sqrt(fit.length ** 2 + bend * bend) };
   }, [fit, points, kind, w0, bend]);
-  const put = (i: number, x: number, y: number) => setPoints((p) => p.map((q, k) => (k === i ? [clamp(x, 0.01, 0.99), clamp(y, -1.5, 1.5)] : q)));
+  // Bumps that are nearly alike ask more of the arithmetic than it can give, and then the curve misses.
+  const miss = fit && !loose ? points.reduce((m, [x, y]) => Math.max(m, Math.abs(fit.at(x) - y)), 0) : 0;
+  const strained = !fit || miss > 0.02;
+  const put = (i: number, x: number, y: number, step = 0) => setPoints((p) => {
+    let to = clamp(x, 0.01, 0.99);
+    // Two points in the same place would ask for two values at once: stay on this side, or step over with the keys.
+    const other = p.find(([a], k) => k !== i && Math.abs(a - to) < 0.02 - 1e-9);
+    if (other) to = other[0] + 0.02 * (step || (to < other[0] ? -1 : 1));
+    if (to < 0.01 || to > 0.99 || p.some(([a], k) => k !== i && Math.abs(a - to) < 0.02 - 1e-9)) to = p[i][0];
+    return p.map((q, k) => (k === i ? [to, clamp(y, -1.5, 1.5)] : q));
+  });
   const add = (x: number, y: number) => setPoints((p) => (p.length < MOST && p.every(([a]) => Math.abs(a - x) > 0.02) ? [...p, [clamp(x, 0.01, 0.99), clamp(y, -1.5, 1.5)]] : p));
   const line = (f: (x: number) => number): Spot[] => Array.from({ length: 241 }, (_, i) => [i / 240, f(i / 240)]);
   return (
@@ -56,7 +66,7 @@ export function KernelMachineDemo() {
         }}
         overlay={(w, h) => {
           const l = layout(w, h, AXES);
-          return points.map(([x, y], i) => <Grip key={i} x={l.X(x)} y={l.Y(y)} colour={INK.exact} name={`Point ${i + 1}`} value={`${fmt(x, 2)}, ${fmt(y, 2)}`} onMove={(px, py) => put(i, l.atX(px), l.atY(py))} onNudge={(dx, dy) => put(i, x + 0.01 * dx, y + 0.05 * dy)} />);
+          return points.map(([x, y], i) => <Grip key={i} x={l.X(x)} y={l.Y(y)} colour={INK.exact} name={`Point ${i + 1}`} value={`${fmt(x, 2)}, ${fmt(y, 2)}`} onMove={(px, py) => put(i, l.atX(px), l.atY(py))} onNudge={(dx, dy) => put(i, x + 0.01 * dx, y + 0.05 * dy, Math.sign(dx))} />);
         }}
       />
       <DemoControls>
@@ -81,8 +91,10 @@ export function KernelMachineDemo() {
           <DemoStat value={rival ? fmt(rival.length, 2) : '—'} label="length of the rival" />
           <DemoStat value={points.length} label={`bump${points.length === 1 ? '' : 's'} needed, whatever the space`} />
         </div>
-        <Callout>
-          {!points.length
+        <Callout tone={strained ? 'orange' : undefined}>
+          {strained
+            ? <>This is as far as the arithmetic goes: such wide bumps are so nearly alike that the curve {fit ? <>misses a point by {fmt(miss, 2)}</> : 'can’t be worked out'}. In theory it runs through them all. Make the bumps narrower, or allow a little slack.</>
+            : !points.length
             ? <>Without points the shortest function is 0. Click in the picture to ask for something.</>
             : <>{SAYS[kind]} {loose ? <>With some slack it no longer has to touch the points, and trades misses against length.</> : <>Out of infinitely many functions through {points.length === 1 ? 'this point' : `these ${points.length} points`}, exactly one is shortest, and {points.length === 1 ? 'one bump is' : `${points.length} bumps are`} enough to build it.</>}</>}
         </Callout>

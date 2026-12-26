@@ -16,7 +16,6 @@ export function OneBoundDemo() {
   const roof = useMemo(() => Array.from({ length: MOST + 1 }, (_, m) => (kind === 'fejer' ? 1 : lebesgueConstant(m, 1500))), [kind]);
   const worst = () => setF(sample((t) => (K(n, -Math.PI + 2 * Math.PI * t) >= 0 ? 1 : -1)));
   const height = f.reduce((s, v) => Math.max(s, Math.abs(v)), 0);
-  const top = Math.max(2, 2.9);
   return (
     <DemoFrame>
       <SketchPad
@@ -31,8 +30,9 @@ export function OneBoundDemo() {
         height={(w) => clamp(w * 0.4, 200, 270)}
         pointer={{ start: (px, _y, w) => { setN(clamp(Math.round(((px - 40) / (w - 54)) * (MOST + 1) - 0.5), 0, MOST)); return 0; }, move: (px, _y, _s, w) => setN(clamp(Math.round(((px - 40) / (w - 54)) * (MOST + 1) - 0.5), 0, MOST)) }}
         draw={(ctx, w, h) => {
-          const c = chart(ctx, w, h, { x: [0, MOST + 1], y: [-1.4, top], yTicks: [-1, 0, 1, 2], yName: 'estimate of f(0) by question n', xName: 'n' });
+          const c = chart(ctx, w, h, { x: [0, MOST + 1], y: [-2.9, 2.9], yTicks: [-2, -1, 0, 1, 2], yName: 'estimate of f(0) by question n', xName: 'n' });
           c.curve(roof.map((v, m): [number, number] => [m + 0.5, v]), INK.gap, 2.2);
+          c.curve(roof.map((v, m): [number, number] => [m + 0.5, -v]), INK.gap, 2.2);
           c.level(0, INK.axis, []);
           seen.forEach((v, m) => {
             c.dot(m + 0.5, v, m === n ? INK.aid : INK.one, m === n ? 5.5 : 3.8);
@@ -43,7 +43,7 @@ export function OneBoundDemo() {
         <Legend>
           <Key colour={INK.one}>f: draw it, and the answers for it</Key>
           <Key colour={INK.aid}>how question {n} looks at f</Key>
-          <Key colour={INK.gap}>norm of the question: the largest answer possible</Key>
+          <Key colour={INK.gap}>norm of the question: no answer can leave this range</Key>
         </Legend>
         <OptionGroup aria-label="Questions" value={kind} onValueChange={setKind} options={[{ value: 'dirichlet', label: 'Partial sums (Dirichlet)' }, { value: 'fejer', label: 'Averages of them (Fejér)' }]} />
         <LabeledSlider label="n" value={n} min={0} max={MOST} onValueChange={setN} />

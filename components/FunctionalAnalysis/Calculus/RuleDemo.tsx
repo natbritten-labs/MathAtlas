@@ -12,7 +12,7 @@ const RULES = {
   cut: { name: 'Keep the low tones', at: (k: number, t: number) => (k <= 1 + Math.round((1 - t) * 23) ? 1 : 0), says: 'h is 1 up to a level and 0 beyond it. Doing it twice is the same as doing it once: a projection.' },
   inverse: { name: 'Undo A', at: (k: number, t: number) => 1 / (1 + t * 40 * (k * Math.PI) ** 2 / 100), says: 'h(λ) = 1 ⁄ (1 + tλ). The result u solves u − t u″ = f, an equation solved by dividing.' },
   wave: { name: 'Vibrate', at: (k: number, t: number) => Math.cos(k * Math.PI * t), says: 'h(λ) = cos(t√λ). Each tone swings at its own pace. This is the plucked string at time t, and the shape comes back.' },
-  root: { name: 'Square root', at: (k: number, t: number) => (k * Math.PI) ** t / 6 ** t, says: 'h(λ) is a power of λ, up to the square root of A: an operator R with R² = A. Scaled down to fit the picture.' },
+  root: { name: 'Square root', at: (k: number, t: number) => (k * Math.PI) ** t / 6 ** t, says: 'h(λ) is a power of λ, up to the square root of A: an operator R with R² = A. Divided by the same power of 6 to keep it in sight; for large powers it still runs off the top.' },
   own: { name: 'Your own', at: () => 1, says: 'Any bounded h you draw gives an operator, and multiplying two such rules means doing one operator after the other.' },
 } as const;
 type RuleId = keyof typeof RULES;
@@ -71,7 +71,7 @@ export function RuleDemo() {
           <Key colour={INK.out}>h(A) f, where A = −d² ⁄ dx²</Key>
         </Legend>
         <OptionGroup aria-label="Rule" value={id} onValueChange={setId} options={(Object.keys(RULES) as RuleId[]).map((k) => ({ value: k, label: RULES[k].name }))} />
-        <LabeledSlider label={id === 'cut' ? 'How much is cut off' : id === 'root' ? 'Power of √λ' : 't'} value={t} min={0} max={1} step={0.01} onValueChange={setT} disabled={id === 'own'} displayValue={id === 'own' ? 'not used' : fmt(t, 2)} />
+        <LabeledSlider label={id === 'cut' ? 'How much is cut off' : id === 'root' ? 'Power of √λ' : 't'} value={t} min={0} max={1} step={0.01} onValueChange={setT} disabled={id === 'own'} displayValue={id === 'own' ? 'not used' : id === 'heat' ? fmt(0.02 * t * t, 4) : id === 'inverse' ? fmt(0.4 * t, 3) : fmt(t, 2)} />
         <Shapes onPick={(g) => setF(g)} only={['hill', 'step', 'tent', 'mixed']} />
         <div className="grid grid-cols-2 gap-3">
           <DemoStat value={fmt(size(f, 'two'), 2)} label="length of f" />

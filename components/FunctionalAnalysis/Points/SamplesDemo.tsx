@@ -118,7 +118,7 @@ export function SamplesDemo() {
                 ? <>{n} bars are still one point, now in a space of {n} dimensions. We can’t see it all at once, but its length and its angles are worked out just as before.</>
                 : <>With enough bars you see a curve. A real function has a value at every one of infinitely many places, so its space has infinitely many dimensions, and the average square becomes an integral.</>}
         </Callout>
-        <DemoNote>Each bar shows the average of the curve over its stretch. The length can only grow as the bars get finer, up to the length of the curve.</DemoNote>
+        <DemoNote>Each bar shows the average of the curve over its stretch. Each time every bar is cut in two the length grows or stays the same, and it never passes the length of the curve.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

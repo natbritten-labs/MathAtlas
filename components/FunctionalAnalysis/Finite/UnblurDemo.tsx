@@ -83,7 +83,7 @@ export function UnblurDemo() {
         </div>
         <Callout tone={wild ? 'orange' : undefined}>
           {wild
-            ? <>Dividing by the blur is right in theory and hopeless in practice. Fast waves come through almost at 0, so undoing the blur multiplies the noise in them by enormous numbers. Turn up the care.</>
+            ? <>Dividing by the blur is right in theory and hopeless in practice. Fast waves come through almost at 0, so undoing the blur multiplies {e ? 'the noise in them' : 'even the computer’s own rounding errors, in the sixteenth digit,'} by enormous numbers. Turn up the care.</>
             : alpha
               ? <>With some care the waves lost in the noise are left alone and the rest are restored. The answer is a compromise: too little care brings back the noise, too much brings back the blur.</>
               : <>With so little blur and noise the plain inverse gets away with it. Give either of them a push.</>}

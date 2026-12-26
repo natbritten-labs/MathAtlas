@@ -51,7 +51,10 @@ export function ShapeBallDemo() {
               region(ctx, mapped(v, norm.dualEdge), INK.aidSoft, INK.aid, 1.4, [5, 4]);
               region(ctx, mapped(v, norm.edge), INK.crowdSoft, INK.crowd, 2.6);
               disc(ctx, v.X(0), v.Y(0), 3, INK.text);
-              label(ctx, 'length 1', v.X(norm.edge[0][0]) + 6, v.Y(norm.edge[0][1]) - 14, INK.crowd, 'center');
+              // Outside the ball, clear of the handle at its corner.
+              const [ex, ey] = norm.edge[0];
+              const far = Math.hypot(ex, ey) || 1;
+              label(ctx, 'length 1', Math.min(w - 30, v.X(ex) + (44 * ex) / far), v.Y(ey) - (24 * ey) / far - 6, INK.crowd, 'center');
             }}
             overlay={(w, h) => {
               if (kind === 'p') return null;
@@ -135,7 +138,7 @@ export function ShapeBallDemo() {
               : task === 'ways'
                 ? ways.length === 4
                   ? <>Between A and B lies a whole patch of shortest ways. Any path that only ever moves in the directions of the two corners on either side of B is as short as the straight one, {fmt(length, 2)}. That happens because the ball has a flat side there.</>
-                  : <>Only the straight way has length {fmt(length, 2)}. {kind === 'corners' ? 'B lies exactly in the direction of a corner of the ball.' : 'This ball has no flat sides, so every detour costs something.'}</>
+                  : <>Only the straight way has length {fmt(length, 2)}. {length < 1e-9 ? 'A and B are the same point.' : norm.corners ? 'Seen from A, B lies exactly in the direction of a corner of the ball.' : 'This ball has no flat sides, so every detour costs something.'}</>
                 : wide > 0.02
                   ? <>The ball about A swells until it touches the road, and it touches along a whole flat side. Every point of the thick stretch is equally near. “The” nearest point doesn’t exist.</>
                   : <>The ball about A swells until it touches the road, at one point only. {norm.corners ? 'Turn the road until it runs along a flat side and that changes.' : 'A ball without flat sides never does anything else.'}</>}

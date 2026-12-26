@@ -29,7 +29,9 @@ export function HearOperatorDemo() {
   const loud = useMemo(() => pluck(tones, rho, at), [tones, rho, at]);
   const pitch = tones.map((t) => Math.sqrt(t.value) / Math.PI);
   const ratio = pitch.map((p) => p / pitch[0]);
-  const drift = Math.max(...ratio.slice(1, 6).map((r, k) => Math.abs(r - (k + 2))));
+  const drifts = ratio.slice(1, 6).map((r, k) => Math.abs(r - (k + 2)));
+  const drift = Math.max(...drifts);
+  const stray = drifts.indexOf(drift) + 2;
   useSimLoop((dt) => {
     clock.current += dt;
     tick((n) => n + 1);
@@ -116,7 +118,7 @@ export function HearOperatorDemo() {
         <Callout tone={drift < 0.03 ? 'teal' : undefined}>
           {drift < 0.03
             ? <>The tones stand at whole multiples of the lowest, and the ear joins them into one clear note. That is the spectrum of −<em>u</em>″ on an even string.</>
-            : <>The tones no longer stand at whole multiples: the second is {fmt(ratio[1], 2)} times the lowest, not 2. The ear hears something between a string and a bell. You have changed the operator, and its spectrum is what you hear.</>}
+            : <>The tones no longer stand at whole multiples: tone {stray} is at {fmt(ratio[stray - 1], 2)} times the lowest, not {stray}. The ear hears something between a string and a bell. You have changed the operator, and its spectrum is what you hear.</>}
         </Callout>
         <DemoNote>The tones solve −<em>u</em>″ = λρ<em>u</em> with <em>u</em> = 0 at both ends, where ρ is the weight you draw; the pitch goes with √λ. The string is cut into 128 pieces, and the first {COUNT} tones are used. High tones die away faster, as in a real string; how much faster is chosen to sound natural and is not part of the equation. An even string of weight 1 sounds at {BASE} Hz.</DemoNote>
       </DemoControls>
