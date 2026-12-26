@@ -62,8 +62,9 @@ export default function FunctionalAnalysisOverview() {
         <ModuleLink href="/fourier">Fourier Analysis</ModuleLink> for the most useful axes of all,{' '}
         <ModuleLink href="/topology">Topology</ModuleLink> for nearness without lengths,{' '}
         <ModuleLink href="/quantum-mechanics">Quantum Mechanics</ModuleLink> for the physics that speaks this language,{' '}
-        <ModuleLink href="/machine-learning">Machine Learning</ModuleLink> for kernels at work, and{' '}
-        <ModuleLink href="/diff-equations">Differential Equations</ModuleLink> for equations whose unknown is a function.
+        <ModuleLink href="/machine-learning">Machine Learning</ModuleLink> for kernels at work,{' '}
+        <ModuleLink href="/diff-equations">Differential Equations</ModuleLink> and <ModuleLink href="/partial-differential-equations">Partial Differential Equations</ModuleLink> for equations whose unknown is a function, and{' '}
+        <ModuleLink href="/convexity-and-polytopes">Convexity and Polytopes</ModuleLink> for the shapes that unit balls can take.
       </p>
     </ModuleOverviewLayout>
   );

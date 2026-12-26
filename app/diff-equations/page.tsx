@@ -52,7 +52,8 @@ export default function DiffEquationsOverview() {
           Linear Algebra
         </Link>
         {' '}for matrix exponentials and eigenvalue methods,{' '}
-        <ModuleLink href="/chaos">Chaos</ModuleLink> for equations whose solutions cannot be foretold for long, and{' '}
+        <ModuleLink href="/chaos">Chaos</ModuleLink> for equations whose solutions cannot be foretold for long,{' '}
+        <ModuleLink href="/partial-differential-equations">Partial Differential Equations</ModuleLink> for laws in space as well as time, and{' '}
         <Link href="/fourier" className="text-purple-600 dark:text-purple-400 hover:underline">
           Fourier Analysis
         </Link>

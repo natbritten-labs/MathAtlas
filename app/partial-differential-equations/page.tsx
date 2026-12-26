@@ -61,7 +61,8 @@ export default function PartialDifferentialEquationsOverview() {
         <ModuleLink href="/waves-and-optics">Waves and Optics</ModuleLink> for light and sound,{' '}
         <ModuleLink href="/navier-stokes">Navier–Stokes</ModuleLink> for the equations of fluids,{' '}
         <ModuleLink href="/geometric-flows">Geometric Flows</ModuleLink> for shapes that smooth themselves,{' '}
-        <ModuleLink href="/quantum-mechanics">Quantum Mechanics</ModuleLink> for Schrödinger’s equation, and{' '}
+        <ModuleLink href="/quantum-mechanics">Quantum Mechanics</ModuleLink> for Schrödinger’s equation,{' '}
+        <ModuleLink href="/functional-analysis">Functional Analysis</ModuleLink> for the spaces in which solutions live, and{' '}
         <ModuleLink href="/cellular-automata">Cellular Automata</ModuleLink> for neighbours that count instead of measure.
       </p>
     </ModuleOverviewLayout>

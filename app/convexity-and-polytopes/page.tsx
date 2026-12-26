@@ -63,8 +63,9 @@ export default function ConvexityAndPolytopesOverview() {
         <ModuleLink href="/symmetry">Symmetry</ModuleLink> and <ModuleLink href="/group-theory">Group Theory</ModuleLink> for the turns and mirrors behind the regular shapes,{' '}
         <ModuleLink href="/sphere-packing">Sphere Packing</ModuleLink> for balls in many dimensions,{' '}
         <ModuleLink href="/frontier-geometry">Frontier Geometry</ModuleLink> for a solid that no copy of itself can pass through,{' '}
-        <ModuleLink href="/topology">Topology</ModuleLink> and <ModuleLink href="/graph-theory">Graph Theory</ModuleLink> for other roads to Euler’s formula, and{' '}
-        <ModuleLink href="/combinatorics">Combinatorics</ModuleLink> for the counting.
+        <ModuleLink href="/topology">Topology</ModuleLink> and <ModuleLink href="/graph-theory">Graph Theory</ModuleLink> for other roads to Euler’s formula,{' '}
+        <ModuleLink href="/combinatorics">Combinatorics</ModuleLink> for the counting, and{' '}
+        <ModuleLink href="/functional-analysis">Functional Analysis</ModuleLink> for convexity with endless dimensions.
       </p>
     </ModuleOverviewLayout>
   );

@@ -61,6 +61,7 @@ export default function NumberSystemsOverview() {
         <ModuleLink href="/lie-groups">Lie Groups</ModuleLink> for turns of space as a space of their own,{' '}
         <ModuleLink href="/number-theory">Number Theory</ModuleLink> for the secrets of the whole numbers,{' '}
         <ModuleLink href="/game-theory">Game Theory</ModuleLink> for surreal numbers as games,{' '}
+        <ModuleLink href="/convexity-and-polytopes">Convexity and Polytopes</ModuleLink> for solids in the space where quaternions live,{' '}
         <ModuleLink href="/schanuels-conjecture">Schanuel’s Conjecture</ModuleLink> for what is not known about e and π, and{' '}
         <ModuleLink href="/how-computers-work">How Computers Work</ModuleLink> for numbers as switches.
       </p>
