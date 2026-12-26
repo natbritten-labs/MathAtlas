@@ -3,11 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { withMath } from '@/components/shared/MathText';
-import { copyPlanet, DAY, flap, LONG, look, mapGap, newPlanet, PLANET_STEP, stepPlanet, TALL, windEnergy, type Planet } from '@/lib/chaos/planet';
+import { copyPlanet, DAY, flap, LONG, look, mapGap, PLANET_STEP, settledPlanet, stepPlanet, TALL, windEnergy, type Planet } from '@/lib/chaos/planet';
 import { Callout, chart, clamp, fmt, INK, Key, Legend, Pair, Panel, paste, picture, PlayButtons, sci, Stage, tens, useRunning, useSimLoop } from '../shared/kit';
 
 const PER_DAY = Math.round(DAY / PLANET_STEP);
-const SETTLE = 24 * PER_DAY;
+const SETTLE = 3 * PER_DAY;
+/** Longest that one frame may work on the weather, in milliseconds. */
+const BUDGET = 14;
 const PACE = 1.6;
 const SPAN = 90;
 const SIZES = [
@@ -41,32 +43,39 @@ export function FlapDemo() {
   const [ready, setReady] = useState(0);
   const [running, setRunning] = useRunning();
   const [, tick] = useState(0);
+  /** Steps still to be hurried through after “Skip”. */
+  const [rush, setRush] = useState(0);
   const world = useRef<Twins | null>(null);
   const settling = useRef<Planet | null>(null);
   const box = useRef<HTMLDivElement>(null);
   const strike = useCallback((x: number, y: number, strength: number) => {
     const w = world.current;
     if (!w) return;
+    setRush(0);
     w.b = copyPlanet(w.a);
     const before = windEnergy(w.a);
     flap(w.b, x, y, strength);
     Object.assign(w, { gap: [[0, mapGap(w.a, w.b)]], steps: 0, at: [x, y], size: strength, extra: Math.abs(windEnergy(w.b) - before) / before });
     tick((v) => v + 1);
   }, []);
+  /** Goes on by n steps, or as far as the time allows, and says how far it came. */
   const advance = (n: number) => {
     const w = world.current!;
-    for (let i = 0; i < n; i++) {
+    const until = performance.now() + BUDGET;
+    let i = 0;
+    for (; i < n && (i === 0 || performance.now() < until); i++) {
       stepPlanet(w.a);
       stepPlanet(w.b);
       w.steps++;
       if (w.steps % 20 === 0 && w.steps <= SPAN * PER_DAY) w.gap.push([w.steps / PER_DAY, mapGap(w.a, w.b)]);
     }
+    return i;
   };
   useEffect(() => {
     // Weather has to be brewed first; do it in slices.
     let live = true;
     let timer: ReturnType<typeof setTimeout>;
-    settling.current ??= newPlanet(3);
+    settling.current ??= settledPlanet();
     const slice = () => {
       const p = settling.current!;
       const until = Date.now() + 18;
@@ -86,13 +95,17 @@ export function FlapDemo() {
   const owed = useRef(0);
   useSimLoop((dt) => {
     if (!world.current) return;
+    if (rush) {
+      const did = advance(rush);
+      return setRush((r) => Math.max(0, r - did));
+    }
     owed.current = Math.min(16, owed.current + dt * PACE * PER_DAY);
     const n = Math.floor(owed.current);
     if (!n) return;
     owed.current -= n;
     advance(n);
     tick((v) => v + 1);
-  }, running && ready >= 1, box);
+  }, (running || rush > 0) && ready >= 1, box);
   const w = world.current;
   const gap = w?.gap.length ? w.gap[w.gap.length - 1][1] : 0;
   const days = w ? w.steps / PER_DAY : 0;
@@ -135,10 +148,6 @@ export function FlapDemo() {
       }}
     />
   );
-  const skip = () => {
-    if (w) advance(5 * PER_DAY);
-    tick((v) => v + 1);
-  };
   return (
     <DemoFrame>
       <div ref={box}>
@@ -167,7 +176,7 @@ export function FlapDemo() {
         </Legend>
         <OptionGroup aria-label="Size of the disturbance" options={SIZES} value={size} onValueChange={setSize} />
         <PlayButtons running={running} onToggle={() => setRunning(!running)}>
-          <ActionButton onClick={skip} disabled={ready < 1}>Skip 5 days</ActionButton>
+          <ActionButton onClick={() => setRush((r) => r + 5 * PER_DAY)} disabled={ready < 1 || rush > 0}>Skip 5 days</ActionButton>
           <ActionButton onClick={() => strike(38, 40, size)} disabled={ready < 1}>Flap again now</ActionButton>
         </PlayButtons>
         <div className="grid grid-cols-2 gap-3">
@@ -181,6 +190,8 @@ export function FlapDemo() {
               ? 'The two planets now have quite different weather. Neither has more storms than the other, and the flap did not feed any of them. It only decided which weather came.'
               : gap > 0.05
                 ? 'Now it shows: a whirl here is a little to the side of its twin there. From here to complete disagreement is only a matter of days.'
+                : w && gap <= 1.05 * w.gap[0][1]
+                ? 'The flap spreads out, and at first friction takes a little of it. Wait a few days, and what is left begins to grow.'
                 : `The maps still look the same, but the difference is growing by a steady factor and spreading round the planet. ${w && w.size < 1e-4 ? 'So small a flap takes about two months to be seen here. Skip ahead.' : 'Tap a map to flap somewhere else.'}`}
         </Callout>
         <DemoNote>A much simplified atmosphere: one flat layer of air on a grid of {LONG} × {TALL}, wrapped round both ways, with a steady push and friction. A square of the grid is far larger than a butterfly, so that button only stands for something a million times weaker than the storm.</DemoNote>

@@ -98,9 +98,10 @@ export function RealForecastsDemo() {
             draw={(ctx, w, h) => {
               const list = [7, 6, 5, 4, 3, 2, 1, 0].map((l): [number, number] => [-l, get(v, day, l)]);
               const good = list.map((p) => p[1]).filter(Number.isFinite);
-              const mid = good.length ? (Math.min(...good) + Math.max(...good)) / 2 : 10;
-              const lo = Math.floor(mid - 5);
-              const c = chart(ctx, w, h, { x: [-7.4, 0.4], y: [lo, lo + 11], xTicks: [-7, -6, -5, -4, -3, -2, -1, 0], xText: (x) => (x === 0 ? 'day' : String(-x)), yTicks: [lo + 1, lo + 4, lo + 7, lo + 10], yText: tick, xName: 'days before', yName: 'forecast for noon' });
+              const [cold, warm] = good.length ? [Math.min(...good), Math.max(...good)] : [10, 10];
+              const gap = warm - cold > 8 ? 6 : 3;
+              const lo = Math.floor((cold + warm) / 2 - 1.7 * gap);
+              const c = chart(ctx, w, h, { x: [-7.4, 0.4], y: [lo, lo + 3.7 * gap], xTicks: [-7, -6, -5, -4, -3, -2, -1, 0], xText: (x) => (x === 0 ? 'day' : String(-x)), yTicks: [0, 1, 2, 3].map((i) => lo + 1 + i * gap), yText: tick, xName: 'days before', yName: 'forecast for noon' });
               if (Number.isFinite(seen)) c.level(seen, INK.real);
               c.curve(list, colours[model], 2);
               list.forEach(([x, y]) => Number.isFinite(y) && c.dot(x, y, x === 0 ? INK.real : colours[model], -x === lead ? 6 : 4));

@@ -137,6 +137,27 @@ export function newPlanet(seed: number): Planet {
   fft2dInPlace(hat[0], hat[1], LONG, TALL);
   return { hat, old: [pair(), pair(), pair()], steps: 0, zeta: new Float64Array(CELLS) };
 }
+/** The long waves of a day from the middle of a long run, on every fourth cell: whole numbers from −127 to 127, in base64. */
+const SETTLED = '5dT+8gk2L97Y+xI/Tl4M9wXt3t3uvuzO8CpZ9v7x6n/DMCbn2+QPB+4XAP0BEBsKK1Ed+P316wY4AxbpDPEbMv03XiENNk0r9/3uAgsb7twOLAYLT/sUWxLk9hAOEPTV3xEnDx02A/UX1/USEzcJ4/brAgIf6Dw06OcjPgAX6wbM1vbgLiQG+Qb8AfPRtCoV6g4+Pe7t6NrW9P4O/hMAFxvw9dTo8PzzDgAZDyMqEfzjDQAOEvbwEgE/MPLdEzU2Nx7l7/bjzc3oCPrk9xoOBdoSDAEH8PD5478WAPP27AEiKtXz/+ru2L397vjr2jDr5MHI7RscwePsivAdCQrW9wwVytrLwTAZC/Dy+jcKIRe2zAb03xwT2uzf2hUFBsnjFvwqBtsCUBgSCxVFX+QO/5PaJhsX5AE12x86FfPazDkl1wod6NizAPApIBQ8uQLV+CMK9AnjNS/I/gIM1tjcMfzn3BQBzsQL7f7QqeHl3tkaHwUwHuo34b0qDtW23dCuEhL53fL84QUzONi46fnh6izv6lEr8xL4+z04As4cHdoeQhL5EBrhIU09DfM1H/fP8QEjSfW95qHlDBAf8PsBGgtcEwIW+szmAxYCB934HbXO6BAJ/QX2Cj4YJiCytRIEJdro6Con78fSMvjtxMsM/Pv6Ad/OEzMiHuvrGc7i7/k=';
+const SETTLED_TOP = 3.772;
+/** Weather that has nearly settled: the long waves come from a longer run, and three days or so bring back the short ones. */
+export function settledPlanet(): Planet {
+  const raw = atob(SETTLED);
+  const hat = pair();
+  const [w, h] = [LONG / 4, TALL / 4];
+  const [re, im] = [new Float64Array(w * h), new Float64Array(w * h)];
+  for (let i = 0; i < re.length; i++) re[i] = ((((raw.charCodeAt(i) + 128) % 256) - 128) * SETTLED_TOP) / 127;
+  fft2dInPlace(re, im, w, h);
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      const [kx, ky] = [wave(x, w), wave(y, h)];
+      if (Math.abs(kx) === w / 2 || Math.abs(ky) === h / 2) continue;
+      const to = ((ky + TALL) % TALL) * LONG + ((kx + LONG) % LONG);
+      hat[0][to] = 16 * re[y * w + x];
+      hat[1][to] = 16 * im[y * w + x];
+    }
+  return { hat, old: [pair(), pair(), pair()], steps: 0, zeta: new Float64Array(CELLS) };
+}
 export function copyPlanet(p: Planet): Planet {
   const dup = (a: Pair): Pair => [a[0].slice(), a[1].slice()];
   return { hat: dup(p.hat), old: p.old.map(dup), steps: p.steps, zeta: p.zeta.slice() };

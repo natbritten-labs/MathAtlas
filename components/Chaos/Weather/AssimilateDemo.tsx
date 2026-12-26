@@ -40,14 +40,14 @@ function step(w: World, stations: readonly number[]) {
 function newWorld(): World {
   const w: World = { truth: someWeather(5), e: newEnsemble(someWeather(99), MEMBERS, 3, 4), errors: [], spreads: [], gaussian: makeRng(3).gaussian };
   for (let i = 0; i < 40; i++) stepEnsemble(w.e);
-  for (let i = 0; i < 160; i++) step(w, PRESETS.few);
+  for (let i = 0; i < 160; i++) step(w, PRESETS.spaced);
   return w;
 }
 /** Build a network of weather stations, and see whether the forecast stays on the track of the real weather. */
 export function AssimilateDemo() {
   const world = useRef<World | null>(null);
   world.current ??= newWorld();
-  const [stations, setStations] = useState<boolean[]>(() => Array.from({ length: PLACES }, (_, i) => PRESETS.few.includes(i)));
+  const [stations, setStations] = useState<boolean[]>(() => Array.from({ length: PLACES }, (_, i) => PRESETS.spaced.includes(i)));
   const [cursor, setCursor] = useState(0);
   const [running, setRunning] = useRunning();
   const [, tick] = useState(0);

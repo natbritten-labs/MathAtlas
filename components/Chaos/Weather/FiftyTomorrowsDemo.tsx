@@ -137,13 +137,25 @@ export function FiftyTomorrowsDemo() {
             }}
           />
         </Panel>
-        <div className="space-y-3 p-4 text-sm" style={{ background: INK.background, color: INK.text }}>
-          <p>Each dot gathers forecasts that gave about the same chance. Larger dots stand for more of them. Dots on the dashed line mean that “30%” came true about 30 times in 100.</p>
-          <p style={{ color: INK.dim }}>Groups of fewer than five are left out, and small ones scatter by luck.</p>
-        </div>
+        <Panel title="How often each chance was forecast">
+          <Stage
+            label="Number of forecasts that gave each chance"
+            height={(w) => clamp(w * 0.7, 230, 300)}
+            draw={(ctx, w, h) => {
+              const mine = score.key === key ? score.said : [];
+              const top = Math.max(10, ...mine);
+              const c = chart(ctx, w, h, { x: [0, 1], y: [0, 1.1 * top], xTicks: [0, 0.25, 0.5, 0.75, 1], yTicks: [0, 1, 2, 3, 4, 5].map((k) => k * (top > 200 ? 100 : top > 100 ? 50 : top > 40 ? 20 : 10)).filter((v) => v <= 1.1 * top), xText: (v) => `${100 * v}%`, xName: 'chance that was forecast', yName: 'forecasts; purple: it came true' });
+              mine.forEach((n, b) => {
+                c.bar(b / BINS + 0.006, (b + 1) / BINS - 0.006, n, INK.crowdSoft);
+                c.bar(b / BINS + 0.006, (b + 1) / BINS - 0.006, score.came[b], INK.one);
+              });
+              c.upright(chance, INK.theory, [3, 4]);
+            }}
+          />
+        </Panel>
       </Pair>
       <DemoControls>
-        <DemoNote>Edward Lorenz’s model of 1996: 40 places round a circle of latitude, 50 runs. The starts differ from the measurements by as much as the measurements may differ from the truth.</DemoNote>
+        <DemoNote>In the lower charts each dot gathers forecasts that gave about the same chance; larger dots stand for more of them. On the dashed line, “30%” came true 30 times in 100. Groups of fewer than five are left out, and small ones scatter by luck. The upright line marks today’s forecast. Edward Lorenz’s model of 1996: 40 places round a circle of latitude, 50 runs. The starts differ from the measurements by as much as the measurements may differ from the truth.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );
