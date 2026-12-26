@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { allowed, HALF, images, KEPT, potential, type Charge, type Room } from '@/lib/pdes/sources';
 import { SWING } from '../shared/colours';
+import { contour, drawContour } from '../shared/contours';
 import { ActionButton, Callout, clamp, DemoControls, DemoFrame, DemoNote, disc, fmt, Grip, INK, Keep, Key, Legend, line, OptionGroup, paintGrid, Row, Scale, Stage, ToggleButton } from '../shared/kit';
 
 const [NX, NY] = [200, 128];
@@ -37,6 +38,8 @@ export function MirrorImagesDemo() {
       return ghosts || allowed(room, x, y) ? f(x, y) : NaN;
     });
   }, [room, charges, flip, v, ghosts]);
+  /** Lines of equal height, evenly spaced and never through 0, where the walls are. */
+  const lines = useMemo(() => Array.from({ length: 30 }, (_, k) => contour(field, NX, NY, (k - 14.5) * 0.06)), [field]);
   const move = (k: number, x: number, y: number) => {
     // Stay a little away from the wall.
     if (!allowed(room, x, y) || (room === 'disc' && Math.hypot(x, y) > 0.96) || (room === 'gap' && Math.abs(y) > 0.96)) return;
@@ -52,17 +55,10 @@ export function MirrorImagesDemo() {
         draw={(ctx, w, h) => {
           const k = scale(w);
           const [X, Y] = [(x: number) => w / 2 + (x - v.cx) * k, (y: number) => h / 2 - (y - v.cy) * k];
-          // Contour lines: dark where the height passes a multiple of 0.06.
-          paintGrid(ctx, NX, NY, (i, x, y) => {
-            const q = field[i];
-            if (Number.isNaN(q)) return null;
-            const r = x < NX - 1 ? field[i + 1] : q;
-            const d = y < NY - 1 ? field[i + NX] : q;
-            const band = Math.floor(q / 0.06);
-            const edge = band !== Math.floor(r / 0.06) || band !== Math.floor(d / 0.06);
-            const c = 0.5 + 0.47 * Math.tanh(1.7 * q);
-            return edge ? 0.5 + (c - 0.5) * 1.5 + (c >= 0.5 ? 0.09 : -0.09) : c;
-          }, SWING, { x: 0, y: 0, w, h });
+          paintGrid(ctx, NX, NY, (i) => (Number.isNaN(field[i]) ? null : 0.5 + 0.47 * Math.tanh(1.9 * field[i])), SWING, { x: 0, y: 0, w, h });
+          ctx.strokeStyle = 'rgba(248, 250, 252, 0.5)';
+          ctx.lineWidth = 1.2;
+          for (const pieces of lines) drawContour(ctx, pieces, 0, 0, w / NX, h / NY);
           if (ghosts && room !== 'open') {
             // The world behind the mirror is dimmed.
             ctx.save();
@@ -73,7 +69,7 @@ export function MirrorImagesDemo() {
             else if (room === 'gap') ctx.rect(0, Y(HALF), w, Y(-HALF) - Y(HALF));
             else ctx.arc(X(0), Y(0), HALF * k, 0, 2 * Math.PI);
             ctx.clip('evenodd');
-            ctx.fillStyle = 'rgba(10, 10, 26, 0.55)';
+            ctx.fillStyle = 'rgba(10, 10, 26, 0.42)';
             ctx.fillRect(0, 0, w, h);
             ctx.restore();
             for (const c of mirror) {

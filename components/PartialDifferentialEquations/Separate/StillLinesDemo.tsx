@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 import { pairsOf, rank, regions } from '@/lib/pdes/separate';
 import { colourAt, SWING } from '../shared/colours';
+import { contour, drawContour } from '../shared/contours';
 import { ActionButton, Callout, DemoControls, DemoFrame, DemoNote, DemoStat, fmt, INK, Key, LabeledSlider, Legend, OptionGroup, paste, picture, Row, Sliders, Stage, Stats } from '../shared/kit';
 
 const N = 150;
@@ -34,11 +35,10 @@ export function StillLinesDemo() {
         const light = 0.35 + 0.65 * Math.sqrt(Math.abs(value[i]) / most);
         c = [1, 3, 5].map((q) => parseInt(hex.slice(q, q + 2), 16) * light) as [number, number, number];
       }
-      const x = i % N;
-      const still = (x < N - 1 && value[i] > 0 !== value[i + 1] > 0) || (i < N * (N - 1) && value[i] > 0 !== value[i + N] > 0);
-      d.set(still ? [255, 255, 255, 255] : [...c, 255], 4 * i);
+      d.set([...c, 255], 4 * i);
     }
   }), [view, value, part, most]);
+  const still = useMemo(() => contour(value, N, N, 0), [value]);
   const place = rank(total);
   const silent = amounts.every((a) => !a);
   return (
@@ -46,6 +46,10 @@ export function StillLinesDemo() {
       <Stage label={`A square drum whose still lines cut it into ${count} parts`} height={(w) => Math.min(w, 460)} draw={(ctx, w, h) => {
         const s = Math.min(w, h);
         paste(ctx, image, (w - s) / 2, (h - s) / 2, s, s, true);
+        ctx.strokeStyle = INK.exact;
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = 'round';
+        if (!silent) drawContour(ctx, still, (w - s) / 2, (h - s) / 2, s / N, s / N);
       }} />
       <DemoControls>
         <Legend>
@@ -72,7 +76,7 @@ export function StillLinesDemo() {
             ? 'Nothing moves at all. Turn up one of the patterns.'
             : amounts.filter(Boolean).length === 1
               ? 'A single pattern has straight still lines that cross like a chessboard’s. Mix in a little of another and every crossing comes apart.'
-              : count < 5
+              : 2 * count < place
                 ? `Only ${count} parts, though this note stands at place ${place} among all notes of the drum. High notes need not have many parts.`
                 : 'All mixtures of these patterns have the same pitch. The ear hears no difference, while the sand on the drum draws another picture.'}
         </Callout>
