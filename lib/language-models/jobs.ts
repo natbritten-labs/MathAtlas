@@ -1,0 +1,297 @@
+/**
+ * Everything the demos ask of a bundled model, as plain functions of the model and a request. The page runs these in
+ * a worker (components/LanguageModels/shared/lm.worker.ts), or on the page itself if a worker cannot start.
+ */
+import { Model, Session, type Floats } from './model';
+import { reshape, sample, topIndices, entropyBits, logSoftmax, type Decoding } from './sampling';
+import { quantizedCopy, type LoadedModel } from './weights';
+import { makeRandom } from '@/lib/quantum-mechanics/random';
+
+export type ModelName = 'story' | 'facts' | 'sums-direct' | 'sums-working';
+
+export type Job =
+  | { kind: 'info' }
+  | { kind: 'next'; ids: number[]; ablate?: number[]; noPositions?: boolean }
+  | { kind: 'trace'; ids: number[]; ablate?: number[]; top?: number }
+  | { kind: 'losses'; ids: number[]; ablate?: number[]; noPositions?: boolean; bits?: number }
+  | { kind: 'generate'; ids: number[]; steps: number; decoding: Decoding; seed: number; count?: number; stop?: number[] }
+  | { kind: 'tables' }
+  | { kind: 'contextual'; texts: number[][] }
+  | { kind: 'patch'; clean: number[]; corrupt: number[]; target: number; foil: number }
+  | { kind: 'heads'; seed: number; length: number }
+  | { kind: 'timing'; prompt: number[]; steps: number };
+
+/** Run one request. `model` is the loaded model the request names. */
+export function runJob(lm: LoadedModel, job: Job): unknown {
+  const m = lm.model;
+  const { vocab: V, layers: L, heads: H, context: C } = m.config;
+  const set = (a?: number[]) => (a && a.length ? new Set(a) : undefined);
+  switch (job.kind) {
+    case 'info':
+      return { config: m.config, merges: lm.header.merges ?? null, meta: lm.header.meta };
+    case 'next': {
+      const ids = job.ids.slice(-C);
+      if (!ids.length) return { logits: new Float32Array(V) };
+      const { logits } = m.forward(ids, { ablate: set(job.ablate), noPositions: job.noPositions });
+      return { logits: Float32Array.from(logits.subarray((ids.length - 1) * V)) };
+    }
+    case 'trace':
+      return traceJob(m, job.ids.slice(-C), set(job.ablate), job.top ?? 5);
+    case 'losses':
+      return { losses: losses(job.bits ? quantizedCopy(m, job.bits).model : m, job.ids, set(job.ablate), job.noPositions) };
+    case 'generate':
+      return generate(m, job);
+    case 'tables':
+      return { wte: Float32Array.from(m.wte), wpe: Float32Array.from(m.wpe) };
+    case 'contextual':
+      return {
+        vectors: job.texts.map((ids) => {
+          const { trace } = m.forward(ids.slice(-C), { trace: true });
+          return Float32Array.from(trace!.residual[L]);
+        }),
+      };
+    case 'patch':
+      return patchJob(m, job);
+    case 'heads':
+      return headsJob(m, job.seed, job.length);
+    case 'timing':
+      return timingJob(m, job.prompt, job.steps);
+  }
+}
+
+/**
+ * Loss in nats of each token after the first (length n − 1). Text longer than the context is read in overlapping
+ * windows, so every token is predicted from at least half a context of what came before.
+ */
+export function losses(m: Model, ids: readonly number[], ablate?: Set<number>, noPositions?: boolean): Float32Array {
+  const { context: C, vocab: V } = m.config;
+  const out = new Float32Array(Math.max(0, ids.length - 1));
+  const half = Math.floor(C / 2);
+  let done = 0; // predictions made so far (index of the next target − 1)
+  let start = 0;
+  while (done < out.length) {
+    const end = Math.min(ids.length, start + C);
+    const window = ids.slice(start, end);
+    const { logits } = m.forward(window, { ablate, noPositions });
+    for (let t = 0; t < window.length - 1; t++) {
+      const target = start + t + 1;
+      if (target - 1 < done) continue;
+      const row = logits.subarray(t * V, (t + 1) * V);
+      const lp = logSoftmax(row);
+      out[target - 1] = -lp[ids[target]];
+      done = target;
+    }
+    if (end >= ids.length) break;
+    start = end - half;
+  }
+  return out;
+}
+
+function traceJob(m: Model, ids: number[], ablate: Set<number> | undefined, top: number) {
+  const { vocab: V, layers: L, heads: H, width: d } = m.config;
+  const T = ids.length;
+  const { logits, trace } = m.forward(ids, { ablate, trace: true });
+  const tr = trace!;
+  const attention = new Float32Array(L * H * T * T);
+  tr.attention.forEach((layer, l) => layer.forEach((P, h) => attention.set(P, (l * H + h) * T * T)));
+  // The logit lens: what the stream at each layer would predict at each position.
+  const lensIds = new Int32Array((L + 1) * T * top);
+  const lensProbs = new Float32Array((L + 1) * T * top);
+  const lensTarget = new Float32Array((L + 1) * T); // probability given to the final top choice
+  const norms = new Float32Array((L + 1) * T);
+  const finalTop: number[] = [];
+  for (let t = 0; t < T; t++) {
+    let b = 0;
+    for (let v = 1; v < V; v++) if (logits[t * V + v] > logits[t * V + b]) b = v;
+    finalTop.push(b);
+  }
+  for (let l = 0; l <= L; l++)
+    for (let t = 0; t < T; t++) {
+      const vec = tr.residual[l].subarray(t * d, (t + 1) * d);
+      let n = 0;
+      for (let j = 0; j < d; j++) n += vec[j] * vec[j];
+      norms[l * T + t] = Math.sqrt(n);
+      const p = softmaxOf(m.unembed(vec));
+      const best = topIndices(p, top);
+      best.forEach((id, k) => {
+        lensIds[(l * T + t) * top + k] = id;
+        lensProbs[(l * T + t) * top + k] = p[id];
+      });
+      lensTarget[l * T + t] = p[finalTop[t]];
+    }
+  // Direct contributions to the final top token's logit at the last position.
+  const t = T - 1;
+  const rstd = tr.finalRstd[t];
+  const target = finalTop[t];
+  const at = (a: Floats) => a.subarray(t * d, (t + 1) * d);
+  const heads = new Float32Array(L * H);
+  const mlps = new Float32Array(L);
+  for (let l = 0; l < L; l++) {
+    for (let h = 0; h < H; h++) heads[l * H + h] = m.directLogit(at(tr.headWrite[l][h]), rstd, target);
+    mlps[l] = m.directLogit(at(tr.mlpWrite[l]), rstd, target);
+  }
+  const embed = m.directLogit(at(tr.residual[0]), rstd, target) + m.biasLogit(target);
+  const final = softmaxOf(logits.subarray(t * V, (t + 1) * V));
+  const finalIds = topIndices(final, 10);
+  // Loss at each position for the token that actually came next.
+  const loss = new Float32Array(Math.max(0, T - 1));
+  for (let s = 0; s + 1 < T; s++) loss[s] = -logSoftmax(logits.subarray(s * V, (s + 1) * V))[ids[s + 1]];
+  return {
+    ids,
+    attention,
+    lensIds,
+    lensProbs,
+    lensTarget,
+    norms,
+    finalTop: Int32Array.from(finalTop),
+    contributions: { heads, mlps, embed, target, logit: logits[t * V + target] },
+    next: { ids: Int32Array.from(finalIds), probs: Float32Array.from(finalIds, (i) => final[i]), entropy: entropyBits(final) },
+    loss,
+  };
+}
+
+function softmaxOf(logits: ArrayLike<number>): Float64Array {
+  const lp = logSoftmax(logits);
+  return lp.map(Math.exp);
+}
+
+function generate(m: Model, job: Extract<Job, { kind: 'generate' }>) {
+  const rand = makeRandom(job.seed);
+  const count = Math.max(1, Math.min(64, job.count ?? 1));
+  const steps = Math.max(0, Math.min(400, job.steps));
+  const C = m.config.context;
+  const outs: { ids: number[]; probs: number[]; entropies: number[] }[] = [];
+  for (let c = 0; c < count; c++) {
+    const ids = job.ids.slice();
+    const probs: number[] = [];
+    const entropies: number[] = [];
+    let s = new Session(m);
+    let logits = new Float64Array(0);
+    for (const id of ids.slice(-C + 1)) logits = s.step(id);
+    for (let k = 0; k < steps; k++) {
+      if (!logits.length) break;
+      const p = reshape(logits, job.decoding);
+      const id = sample(p, rand);
+      const raw = softmaxOf(logits);
+      probs.push(raw[id]);
+      entropies.push(entropyBits(raw));
+      ids.push(id);
+      if (job.stop?.includes(id)) break;
+      if (s.full) {
+        // Slide the window: start a fresh cache on the most recent three quarters of a context.
+        s = new Session(m);
+        for (const t of ids.slice(-Math.floor((3 * C) / 4))) logits = s.step(t);
+      } else logits = s.step(id);
+    }
+    outs.push({ ids: ids.slice(job.ids.length), probs, entropies });
+  }
+  return { samples: outs };
+}
+
+/**
+ * Activation patching (Meng, Bau, Andonian and Belinkov, 2022; Vig and others, 2020): run the corrupted prompt, but
+ * copy in the clean run's residual stream at one layer and position, and measure how far the logit difference
+ * (target − foil) moves back towards the clean run. 1 means fully restored, 0 means no effect.
+ */
+function patchJob(m: Model, job: Extract<Job, { kind: 'patch' }>) {
+  const { vocab: V, layers: L, width: d } = m.config;
+  const T = job.clean.length;
+  if (job.corrupt.length !== T) throw new Error('the two prompts must have the same number of tokens');
+  const diff = (logits: Floats) => logits[(T - 1) * V + job.target] - logits[(T - 1) * V + job.foil];
+  const clean = m.forward(job.clean, { trace: true });
+  const cleanDiff = diff(clean.logits);
+  const corruptDiff = diff(m.forward(job.corrupt).logits);
+  const restored = new Float32Array(L * T);
+  for (let l = 0; l < L; l++)
+    for (let t = 0; t < T; t++) {
+      const vector = clean.trace!.residual[l].subarray(t * d, (t + 1) * d);
+      const out = diff(m.forward(job.corrupt, { patch: { layer: l, position: t, vector } }).logits);
+      restored[l * T + t] = cleanDiff === corruptDiff ? 0 : (out - corruptDiff) / (cleanDiff - corruptDiff);
+    }
+  return { restored, cleanDiff, corruptDiff };
+}
+
+/**
+ * Scores for every head on a random sequence of tokens repeated twice (Olsson and others, 2022): how much each head
+ * looks at the previous token, and how much, in the second copy, it looks at the token just after the earlier copy of
+ * the current one (the induction pattern). Also the loss on the second copy with each head switched off.
+ */
+function headsJob(m: Model, seed: number, length: number) {
+  const { layers: L, heads: H, vocab: V, context: C } = m.config;
+  const n = Math.max(4, Math.min(Math.floor(C / 2), length));
+  const rand = makeRandom(seed);
+  // Common tokens only (ids past the single characters), so the sequence is made of whole word pieces.
+  const first = Array.from({ length: n }, () => 100 + Math.floor(rand() * (V - 100)));
+  const ids = [...first, ...first];
+  const T = ids.length;
+  const { trace, logits } = m.forward(ids, { trace: true });
+  const prev = new Float32Array(L * H);
+  const induction = new Float32Array(L * H);
+  for (let l = 0; l < L; l++)
+    for (let h = 0; h < H; h++) {
+      const P = trace!.attention[l][h];
+      let a = 0;
+      let b = 0;
+      for (let t = 1; t < T; t++) a += P[t * T + t - 1];
+      for (let t = n; t < T; t++) b += P[t * T + (t - n + 1)];
+      prev[l * H + h] = a / (T - 1);
+      induction[l * H + h] = b / n;
+    }
+  const secondLoss = (lg: Floats) => {
+    let s = 0;
+    for (let t = n; t < T - 1; t++) s -= logSoftmax(lg.subarray(t * V, (t + 1) * V))[ids[t + 1]];
+    return s / (n - 1);
+  };
+  const firstLoss = (lg: Floats) => {
+    let s = 0;
+    for (let t = 0; t < n - 1; t++) s -= logSoftmax(lg.subarray(t * V, (t + 1) * V))[ids[t + 1]];
+    return s / (n - 1);
+  };
+  const base = secondLoss(logits);
+  const ablated = new Float32Array(L * H);
+  for (let k = 0; k < L * H; k++) ablated[k] = secondLoss(m.forward(ids, { ablate: new Set([k]) }).logits);
+  return { ids, n, prev, induction, base, firstLoss: firstLoss(logits), ablated };
+}
+
+/** Time generating `steps` tokens with and without the key–value cache. */
+function timingJob(m: Model, prompt: number[], steps: number) {
+  const C = m.config.context;
+  const n = Math.max(1, Math.min(steps, C - prompt.length));
+  const now = () => (typeof performance !== 'undefined' ? performance.now() : Date.now());
+  // With the cache: one new position per step.
+  let t0 = now();
+  const s = new Session(m);
+  let logits = new Float64Array(0);
+  for (const id of prompt) logits = s.step(id);
+  const a: number[] = prompt.slice();
+  const cachedTimes: number[] = [];
+  for (let k = 0; k < n; k++) {
+    let best = 0;
+    for (let v = 1; v < logits.length; v++) if (logits[v] > logits[best]) best = v;
+    a.push(best);
+    const t1 = now();
+    logits = s.step(best);
+    cachedTimes.push(now() - t1);
+  }
+  const cached = now() - t0;
+  // Without: the whole sequence again for every new token.
+  t0 = now();
+  const b: number[] = prompt.slice();
+  const fullTimes: number[] = [];
+  for (let k = 0; k < n; k++) {
+    const t1 = now();
+    const lg = m.forward(b).logits;
+    fullTimes.push(now() - t1);
+    const V = m.config.vocab;
+    let best = 0;
+    for (let v = 1; v < V; v++) if (lg[(b.length - 1) * V + v] > lg[(b.length - 1) * V + best]) best = v;
+    b.push(best);
+  }
+  const uncached = now() - t0;
+  const same = a.every((id, i) => id === b[i]);
+  return { steps: n, cached, uncached, cachedTimes, fullTimes, same };
+}
+
+export function reshapeFor(logits: ArrayLike<number>, d: Decoding): Float64Array {
+  return reshape(logits, d);
+}
