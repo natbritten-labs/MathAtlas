@@ -1,0 +1,9 @@
+Pluck a string, and you hear an operator.
+
+In the first demo you draw how the weight of a string is spread along its length. Then you pluck it. An even string gives a clear note, because its tones are whole multiples of the lowest. Make the middle heavy, and the tones shift. It begins to sound like a bell. The tones are the eigenvalues of an operator, and you have just changed the operator.
+
+But in infinite dimensions, eigenvalues are not the whole story. In the second demo the operator multiplies every function by a fixed one, the blue curve, which you draw. If that curve keeps climbing, there is no function that is only scaled. So there are no eigenvalues at all. Still, a function that lives in a very narrow strip is nearly scaled. So we ask a different question. Take a number, subtract it from the operator, and see whether the result can be undone. The numbers for which it can't are called the spectrum. Level off part of your curve, and a true eigenvalue appears.
+
+In the third demo a wave is shut in a box, and it has separate levels. Pull the walls apart. The levels crowd together, and in the end they fuse. In a crystal they form bands, with gaps between them. An electron can't have an energy inside a gap. This is a large part of the reason why some materials conduct electricity and others don't.
+
+The last demo is a butterfly. Put the crystal in a magnetic field. If the strength of the field is a fraction, the number of bands is the bottom of that fraction. So the picture knows about arithmetic. Douglas Hofstadter drew it in nineteen seventy-six. At irrational strengths, only a kind of dust is left, with gaps everywhere. It took until this century to prove that.

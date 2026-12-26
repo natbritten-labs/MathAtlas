@@ -1,0 +1,9 @@
+Fill a dish with pebbles that must keep their distance, and sooner or later it is full. Fill the ball of all functions, and it never is.
+
+In the first demo you can do both. The disc takes a few pebbles, seven at most, and then there is no room. Then look at the functions of length one. Add one, and another, and another. There is always a function at a right angle to all the ones you have, and it stands at a distance of about one point four from every one of them. You can also draw your own, and ask the demo to make room for it.
+
+This breaks one of the most useful tools of ordinary geometry. In the plane, any endless crowd of points in a disc must bunch up somewhere. In the space of functions, it needn't. Frigyes Riesz proved that this is exactly what separates finite dimensions from infinite ones.
+
+The second demo goes there step by step. Add dimensions to a ball, and its middle empties. In a hundred dimensions, nearly all of the volume is just under the skin. Pick two directions at random, and they are almost at a right angle. That is not only a curiosity. Data about pictures or texts often lives in thousands of dimensions, and there every point seems to be about equally far from every other.
+
+The third demo brings order back. Look only at curves that are not too steep. Now a finite catalogue is enough. Draw any gentle curve you like, and some entry in the list stays close to it all the way. Allow steeper curves, or ask for more precision, and the catalogue grows fast, but it stays finite. The theorem of Arzela and Ascoli says that this is the secret. Limit the wiggling, and the space behaves itself again.

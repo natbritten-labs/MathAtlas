@@ -1,0 +1,13 @@
+What do you get when you take one away from infinity? In school the answer is that you must not ask. In this lesson it is simply a number.
+
+Everything grows out of one rule. Take two sets of numbers, with everything in the first set below everything in the second. Then there is a number between them. And we take the oldest one that fits.
+
+On day zero we have no numbers yet. So both sets are empty, and the rule gives us zero. On day one we get minus one and one. On day two, minus two, minus one half, one half and two. The first demo shows this tree, with the finite days in cyan. Larger numbers stand further along. Each day fills all the gaps of the day before.
+
+But when all the finite days are over, one third is still missing. It comes on the next day, which is called day omega. There you see the amber numbers. One of them is omega itself, larger than every whole number. Another is epsilon, which is larger than zero but smaller than every fraction. Go one more day, and there is omega minus one. It is below omega, and still above every whole number. Follow the white path to see how it is reached.
+
+In the second demo you make numbers yourself. Put cards in the left set, which is cyan, and in the right set, which is amber. The fuchsia number is what they make.
+
+The last demo is a calculator. Type w for omega and e for epsilon. Omega plus one, times omega minus one, is omega squared minus one, as you would expect. And omega times epsilon is exactly one.
+
+These numbers were found by John Conway, who was thinking about the game of Go. The computer scientist Donald Knuth gave them their name. He called them surreal.

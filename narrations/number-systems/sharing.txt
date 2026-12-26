@@ -1,0 +1,9 @@
+Two loaves for five people. No whole number says how much each one gets. So we write two fifths. But four tenths is the same share, and so is twenty fiftieths. One number, and endlessly many names.
+
+Look at the grid. How many there are goes up, and how many share goes across. The names of one fraction all lie on a line through the corner. So a fraction is a direction, and a steeper line is a larger share. Give the cyan and the amber fraction other names, as often as you like. The pink answer walks up and down its line, but it never leaves it.
+
+That is not something you get for free. Suppose you add fractions by adding the tops, and adding the bottoms. It would be so much easier. In the second demo you can type any rule you like, and a machine tries to catch it. For this one it takes no time at all. It writes the same two numbers in another way, and your rule gives another answer. The pink lines point in different directions. So whatever you have invented, it is not a rule for fractions. See whether you can find one that the machine does not catch.
+
+Then go to Egypt. Scribes there wrote every share as a sum of different pieces. One third and one fifteenth, instead of two fifths. In the last demo you can share loaves in that way. The top row takes the largest piece that fits, and then the largest again. It always works. But try five loaves among one hundred and twenty-one people. The pieces become smaller than a crumb, although three decent pieces would have done.
+
+And here is something that nobody knows. Take four divided by any whole number from two on. Can you always do it with three pieces? No exception has ever been found, and there is no proof.

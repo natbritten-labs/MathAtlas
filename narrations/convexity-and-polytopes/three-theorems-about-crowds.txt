@@ -1,0 +1,9 @@
+Here are four things to try to beat. You may move the pieces wherever you like, and each time there will be something that you cannot get rid of.
+
+Start with a handful of shapes without dents. Try to arrange them so that every three share a point, but not all of them at once. You will not manage it. Eduard Helly saw why in nineteen thirteen. Then came the war, a wound, and years as a prisoner in Siberia, and his theorem was printed only ten years later.
+
+Next, scatter seven points. However you place them, they can be split into three groups that all reach one common place, marked by the yellow ring. Drag a point, and the groups change partners, but there are always three. Helge Tverberg found the proof in a cold hotel room in Manchester, early one morning, when he could not sleep.
+
+Now a sandwich, with a red crowd for the bread and a blue one for the ham. Can one straight cut halve both? The teal line always halves the red. Turn it slowly. After half a turn it lies where it began, but its two sides have changed places. So if there was too much blue on one side at first, there is too much on the other at last. Somewhere in between, it was fair.
+
+And the middle of a crowd? In a row of numbers it is the median, with half on either side. In the plane that is too much to ask. Three camps at the corners of a triangle spoil every candidate. But a third is always possible: there is a place such that every line through it leaves at least a third of the crowd on each side. Look for it by hand, then let the demo show you. And notice how badly the ordinary average does when a few points are far away.

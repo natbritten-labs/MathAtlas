@@ -1,0 +1,9 @@
+What is the square root of a machine? If the machine does nothing but multiply by numbers, the answer is easy. Take the square root of each number.
+
+That is the idea of this lesson. The machine here is minus the second derivative, on a string with fixed ends. Each pure wave is just multiplied by a number. So split your function into waves, apply any rule you like to those numbers, and put the waves together again. In the first demo the purple curve goes in, the green curve is the rule, and the teal curve comes out. One rule gives the spreading of heat. Another gives a vibrating string. A third gives the square root. And you can draw a rule of your own.
+
+The spectral theorem says that this always works for a large family of operators, the ones called self-adjoint. After a suitable change of coordinates, every one of them only multiplies. The proof is on the page.
+
+But some operators have no eigenvectors at all. Then what does it mean to split a function up? The second demo answers that. Instead of asking for the part that belongs to one level, ask for the part that belongs to all levels up to this one. Drag across, and the teal part grows until it is the whole function. The yellow curve shows how much of the function you have caught so far. For the string, the yellow curve is a staircase. It jumps at each eigenvalue, and is flat in between. For position, which only multiplies by the place, it glides up without a single jump. And for the terrace it does both.
+
+In quantum mechanics that curve has a meaning. How far it climbs between two levels is the probability that a measurement gives a value between them.

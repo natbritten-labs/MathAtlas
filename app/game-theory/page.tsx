@@ -73,7 +73,8 @@ export default function GameTheoryOverview() {
         <ModuleLink href="/auctions-and-market-design">Auctions and Market Design</ModuleLink> for auctions and stable matching,{' '}
         <ModuleLink href="/social-choice">Voting and Social Choice</ModuleLink> for strategic voting,{' '}
         <ModuleLink href="/lemons-and-signals">Lemons and Signals</ModuleLink> for games where one side knows more,{' '}
-        <ModuleLink href="/reinforcement-learning">Reinforcement Learning</ModuleLink> for programs that learn by playing, and{' '}
+        <ModuleLink href="/reinforcement-learning">Reinforcement Learning</ModuleLink> for programs that learn by playing,{' '}
+        <ModuleLink href="/number-systems">Number Systems</ModuleLink> for the surreal numbers, and{' '}
         <ModuleLink href="/computational-complexity">Computational Complexity</ModuleLink> for how hard such problems are.
       </p>
     </ModuleOverviewLayout>

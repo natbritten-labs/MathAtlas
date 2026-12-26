@@ -72,7 +72,8 @@ export default function NumberTheoryOverview() {
         <ModuleLink href="/fermats-last-theorem">Fermat’s Last Theorem</ModuleLink> for the most famous equation of all,{' '}
         <ModuleLink href="/diophantine-approximation">Diophantine Approximation</ModuleLink> for how close fractions can come,{' '}
         <ModuleLink href="/p-adic-numbers">p-adic Numbers</ModuleLink> for numbers measured by divisibility,{' '}
-        <ModuleLink href="/galois-theory">Galois Theory</ModuleLink> for the symmetries of equations. Simple questions with hard answers:{' '}
+        <ModuleLink href="/galois-theory">Galois Theory</ModuleLink> for the symmetries of equations,{' '}
+        <ModuleLink href="/number-systems">Number Systems</ModuleLink> for how each kind of number is built from the last. Simple questions with hard answers:{' '}
         <ModuleLink href="/goldbach-conjecture">Goldbach’s Conjecture</ModuleLink> on sums of two primes,{' '}
         <ModuleLink href="/twin-primes">Twin Primes</ModuleLink> on primes two apart,{' '}
         <ModuleLink href="/collatz-conjecture">The Collatz Conjecture</ModuleLink> on halving and tripling,{' '}

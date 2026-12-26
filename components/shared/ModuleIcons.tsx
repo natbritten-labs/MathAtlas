@@ -560,6 +560,33 @@ export function RelativityIcon({ className = '', size = 32 }: IconProps) {
 }
 
 /**
+ * Functional Analysis - A function standing over its shadow, at a right angle
+ */
+export function FunctionalAnalysisIcon({ className = '', size = 32 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <path d="M3,27 L22,27 L29,20 L10,20 Z" className="fill-fuchsia-500" opacity="0.2" />
+      <path d="M5,9 C8,2 11,2 14,8 S20,14 23,7 S27,4 28,4" className="stroke-fuchsia-500" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M7,24.5 C10,21.5 13,21.5 16,23.5 S22,25 25,22" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M15.5,12 V22" stroke="currentColor" strokeWidth="1.5" strokeDasharray="2 2.2" />
+    </svg>
+  );
+}
+
+/**
+ * Convexity and Polytopes - A solid with no dents and the shape it keeps inside
+ */
+export function ConvexityAndPolytopesIcon({ className = '', size = 32 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <path d="M16,2.5 L27.7,9.2 V22.8 L16,29.5 L4.3,22.8 V9.2 Z" className="stroke-rose-500" strokeWidth="2.2" strokeLinejoin="round" />
+      <path d="M16,10.5 L20.8,13.2 V18.8 L16,21.5 L11.2,18.8 V13.2 Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M16,2.5 V10.5 M27.7,9.2 L20.8,13.2 M27.7,22.8 L20.8,18.8 M16,29.5 V21.5 M4.3,22.8 L11.2,18.8 M4.3,9.2 L11.2,13.2" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/**
  * Chaos - Two paths that start together and end apart
  */
 export function ChaosIcon({ className = '', size = 32 }: IconProps) {
@@ -568,6 +595,23 @@ export function ChaosIcon({ className = '', size = 32 }: IconProps) {
       <path d="M3,16 C7,6 10,6 13,16 S19,26 22,15 S27,6 29,5" className="stroke-fuchsia-500" strokeWidth="2.2" strokeLinecap="round" />
       <path d="M3,16 C7,6.4 10,6.4 13,16 S18,24 21,19 S26,22 29,27" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeDasharray="3 2.4" />
       <circle cx="3.4" cy="16" r="2.2" className="fill-fuchsia-500" />
+    </svg>
+  );
+}
+
+/**
+ * Number Systems - Systems inside systems: a dot, a line, a plane and a ring round them all
+ */
+export function NumberSystemsIcon({ className = '', size = 32 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <circle cx="16" cy="16" r="13" className="stroke-cyan-500" strokeWidth="2" />
+      <circle cx="16" cy="18.6" r="9.2" className="stroke-cyan-500" strokeWidth="1.8" opacity="0.75" />
+      <circle cx="16" cy="21.2" r="5.4" className="fill-cyan-500" opacity="0.3" />
+      <circle cx="16" cy="21.2" r="5.4" className="stroke-cyan-500" strokeWidth="1.6" />
+      <circle cx="16" cy="23" r="1.9" fill="currentColor" />
+      <circle cx="16" cy="12.5" r="1.4" fill="currentColor" />
+      <circle cx="16" cy="6.2" r="1.4" fill="currentColor" />
     </svg>
   );
 }
@@ -3315,6 +3359,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'hopf-fibration': HopfFibrationIcon,
   'game-theory': GameTheoryIcon,
   'measure-theory': MeasureTheoryIcon,
+  'functional-analysis': FunctionalAnalysisIcon,
   'simple-groups': SimpleGroupsIcon,
   'combinatorics': CombinatoricsIcon,
   'rings-and-fields': RingsAndFieldsIcon,
@@ -3346,6 +3391,8 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'waves-and-optics': WavesAndOpticsIcon,
   'black-holes': BlackHolesIcon,
   chaos: ChaosIcon,
+  'number-systems': NumberSystemsIcon,
+  'convexity-and-polytopes': ConvexityAndPolytopesIcon,
   cosmology: CosmologyIcon,
   'quantum-mechanics': QuantumMechanicsIcon,
   'geometry': GeometryIcon,

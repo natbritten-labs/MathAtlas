@@ -61,6 +61,7 @@ export default function CombinatoricsOverview() {
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
         <ModuleLink href="/graph-theory">Graph Theory</ModuleLink> for counting on networks,{' '}
+        <ModuleLink href="/convexity-and-polytopes">Convexity and Polytopes</ModuleLink> for solids built from orders and brackets,{' '}
         <ModuleLink href="/probability">Probability</ModuleLink> for counts turned into chances, and{' '}
         <ModuleLink href="/algorithms">Algorithms</ModuleLink> for the recurrences that measure how long programs take.
       </p>

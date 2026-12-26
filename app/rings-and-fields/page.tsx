@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import {
   RINGS_AND_FIELDS_PAGES,
@@ -50,7 +51,8 @@ export default function RingsAndFieldsOverview() {
         <Link href="/galois-theory" className="text-purple-600 dark:text-purple-400 hover:underline">
           Galois Theory
         </Link>
-        {' '}for the field extensions and their automorphism groups, and{' '}
+        {' '}for the field extensions and their automorphism groups,{' '}
+        <ModuleLink href="/number-systems">Number Systems</ModuleLink> for the numbers that lose a rule at every step, and{' '}
         <Link href="/algebraic-geometry" className="text-violet-600 dark:text-violet-400 hover:underline">
           Algebraic Geometry
         </Link>

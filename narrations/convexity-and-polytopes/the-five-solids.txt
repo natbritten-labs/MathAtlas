@@ -1,0 +1,11 @@
+There are regular polygons with any number of sides. So in space you might expect endless regular solids. There are five. Not five that people have found so far. Five.
+
+You can see the reason at a single corner. Lay some equal triangles round a point on the table. Three of them leave a wide gap. Close the gap, and the paper has to rise. That is the corner of a tetrahedron. Four triangles leave a smaller gap, and close up into the octahedron. Five leave a narrow one, and make the icosahedron. Six leave no gap at all. They lie flat, and stay a floor for ever. Squares give one solid, the cube. Pentagons give one more, the dodecahedron. With hexagons, three already fill the table, and the list is finished.
+
+The demo closes the gap for you, and if you let it run, it goes on until the solid is complete.
+
+The five are not strangers to one another. Pick the right corners of a dodecahedron, and there is a cube inside. There are five such cubes, and turning the dodecahedron shuffles them about. Inside a cube there are two tetrahedra. Inside an octahedron, with its corners on the edges, there is an icosahedron.
+
+Johannes Kepler loved this so much that he built the solar system from it. Six planets were known, five gaps between them, five solids to fill the gaps. The numbers came close enough to give hope. But Tycho Brahe had measured where the planets really were, and the beautiful model would not fit. Kepler gave it up, and in the end he found the ellipses instead.
+
+One more surprise. Ask the same question in four dimensions, and the answer is six. In five dimensions, and in every one above, it is only three.

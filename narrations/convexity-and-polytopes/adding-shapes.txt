@@ -1,0 +1,9 @@
+Dip a brush in paint, and trace a shape with it. The painted patch is the shape plus the brush. This way of adding shapes looks harmless, and it is one of the most useful ideas in geometry.
+
+Here are a rose shape and a blue one, and below them their sum. Its border uses the sides of both, sorted by direction. Pull the corners about, and compare the areas. The square root of the sum’s area is never less than the two square roots added up. Two thin planks have almost no area, but crossed and added they make a whole square.
+
+From that single inequality it follows that the circle is the best fence. You can also watch it happen. Cut a shape into thin strips, and slide each strip until its middle lies on the teal line. No strip has changed its area, but the border has become shorter. Turn the line and do it again. A star, a bar, a splash of ink, they all end as a disc.
+
+Next, move a sofa through a crowded room. That is hard to think about, with four corners bumping into everything. So shrink the sofa to a point, and let the furniture grow to make up for it. Each piece grows by the shape of the sofa. Now you only have to find a way for a point. Turn the sofa, and watch the orange pieces run together until the way is shut. Robots still plan their moves like this.
+
+The last demo adds nothing but sticks. One stick pushed along another sweeps out a flat piece. Pushed along a third, that becomes a box. Every further stick wraps a new layer of boxes round the solid, in its own colour. Pull the boxes apart and count them. There is exactly one for every three sticks.
