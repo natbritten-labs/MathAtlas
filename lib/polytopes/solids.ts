@@ -1,6 +1,6 @@
 /** Solids as meshes of flat faces: the regular ones, Conway's operations on any of them, and their symmetry. */
 import { cornersOf, facets, orderLoop } from './hull';
-import { add, apply, cross, dot, identity, mean, mix, multiply, norm, scale, sub, unit, type Matrix, type Vec } from './vec';
+import { add, apply, cross, determinant, dot, identity, mean, mix, multiply, norm, scale, sub, unit, type Matrix, type Vec } from './vec';
 
 /** Faces list their corners anticlockwise as seen from outside. */
 export interface Mesh {
@@ -393,4 +393,62 @@ export function missingAngles(m: Mesh): number[] {
       left[v] -= angle;
     });
   return left;
+}
+
+/**
+ * Directions from a corner to the edges of `count` flat wedges of one angle, laid side by side and then folded
+ * up by `t` (0 flat, 1 closed). Null when the wedges leave no room to fold. In space the wedges are polygons round
+ * a corner. In four dimensions they are the solids round an edge, seen along the edge.
+ */
+export function fan(angle: number, count: number, t: number): number[][] | null {
+  if (count * angle > 2 * Math.PI + 1e-9) return null;
+  const step = angle + ((2 * Math.PI) / count - angle) * t;
+  const out = Math.min(1, Math.sin(angle / 2) / Math.sin(step / 2));
+  const up = Math.sqrt(Math.max(0, 1 - out * out));
+  return Array.from({ length: count + 1 }, (_, i) => [out * Math.cos(i * step), out * Math.sin(i * step), -up]);
+}
+
+const SEEDS: Record<string, PlatonicName> = { T: 'tetrahedron', C: 'cube', O: 'octahedron', D: 'dodecahedron', I: 'icosahedron' };
+const STEPS: Record<string, (m: Mesh) => Mesh> = { t: (m) => truncate(m), a: ambo, d: dual, e: expand, s: snub, k: (m) => kis(m, 0.2) };
+const made = new Map<string, Mesh>();
+/** A solid from its word in Conway's notation, read from the right: "tC" is a cube with its corners cut. */
+export function fromWord(word: string): Mesh {
+  const old = made.get(word);
+  if (old) return old;
+  const m = word.length === 1 ? settle(platonic(SEEDS[word])) : settle(STEPS[word[0]](fromWord(word.slice(1))));
+  made.set(word, m);
+  return m;
+}
+/** In how many ways the faces of a solid can hang together after cutting: the spanning trees of its faces (Kirchhoff). */
+export function countHangings(m: Mesh): number {
+  const near = m.faces.map(() => new Map<number, number>());
+  const owner = new Map<string, number>();
+  m.faces.forEach((f, k) => f.forEach((a, i) => owner.set(`${a},${f[(i + 1) % f.length]}`, k)));
+  m.faces.forEach((f, k) => f.forEach((a, i) => {
+    const to = owner.get(`${f[(i + 1) % f.length]},${a}`)!;
+    near[k].set(to, (near[k].get(to) ?? 0) + 1);
+  }));
+  return determinant(m.faces.slice(1).map((f, i) => m.faces.slice(1).map((_, j) => (i === j ? f.length : -(near[i + 1].get(j + 1) ?? 0)))));
+}
+/** A square ring: a solid with a tunnel, sixteen corners and sixteen four-sided faces. */
+export function ring(): Mesh {
+  const square = (r: number, z: number) => [[r, r, z], [-r, r, z], [-r, -r, z], [r, -r, z]];
+  const points = [...square(1, 0.36), ...square(0.45, 0.36), ...square(1, -0.36), ...square(0.45, -0.36)];
+  const faces = [0, 1, 2, 3].flatMap((i) => {
+    const j = (i + 1) % 4;
+    return [[i, j, 4 + j, 4 + i], [8 + i, 12 + i, 12 + j, 8 + j], [8 + i, 8 + j, j, i], [4 + i, 4 + j, 12 + j, 12 + i]];
+  });
+  return { points, faces };
+}
+/**
+ * Sweep a plane over a solid and count each corner, edge and face when the plane has passed all of it. Each entry
+ * is one corner, lowest first, with the edges and faces that are finished there.
+ */
+export function sweep(m: Mesh, up: Vec): { corner: number; height: number; edges: number; faces: number }[] {
+  const height = m.points.map((p) => dot(p, up));
+  const top = (l: readonly number[]) => l.reduce((a, b) => (height[b] > height[a] ? b : a));
+  const [e, f] = [m.points.map(() => 0), m.points.map(() => 0)];
+  for (const l of edgesOf(m.faces)) e[top(l)]++;
+  for (const l of m.faces) f[top(l)]++;
+  return m.points.map((_, corner) => ({ corner, height: height[corner], edges: e[corner], faces: f[corner] })).sort((a, b) => a.height - b.height);
 }

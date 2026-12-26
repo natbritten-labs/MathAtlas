@@ -112,7 +112,7 @@ export function startsAt(p: Program, basis: readonly number[]): boolean {
 }
 /** A random program with x ≥ 0 and m more walls at random slants that all leave the origin inside. The start is the origin. */
 export function randomProgram(d: number, m: number, rnd: () => number): Program {
-  const rows = Array.from({ length: d }, (_, i) => Array.from({ length: d }, (_v, j) => (i === j ? -1 : 0)));
+  const rows: number[][] = Array.from({ length: d }, (_, i) => Array.from({ length: d }, (_v, j) => (i === j ? -1 : 0)));
   const limits: number[] = rows.map(() => 0);
   for (let k = 0; k < m; k++) {
     rows.push(Array.from({ length: d }, () => 0.05 + rnd()));

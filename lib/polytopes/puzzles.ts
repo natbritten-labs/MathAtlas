@@ -1,7 +1,7 @@
 /** Polytopes whose corners are arrangements: orders, bracketings, timetables; and polytopes with as many faces as can be. */
 import { facets, faceCounts, faceLattice } from './hull';
-import { edgesOf, meshFromWalls, type Mesh } from './solids';
-import { dot, type Vec } from './vec';
+import { areaVector, edgesOf, faceNormal, meshFromPoints, meshFromWalls, pyramid, settle, type Mesh } from './solids';
+import { add, dot, mean, mix, norm, scale, type Vec } from './vec';
 
 /** Every order of the numbers 1 to n. */
 export function orders(n: number): number[][] {
@@ -192,4 +192,26 @@ export function recipe(V: number, F: number): { base: number; cuts: number; rais
   if (V < 4 || F < 4 || V > 2 * F - 4 || F > 2 * V - 4) return null;
   const d = V - F;
   return d >= 0 ? { base: V - 2 * d - 1, cuts: d, raises: 0 } : { base: F + 2 * d - 1, cuts: 0, raises: -d };
+}
+/** The solid that the recipe makes, evened out. Checked in the tests for every order up to 16 corners and 16 faces. */
+export function toOrder(V: number, F: number): Mesh | null {
+  const plan = recipe(V, F);
+  if (!plan) return null;
+  let m = settle(pyramid(plan.base), 4000);
+  for (let i = 0; i < plan.cuts; i++) {
+    // Cut a corner where three faces meet: the one with the longest sides round it.
+    const round = m.points.map((_, v) => m.faces.filter((f) => f.includes(v)));
+    const three = round.flatMap((r, v) => (r.length === 3 ? [v] : []));
+    const size = (v: number) => round[v].reduce((s, f) => s + f.length, 0);
+    const v = three.reduce((a, b) => (size(b) < size(a) ? b : a));
+    const near = edgesOf(m.faces).flatMap(([a, b]) => (a === v ? [b] : b === v ? [a] : []));
+    m = settle(meshFromPoints([...m.points.filter((_, k) => k !== v), ...near.map((b) => mix(m.points[v], m.points[b], 1 / 3))]), 4000);
+  }
+  for (let i = 0; i < plan.raises; i++) {
+    const three = m.faces.filter((f) => f.length === 3);
+    const wide = (f: readonly number[]) => norm(areaVector(m.points, f));
+    const f = three.reduce((a, b) => (wide(b) > wide(a) + 1e-9 ? b : a));
+    m = settle(meshFromPoints([...m.points, add(mean(f.map((k) => m.points[k])), scale(faceNormal(m.points, f), 1e-2))]), 4000);
+  }
+  return m;
 }
