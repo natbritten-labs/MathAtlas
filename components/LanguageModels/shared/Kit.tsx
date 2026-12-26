@@ -250,3 +250,24 @@ export function seedOf(s: string): number {
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
   return h >>> 0;
 }
+
+/**
+ * False until the element first comes within a screen of view, then true for good. Demos with slow requests wait
+ * for it, so a page of demos does not queue all its heavy work in the shared model thread at once. Returns a ref to
+ * attach to the element (which may mount later, after a model loads) and the flag.
+ */
+export function useSeen(): [(el: Element | null) => void, boolean] {
+  const [el, setEl] = React.useState<Element | null>(null);
+  const [seen, setSeen] = React.useState(false);
+  React.useEffect(() => {
+    if (seen || !el) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setSeen(true);
+      return;
+    }
+    const io = new IntersectionObserver(([entry]) => entry.isIntersecting && setSeen(true), { rootMargin: '400px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [el, seen]);
+  return [setEl, seen];
+}

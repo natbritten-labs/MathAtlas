@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
 import { insideQuotes, probeScores, type Probe } from '@/lib/language-models/probe';
-import { Axes, Board, Caption, Key, ModelGate, PixelSvg, TextField, linear, plain, shown } from '../shared/Kit';
+import { Axes, Board, Caption, Key, ModelGate, PixelSvg, TextField, linear, plain, shown, useSeen } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 import { useSample } from '../shared/useSample';
@@ -27,6 +27,7 @@ export function LinearProbe() {
   const L = lm.info?.config.layers ?? 4;
   const d = lm.info?.config.width ?? 160;
   const sample = useSample();
+  const [frame, seen] = useSeen();
   const [layer, setLayer] = useState(4);
   const [text, setText] = useState('The fox looked up and said, "I am so hungry today." The hen did not answer. "Go away," she said at last, and the fox went home.');
 
@@ -40,7 +41,7 @@ export function LinearProbe() {
     const test = enc.filter((_, i) => i % 3 === 2);
     return { train, test, trainLabels: train.map(lab), testLabels: test.map(lab) };
   }, [tok, sample.text]);
-  const { result, busy } = useJob<ProbeResult>(lm, sets ? { kind: 'probe', ...sets } : null, sets ? `probe${sets.train.length}` : '', 50);
+  const { result, busy, error } = useJob<ProbeResult>(lm, sets && seen ? { kind: 'probe', ...sets } : null, sets && seen ? `probe${sets.train.length}` : '', 50);
 
   const ids = useMemo(() => (tok ? tok.encode(text).slice(0, 128) : []), [tok, text]);
   const own = useJob<{ streams: Float32Array[] }>(lm, ids.length ? { kind: 'contextual', texts: [ids] } : null, ids.join(','), 150).result;
@@ -64,13 +65,13 @@ export function LinearProbe() {
   return (
     <DemoFrame>
       <ModelGate lm={lm} what="the story model">
-        <Board>
+        <Board boardRef={frame}>
           <Caption>
             A probe for each stage of the stream, trained on {sets ? sets.train.length : 40} passages of dialogue and tested on {sets ? sets.test.length : 20} others. Scores are balanced, so guessing, or always answering “outside”, scores
             50%.
           </Caption>
-          {sample.error ? (
-            <p style={{ color: INK.loss }}>Could not load the passages: {sample.error}</p>
+          {sample.error || error ? (
+            <p style={{ color: INK.loss }}>Could not train the probes: {sample.error ?? error}</p>
           ) : !result ? (
             <p className="flex min-h-40 items-center justify-center" style={{ color: INK.dim }} role="status">
               {busy || !sets ? 'Reading the passages and training five probes (a few seconds)…' : 'Waiting…'}

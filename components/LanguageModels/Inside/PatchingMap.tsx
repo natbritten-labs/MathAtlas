@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
-import { Board, Caption, Key, ModelGate, TextField, plain, shown } from '../shared/Kit';
+import { Board, Caption, Key, ModelGate, TextField, plain, shown, useSeen } from '../shared/Kit';
 import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 
@@ -34,6 +34,7 @@ export function PatchingMap() {
   const lm = useLM('story');
   const tok = lm.tokenizer;
   const L = lm.info?.config.layers ?? 4;
+  const [frame, seen] = useSeen();
   const [preset, setPreset] = useState<Preset>('wood');
   const [own, setOwn] = useState<Case>(CASES.wood);
   const c = preset === 'own' ? own : CASES[preset];
@@ -56,11 +57,12 @@ export function PatchingMap() {
     return { clean, corrupt, target: answer[0], foil: foil[0], error };
   }, [tok, c]);
   const ok = enc && !enc.error;
-  const { result, busy } = useJob<PatchResult>(lm, ok ? { kind: 'patch', clean: enc.clean, corrupt: enc.corrupt, target: enc.target, foil: enc.foil } : null, ok ? `${enc.clean}|${enc.corrupt}|${enc.target}|${enc.foil}` : '', 200);
+  const { result, busy } = useJob<PatchResult>(lm, ok && seen ? { kind: 'patch', clean: enc.clean, corrupt: enc.corrupt, target: enc.target, foil: enc.foil } : null, ok && seen ? `${enc.clean}|${enc.corrupt}|${enc.target}|${enc.foil}` : '', 200);
   const T = enc?.clean.length ?? 0;
   const live = result && result.restored.length === L * T ? result : null;
   const changed = enc ? enc.clean.map((id, t) => id !== enc.corrupt[t]) : [];
   const piece = (id: number) => shown(plain(tok?.text(id) ?? ''));
+  const word = (id: number) => plain(tok?.text(id) ?? '').trim();
 
   const argmax = (l: number) => {
     let b = 0;
@@ -74,7 +76,7 @@ export function PatchingMap() {
   return (
     <DemoFrame>
       <ModelGate lm={lm} what="the story model">
-        <Board>
+        <Board boardRef={frame}>
           <Caption>
             Each row is a token of the prompt, each column a point in the model: the stream entering layer 1 to {L}. A cell’s colour is how much of the clean answer comes back when that one vector is copied from the clean run into
             the corrupted one.
@@ -156,7 +158,7 @@ export function PatchingMap() {
               ? 'Patching…'
               : `The model prefers “${c.answer.trim()}” over “${c.foil.trim()}” by ${live.cleanDiff.toFixed(1)} in score on the clean prompt, and by ${live.corruptDiff.toFixed(1)} on the corrupted one${works ? '' : ', so it does not really switch between them; try another pair'}. ${
                 works
-                  ? `Entering layer 1 the difference lives only where the prompts differ${changedCount === 1 ? `, at “${piece(enc!.clean[firstChanged]).trim()}”, where patching restores ${Math.round(100 * live.restored[firstChanged])}%` : ''}. Entering layer ${L}, the most decisive position is “${piece(enc!.clean[argmax(L - 1)]).trim()}” (${Math.round(100 * live.restored[(L - 1) * T + argmax(L - 1)])}%)${
+                  ? `Entering layer 1 the difference lives only where the prompts differ${changedCount === 1 ? `, at “${word(enc!.clean[firstChanged])}”, where patching restores ${Math.round(100 * live.restored[firstChanged])}%` : ''}. Entering layer ${L}, the most decisive position is “${word(enc!.clean[argmax(L - 1)])}” (${Math.round(100 * live.restored[(L - 1) * T + argmax(L - 1)])}%)${
                       argmax(L - 1) === T - 1 ? ': by then attention has carried the information to the last token, where the next word is chosen.' : '.'
                     }`
                   : ''

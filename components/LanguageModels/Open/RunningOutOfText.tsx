@@ -34,12 +34,15 @@ export function RunningOutOfText() {
         <Caption>The largest training set, growing from 15 trillion tokens in 2024, against the estimated stock of public human text (band: the 90% interval), on a scale where each step is ten times more.</Caption>
         <PixelSvg height={240} label={`At ${growth.toFixed(1)} times a year, training sets reach the central estimate of the stock around ${Math.floor(mid)}.`}>
           {(w, h) => {
-            const bx = { left: 48, right: w - 10, top: 24, bottom: h - 32 };
+            const bx = { left: 48, right: w - 20, top: 24, bottom: h - 32 };
             const x = linear(2020, 2040, bx.left, bx.right);
             const y = linear(11, 16, bx.bottom, bx.top);
             const lg = (t: number) => Math.max(11, Math.min(16, Math.log10(t)));
             const size = (yr: number) => START_TOKENS * growth ** (yr - START_YEAR);
-            const pts = Array.from({ length: 81 }, (_, i) => 2020 + i / 4).map((yr) => `${x(yr)},${y(lg(size(yr)))}`).join(' ');
+            // Stop the line where it leaves the top of the chart rather than flattening it there.
+            const top = START_YEAR + (16 - Math.log10(START_TOKENS)) / Math.log10(growth);
+            const years = Array.from({ length: 81 }, (_, i) => 2020 + i / 4).filter((yr) => yr < top);
+            const pts = [...years, Math.min(2040, top)].map((yr) => `${x(yr)},${y(lg(size(yr)))}`).join(' ');
             return (
               <>
                 <Axes box={bx} x={x} y={y} xTicks={[2020, 2025, 2030, 2035, 2040]} yTicks={[11, 12, 13, 14, 15, 16]} yLabel="tokens" formatY={(v) => `10${superscript(v)}`} />

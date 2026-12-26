@@ -51,8 +51,9 @@ export function InductionHunt() {
   const heads = useJob<HeadsResult>(lm, run.length ? { kind: 'heads', run, gap } : null, key, 60).result;
   const ids = heads?.ids ?? [];
   const offKey = [...off].sort((a, b) => a - b).join(',');
-  const curve = useJob<{ losses: Float32Array }>(lm, ids.length ? { kind: 'losses', ids, ablate: off } : null, `${key}|${offKey}`, 60).result;
-  const base = useJob<{ losses: Float32Array }>(lm, ids.length ? { kind: 'losses', ids } : null, key, 60).result;
+  const curveJob = useJob<{ losses: Float32Array }>(lm, ids.length ? { kind: 'losses', ids, ablate: off } : null, `${ids.join(',')}|${offKey}`, 60);
+  const curve = curveJob.result;
+  const base = useJob<{ losses: Float32Array }>(lm, ids.length ? { kind: 'losses', ids } : null, `base${ids.join(',')}`, 60).result;
 
   // The head whose removal hurts the repeat most, and the one whose removal hurts it least.
   const byHarm = heads ? Array.from({ length: L * H }, (_, k) => k).sort((a, b) => heads.secondOff[b] - heads.secondOff[a]) : [];
@@ -118,7 +119,7 @@ export function InductionHunt() {
           <Key
             items={[
               [INK.token, 'first run'],
-              [INK.faint, `the ${GAP} words between, and a blind guess (${blind.toFixed(0)} bits)`],
+              [INK.faint, `the ${GAP} words between and the repeat’s first word; dashes: a blind guess (${blind.toFixed(0)} bits)`],
               [INK.predict, 'the repeat'],
               ...(off.length ? ([[INK.text, 'with every head on']] as const) : []),
             ]}
@@ -163,9 +164,9 @@ export function InductionHunt() {
           {log.length > 1 && (
             <>
               <Caption>The same test during training: surprise at the first run and at the repeat, every 50 steps.</Caption>
-              <PixelSvg height={150} label={learnt ? `The repeat became easier than the first run at about step ${learnt.step}.` : 'Training history of the copying model.'}>
+              <PixelSvg height={160} label={learnt ? `The repeat became easier than the first run at about step ${learnt.step}.` : 'Training history of the copying model.'}>
                 {(w, h) => {
-                  const bx = { left: 36, right: w - 8, top: 22, bottom: h - 26 };
+                  const bx = { left: 36, right: w - 14, top: 22, bottom: h - 34 };
                   const last = log[log.length - 1].step;
                   const x = linear(0, last, bx.left, bx.right);
                   const y = linear(0, 8, bx.bottom, bx.top);
@@ -197,7 +198,9 @@ export function InductionHunt() {
         </div>
         <LabeledSlider label="Words in the run" value={length} min={6} max={16} step={1} onValueChange={setLength} />
         <DemoCallout>
-          {!heads || !curve
+          {curveJob.error
+            ? `Could not score the heads: ${curveJob.error}`
+            : !heads || !curve
             ? 'Scoring every head…'
             : `${off.length ? `With ${off.length === 1 ? name(off[0], H) : `${off.length} heads`} off, the` : 'With every head on, the'} model is ${bits(secondNow).toFixed(1)} bits surprised per word of the repeat, against ${bits(firstNow).toFixed(1)} on the first run (a blind guess is ${blind.toFixed(0)}). ${
                 off.length === 0
