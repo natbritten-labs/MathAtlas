@@ -101,7 +101,7 @@ export function CornerDemo() {
           {flat
             ? 'The rim is level, so the membrane is flat. Draw a rim.'
             : power < -0.005
-              ? `The rim is smooth and the equation could not be simpler, yet the slope at the tip has no limit. ${degrees === 360 ? 'A crack is the worst corner of all, which is why cracks grow.' : 'Engineers round off such corners, because this is where things tear.'}`
+              ? `The rim is smooth and the equation could not be simpler, yet the slope at the tip has no limit. ${degrees === 360 ? 'A crack is the worst corner of all, and that is one reason why cracks grow.' : 'Engineers round off such corners, because this is where things tear.'}`
               : power > 0.005
                 ? 'The tip lies sheltered between its walls. The narrower the corner, the faster everything calms down towards it.'
                 : 'On a flat wall nothing special happens: the slope tends to an ordinary number. This is the last angle at which it does.'}

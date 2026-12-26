@@ -61,6 +61,8 @@ describe('a typed equation', () => {
   });
   it('is judged by its shortest ripples', () => {
     const at = (s: string, o: 1 | 2 = 1) => judge(read(s, o), samplesOf(newRun(start)));
+    const then = (time: number) => judge(read('-t uxx', 1), samplesOf({ ...newRun(start), time }));
+    expect([then(0), then(1)]).toEqual(['fine', 'ill-posed']);
     expect(at('uxx')).toBe('fine');
     expect(at('-uxx')).toBe('ill-posed');
     expect(at('u uxx')).toBe('ill-posed');

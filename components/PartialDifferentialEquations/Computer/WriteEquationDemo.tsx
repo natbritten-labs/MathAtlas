@@ -67,12 +67,15 @@ export function WriteEquationDemo() {
     tick((n) => n + 1);
   }, running && !!typed, box);
   const verdict = useMemo(() => typed && judge(typed, samplesOf(newRun(start), 4)), [typed, start]);
+  // A formula with t in it may turn bad later on.
+  const later = useMemo(() => !!typed && verdict === 'fine' && [0.1, 1, 3, 10, 30].some((time) => judge(typed, samplesOf({ ...newRun(start), time }, 4)) === 'ill-posed'), [typed, start, verdict]);
+  const bad = verdict === 'ill-posed' || later;
   const { u, time, gone } = w0.run;
   let [lo, hi] = [-0.2, 1.1];
   for (const v of u) [lo, hi] = [Math.min(lo, 1.08 * v), Math.max(hi, 1.08 * v)];
   const shade = Math.max(0.3, ...w0.rows.map((r) => Math.min(5, Math.max(...r.map(Math.abs)))));
   const total = (u.reduce((a, b) => a + b, 0) * RING) / N;
-  const tone = error || gone || verdict === 'ill-posed' ? 'rose' : undefined;
+  const tone = error || gone || bad ? 'rose' : undefined;
   const pick = (k: number) => {
     const p = PRESETS[k];
     setPreset(k);
@@ -113,7 +116,7 @@ export function WriteEquationDemo() {
         </Legend>
         <Row>
           <PlayButtons running={running} onToggle={() => setRunning(!running)} onReset={() => begin()} resetLabel="Start again" />
-          <OptionGroup aria-label="The law gives" options={[{ value: 1, label: 'the speed, uₜ' }, { value: 2, label: 'the acceleration, uₜₜ' }]} value={order} onValueChange={(v) => { setOrder(v as 1 | 2); setPreset(-1); begin(); }} />
+          <OptionGroup aria-label="The law gives" options={[{ value: 1, label: <>the speed, u<sub>t</sub></> }, { value: 2, label: <>the acceleration, u<sub>tt</sub></> }]} value={order} onValueChange={(v) => { setOrder(v as 1 | 2); setPreset(-1); begin(); }} />
         </Row>
         <Row>
           {PRESETS.map((p, k) => (
@@ -130,12 +133,14 @@ export function WriteEquationDemo() {
           {error
             ? 'The formula cannot be read yet. The last good moment stays on the screen.'
             : gone === 'blow-up'
-              ? `${verdict === 'ill-posed' ? 'As expected, the finest ripples ran away' : 'The solution grew past ten thousand'} at time ${fmt(time, 3)}, and the run has stopped. ${verdict === 'ill-posed' ? 'With more points it would have happened sooner.' : 'That may be the equation’s own doing: some solutions become infinite in a finite time.'}`
+              ? `${bad ? 'As expected, the finest ripples ran away' : 'The solution grew past ten thousand'} at time ${fmt(time, 3)}, and the run has stopped. ${bad ? 'With more points it would have happened sooner.' : 'That may be the equation’s own doing: some solutions become infinite in a finite time, and others grow for ever.'}`
               : gone
-                ? 'This equation asks for steps too short for this page, so the run has stopped. Try smaller numbers in front of the highest derivatives.'
+                ? 'This formula asks for steps too short for this page, so the run has stopped. That happens with large numbers in front of high derivatives, and where something is divided by nearly zero.'
                 : verdict === 'ill-posed'
                   ? 'Ill-posed: the shorter a ripple, the faster it grows, without any limit. The grid has a shortest ripple, and that is the only reason you see anything at all. The true equation has no answer for most starts.'
-                  : verdict === 'plain'
+                  : later
+                    ? 'Harmless at the start, but not for long: as t grows, this formula turns ill-posed. Then the shorter a ripple is, the faster it grows, without any limit.'
+                    : verdict === 'plain'
                     ? 'No derivative in x occurs, so each point goes its own way and knows nothing of the others. That is an ordinary differential equation, 128 times over.'
                     : preset === 3
                       ? 'The hump throws off a tall wave and leaves a smaller one behind. Both keep their shapes.'

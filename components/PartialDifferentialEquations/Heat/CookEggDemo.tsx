@@ -37,6 +37,9 @@ export function CookEggDemo() {
   const { yolk, white } = eggMeans(run.most[k]);
   const shade = (t: number) => cssAt(EMBER, clamp(t / 100, 0, 1));
   const line = (f: (i: number) => number): Points => Array.from({ length: N }, (_, i) => [(i / (N - 1)) * MINUTES, f(i)] as const);
+  // How often the water has gone from hot to cool or back by now.
+  let switches = 0;
+  for (let i = 1; i <= k; i++) if (water[i] > 65 !== water[i - 1] > 65) switches++;
   const whiteText = white < 62 ? 'raw in places' : white < 78 ? 'just set' : 'firm';
   const yolkText = yolk < 62 ? 'runny' : yolk < 70 ? 'creamy' : yolk < 80 ? 'firm' : 'dry and crumbly';
   return (
@@ -83,7 +86,9 @@ export function CookEggDemo() {
             ? 'The white has been much hotter than the yolk. The heat equation lets the outside follow the water and gives the middle only a late, softened copy.'
             : white - yolk < 6
               ? 'White and yolk have had nearly the same heat, so they cannot both be at their best: the white needs more than the yolk.'
-              : 'White hotter than yolk by some ten degrees: close to what each of them wants. The middle never notices the switches between hot and cold. It feels only their average.'}
+              : switches > 5
+                ? 'White hotter than yolk by some ten degrees: close to what each of them wants. The middle never notices the switches between hot and cold. It feels only their average.'
+                : `White hotter than yolk by some ten degrees.${yolk > 70 ? ' But both have become so hot that the yolk is no longer creamy.' : ''} The middle follows the water late and softly.`}
         </Callout>
         <DemoNote>
           The egg is a ball {2 * EGG.radius} mm across with a yolk of {2 * EGG.yolk} mm, heat moves by conduction alone, and the shell takes the temperature of the water at once. The words for “set” and “creamy” are rough: how long an egg stays hot matters as well.

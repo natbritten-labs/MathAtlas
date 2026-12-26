@@ -4,10 +4,12 @@ import { useEffect, useRef, useState } from 'react';
 import { fateOfHeap, fujita, newHeap, REACH, stepHeap, type Heap } from '@/lib/pdes/limits';
 import { ActionButton, Callout, chart, clamp, DemoControls, DemoFrame, DemoNote, DemoStat, fmt, INK, Key, LabeledSlider, Legend, OptionGroup, Pair, Panel, PlayButtons, Row, sci, Sliders, Stage, Stats, tens, useRunning, useSimLoop } from '../shared/kit';
 
+/** A little above the edge between the two fates, so that the heap hesitates before it shoots up. */
+const FIRST = 2.9;
 type Fate = ReturnType<typeof fateOfHeap>;
 /** A heap that feeds on itself while it spreads: a hair decides whether it dies out or becomes infinite. */
 export function BlowUpDemo() {
-  const [height, setHeight] = useState(1.6);
+  const [height, setHeight] = useState(FIRST);
   const [width, setWidth] = useState(1);
   const [p, setP] = useState(3);
   const [dim, setDim] = useState(3);
@@ -16,8 +18,8 @@ export function BlowUpDemo() {
   const [queue, setQueue] = useState<number[]>([]);
   const [, tick] = useState(0);
   const heap = useRef<Heap | null>(null);
-  heap.current ??= newHeap(1.6, 1);
-  const peaks = useRef<[number, number][]>([[0, 1.6]]);
+  heap.current ??= newHeap(FIRST, 1);
+  const peaks = useRef<[number, number][]>([[0, FIRST]]);
   const told = useRef(false);
   const box = useRef<HTMLDivElement>(null);
   const begin = (h = height, w = width) => {
@@ -32,7 +34,7 @@ export function BlowUpDemo() {
   const note = (fate: Fate, h: number) => setTries((t) => [...t.filter((q) => Math.abs(q.height - h) > 1e-9 || q.p !== p), { height: h, p, fate }].slice(-160));
   useSimLoop((dt) => {
     const now = heap.current!;
-    const goal = now.time + Math.min(0.02, dt) * (Math.max(...now.u) < 0.4 ? 8 : 1);
+    const goal = now.time + Math.min(0.02, dt) * (Math.max(...now.u) < 0.4 ? 5 : 0.2);
     const until = performance.now() + 9;
     for (let k = 0; k < 4000 && now.time < goal && !now.blown && performance.now() < until; k++) stepHeap(now, dim, p, goal - now.time);
     const peak = Math.max(...now.u);
@@ -118,12 +120,12 @@ export function BlowUpDemo() {
         </Sliders>
         <Stats>
           <DemoStat value={top > 1e4 ? sci(top, 0) : fmt(top, 2)} label="highest point now" alarming={s.blown} />
-          <DemoStat value={fmt(s.time, 4)} label={s.blown ? 'time at which it ran away' : 'time'} />
+          <DemoStat value={s.time > 0 && s.time < 1e-3 ? sci(s.time, 1) : fmt(s.time, 4)} label={s.blown ? 'time at which it ran away' : 'time'} />
           <DemoStat value={alive > dead && alive < Infinity && dead > 0 ? `${fmt(dead, 3)} to ${fmt(alive, 3)}` : 'not known yet'} label="the edge between the two fates" />
         </Stats>
         <Callout tone={s.blown ? 'rose' : undefined}>
           {s.blown
-            ? `The equation has no solution beyond time ${fmt(s.time, 3)} or so. It is not the computer’s fault: the height itself tends to infinity at that moment, and the last stretch takes hardly any time at all.`
+            ? `The equation has no solution beyond time ${s.time < 1e-3 ? sci(s.time, 1) : fmt(s.time, s.time < 0.1 ? 4 : 3)} or so. It is not the computer’s fault: the height itself tends to infinity at that moment, and the last stretch takes hardly any time at all.`
             : over
               ? 'Spreading has won: the heap became too flat to feed itself. A little higher at the start, and it might have gone the other way.'
               : p <= critical + 1e-9

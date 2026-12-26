@@ -32,7 +32,7 @@ export function OneShapeFourLawsDemo() {
         <CurvePad label="The start" values={start} onChange={(v) => { setStart(v); setTime(0); }} axes={{ x: [0, 1], y: [-1.1, 1.1], yName: 'draw the start here', left: 14, bottom: 14, yTicks: [0] }} height={(w) => clamp(w * 0.24, 130, 190)} />
         <Pair>
           {LAWS.map((l, k) => (
-            <Panel key={l.id} title={l.name.replace(/_(\w+)/g, (_, s: string) => [...s].map((c) => ({ t: 'ₜ', x: 'ₓ' })[c] ?? c).join(''))} tone={INK.text}>
+            <Panel key={l.id} title={l.name.split(/_(\w+)/).map((s, i) => (i % 2 ? <sub key={i}>{s}</sub> : s))} tone={INK.text}>
               <Stage
                 label={`${l.says} Now at time ${fmt(time, 1)}`}
                 height={(w) => clamp(w * 0.42, 150, 210)}
