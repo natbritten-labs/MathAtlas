@@ -5,8 +5,8 @@ import { useEffect, useState } from 'react';
 let sample: Promise<string> | null = null;
 
 /**
- * About 450,000 characters drawn at random from the story model's training text (whole paragraphs, in order),
- * fetched the first time a demo needs it.
+ * About 450,000 characters drawn at random from the story model's training text (whole paragraphs, in order,
+ * less six with dated remarks about peoples), fetched the first time a demo needs it.
  */
 export function useSample(): { text: string | null; error: string | null } {
   const [state, setState] = useState<{ text: string | null; error: string | null }>({ text: null, error: null });
