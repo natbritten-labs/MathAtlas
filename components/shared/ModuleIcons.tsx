@@ -2719,6 +2719,18 @@ export function FastMultiplicationIcon({ className = '', size = 32 }: IconProps)
   );
 }
 
+/** How Language Models Work: a row of word blocks with a bar chart of guesses rising from the last. */
+export function HowLanguageModelsWorkIcon({ className = '', size = 32 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <path d="M3 22h7v5H3z M12 22h7v5h-7z" className="stroke-blue-400" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M21 22h8v5h-8z" className="stroke-blue-300" strokeWidth="1.8" strokeDasharray="2 1.6" strokeLinejoin="round" />
+      <path d="M22 18v-4 M25 18V6 M28 18v-7" className="stroke-blue-500" strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M6.5 20c2-6 10-9 15-4" className="stroke-blue-300" strokeWidth="1.4" strokeLinecap="round" opacity="0.8" />
+    </svg>
+  );
+}
+
 /** Twin Primes: two purple dots side by side on a number line of grey ticks */
 export function TwinPrimesIcon({ className = '', size = 32 }: IconProps) {
   return (
@@ -3307,6 +3319,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'error-correcting-codes': ErrorCorrectingCodesIcon,
   'fast-multiplication': FastMultiplicationIcon,
   'how-computers-work': HowComputersWorkIcon,
+  'how-language-models-work': HowLanguageModelsWorkIcon,
   'theory-of-computation': TheoryOfComputationIcon,
   'supply-and-demand': SupplyAndDemandIcon,
   'consumer-choice': ConsumerChoiceIcon,

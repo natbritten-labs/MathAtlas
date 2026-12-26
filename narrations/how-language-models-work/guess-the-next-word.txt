@@ -1,0 +1,9 @@
+Every chat assistant you have ever used does one thing, over and over. It looks at the text so far, gives a probability to every possible next piece of text, picks one, adds it, and asks again.
+
+The first demo is a real model doing exactly that, right here on the page. It is small. We trained it on about a hundred old children's books, so it writes like a Victorian storybook and knows nothing else. But the loop is the same one the big systems run. Your prompt is shown in blue tokens. Underneath are the model's ten best guesses for what comes next, as bars. Press one and it is added in yellow, and every probability changes. Notice the uncertainty, measured in bits. After "once upon a time there was a", many words fit. After "once upon a", almost only one does.
+
+The second demo is a game Claude Shannon played in 1951. A passage from a book the model never saw appears one word at a time. Try to guess each next word before it shows. You will find you are often right, because English is predictable. Shannon estimated it carries only about one bit of information per letter. The model is scored the same way, in bits of surprise, and words it predicted first turn green.
+
+The third demo goes back further. In 1913, Andrey Markov counted letters in a Russian poem, and in 1948 Shannon built fake English from counts of letter sequences. These counting models predict the next character from the last few. The blue bars show how well they do on unseen text as you give them more context. They improve, then get worse, because long contexts were rarely seen exactly. The dashed cyan line is the transformer, which shares what it learns between similar contexts, and beats them all.
+
+One caution. "It just predicts the next word" is true of how these models are trained and how they write. It is not a full account of what a trained model has learned in order to predict well. That question runs through the rest of this module.

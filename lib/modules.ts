@@ -103,6 +103,7 @@ import { FUNCTIONS_PAGES } from './functions-config';
 import { THEORY_OF_COMPUTATION_PAGES } from './theory-of-computation-config';
 import { ERROR_CORRECTING_CODES_PAGES } from './error-correcting-codes-config';
 import { FAST_MULTIPLICATION_PAGES } from './fast-multiplication-config';
+import { HOW_LANGUAGE_MODELS_WORK_PAGES } from './how-language-models-work-config';
 import { HOW_COMPUTERS_WORK_PAGES } from './how-computers-work-config';
 import { WAVES_AND_OPTICS_PAGES } from './waves-and-optics-config';
 import { BLACK_HOLES_PAGES } from './black-holes-config';
@@ -1280,6 +1281,25 @@ export const MATH_MODULES = [
       'Attention, BPE and a character language model',
     ],
     pages: MACHINE_LEARNING_PAGES,
+  },
+  {
+    id: 'how-language-models-work',
+    title: 'How Language Models Work',
+    description: 'What happens between pressing Enter and seeing the next word, shown on a real transformer trained for this module and run in your browser',
+    longDescription:
+      'Type a sentence and follow it through a small transformer we trained on public-domain children’s books: tokens, vectors, every attention head, the residual stream and the guess forming layer by layer. '
+      + 'Switch heads off, train a transformer from nothing in your browser, grow trees of continuations, find the heads that copy patterns, fine-tune a model into answering questions, race a model that writes its working against one that does not, '
+      + 'catch a model making up facts and measure how sure it sounds, and work out what published models cost to train and serve.',
+    accentColor: 'blue',
+    features: [
+      'One small transformer, trained for this module, running in your browser with every head and layer open to inspection',
+      'A transformer you train from nothing on text you choose, with its loss and samples live',
+      'Induction heads found by switching heads off, and activation patching on your own prompts',
+      'Live fine-tuning that turns autocomplete into a question answerer, and what it changes',
+      'Calibration of a model asked about facts it never saw, and how looking things up helps',
+      'Memory, arithmetic and cache sizes worked out from published model configurations',
+    ],
+    pages: HOW_LANGUAGE_MODELS_WORK_PAGES,
   },
   {
     id: 'information-theory',
