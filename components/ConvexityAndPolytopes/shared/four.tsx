@@ -70,6 +70,8 @@ export const turners = (mode: DragMode, by: (plane: number, angle: number) => vo
 export type Dress = 'wire' | 'glass' | 'solid';
 const ARC: Record<number, number> = { 10: 28, 32: 18, 24: 20, 96: 14, 1200: 3, 720: 4 };
 const TOO_FAR = 0.07;
+/** Panes of glass this close to the lamp would fill the picture and hide the rest. */
+const PANE_TOO_FAR = 0.3;
 /** A shape in four dimensions as things in our space: its projection. */
 export function project4(s: Shape4, turned: readonly Vec[], look: Look, dress: Dress, far = 2.2): Shape3 {
   const round = look === 'stereographic';
@@ -100,7 +102,7 @@ export function project4(s: Shape4, turned: readonly Vec[], look: Look, dress: D
     if (!gone(p)) balls.push({ at: p3[i], colour: depthColour(p[3]), r: thin * 2.1 * grow(p[3]) });
   });
   if (dress === 'glass') for (const f of s.faces) {
-    if (f.some((v) => gone(turned[v]))) continue;
+    if (round && f.some((v) => 1 - turned[v][3] / norm(turned[v]) < PANE_TOO_FAR)) continue;
     const w = f.reduce((t, v) => t + turned[v][3], 0) / f.length;
     const alpha = s.faces.length > 200 ? 0.07 : 0.13;
     if (!round) faces.push({ loop: f.map((v) => p3[v]), colour: depthColour(w), alpha });

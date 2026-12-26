@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoStat, ToggleButton } from '@/components/shared/DemoControls';
 import { fan, platonic, type PlatonicName } from '@/lib/polytopes/solids';
-import { norm, sub } from '@/lib/polytopes/vec';
+import { multiply, norm, sub, turnAbout } from '@/lib/polytopes/vec';
 import { Callout, fmt, INK, LabeledSlider, sideColour, useGlide } from '../shared/kit';
 import { Scene3, type Shape3 } from '../shared/Scene3';
 import { solid } from '../shared/solid';
@@ -11,7 +11,12 @@ import { solid } from '../shared/solid';
 const MADE: Record<string, PlatonicName> = { '3,3': 'tetrahedron', '3,4': 'octahedron', '3,5': 'icosahedron', '4,3': 'cube', '5,3': 'dodecahedron' };
 const FACES: Record<PlatonicName, number> = { tetrahedron: 4, cube: 6, octahedron: 8, dodecahedron: 12, icosahedron: 20 };
 const MANY: Record<number, string> = { 3: 'triangles', 4: 'squares', 5: 'pentagons', 6: 'hexagons', 7: 'heptagons', 8: 'octagons' };
-const up = ([x, y, z]: readonly number[]) => [x, -z, y];
+/** The point where they meet is on top, so that a cap looks like a roof. */
+const up = ([x, y, z]: readonly number[]) => [x, z, y];
+const FROM_ABOVE = multiply(turnAbout([1, 0, 0], 0.8), turnAbout([0, 1, 0], -0.4));
+const SIZE = (p: number) => (p > 5 ? 0.62 : p === 5 ? 0.78 : 1);
+/** From one corner of a polygon to the farthest. */
+const across = (p: number) => (SIZE(p) * Math.sin((Math.floor(p / 2) * Math.PI) / p)) / Math.sin(Math.PI / p);
 /** Regular polygons round one point: do they leave room to fold up? */
 export function WhyFiveDemo() {
   const [p, setP] = useState(3);
@@ -30,7 +35,7 @@ export function WhyFiveDemo() {
     }
     const rays = fan(angle, q, t) ?? Array.from({ length: q + 1 }, (_, i) => [Math.cos(i * angle), Math.sin(i * angle), 0]);
     // The polygon's corners as mixtures of its two sides at the middle point.
-    const size = p > 5 ? 0.62 : p === 5 ? 0.78 : 1;
+    const size = SIZE(p);
     const flat: number[][] = [[0, 0]];
     let [x, y, heading] = [0, 0, 0];
     for (let i = 0; i < p - 1; i++) {
@@ -58,7 +63,7 @@ export function WhyFiveDemo() {
   };
   return (
     <DemoFrame>
-      <Scene3 label={`${q} ${MANY[p]} round one point`} height={(w) => Math.min(460, Math.max(320, w * 0.62))} reach={whole ? 1.5 : 1.72} shape={shape} />
+      <Scene3 label={`${q} ${MANY[p]} round one point`} height={(w) => Math.min(460, Math.max(320, w * 0.62))} reach={whole ? 1.45 : 1.08 * across(p)} shape={shape} start={FROM_ABOVE} />
       <DemoControls>
         <LabeledSlider label="Sides of each polygon" value={p} min={3} max={8} displayValue={MANY[p]} onValueChange={(v) => set(v, q)} />
         <LabeledSlider label="How many round the yellow point" value={q} min={3} max={6} onValueChange={(v) => set(p, v)} />

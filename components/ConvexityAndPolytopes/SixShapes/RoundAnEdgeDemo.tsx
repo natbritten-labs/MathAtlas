@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { REGULAR4, roomRoundAnEdge } from '@/lib/polytopes/four';
 import { edgesOf, fan, PLATONIC, platonic, type PlatonicName } from '@/lib/polytopes/solids';
-import { cross, dist, dot, mix, scale, sub, unit, type Vec } from '@/lib/polytopes/vec';
+import { cross, dist, dot, mix, multiply, norm, scale, sub, turnAbout, unit, type Vec } from '@/lib/polytopes/vec';
 import { Callout, fmt, HUES, INK, LabeledSlider, plural, useGlide } from '../shared/kit';
 import { Scene3, type Shape3 } from '../shared/Scene3';
 
@@ -32,6 +32,8 @@ function wedge(name: PlatonicName) {
   });
   return { corners, faces: s.faces };
 }
+/** Looking down on the edge, with the gap towards the reader. */
+const FROM_ABOVE = multiply(turnAbout([1, 0, 0], 0.7), turnAbout([0, 1, 0], -1.35));
 const put = ([a, b, z]: Vec, u: Vec, v: Vec): number[] => {
   const p = [a * u[0] + b * v[0], a * u[1] + b * v[1], a * u[2] + b * v[2]];
   const k = 1 / (1 - 0.42 * p[2]);
@@ -47,18 +49,23 @@ export function RoundAnEdgeDemo() {
   const tight = Math.abs(room.left) < 1e-9;
   const over = room.left < -1e-9;
   const t = tight || over ? 0 : fold.now;
-  const shape = useMemo<Shape3>(() => {
+  const [shape, reach] = useMemo(() => {
     const { corners, faces } = wedge(name);
-    const rays = fan(room.angle, count, t) ?? Array.from({ length: count + 1 }, (_, i) => [Math.cos(i * room.angle), Math.sin(i * room.angle), 0]);
-    const out: Shape3 = { faces: [], rods: [{ from: put([0, 0, -0.5], rays[0], rays[1]), to: put([0, 0, 0.5], rays[0], rays[1]), colour: INK.law, r: 0.03 }] };
-    for (let i = 0; i < count; i++) {
-      const at = corners.map((c) => put(c, rays[i], rays[i + 1]));
-      const bad = over && (i + 1) * room.angle > 2 * Math.PI + 1e-9;
-      const colour = bad ? INK.wrong : HUES[[0, 1, 2, 3, 4, 6][i]];
-      faces.forEach((f) => out.faces!.push({ loop: f.map((v) => at[v]), colour, alpha: 0.5 }));
-      edgesOf(faces).forEach(([a, b]) => out.rods!.push({ from: at[a], to: at[b], colour, r: 0.012 }));
-    }
-    return out;
+    const build = (t: number): Shape3 => {
+      const rays = fan(room.angle, count, t) ?? Array.from({ length: count + 1 }, (_, i) => [Math.cos(i * room.angle), Math.sin(i * room.angle), 0]);
+      const out: Shape3 = { faces: [], rods: [{ from: put([0, 0, -0.5], rays[0], rays[1]), to: put([0, 0, 0.5], rays[0], rays[1]), colour: INK.law, r: 0.03 }] };
+      for (let i = 0; i < count; i++) {
+        const at = corners.map((c) => put(c, rays[i], rays[i + 1]));
+        const bad = over && (i + 1) * room.angle > 2 * Math.PI + 1e-9;
+        const colour = bad ? INK.wrong : HUES[[0, 1, 2, 3, 4, 6][i]];
+        faces.forEach((f) => out.faces!.push({ loop: f.map((v) => at[v]), colour, alpha: 0.5 }));
+        edgesOf(faces).forEach(([a, b]) => out.rods!.push({ from: at[a], to: at[b], colour, r: 0.012 }));
+      }
+      return out;
+    };
+    // The picture has to hold the solids both before and after folding.
+    const size = (s: Shape3) => Math.max(...s.faces!.flatMap((f) => f.loop.map(norm)));
+    return [build(t), 1.04 * Math.max(size(build(0)), size(build(1)))];
   }, [name, count, room.angle, t, over]);
   const pick = (n: PlatonicName, c: number) => {
     setName(n);
@@ -69,7 +76,7 @@ export function RoundAnEdgeDemo() {
   const many = `${count} ${MANY[name]}`;
   return (
     <DemoFrame>
-      <Scene3 label={`${many} round one edge`} height={(w) => Math.min(480, Math.max(320, w * 0.62))} reach={name === 'dodecahedron' || name === 'icosahedron' ? 2.6 : 1.7} shape={shape} />
+      <Scene3 label={`${many} round one edge`} height={(w) => Math.min(480, Math.max(320, w * 0.62))} reach={reach} shape={shape} start={FROM_ABOVE} />
       <DemoControls>
         <OptionGroup aria-label="Solid" value={name} onValueChange={(n) => pick(n, count)} options={PLATONIC.map((n) => ({ value: n, label: MANY[n] }))} />
         <LabeledSlider label="How many round the white edge" value={count} min={3} max={6} onValueChange={(c) => pick(name, c)} />
@@ -80,7 +87,7 @@ export function RoundAnEdgeDemo() {
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={deg(room.angle)} label="between two faces of the solid" />
           <DemoStat value={deg(count * room.angle)} label={`taken up by ${count}`} />
-          <DemoStat value={over ? `${deg(-room.left)} too much` : deg(room.left)} label="left of 360°" alarming={over} />
+          <DemoStat value={deg(Math.abs(room.left))} label={over ? 'more than 360°' : 'left of 360°'} alarming={over} />
         </div>
         <Callout>
           {over

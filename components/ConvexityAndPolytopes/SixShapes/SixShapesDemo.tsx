@@ -12,7 +12,7 @@ type View = 'perspective' | 'stereographic' | 'slice';
 export function SixShapesDemo() {
   const box = useRef<HTMLDivElement>(null);
   const [id, setId] = useState<RegularId>('24');
-  const [view, setView] = useState<View>('stereographic');
+  const [view, setView] = useState<View>('perspective');
   const [dress, setDress] = useState<Dress>('glass');
   const [mode, setMode] = useState<DragMode>('fourth');
   const [level, setLevel] = useState(0.2);
@@ -36,14 +36,14 @@ export function SixShapesDemo() {
         <Scene3
           label={`${info.name}, ${cut ? 'one slice of it' : 'its shadow in our space'}`}
           height={(w) => Math.min(620, Math.max(360, w * 0.72))}
-          reach={view === 'slice' ? 1.05 : view === 'stereographic' ? (dress === 'solid' ? 1.9 : 2.5) : 1.3}
+          reach={view === 'slice' ? 1.05 : view === 'stereographic' ? (dress === 'solid' ? 1.9 : 2.9) : 1.1}
           shape={shape}
           {...turners(mode, by)}
         />
       </div>
       <DemoControls>
         <OptionGroup aria-label="Shape" value={id} onValueChange={setId} options={REGULAR4_IDS.map((k) => ({ value: k, label: REGULAR4[k].name }))} />
-        <OptionGroup aria-label="View" value={view} onValueChange={setView} options={[{ value: 'stereographic', label: 'Shadow, blown up round' }, { value: 'perspective', label: 'Shadow in perspective' }, { value: 'slice', label: 'One slice' }]} />
+        <OptionGroup aria-label="View" value={view} onValueChange={setView} options={[{ value: 'perspective', label: 'Shadow in perspective' }, { value: 'stereographic', label: 'Shadow, blown up round' }, { value: 'slice', label: 'One slice' }]} />
         {view === 'slice' ? (
           <LabeledSlider label="Where the slice is, along the fourth direction" value={level} min={-1} max={1} step={0.01} displayValue={fmt(level)} onValueChange={setLevel} />
         ) : (
@@ -77,7 +77,7 @@ export function SixShapesDemo() {
               ? `This is a shadow, not a slice. The ${info.name} is first blown up on to a round sphere in four dimensions, and a lamp on that sphere throws it into our space. Straight edges become arcs of circles, and what lies near the lamp looks huge. ${info.perEdge} cells meet round every edge.`
               : `This is a shadow, not a slice. The ${info.name} is seen in perspective by an eye out in the fourth direction, so the small parts are the far ones. ${dress === 'solid' ? 'Only the cells that face the eye are drawn, as you only ever see the near faces of a cube.' : `V − E + F − C is ${V} − ${E} + ${F} − ${C} = ${V - E + F - C}.`}`}
         </Callout>
-        <DemoNote>With the picture in focus, the keys 1 to 6 turn in the six planes, and Shift turns back. {view === 'stereographic' ? 'Parts very close to the lamp would run off to infinity and are left out.' : 'All corners are at distance 1 from the middle.'}</DemoNote>
+        <DemoNote>With the picture in focus, the keys 1 to 6 turn in the six planes, and Shift turns back. {view === 'stereographic' ? 'Parts very close to the lamp would run off to infinity and are left out, and so are the largest panes of glass.' : 'All corners are at distance 1 from the middle.'}</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

@@ -51,7 +51,7 @@ export function SteffenDemo() {
   return (
     <DemoFrame>
       <div ref={box}>
-        <Scene3 label="Steffen’s flexible solid" height={(w) => Math.min(500, Math.max(330, w * 0.64))} reach={9} shape={shape} start={FROM_BELOW} />
+        <Scene3 label="Steffen’s flexible solid" height={(w) => Math.min(500, Math.max(330, w * 0.64))} reach={9.8} shape={shape} start={FROM_BELOW} />
       </div>
       <DemoControls>
         <LabeledSlider label="Bend it" value={angle} min={-LIMIT} max={LIMIT} step={0.01} displayValue={`${fmt((angle * 180) / Math.PI, 1)}°`} onValueChange={(v) => { setRunning(false); setAngle(v); }} />

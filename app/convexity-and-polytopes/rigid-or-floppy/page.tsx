@@ -47,7 +47,7 @@ export default function RigidOrFloppyPage() {
         </DeepDive>
       </DemoSection>
 
-      <DemoSection title="Open the Chain" try="Open some joints, and try to bring the two ends closer together." demo={<CauchyArmDemo />} minHeight={1050}>
+      <DemoSection title="Open the Chain" try="Drag the ringed dots to open some joints, and try to bring the two ends closer together." demo={<CauchyArmDemo />} minHeight={1050}>
         <Prose>
           So why is a shape with no dents rigid? In 1813 Augustin-Louis Cauchy proved it, with one small observation about chains and one use of Euler’s formula. The observation is what you see here: open the joints of a chain that has no dents, and its ends can only move apart.
         </Prose>
