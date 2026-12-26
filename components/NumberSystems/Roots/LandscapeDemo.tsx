@@ -36,8 +36,8 @@ const shown = (land: Land, h: number) => (land === 'hills' ? 0.42 * h : (1.7 * h
 const tint = (t: number): [number, number, number] => { const c = [[88, 28, 135], [37, 99, 235], [34, 211, 238], [163, 230, 53], [253, 224, 71]]; const u = clamp(t, 0, 0.9999) * 4; const i = Math.floor(u); return [0, 1, 2].map((k) => Math.round(c[i][k] + (u - i) * (c[i + 1][k] - c[i][k]))) as [number, number, number]; };
 export function LandscapeDemo() {
   const [land, setLand] = useState<Land>('five');
-  const [from, setFrom] = useState<[number, number]>([1.35, -1.1]);
-  const [t, setT] = useState(0.55);
+  const [from, setFrom] = useState<[number, number]>([-1.45, 1.25]);
+  const [t, setT] = useState(0.35);
   const [running, setRunning] = useState(false);
   const f = useMemo(() => heightOf(land), [land]);
   const path = useMemo(() => (land === 'hills' ? rollHills(cx(...from)) : rollDown(POLYS.find((v) => v.id === land)!.p, cx(...from))), [land, from]);

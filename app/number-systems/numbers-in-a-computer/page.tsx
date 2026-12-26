@@ -61,7 +61,7 @@ export default function NumbersInAComputerPage() {
               <Prose>
                 This is not just an exercise. Neural networks are often run with numbers of 16 or 8 bits, because small numbers save memory and time, and the results put up with coarse rounding. Several 8-bit formats are in use, and a working group of the IEEE has a common standard for them in draft.
               </Prose>
-              <Formula>Laws that rounding breaks: (a + b) + c = a + (b + c), and a + b = a only if b = 0</Formula>
+              <Formula>With rounding, (a + b) + c and a + (b + c) can differ</Formula>
             </DemoSection>
 
             <Takeaways points={[

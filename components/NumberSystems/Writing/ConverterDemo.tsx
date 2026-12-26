@@ -10,8 +10,8 @@ const TOP = 9_999_999;
 const SAMPLES = [7, 59, 60, 305, 1999, 3600, 1_234_567];
 const HUE: Record<ScriptId, string> = { egypt: INK.two, babylon: INK.out, rome: INK.exact, maya: INK.good, china: INK.bad, india: INK.one };
 const about = (id: ScriptId, n: number): string => {
-  if (id === 'babylon') return `places: ${placesOf(n, 60).join(', ')}`;
-  if (id === 'maya') return `places from the top: ${placesOf(n, 20).join(', ')}`;
+  if (id === 'babylon') return `places hold ${placesOf(n, 60).join(', ')}`;
+  if (id === 'maya') return `places from the top hold ${placesOf(n, 20).join(', ')}`;
   return '';
 };
 export function ConverterDemo() {
@@ -38,7 +38,7 @@ export function ConverterDemo() {
               label={can ? `${n} in ${s.name} signs, ${count} of them` : `${s.name}: ${n} cannot be written`}
               draw={(ctx, w, h) => {
                 label(ctx, s.name, 10, 15, HUE[s.id], 'left', '600 12px ui-sans-serif, system-ui, sans-serif');
-                if (can) put(ctx, layout(s.id, n), 12, 30, w - 24, h - 62, HUE[s.id], s.id === 'maya' ? 26 : 20);
+                if (can) put(ctx, layout(s.id, n), 12, 30, w - 24, h - 62, HUE[s.id], s.id === 'maya' ? 24 : 20);
                 else label(ctx, n < s.least ? 'no sign for zero' : 'too large', w / 2, h / 2, INK.dim, 'center', SMALL);
                 ctx.fillStyle = fade(HUE[s.id], 0.3);
                 ctx.fillRect(10, h - 14, ((w - 20) * count) / most, 5);

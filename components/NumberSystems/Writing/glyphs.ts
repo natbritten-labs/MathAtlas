@@ -49,12 +49,12 @@ function rods(d: number, flat: boolean): Block {
 }
 function maya(d: number): Block {
   const [bars, dots] = [Math.floor(d / 5), d % 5];
-  if (!d) return { w: 3, h: 1.5, signs: [{ x: 0.5, y: 0.1, w: 2, h: 1.3, draw: shell }] };
+  if (!d) return { w: 3, h: 2, signs: [{ x: 0.5, y: 0.35, w: 2, h: 1.3, draw: shell }] };
   const h = (dots ? 0.6 : 0) + bars * 0.45;
   const dot: Draw = (c, x, y, w, v) => path(c, () => c.arc(x + w / 2, y + v / 2, Math.min(w, v) * 0.38, 0, 2 * Math.PI), true);
   const bar: Draw = (c, x, y, w, v) => c.fillRect(x, y + v * 0.15, w, v * 0.6);
-  const top = (1.5 - h) / 2;
-  return { w: 3, h: 1.5, signs: [...Array.from({ length: dots }, (_, i) => ({ x: 1.5 + (i - dots / 2) * 0.66, y: top, w: 0.66, h: 0.6, draw: dot })), ...Array.from({ length: bars }, (_, i) => ({ x: 0.1, y: top + (dots ? 0.6 : 0) + i * 0.45, w: 2.8, h: 0.45, draw: bar }))] };
+  const top = (2 - h) / 2;
+  return { w: 3, h: 2, signs: [...Array.from({ length: dots }, (_, i) => ({ x: 1.5 + (i - dots / 2) * 0.66, y: top, w: 0.66, h: 0.6, draw: dot })), ...Array.from({ length: bars }, (_, i) => ({ x: 0.1, y: top + (dots ? 0.6 : 0) + i * 0.45, w: 2.8, h: 0.45, draw: bar }))] };
 }
 /** One digit in the script's own base, for sums done place by place. */
 export function digitBlock(id: ScriptId, d: number, place: number): Block {
@@ -73,7 +73,7 @@ export function layout(id: ScriptId, n: number): Block {
   if (id === 'india') return text(String(n));
   const row = (blocks: Block[], gap: number): Block => { let x = 0; const signs: Sign[] = []; for (const b of blocks) { signs.push(...b.signs.map((s) => ({ ...s, x: s.x + x }))); x += b.w + gap; } return { w: Math.max(1, x - gap), h: 3, signs }; };
   if (id === 'egypt') return row(egyptian(n).map(([p, c]) => { const across = Math.min(3, c); const rows = Math.ceil(c / 3); const s = 3 / Math.max(rows, 1.6); const w = p ? s * 0.95 : s * 0.42; return { w: across * w, h: 3, signs: grid(c, 3, w, s, EGYPT[p], 0, (3 - s * rows) / 2) }; }), 0.3);
-  if (id === 'maya') { const d = placesOf(n, 20); return { w: 3, h: d.length * 1.75, signs: d.flatMap((v, i) => maya(v).signs.map((s) => ({ ...s, y: s.y + i * 1.75 }))) }; }
+  if (id === 'maya') { const d = placesOf(n, 20); return { w: 3, h: d.length * 2.5 - 0.5, signs: d.flatMap((v, i) => maya(v).signs.map((s) => ({ ...s, y: s.y + i * 2.5 }))) }; }
   const base = id === 'babylon' ? 60 : 10;
   const d = placesOf(n, base);
   return row(d.map((v, i) => (id === 'babylon' ? sixty(v) : rods(v, (d.length - 1 - i) % 2 === 1))), id === 'babylon' ? 0.9 : 0.35);
