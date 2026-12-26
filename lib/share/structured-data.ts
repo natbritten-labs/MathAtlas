@@ -1,6 +1,6 @@
 import { atlasOf, atlasTitle, getAtlas, type AtlasId } from '@/lib/atlases';
 import { getModule, moduleRoute, plainTitle, type MathModule, type ModuleId } from '@/lib/modules';
-import { getSiteUrl, SOURCE_URL } from '@/lib/site-url';
+import { getSiteUrl, SOURCE_URL, YOUTUBE_URL } from '@/lib/site-url';
 import { GREAT_PROBLEMS_PAGE, shareImagePath, SITE_DESCRIPTION, SITE_NAME } from '@/lib/share/metadata';
 import { plainText } from '@/lib/share/plain-text';
 
@@ -110,7 +110,7 @@ export function siteStructuredData(moduleIds: readonly ModuleId[]): JsonLd {
       {
         ...organization(),
         logo: { '@type': 'ImageObject', url: absolute('/icon-512.png'), width: 512, height: 512 },
-        sameAs: [SOURCE_URL],
+        sameAs: [SOURCE_URL, YOUTUBE_URL],
       },
       moduleList(`${SITE_NAME} modules`, moduleIds),
     ],

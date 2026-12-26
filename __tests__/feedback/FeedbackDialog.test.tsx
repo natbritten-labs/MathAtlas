@@ -22,6 +22,13 @@ describe('FeedbackLinks', () => {
     expect(screen.getByRole('dialog', { name: 'Suggest a module or topic' })).toBeTruthy();
   });
 
+  it('links to the YouTube channel from the About page', () => {
+    render(<AboutPage />);
+    expect(screen.getByRole('link', { name: 'YouTube' }).getAttribute('href')).toBe(
+      'https://www.youtube.com/@mathatlasapp',
+    );
+  });
+
   it('links to the source repository', () => {
     render(<FeedbackLinks />);
     expect(screen.getByRole('link', { name: 'Source on GitHub' }).getAttribute('href')).toBe(

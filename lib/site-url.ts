@@ -6,6 +6,9 @@ export function getSiteUrl(): string {
 /** The public source repository, linked from the homepage and the feedback links. */
 export const SOURCE_URL = 'https://github.com/natbritten-labs/MathAtlas';
 
+/** The YouTube channel, linked from the homepage and the About page. */
+export const YOUTUBE_URL = 'https://www.youtube.com/@mathatlasapp';
+
 /** Only pass a public lesson URL or a validated demo link, never form contents. */
 export function problemReportUrl(url: string) {
   const params = new URLSearchParams({
