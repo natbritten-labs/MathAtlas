@@ -112,6 +112,7 @@ import { BLACK_HOLES_PAGES } from './black-holes-config';
 import { COSMOLOGY_PAGES } from './cosmology-config';
 import { CHAOS_PAGES } from './chaos-config';
 import { NUMBER_SYSTEMS_PAGES } from './number-systems-config';
+import { CONVEXITY_AND_POLYTOPES_PAGES } from './convexity-and-polytopes-config';
 import { QUANTUM_MECHANICS_PAGES } from './quantum-mechanics-config';
 
 /**
@@ -1171,6 +1172,22 @@ export const MATH_MODULES = [
       'Resolution prover that hunts for contradictions',
     ],
     pages: LOGIC_PAGES,
+  },
+  {
+    id: 'convexity-and-polytopes',
+    title: 'Convexity and Polytopes',
+    description: 'Shapes with no dents, from the five solids to the fourth dimension and beyond',
+    longDescription:
+      'What can you say about shapes with no dents? Turn all six regular shapes of four dimensions in your hands and cut them open with our space, build the Platonic, Archimedean and Catalan solids by slicing corners, unfold them on to a table, flex a polyhedron whose faces never bend, and send the simplex method up a solid that you have carved yourself. Each shape is computed from its rule in the browser, and open questions and new claims are dated and labelled.',
+    accentColor: 'rose',
+    features: [
+      'The 120-cell and 600-cell built from their symmetry, turned by hand in all six planes and sliced',
+      'A workshop where cutting, raising and swapping turns a cube into dozens of named solids, with nets that fold and unfold',
+      'A flexible polyhedron that moves while every edge and its volume stay the same',
+      'The simplex method climbing a solid you sculpt, beside the bent cube that sends it past every corner',
+      'Helly, Radon, Carathéodory and the ham sandwich as challenges: move the pieces and try to beat them',
+    ],
+    pages: CONVEXITY_AND_POLYTOPES_PAGES,
   },
   {
     id: 'optimization',

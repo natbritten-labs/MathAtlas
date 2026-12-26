@@ -69,6 +69,7 @@ export default function GroupTheoryOverview() {
         See also:{' '}
         <ModuleLink href="/symmetry">Symmetry</ModuleLink> for patterns, tilings and kaleidoscopes,{' '}
         <ModuleLink href="/representation-theory">Representation Theory</ModuleLink> for groups at work on vector spaces,{' '}
+        <ModuleLink href="/convexity-and-polytopes">Convexity and Polytopes</ModuleLink> for the solids whose symmetries form groups,{' '}
         and <ModuleLink href="/lie-groups">Lie Groups</ModuleLink> for groups that vary smoothly.
       </p>
     </ModuleOverviewLayout>

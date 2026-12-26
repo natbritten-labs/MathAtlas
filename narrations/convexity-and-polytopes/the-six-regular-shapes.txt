@@ -1,0 +1,11 @@
+In space there are five perfectly regular solids. In four dimensions there are six such shapes, and you can hold all of them in your hands here.
+
+Pick one and drag. In our space a turn goes round a line. In four dimensions there are six different planes to turn in, and three of them reach into the fourth direction. When you use those, the shape seems to turn itself inside out. It does nothing of the kind. It is as stiff as a cube, and only its shadow flows. The colours help you to keep your bearings. Rose is near in the fourth direction, and blue is far.
+
+The largest of the six is made of six hundred tetrahedra. Its partner has a hundred and twenty dodecahedra, and is perhaps the most beautiful of all. Switch from the shadow to a slice, and move it through.
+
+Why six? Look at one edge, and put solids round it, face to face. If they leave a gap, you can close the gap by leaning them into the fourth dimension, just as paper rises from the table when you close the gap round a corner. So the only thing that counts is how wide the solid’s angle is. Three, four or five tetrahedra leave a gap. So do three cubes, three octahedra or three dodecahedra. Nothing else does, and that makes six.
+
+At last, build the shape of a hundred and twenty dodecahedra from the inside. Start with one. Put twelve round it. In our space they would leave thin cracks, but here the cracks close. Add shell after shell. Half way through, the shells begin to shrink again, until a single dodecahedron closes the shape on the far side.
+
+A Swiss schoolteacher, Ludwig Schläfli, found all this in the middle of the nineteenth century. Hardly anyone would print it while he was alive.

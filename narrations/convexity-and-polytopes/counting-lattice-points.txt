@@ -1,0 +1,9 @@
+Here is a field whose corners are all on the points of a grid. You may count, but you may not measure. How large is it?
+
+Count the dots inside, in yellow. Count the dots on the border, in blue, and take half of them. Then subtract one. That is the area, exactly. Bend the fish into any shape you like, as long as its border does not cross itself, and it stays true. Georg Pick noticed this in eighteen ninety-nine. If you want to see why, cut the shape into triangles that have no dots but their corners. Every one of them has an area of one half, even the ones that are as thin as a needle.
+
+Now let the shape grow to two, three, four times its size, and count again each time. The numbers follow a smooth curve, a polynomial, and three counts are enough to foretell all the rest. Eugène Ehrhart, a schoolteacher in France, found that this is so in every dimension.
+
+And here comes the strange part. What does the curve say at minus three? A shape of size minus three is nonsense. But the number that comes out is the count of the dots strictly inside the shape at size three. The border has been left out. Switch the demo over, and watch the white dot jump to the other side of zero, and still land on the curve.
+
+In space things get harder. Take a tetrahedron whose fourth corner you can pull up as high as you like. It slips between the grid points, so it has only its four corners, always. But its volume keeps growing. One count cannot tell you the volume. Four counts, at four sizes, can. For a tall enough tetrahedron, one of the numbers in the polynomial is even less than zero, and nobody can really say what it is counting.

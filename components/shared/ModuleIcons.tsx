@@ -574,6 +574,19 @@ export function FunctionalAnalysisIcon({ className = '', size = 32 }: IconProps)
 }
 
 /**
+ * Convexity and Polytopes - A solid with no dents and the shape it keeps inside
+ */
+export function ConvexityAndPolytopesIcon({ className = '', size = 32 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <path d="M16,2.5 L27.7,9.2 V22.8 L16,29.5 L4.3,22.8 V9.2 Z" className="stroke-rose-500" strokeWidth="2.2" strokeLinejoin="round" />
+      <path d="M16,10.5 L20.8,13.2 V18.8 L16,21.5 L11.2,18.8 V13.2 Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <path d="M16,2.5 V10.5 M27.7,9.2 L20.8,13.2 M27.7,22.8 L20.8,18.8 M16,29.5 V21.5 M4.3,22.8 L11.2,18.8 M4.3,9.2 L11.2,13.2" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/**
  * Chaos - Two paths that start together and end apart
  */
 export function ChaosIcon({ className = '', size = 32 }: IconProps) {
@@ -3365,6 +3378,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'black-holes': BlackHolesIcon,
   chaos: ChaosIcon,
   'number-systems': NumberSystemsIcon,
+  'convexity-and-polytopes': ConvexityAndPolytopesIcon,
   cosmology: CosmologyIcon,
   'quantum-mechanics': QuantumMechanicsIcon,
   'geometry': GeometryIcon,

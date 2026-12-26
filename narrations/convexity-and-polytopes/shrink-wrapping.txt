@@ -1,0 +1,7 @@
+Knock some nails into a board, stretch a rubber band round all of them, and let go. The shape it snaps to is called the convex hull. You did it in a second. A computer has no rubber band, and only one kind of question: if I walk from this point to that one, and then on to a third, do I turn left or right?
+
+Here are three ways to manage with that. The first pulls a string round the outside, and at every corner it asks about every point. The second sorts the points and sweeps across them once, throwing out a point whenever it would make a dent. The third is the most ruthless. It takes the point farthest from a line, and forgets the whole crowd inside the triangle that this makes. Give each of them ten thousand points in a disc, and compare the number of tests.
+
+In space there is no left or right, but there is something just as good. A new point outside a solid can see some of its faces. Those turn orange, and they have to go. That leaves a hole with a rim. Join the new point to the rim, and the solid is closed again. The same recipe works in four dimensions, and it built many of the shapes in this module.
+
+Finally, a question of taste. Throw a thousand points at random and wrap them. How many end up as corners? If they fall in a square, very few, and ten times as many points add only a handful. If they fall in a disc, there is no corner to hide in, and the number grows like the cube root. Let the clouds rain for a while, and watch the coloured dots settle on the curves that Alfréd Rényi and Rolf Sulanke worked out in nineteen sixty-three.
