@@ -79,12 +79,14 @@ export function depth(pts: readonly P2[], p: P2): { depth: number; angle: number
   const angles = pts.flatMap(([x, y]) => (Math.hypot(x - p[0], y - p[1]) < 1e-9 ? [] : [Math.atan2(y - p[1], x - p[0])]));
   const here = pts.length - angles.length;
   let best = { depth: angles.length, angle: 0 };
-  const stops = angles.flatMap((a) => [a, a + Math.PI]).map((a) => ((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)).sort((a, b) => a - b);
-  stops.forEach((s, i) => {
-    const next = i + 1 < stops.length ? stops[i + 1] : stops[0] + 2 * Math.PI;
-    const a = (s + next) / 2;
-    const count = angles.filter((b) => Math.sin(b - a) > 0).length;
-    if (count < best.depth) best = { depth: count, angle: a };
+  // Turn the line once round. A point leaves its left side when the line reaches it, and comes back half a turn later.
+  const round = (a: number) => ((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+  const stops = angles.flatMap((a): [number, number][] => [[round(a), -1], [round(a + Math.PI), 1]]).sort((a, b) => a[0] - b[0]);
+  let count = angles.filter((a) => round(a) < Math.PI).length;
+  stops.forEach(([s, change], i) => {
+    count += change;
+    const next = i + 1 < stops.length ? stops[i + 1][0] : stops[0][0] + 2 * Math.PI;
+    if (next - s > 1e-9 && count < best.depth) best = { depth: count, angle: (s + next) / 2 };
   });
   return { depth: best.depth + here, angle: best.angle };
 }
@@ -112,11 +114,13 @@ export interface Cut {
 }
 /** How many of the points lie on each side of the line x·cos a + y·sin a = offset, and on it. */
 export function sides(pts: readonly P2[], { angle, offset }: Cut): { below: number; above: number; on: number } {
-  const v = pts.map(([x, y]) => x * Math.cos(angle) + y * Math.sin(angle) - offset);
+  const [c, s] = [Math.cos(angle), Math.sin(angle)];
+  const v = pts.map(([x, y]) => x * c + y * s - offset);
   return { below: v.filter((t) => t < -1e-7).length, above: v.filter((t) => t > 1e-7).length, on: v.filter((t) => Math.abs(t) <= 1e-7).length };
 }
 const middle = (pts: readonly P2[], angle: number) => {
-  const v = pts.map(([x, y]) => x * Math.cos(angle) + y * Math.sin(angle)).sort((a, b) => a - b);
+  const [c, s] = [Math.cos(angle), Math.sin(angle)];
+  const v = Float64Array.from(pts, ([x, y]) => x * c + y * s).sort();
   const m = v.length >> 1;
   return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
 };

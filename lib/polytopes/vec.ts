@@ -109,6 +109,26 @@ export function solve(a: Matrix, b: Vec, tolerance = 1e-11): number[] | null {
   }
   return x;
 }
+/** The inverse of a square matrix, or null if there is none to speak of. */
+export function inverse(a: Matrix, tolerance = 1e-11): number[][] | null {
+  const n = a.length;
+  const m = a.map((r, i) => [...r, ...r.map((_, j) => (i === j ? 1 : 0))]);
+  for (let c = 0; c < n; c++) {
+    let p = c;
+    for (let r = c + 1; r < n; r++) if (Math.abs(m[r][c]) > Math.abs(m[p][c])) p = r;
+    if (Math.abs(m[p][c]) <= tolerance) return null;
+    [m[c], m[p]] = [m[p], m[c]];
+    const row = m[c];
+    const k = 1 / row[c];
+    for (let j = c; j < 2 * n; j++) row[j] *= k;
+    for (let r = 0; r < n; r++) {
+      const f = m[r][c];
+      if (r === c || f === 0) continue;
+      for (let j = c; j < 2 * n; j++) m[r][j] -= f * row[j];
+    }
+  }
+  return m.map((r) => r.slice(n));
+}
 export function determinant(a: Matrix): number {
   const m = a.map((r) => r.slice());
   let d = 1;

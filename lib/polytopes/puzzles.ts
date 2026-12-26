@@ -197,7 +197,7 @@ export function recipe(V: number, F: number): { base: number; cuts: number; rais
 export function toOrder(V: number, F: number): Mesh | null {
   const plan = recipe(V, F);
   if (!plan) return null;
-  let m = settle(pyramid(plan.base), 4000);
+  let m = settle(pyramid(plan.base));
   for (let i = 0; i < plan.cuts; i++) {
     // Cut a corner where three faces meet: the one with the longest sides round it.
     const round = m.points.map((_, v) => m.faces.filter((f) => f.includes(v)));
@@ -205,13 +205,13 @@ export function toOrder(V: number, F: number): Mesh | null {
     const size = (v: number) => round[v].reduce((s, f) => s + f.length, 0);
     const v = three.reduce((a, b) => (size(b) < size(a) ? b : a));
     const near = edgesOf(m.faces).flatMap(([a, b]) => (a === v ? [b] : b === v ? [a] : []));
-    m = settle(meshFromPoints([...m.points.filter((_, k) => k !== v), ...near.map((b) => mix(m.points[v], m.points[b], 1 / 3))]), 4000);
+    m = settle(meshFromPoints([...m.points.filter((_, k) => k !== v), ...near.map((b) => mix(m.points[v], m.points[b], 1 / 3))]));
   }
   for (let i = 0; i < plan.raises; i++) {
     const three = m.faces.filter((f) => f.length === 3);
     const wide = (f: readonly number[]) => norm(areaVector(m.points, f));
     const f = three.reduce((a, b) => (wide(b) > wide(a) + 1e-9 ? b : a));
-    m = settle(meshFromPoints([...m.points, add(mean(f.map((k) => m.points[k])), scale(faceNormal(m.points, f), 1e-2))]), 4000);
+    m = settle(meshFromPoints([...m.points, add(mean(f.map((k) => m.points[k])), scale(faceNormal(m.points, f), 1e-2))]));
   }
   return m;
 }

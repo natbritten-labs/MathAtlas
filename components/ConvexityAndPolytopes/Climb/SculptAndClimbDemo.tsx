@@ -4,7 +4,7 @@ import { useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { climb, RULES, type Rule } from '@/lib/polytopes/climb';
 import { stepsBetween } from '@/lib/polytopes/puzzles';
-import { faceNormal, fromWord, meshFromWalls } from '@/lib/polytopes/solids';
+import { faceNormal, fromWord, meshFromWalls, wallAcross } from '@/lib/polytopes/solids';
 import { cross, direction, dist, dot, norm, random, scale, unit, add, type Vec } from '@/lib/polytopes/vec';
 import { Callout, INK, Key, LabeledSlider, Legend, PlayButtons, plural, useSimLoop } from '../shared/kit';
 import { Scene3, type Shape3 } from '../shared/Scene3';
@@ -36,6 +36,8 @@ const make = (s: Start): Wall[] => {
   }
 };
 const MOST = 90;
+/** A corner lower than this is too blunt for another cut to show. */
+const LEAST = 1e-3;
 const GOAL = unit([0.25, 1, 0.3]);
 const lowest = (pts: readonly Vec[], g: Vec) => pts.reduce<number>((b, p, i) => (dot(p, g) < dot(pts[b], g) ? i : b), 0);
 /** Carve a solid, choose which way is up, and let the simplex method walk its edges to the highest corner. */
@@ -61,7 +63,8 @@ export function SculptAndClimbDemo() {
   const last = path.length - 1;
   const k = Math.min(steps, last);
   const top = m.points.reduce<number>((b, p, i) => (dot(p, goal) > dot(m.points[b], goal) ? i : b), 0);
-  const short = graph.steps[begin][top];
+  // Two corners can be equally high, and then the nearer one counts.
+  const short = Math.min(...m.points.flatMap((p, i) => (dot(p, goal) > dot(m.points[top], goal) - 1e-9 ? [graph.steps[begin][i]] : [])));
   const clock = useRef(0);
   useSimLoop((dt) => {
     clock.current += dt;
@@ -70,12 +73,12 @@ export function SculptAndClimbDemo() {
     if (k >= last) setRunning(false);
     else setSteps(k + 1);
   }, running, box);
+  const across = (c: number) => (walls.length < MOST ? wallAcross(m, c, 0.4, LEAST) : null);
+  const blunt = !across(top);
   const cut = (c: number) => {
-    if (walls.length >= MOST) return;
-    const v = m.points[c];
-    const normal = unit(v);
-    const second = Math.max(...graph.near[c].map((i) => dot(normal, m.points[i])));
-    setWalls([...walls, { normal, offset: norm(v) - 0.4 * (norm(v) - second) }]);
+    const w = across(c);
+    if (!w) return;
+    setWalls([...walls, w]);
     setSteps(999);
   };
   const shape = useMemo<Shape3>(() => {
@@ -131,7 +134,7 @@ export function SculptAndClimbDemo() {
         <OptionGroup aria-label="Tapping a corner" value={tool} onValueChange={setTool} options={[{ value: 'cut', label: 'Tap a corner to cut it off' }, { value: 'start', label: 'Tap a corner to start there' }]} />
         <OptionGroup aria-label="Rule" value={rule} onValueChange={(v) => { setRule(v); setSteps(999); }} options={RULES.map((r) => ({ value: r.id, label: r.name }))} />
         <PlayButtons running={running} onToggle={() => { clock.current = 0; if (!running && k >= last) setSteps(0); setRunning(!running); }}>
-          <ActionButton disabled={walls.length >= MOST} onClick={() => cut(top)}>Cut off the highest corner</ActionButton>
+          <ActionButton disabled={blunt} onClick={() => cut(top)}>Cut off the highest corner</ActionButton>
           <ActionButton onClick={() => { setFrom(null); setSteps(999); }}>Start at the lowest</ActionButton>
         </PlayButtons>
         <LabeledSlider label="Steps taken" value={k} min={0} max={Math.max(1, last)} displayValue={`${k} of ${last}`} onValueChange={(v) => { setRunning(false); setSteps(v); }} />
@@ -156,7 +159,7 @@ export function SculptAndClimbDemo() {
               ? 'The walk starts at the top, so there is nothing to do.'
               : `At the top after ${plural(last, 'step')}. No edge climbs from here. For a solid without dents that is enough: no other corner is higher, and nobody had to look at the ${m.points.length - path.length} corners that were not visited.`}
         </Callout>
-        <DemoNote>Every corner here has three edges, and cutting one off keeps it so.{walls.length >= MOST ? ' That is as many walls as this demo takes.' : ''}</DemoNote>
+        <DemoNote>Every corner here has three edges, and cutting one off keeps it so.{walls.length >= MOST ? ' That is as many walls as this demo takes.' : blunt ? ' The top is as good as flat by now. Tip the arrow, or cut somewhere else.' : ''}</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

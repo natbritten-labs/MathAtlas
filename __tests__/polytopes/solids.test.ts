@@ -67,7 +67,7 @@ describe('solids', () => {
   });
   it('reaches all thirteen Archimedean solids and their duals by Conway’s operations, with equal edges', () => {
     const [T, C, D] = (['tetrahedron', 'cube', 'dodecahedron'] as const).map(platonic);
-    const reached = [truncate(T), ...[C, D].flatMap((m) => [truncate(m), ambo(m), truncate(settle(dual(m))), expand(m), truncate(settle(ambo(m))), snub(m)])].map((m) => settle(m, 6000));
+    const reached = [truncate(T), ...[C, D].flatMap((m) => [truncate(m), ambo(m), truncate(settle(dual(m))), expand(m), truncate(settle(ambo(m))), snub(m)])].map((m) => settle(m));
     const names = reached.map((m) => {
       expect(bend(m)).toBeLessThan(1e-5);
       expect(isConvex(m, 1e-4)).toBe(true);
@@ -92,7 +92,7 @@ describe('solids', () => {
   it('keeps Euler’s and Descartes’ sums under any operations', () => {
     let m = platonic('cube');
     for (const f of [(x: typeof m) => kis(x, 0.2), ambo, dual, (x: typeof m) => truncate(x, 0.2)]) {
-      m = settle(f(m), 200);
+      m = settle(f(m));
       const { V, E, F } = counts(m);
       expect(V - E + F).toBe(2);
       expect(missingAngles(m).reduce((s, v) => s + v, 0)).toBeCloseTo(4 * Math.PI, 1);

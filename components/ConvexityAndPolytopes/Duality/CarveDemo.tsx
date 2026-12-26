@@ -2,8 +2,8 @@
 
 import { useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
-import { counts, faceNormal, fromWord, meshFromPoints, meshFromWalls, type Mesh } from '@/lib/polytopes/solids';
-import { dot, norm, scale, unit } from '@/lib/polytopes/vec';
+import { counts, faceNormal, fromWord, meshFromPoints, meshFromWalls, wallAcross, type Mesh } from '@/lib/polytopes/solids';
+import { dot, norm, scale } from '@/lib/polytopes/vec';
 import { Callout, clamp, fmt, INK, LabeledSlider, Pair, Panel, plural } from '../shared/kit';
 import { Scene3, type Eye, type Hit } from '../shared/Scene3';
 import { solid } from '../shared/solid';
@@ -32,10 +32,9 @@ export function CarveDemo() {
   const cut = (c: number) => {
     // A new wall across a corner, a little inside it.
     if (list.length >= MOST) return;
-    const v = m.points[c];
-    const normal = unit(v);
-    const second = Math.max(...m.points.map((q, i) => (i === c ? -Infinity : dot(normal, q))));
-    setList([...list, { normal, offset: norm(v) - 0.42 * (norm(v) - second) }]);
+    const w = wallAcross(m, c, 0.42, 0.02);
+    if (!w) return;
+    setList([...list, { ...w, offset: Math.max(0.55, w.offset) }]);
     setPick(list.length);
   };
   const sharpest = () => m.points.reduce((best, v, i) => (norm(v) > norm(m.points[best]) ? i : best), 0);

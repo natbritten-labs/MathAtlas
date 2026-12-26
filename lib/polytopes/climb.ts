@@ -1,5 +1,5 @@
 /** Linear programs climbed along edges, through the middle, and by shrinking ellipses. */
-import { dot, norm, solve, type Vec } from './vec';
+import { dot, inverse, norm, solve, type Vec } from './vec';
 
 /** Maximise goal·x where rows[i]·x ≤ limits[i]. */
 export interface Program {
@@ -24,14 +24,8 @@ export interface Climb {
 }
 /** Edges leaving a corner where exactly d chosen walls meet: along edge j all chosen walls but the j-th stay tight. */
 function leaving(p: Program, basis: readonly number[]): number[][] | null {
-  const a = basis.map((i) => p.rows[i]);
-  const out: number[][] = [];
-  for (let j = 0; j < basis.length; j++) {
-    const e = solve(a, basis.map((_, i) => (i === j ? -1 : 0)));
-    if (!e) return null;
-    out.push(e);
-  }
-  return out;
+  const back = inverse(basis.map((i) => p.rows[i]));
+  return back && basis.map((_, j) => back.map((row) => -row[j]));
 }
 /** The simplex method from a corner given by its walls. `most` caps the number of steps. */
 export function climb(p: Program, start: readonly number[], rule: Rule, rnd: () => number = Math.random, most = 20000): Climb {

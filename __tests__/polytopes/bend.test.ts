@@ -69,7 +69,7 @@ describe('rods and joints', () => {
 });
 describe('nets', () => {
   it('lays every face flat, at its true size, hinged on its parent', () => {
-    for (const m of [...PLATONIC.map(platonic), settle(truncate(platonic('icosahedron')), 3000)]) {
+    for (const m of [...PLATONIC.map(platonic), settle(truncate(platonic('icosahedron')))]) {
       const rnd = random(3);
       for (const h of [starHanging(m, 0), stringHanging(m, 1), randomHanging(m, 2, rnd), steepestHanging(m, 0, [0.3, 0.2, 0.93])]) {
         expect(h.filter((p) => p < 0)).toHaveLength(1);

@@ -1,4 +1,5 @@
 /** Solids as meshes of flat faces: the regular ones, Conway's operations on any of them, and their symmetry. */
+import { onTheBall, turnTowards } from './circles';
 import { cornersOf, facets, orderLoop } from './hull';
 import { add, apply, cross, determinant, dot, identity, mean, mix, multiply, norm, scale, sub, unit, type Matrix, type Vec } from './vec';
 
@@ -181,49 +182,15 @@ function gyro(m: Mesh): Mesh {
 export const snub = (m: Mesh) => dual(settle(gyro(m)));
 
 /**
- * Move the corners until every edge touches the unit sphere, the touching points balance, and every face is flat.
- * Each combinatorial type of convex solid has exactly one such shape, up to turning (Schramm 1992, with
- * Koebe, Andreev and Thurston); this is George Hart's simple way of walking towards it.
+ * The best shape of a solid: every edge touches the unit sphere, the touching points balance round the middle, and
+ * every face is flat. Each combinatorial type of convex solid has exactly one such shape, up to turning and mirror
+ * images (Koebe, Andreev and Thurston; Springborn 2005). It is turned to lie as the solid lay before.
  */
-export function settle(m: Mesh, rounds = 1500): Mesh {
-  let points = m.points.map((p) => p.slice());
-  const middle = mean(points);
-  const size = points.reduce((s, p) => s + norm(sub(p, middle)), 0) / points.length;
-  points = points.map((p) => scale(sub(p, middle), 1 / size));
-  const edges = edgesOf(m.faces);
-  const big = m.faces.filter((f) => f.length > 3);
-  for (let r = 0; r < rounds; r++) {
-    let most = 0;
-    const touch = [0, 0, 0];
-    for (const [a, b] of edges) {
-      const [p, q] = [points[a], points[b]];
-      const d = [q[0] - p[0], q[1] - p[1], q[2] - p[2]];
-      const t = -dot(p, d) / dot(d, d);
-      const c = [p[0] + t * d[0], p[1] + t * d[1], p[2] + t * d[2]];
-      const k = norm(c);
-      const push = (0.45 * (1 - k)) / Math.max(k, 1e-6);
-      most = Math.max(most, Math.abs(1 - k));
-      for (let i = 0; i < 3; i++) {
-        p[i] += push * c[i] * 0.55;
-        q[i] += push * c[i] * 0.55;
-        touch[i] += c[i] / edges.length;
-      }
-    }
-    for (const p of points) for (let i = 0; i < 3; i++) p[i] -= touch[i];
-    most = Math.max(most, norm(touch));
-    for (const f of big) {
-      const n = faceNormal(points, f);
-      const d = dot(n, mean(f.map((i) => points[i])));
-      for (const i of f) {
-        const off = d - dot(n, points[i]);
-        most = Math.max(most, Math.abs(off));
-        for (let j = 0; j < 3; j++) points[i][j] += 0.5 * off * n[j];
-      }
-    }
-    if (most < 1e-9 || !Number.isFinite(most)) break;
-  }
-  return { points, faces: m.faces };
+export function settle(m: Mesh): Mesh {
+  const middle = mean(m.points);
+  return { points: turnTowards(onTheBall(m.faces, m.points.length), m.points.map((p) => sub(p, middle))), faces: m.faces };
 }
+
 /** How far the corners of any face stand out of its plane, at worst. */
 export const bend = (m: Mesh): number => Math.max(...m.faces.map((f) => {
   const n = faceNormal(m.points, f);
@@ -418,6 +385,17 @@ export function fromWord(word: string): Mesh {
   const m = word.length === 1 ? settle(platonic(SEEDS[word])) : settle(STEPS[word[0]](fromWord(word.slice(1))));
   made.set(word, m);
   return m;
+}
+/**
+ * A new wall that cuts off one corner of a convex solid and no other, `depth` of the way to the next corner. It
+ * leans like the walls that meet there taken together. (Square to the line from the middle would not do: a corner
+ * need not be the farthest one in its own direction.) Null if there is next to nothing left to cut.
+ */
+export function wallAcross(m: Mesh, c: number, depth: number, least: number): { normal: number[]; offset: number } | null {
+  const normal = unit(m.faces.reduce<number[]>((s, f) => (f.includes(c) ? add(s, faceNormal(m.points, f)) : s), [0, 0, 0]));
+  const top = dot(normal, m.points[c]);
+  const second = m.points.reduce((b, q, i) => (i === c ? b : Math.max(b, dot(normal, q))), -Infinity);
+  return top - second < least ? null : { normal, offset: top - depth * (top - second) };
 }
 /** In how many ways the faces of a solid can hang together after cutting: the spanning trees of its faces (Kirchhoff). */
 export function countHangings(m: Mesh): number {
