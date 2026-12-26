@@ -6,6 +6,7 @@ import { mulberry } from '@/lib/cellular-automata/random';
 import { TUNNEL, type Frame, type Shape } from '@/lib/cellular-automata/wind-tunnel';
 import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, INK, LabeledSlider, Legend, OptionGroup, PlayButtons, Stats, Swatch, count, disc, drawCells, rgb, useCanvas, useStill, useTick } from '../shared/Kit';
+import { STORED_FLOWS } from '@/lib/cellular-automata/stored-flows';
 import { useTunnel } from './useTunnel';
 
 const { width: W, height: H, block: B } = TUNNEL;
@@ -19,6 +20,8 @@ export function WindTunnel() {
   const [shape, setShape] = useState<Shape>('disc');
   const [speed, setSpeed] = useState(0.35);
   const [again, setAgain] = useState(0);
+  /** Whether the wind starts even, instead of with the stored flow. */
+  const [even, setEven] = useState(false);
   const [drawn, setDrawn] = useState(false);
   const [rub, setRub] = useState(false);
   const still = useStill();
@@ -52,8 +55,10 @@ export function WindTunnel() {
   useEffect(() => {
     frame.current = null;
     setDrawn(false);
-    send({ kind: 'start', speed: first.current, shape, seed: again + 1 });
-  }, [shape, again, send]);
+    send({ kind: 'start', speed: first.current, shape, seed: again + 1, grown: !even });
+    // One picture is shown even while paused, for readers who prefer less motion.
+    send({ kind: 'run', steps: 14 });
+  }, [shape, again, even, send]);
   const ref = useCanvas(
     (ctx, w, h) => {
       const f = frame.current;
@@ -102,6 +107,7 @@ export function WindTunnel() {
         </Legend>
         <OptionGroup aria-label="Obstacle" value={shape} onValueChange={setShape} options={SHAPES} />
         <PlayButtons running={running} onToggle={() => setRunning(!running)} onReset={() => setAgain(again + 1)} resetLabel="Start again" />
+        {shape !== 'none' && <OptionGroup aria-label="How the wind starts" value={even ? 'even' : 'grown'} onValueChange={(v) => setEven(v === 'even')} options={[{ value: 'grown', label: 'Wake already formed' }, { value: 'even', label: 'From an even wind' }]} />}
         <OptionGroup aria-label="Drawing in the tunnel" value={rub ? 'rub' : 'wall'} onValueChange={(v) => setRub(v === 'rub')} options={[{ value: 'wall', label: 'Draw walls' }, { value: 'rub', label: 'Rub out walls' }]} />
         <LabeledSlider label="Wind, in cells per step" min={0} max={0.4} step={0.01} value={speed} displayValue={speed.toFixed(2)} onValueChange={(v) => { setSpeed(v); send({ kind: 'speed', speed: v }); }} />
         <Stats>
@@ -119,11 +125,12 @@ export function WindTunnel() {
                 ? 'The particles bounce back from whatever you draw. Look for the edges where the flow breaks away and rolls up.'
                 : shape === 'none'
                   ? 'Nothing is in the way. Draw something.'
-                  : steps < 4000
-                    ? 'The wake is still building up. Give it a few thousand steps.'
-                    : re > 60 ? 'The wake swings from side to side, and whirls of opposite sense leave the obstacle by turns. Nothing in the rule mentions a whirl.' : 'At this speed the wake stays quiet. With more wind it begins to swing.'}
+                  : even && steps < 6000
+                    ? 'The wake is still building up. Behind the disc and the plate it takes some six thousand steps until it swings.'
+                    : shape === 'wing' ? (speed >= 0.2 ? 'The wing turns the wind downwards. The gas pushes back on the wing, and that push is lift.' : 'In so weak a wind the wing hardly bends the flow.')
+                    : re >= 55 ? 'The wake swings from side to side, and whirls of opposite sense leave the obstacle by turns. Nothing in the rule mentions a whirl.' : 'At this speed the wake stays quiet. With more wind it begins to swing.'}
         </DemoCallout>
-        <DemoNote>Each cell holds up to seven particles, one for each of six directions and one at rest. A step moves them and lets them collide. The colours show averages over blocks of {B} × {B} cells. {where === 'page' ? 'Your browser did not start a background worker, so this runs more slowly on the page itself.' : ''}</DemoNote>
+        <DemoNote>Each cell holds up to seven particles, one for each of six directions and one at rest. A step moves them and lets them collide. The colours show averages over blocks of {B} × {B} cells. {!even && shape !== 'none' && `So that you need not wait, the wind starts from a flow this same program worked out before, in ${count(STORED_FLOWS[shape].step)} steps. Only its averages were kept: the page fills the cells at random to match them and runs on from there. `}{where === 'page' ? 'Your browser did not start a background worker, so this runs more slowly on the page itself.' : ''}</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

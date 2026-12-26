@@ -93,7 +93,7 @@ describe('a machine with a tape', () => {
 
 describe('the wind tunnel', () => {
   it('blows round a disc, and answers as a worker would', () => {
-    let runner = serve(null, { kind: 'start', speed: 0.3, shape: 'disc', seed: 1 }).runner;
+    let runner = serve(null, { kind: 'start', speed: 0.3, shape: 'disc', seed: 1, grown: false }).runner;
     expect(serve(null, { kind: 'run', steps: 1 }).frame).toBeNull();
     ({ runner } = serve(runner, { kind: 'wall', x: 400, y: 100, radius: 6, solid: true }));
     const { frame } = serve(runner, { kind: 'run', steps: 60 });

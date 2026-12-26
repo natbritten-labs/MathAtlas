@@ -117,8 +117,8 @@ export const particles = (g: Gas): number => g.cells.reduce((n, s) => n + COUNT[
 
 /** How full a direction is, on average, in a gas that drifts slowly at (ux, uy) cells per step. */
 const filling = (d: number, e: readonly [number, number] | null, ux: number, uy: number, moving: number) => Math.min(1, Math.max(0, e ? d * (1 + moving * (e[0] * ux + e[1] * uy)) : d));
-/** Fills columns or a whole grid at random with a drifting gas; the drift may depend on the place. */
-export function fillGas(g: Gas, d: number, drift: (x: number, y: number) => readonly [number, number], random: () => number, columns?: readonly number[]): void {
+/** Fills columns or a whole grid at random with a drifting gas. The drift may depend on the place, and so may the density, as a multiple of `d`. */
+export function fillGas(g: Gas, d: number, drift: (x: number, y: number) => readonly [number, number, number?], random: () => number, columns?: readonly number[]): void {
   const dirs = g.kind === 'hexagon' ? HEX : SQUARE;
   // Mean momentum per particle must be u: Σ e (e·u) k d = (sum over directions) d u, with 7 or 4 bits in all.
   const k = g.kind === 'hexagon' ? 7 / 3 : 2;
@@ -129,11 +129,11 @@ export function fillGas(g: Gas, d: number, drift: (x: number, y: number) => read
       const wall = g.cells[i] & WALL;
       let s = 0;
       if (!wall) {
-        const [ux, uy] = drift(x, y);
+        const [ux, uy, dense = 1] = drift(x, y);
         dirs.forEach((e, b) => {
-          if (random() < filling(d, e, ux, uy, k)) s |= 1 << b;
+          if (random() < filling(d * dense, e, ux, uy, k)) s |= 1 << b;
         });
-        if (g.kind === 'hexagon' && random() < d) s |= 64;
+        if (g.kind === 'hexagon' && random() < d * dense) s |= 64;
       }
       g.cells[i] = s | wall;
     }

@@ -19,7 +19,7 @@ export default function FluidsPage() {
         Water does not know that it is water. Its molecules fly, collide and fly on, and from far away we see waves and whirls. If that is all it takes, perhaps far simpler particles will do: ones and zeros that hop from cell to cell and bounce.
       </Opening>
 
-      <Part title="A Wind Tunnel" intro={<>Wind blows against a disc. Wait for the whirls, or draw an obstacle of your own.</>} demo={<WindTunnel />} minHeight={1000}>
+      <Part title="A Wind Tunnel" intro={<>Wind blows against a disc, and whirls stream away behind it. Change the wind, or draw an obstacle of your own.</>} demo={<WindTunnel />} minHeight={1000}>
         <Prose>Whirls that leave an obstacle alternately on one side and on the other are called a Kármán vortex street, after Theodore von Kármán. You can see them behind bridge piers and, in satellite pictures, in the clouds behind islands.</Prose>
         <Drawer title="The rule for one cell">
           <p>Every cell has room for at most seven particles: one for each of the six directions on a grid of triangles, and one at rest. All particles first hop one cell in their direction.</p>

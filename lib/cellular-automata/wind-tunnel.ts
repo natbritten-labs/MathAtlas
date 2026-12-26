@@ -1,11 +1,12 @@
-import { driftAt, isWall, newTunnel, runTunnel, setWall, spin, type Tunnel } from './gas';
+import { STORED_FLOWS } from './stored-flows';
+import { driftAt, fillGas, isWall, newTunnel, runTunnel, setWall, spin, type Tunnel } from './gas';
 
 /* What the wind tunnel demo needs from the gas, in a form that can run in a worker or on the page. */
 
 export const TUNNEL = { width: 720, height: 320, block: 8, density: 0.28 };
 export type Shape = 'disc' | 'plate' | 'wing' | 'none';
 export type Ask =
-  | { kind: 'start'; speed: number; shape: Shape; seed: number }
+  | { kind: 'start'; speed: number; shape: Shape; seed: number; grown: boolean }
   | { kind: 'speed'; speed: number }
   | { kind: 'wall'; x: number; y: number; radius: number; solid: boolean }
   | { kind: 'run'; steps: number };
@@ -34,11 +35,75 @@ export function inShape(shape: Shape, x: number, y: number): boolean {
   }
   return false;
 }
+/**
+ * Averages of a flow that has had time to develop, on a grid of 45 × 20 places: for each the density as a multiple of the
+ * usual one, and the drift along and across, one signed byte each. Bytes are written in base64.
+ */
+export interface StoredFlow {
+  /** Steps this program had run from an even wind when the averages were taken. */
+  step: number;
+  bytes: string;
+}
+export const STORED = { across: 45, down: 20, speed: 0.35 };
+const [DENSE, DRIFT] = [250, 160];
+export function packFlow(t: Tunnel): StoredFlow {
+  const { across, down } = STORED;
+  const side = t.across / across;
+  const full = t.d * 7 * t.block * t.block;
+  let text = '';
+  const byte = (v: number) => (text += String.fromCharCode(Math.max(-127, Math.min(127, Math.round(v))) & 255));
+  for (let j = 0; j < down; j++) for (let i = 0; i < across; i++) {
+    let [m, x, y] = [0, 0, 0];
+    for (let b = 0; b < side; b++) for (let a = 0; a < side; a++) {
+      const at = (j * side + b) * t.across + i * side + a;
+      m += t.mass[at];
+      x += t.mx[at];
+      y += t.my[at];
+    }
+    byte((m / (side * side * full) - 1) * DENSE);
+    byte(m ? (x / m) * DRIFT : 0);
+    byte(m ? (y / m) * DRIFT : 0);
+  }
+  return { step: t.gas.step, bytes: btoa(text) };
+}
+/** Density and drift anywhere in a stored flow, between the places by straight lines. */
+export function readFlow(f: StoredFlow): (x: number, y: number) => [number, number, number] {
+  const { across, down } = STORED;
+  const text = atob(f.bytes);
+  const at = (i: number, j: number, k: number) => {
+    const v = text.charCodeAt((j * across + i) * 3 + k);
+    return v > 127 ? v - 256 : v;
+  };
+  return (x, y) => {
+    const u = Math.max(0, Math.min(across - 1, (x / TUNNEL.width) * across - 0.5));
+    const v = Math.max(0, Math.min(down - 1, (y / TUNNEL.height) * down - 0.5));
+    const [i, j] = [Math.min(across - 2, Math.floor(u)), Math.min(down - 2, Math.floor(v))];
+    const [p, q] = [u - i, v - j];
+    const mix = (k: number) => (1 - q) * ((1 - p) * at(i, j, k) + p * at(i + 1, j, k)) + q * ((1 - p) * at(i, j + 1, k) + p * at(i + 1, j + 1, k));
+    // Places inside the obstacle hold no gas; next to them the density is taken as usual.
+    const dense = 1 + mix(0) / DENSE;
+    return [mix(1) / DRIFT, mix(2) / DRIFT, dense < 0.8 ? 1 : dense];
+  };
+}
 export class TunnelRunner {
-  private t: Tunnel;
-  constructor(speed: number, shape: Shape, seed: number) {
+  readonly t: Tunnel;
+  /** With `grown` the gas is filled in at random to match the stored averages, and runs on from there. */
+  constructor(speed: number, shape: Shape, seed: number, grown = false) {
     this.t = newTunnel(TUNNEL.width, TUNNEL.height, TUNNEL.block, { d: TUNNEL.density, speed, seed });
     for (let y = 0; y < TUNNEL.height; y++) for (let x = 0; x < TUNNEL.width; x++) if (inShape(shape, x, y)) setWall(this.t, x, y, true);
+    const stored = grown && shape !== 'none' ? STORED_FLOWS[shape] : null;
+    if (stored) {
+      const flow = readFlow(stored);
+      const { t } = this;
+      const k = speed / STORED.speed;
+      fillGas(t.gas, t.d, (x, y) => {
+        const [ux, uy, dense] = flow(x, y);
+        return [k * ux, k * uy, dense];
+      }, t.random);
+      t.gas.step = stored.step;
+      // One reading without memory, so that the first picture shows this gas and nothing else.
+      runTunnel(t, 0, 0);
+    }
   }
   speed(v: number) {
     this.t.speed = v;
@@ -62,7 +127,7 @@ export class TunnelRunner {
 }
 /** Answers one request. Both the worker and the page use this. */
 export function serve(runner: TunnelRunner | null, ask: Ask): { runner: TunnelRunner | null; frame: Frame | null } {
-  if (ask.kind === 'start') return { runner: new TunnelRunner(ask.speed, ask.shape, ask.seed), frame: null };
+  if (ask.kind === 'start') return { runner: new TunnelRunner(ask.speed, ask.shape, ask.seed, ask.grown), frame: null };
   if (ask.kind === 'speed') runner?.speed(ask.speed);
   if (ask.kind === 'wall') runner?.wall(ask.x, ask.y, ask.radius, ask.solid);
   return { runner, frame: ask.kind === 'run' && runner ? runner.run(ask.steps) : null };
