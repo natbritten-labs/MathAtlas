@@ -64,10 +64,27 @@ describe('equations on a grid', () => {
       const a = Math.exp(-((x - 16) ** 2 + (y - 16) ** 2) / 30);
       return [a * Math.cos(x), a * Math.sin(x)];
     });
-    stepField(f, QUANTUM, [0.1, 0.05], 1);
+    for (let i = 0; i < 32 * 32; i++) f.material.set([i % 32 === 20 ? 3 : 0, 0, 0, (i % 32 % 2) + 2 * (Math.floor(i / 32) % 2)], 4 * i);
+    stepField(f, QUANTUM, [0.28, 0.28], 1);
     const before = total(f, 2);
-    stepField(f, QUANTUM, [0.1, 0.05], 2000);
-    expect(total(f, 2) / before).toBeCloseTo(1, 1);
+    stepField(f, QUANTUM, [0.28, 0.28], 2000);
+    expect(total(f, 2) / before).toBeCloseTo(1, 4);
+  });
+  it('Schrödinger: a plane wave keeps its clock, twice as well with steps half as long', () => {
+    const n = 32;
+    const k = (2 * Math.PI * 3) / n;
+    const miss = (dt: number) => {
+      const f = fill(n, n, (x) => [Math.cos(k * x), Math.sin(k * x)]);
+      for (let i = 0; i < n * n; i++) f.material.set([0, 0, 0, (i % n % 2) + 2 * (Math.floor(i / n) % 2)], 4 * i);
+      stepField(f, QUANTUM, [dt, dt], Math.round(5.6 / dt));
+      const angle = -5.6 * (2 - 2 * Math.cos(k));
+      let worst = 0;
+      for (let x = 0; x < n; x++) worst = Math.max(worst, Math.hypot(f.state[4 * x] - Math.cos(k * x + angle), f.state[4 * x + 1] - Math.sin(k * x + angle)));
+      return worst;
+    };
+    const [a, b] = [miss(0.28), miss(0.14)];
+    expect(a).toBeLessThan(0.05);
+    expect(a / b).toBeGreaterThan(3.4);
   });
   it('un-mixing keeps the mixture and separates it; a flame front stays lively and bounded', () => {
     const f = fill(32, 32, (x, y) => [0.1 * Math.sin(1.3 * x) * Math.cos(0.9 * y) + 0.05 * Math.sin(0.4 * x)]);

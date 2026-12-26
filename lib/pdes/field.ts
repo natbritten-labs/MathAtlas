@@ -248,29 +248,58 @@ export const EXCITABLE: Rule = {
   return vec4(c.x + P[0] * pull + P[1] / P[4] * c.x * (1.0 - c.x) * (c.x - (c.y + P[3]) / P[2]), c.y + P[1] * (c.x - c.y), c.zw);`,
 };
 
+/** The turn that one pass gives to the difference of two partners, kept because it is the same for a whole grid. */
+const turn = { angle: NaN, a: 0, b: 0 };
 /**
- * Schrödinger's equation i ψ_t = −Δψ + Vψ, real part x and imaginary part y taken in turn (Visscher 1991). P = [dt/h², dt]. Material x is V.
- * Stable while dt/h² is below about 1/4. In state z stands |ψ|².
+ * Schrödinger's equation i ψ_t = −Δψ + Vψ, real part x and imaginary part y. The Laplacian is a sum of bonds between two neighbours. Every pass takes a
+ * quarter of the bonds, no two of which share a cell, and solves each pair exactly: the sum of the partners stays, their difference turns. The potential
+ * turns every cell by itself in the middle. So each pass is unitary, whatever the step, and the total of |ψ|² changes by rounding only. The order of the
+ * passes is the same forwards and backwards, which makes the step accurate to second order.
+ * P = [dt/h², dt]. Material x is V, and w is (column mod 2) + 2 (row mod 2); both sides of the grid must be even. In state z stands |ψ|².
  */
 export const QUANTUM: Rule = {
   name: 'quantum',
   edge: 'wrap',
-  passes: 2,
+  passes: 7,
   cell: (u, m, c, n, s, e, w, p, pass, out) => {
-    const from = pass === 0 ? 1 : 0;
-    const v = u[c + from];
-    const h = -p[0] * (u[n + from] + u[s + from] + u[e + from] + u[w + from] - 4 * v) + p[1] * m[c] * v;
-    const re = pass === 0 ? u[c] + h : u[c];
-    const im = pass === 0 ? u[c + 1] : u[c + 1] - h;
+    const across = pass < 2 || pass > 4;
+    const odd = pass % 2 === 1;
+    const second = (across ? m[c + 3] % 2 : m[c + 3] >> 1) === 1;
+    const o = across ? (second === odd ? e : w) : second === odd ? s : n;
+    const angle = p[0] * (pass === 3 ? 2 : 1);
+    if (turn.angle !== angle) Object.assign(turn, { angle, a: (Math.cos(angle) - 1) / 2, b: -Math.sin(angle) / 2 });
+    let [re, im, qr, qi] = [u[c], u[c + 1], u[o], u[o + 1]];
+    const v = pass === 3 ? m[c] : 0;
+    const v2 = pass === 3 ? m[o] : 0;
+    const [cv, sv] = v ? [Math.cos(0.5 * p[1] * v), Math.sin(0.5 * p[1] * v)] : [1, 0];
+    if (v) [re, im] = [re * cv + im * sv, im * cv - re * sv];
+    if (v2) {
+      const [c2, s2] = [Math.cos(0.5 * p[1] * v2), Math.sin(0.5 * p[1] * v2)];
+      [qr, qi] = [qr * c2 + qi * s2, qi * c2 - qr * s2];
+    }
+    const [dr, di] = [re - qr, im - qi];
+    re += turn.a * dr - turn.b * di;
+    im += turn.a * di + turn.b * dr;
+    if (v) [re, im] = [re * cv + im * sv, im * cv - re * sv];
     out[c] = re;
     out[c + 1] = im;
     out[c + 2] = re * re + im * im;
     out[c + 3] = u[c + 3];
   },
-  glsl: `vec4 lap = n + s + e + w - 4.0 * c;
-  vec2 q = c.xy;
-  if (pass == 0) q.x += -P[0] * lap.y + P[1] * mc.x * c.y;
-  else q.y -= -P[0] * lap.x + P[1] * mc.x * c.x;
+  glsl: `bool across = pass < 2 || pass > 4;
+  bool odd = pass % 2 == 1;
+  int k = int(mc.w + 0.5);
+  bool second = (across ? k % 2 : k / 2) == 1;
+  bool ahead = second == odd;
+  vec4 o = across ? (ahead ? e : w) : (ahead ? s : n);
+  float vo = across ? 0.0 : (ahead ? ms.x : mn.x);
+  float angle = P[0] * (pass == 3 ? 2.0 : 1.0);
+  vec2 f = vec2(cos(angle) - 1.0, -sin(angle)) / 2.0;
+  float half1 = pass == 3 ? 0.5 * P[1] * mc.x : 0.0, half2 = pass == 3 ? 0.5 * P[1] * vo : 0.0;
+  mat2 t1 = mat2(cos(half1), -sin(half1), sin(half1), cos(half1)), t2 = mat2(cos(half2), -sin(half2), sin(half2), cos(half2));
+  vec2 q = t1 * c.xy;
+  vec2 d = q - t2 * o.xy;
+  q = t1 * (q + vec2(f.x * d.x - f.y * d.y, f.x * d.y + f.y * d.x));
   return vec4(q, dot(q, q), c.w);`,
 };
 
@@ -340,7 +369,7 @@ export function sampleField(nx: number, ny: number): Field {
     for (let x = 0; x < nx; x++) {
       const at = 4 * (y * nx + x);
       f.state.set([0.5 + 0.4 * Math.sin(0.7 * x + 0.4 * y), 0.3 + 0.2 * Math.cos(0.5 * x - 0.6 * y), 0.1, 0], at);
-      f.material.set([x === 5 && y < ny - 4 ? 0 : 1 - 0.5 * ((x + y) % 2), x < 2 ? 0.05 : 0, x === 9 && y === 7 ? 0.5 : 0, 0], at);
+      f.material.set([x === 5 && y < ny - 4 ? 0 : 1 - 0.5 * ((x + y) % 2), x < 2 ? 0.05 : 0, x === 9 && y === 7 ? 0.5 : 0, (x % 2) + 2 * (y % 2)], at);
     }
   return f;
 }
