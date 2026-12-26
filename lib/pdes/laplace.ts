@@ -134,3 +134,25 @@ export function leapInCube(start: ArrayLike<number>, gauss: () => number, near =
 }
 /** Bell-shaped random numbers from even ones. */
 export const gaussian = (random: () => number) => () => Math.sqrt(-2 * Math.log(1 - random())) * Math.cos(2 * Math.PI * random());
+
+/**
+ * The chance that a wanderer in the cube [−1, 1]^d, starting at height `x` on the first axis and in the middle of all others, leaves through the face x₁ = 1. The axes
+ * are independent, so it is the integral over time of the flow through that face times the chances of not yet having left along the others. In the middle it is 1/(2d).
+ */
+export function hotFace(d: number, x: number): number {
+  let s = 0;
+  const n = 700;
+  const [a, b] = [Math.log(2e-3), Math.log(12)];
+  for (let i = 0; i <= n; i++) {
+    const t = Math.exp(a + ((b - a) * i) / n);
+    let [flow, stay] = [0, 0];
+    for (let k = 1; k < 90; k++) {
+      const e = Math.exp(-((k * Math.PI) ** 2 * t) / 4);
+      if (e < 1e-18) break;
+      flow += ((k * Math.PI) / 2) * (k % 2 ? 1 : -1) * Math.sin((k * Math.PI * (x + 1)) / 2) * e;
+      if (k % 2) stay += (4 / (Math.PI * k)) * (k % 4 === 1 ? 1 : -1) * e;
+    }
+    s += (i === 0 || i === n ? 0.5 : 1) * flow * Math.min(1, Math.max(0, stay)) ** (d - 1) * t;
+  }
+  return (s * (b - a)) / n;
+}

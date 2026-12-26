@@ -15,7 +15,7 @@ describe('heat', () => {
     expect(bellLog(1000, 0.1)).toBeLessThan(-1e6);
   });
   it('never makes a new record while the ends are held, but may with a heater', () => {
-    let u = Float64Array.from({ length: 41 }, (_, i) => Math.sin(i * 1.7) * 0.6);
+    let u: Float64Array = Float64Array.from({ length: 41 }, (_, i) => Math.sin(i * 1.7) * 0.6);
     const top = Math.max(...u, 0.4);
     for (let k = 0; k < 50; k++) {
       u = holdEnds(u, 3, 0.4, -0.2);

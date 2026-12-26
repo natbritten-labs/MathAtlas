@@ -142,7 +142,7 @@ export function gpuEngine(canvas: HTMLCanvasElement, rule: Rule, nx: number, ny:
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, w, h, 0, gl.RGBA, gl.FLOAT, data);
     }
   };
-  const use = (p: WebGLProgram) => {
+  const bind = (p: WebGLProgram) => {
     gl.useProgram(p);
     gl.uniform1i(gl.getUniformLocation(p, 'state'), 0);
     gl.uniform1i(gl.getUniformLocation(p, 'material'), 1);
@@ -176,7 +176,7 @@ export function gpuEngine(canvas: HTMLCanvasElement, rule: Rule, nx: number, ny:
     step(p, n) {
       const prog = program(stepSource(rule));
       if (!prog || gl.isContextLost()) return;
-      use(prog);
+      bind(prog);
       const twelve = new Float32Array(12);
       twelve.set(p.slice(0, 12));
       gl.uniform1fv(gl.getUniformLocation(prog, 'P'), twelve);
@@ -193,7 +193,7 @@ export function gpuEngine(canvas: HTMLCanvasElement, rule: Rule, nx: number, ny:
       const prog = program(DAB);
       if (!prog || gl.isContextLost()) return;
       const once = (from: WebGLTexture, to: WebGLTexture, colour: readonly number[], weight: readonly number[]) => {
-        use(prog);
+        bind(prog);
         gl.uniform1i(gl.getUniformLocation(prog, 'target'), 0);
         gl.uniform4f(gl.getUniformLocation(prog, 'line'), d.from[0], d.from[1], d.to[0], d.to[1]);
         gl.uniform1f(gl.getUniformLocation(prog, 'radius'), d.radius);
@@ -227,7 +227,7 @@ export function gpuEngine(canvas: HTMLCanvasElement, rule: Rule, nx: number, ny:
         gl.bindTexture(gl.TEXTURE_2D, colours);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 256, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, look.colours);
       }
-      use(prog);
+      bind(prog);
       gl.uniform1i(gl.getUniformLocation(prog, 'colours'), 2);
       gl.activeTexture(gl.TEXTURE2);
       gl.bindTexture(gl.TEXTURE_2D, colours);

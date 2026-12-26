@@ -933,6 +933,19 @@ export function TDAIcon({ className = '', size = 32 }: IconProps) {
 }
 
 /**
+ * Partial Differential Equations - A bump sinking and spreading
+ */
+export function PartialDifferentialEquationsIcon({ className = '', size = 32 }: IconProps) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
+      <path d="M3,26 C11,26 12,5 16,5 S21,26 29,26" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeDasharray="3 2.4" />
+      <path d="M3,25 C9,24 11,12 16,12 S23,24 29,25" className="stroke-indigo-400" strokeWidth="2" strokeLinecap="round" />
+      <path d="M3,22.5 C9,21 12,18 16,18 S23,21 29,22.5" className="stroke-indigo-500" strokeWidth="2.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/**
  * Differential Equations - Flow field / phase portrait icon
  */
 export function DiffEquationsIcon({ className = '', size = 32 }: IconProps) {
@@ -3289,6 +3302,7 @@ export const MODULE_ICONS: Record<ModuleId, (props: IconProps) => React.JSX.Elem
   'category-theory': CategoryTheoryIcon,
   'tda': TDAIcon,
   'diff-equations': DiffEquationsIcon,
+  'partial-differential-equations': PartialDifferentialEquationsIcon,
   'probability': ProbabilityIcon,
   'representation-theory': RepresentationTheoryIcon,
   'symmetry': SymmetryIcon,

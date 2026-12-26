@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { drape, gaussian, leapInCube, leaps, paste, solveBoard } from '@/lib/pdes/laplace';
+import { drape, gaussian, hotFace, leapInCube, leaps, paste, solveBoard } from '@/lib/pdes/laplace';
 import { harmonicSolver, meshOf } from '@/lib/pdes/mesh';
 import { SHAPES } from '@/lib/pdes/drums';
 import { allowed, images, newYard, plume, potential, pushed, suspects, type Room } from '@/lib/pdes/sources';
@@ -65,6 +65,17 @@ describe('walkers', () => {
       s += x * x - y * y;
     }
     expect(s / 20000).toBeCloseTo(0.21, 1);
+  });
+  it('know the exact chance of leaving a cube through one face', () => {
+    for (const d of [2, 3, 7, 30]) expect(hotFace(d, 0) * 2 * d).toBeCloseTo(1, 4);
+    // On a square the same number comes from sines and hyperbolic sines.
+    let s = 0;
+    for (let k = 1; k < 40; k += 2) s += (4 / (Math.PI * k)) * Math.sin((k * Math.PI) / 2) * (Math.sinh((k * Math.PI * 1.4) / 2) / Math.sinh(k * Math.PI));
+    expect(hotFace(2, 0.4)).toBeCloseTo(s, 4);
+    const g = gaussian(rng.uniform);
+    let hits = 0;
+    for (let k = 0; k < 4000; k++) if (leapInCube([0.5, 0, 0, 0, 0], g)[0] > 0.9999) hits++;
+    expect(Math.abs(hits / 4000 - hotFace(5, 0.5))).toBeLessThan(0.03);
   });
   it('and in a cube of twenty dimensions', () => {
     const start = Float64Array.from({ length: 20 }, (_, i) => (i === 0 ? 0.6 : i === 1 ? 0.2 : 0));

@@ -195,7 +195,7 @@ export function lowestModes(a: Sparse, m: Sparse, count: number): { values: numb
     seed = (seed * 1103515245 + 12345) % 2147483648;
     return seed / 2147483648 - 0.5;
   };
-  let v = Float64Array.from({ length: n }, noise);
+  let v: Float64Array = Float64Array.from({ length: n }, noise);
   for (let k = 0; k < size; k++) {
     for (let twice = 0; twice < 2; twice++)
       for (let j = 0; j < basis.length; j++) {
