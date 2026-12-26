@@ -1,0 +1,7 @@
+Suppose that you play a recording of something chaotic to a machine, and you do not tell the machine what it is. Could it go on by itself, when the recording stops?
+
+In the first demo, a small network listens to Lorenz's equations. Its nodes are linked at random, and those links are never changed. The recording goes in, and the nodes ripple, like water in a bucket when you tap the side. The machine learns only one thing, which is how to read the next value from the ripples. Then we cut the recording off. The dashed purple line is the network, all alone. It stays on the yellow line for a while, sometimes for a long while, and then it leaves, because chaos cannot be cheated. But look at the two shapes underneath. Even after its forecast has failed, the network dreams the right kind of storm. With only fifteen nodes, it does not.
+
+The second demo does the same with a real circuit. Those green voltages were measured on a workbench. Nobody told the network what a transistor is. It does less well here, since real wires are noisy, but it has clearly caught something of the rule.
+
+The last demo asks for more than a forecast. It asks for the law. The machine gets a cloud of noisy points and a list of ten terms that might be in each equation, and it looks for the shortest answer. And out come the equations that Lorenz wrote down in nineteen sixty-three, term by term. Teal terms are right. Turn the noise up, and orange ones creep in that have no business there. Then the machine needs a longer recording, or a person who knows what to leave off the list.

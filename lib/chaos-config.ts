@@ -22,7 +22,7 @@ export const CHAOS_PAGES: ChaosPageInfo[] = [
   { slug: 'what-stays-predictable', title: 'What Stays Predictable', shortTitle: 'Predictable', description: 'Lose the weather and keep the climate, draw a rule and foretell its long run, and find the true path beside a wrong one', demoCount: 3 },
   { slug: 'taming-chaos', title: 'Taming Chaos', shortTitle: 'Taming', description: 'Hold a chaotic orbit still with tiny nudges, hide a message in chaos and see it read by someone without the key, and steer by almost nothing', demoCount: 3 },
   { slug: 'falling-into-step', title: 'Falling into Step', shortTitle: 'In Step', description: 'Bring a field of fireflies into time, find the moment when a crowd begins to agree, and split a ring into order and disorder', demoCount: 3 },
-  { slug: 'mixing', title: 'Mixing by Stirring', shortTitle: 'Mixing', description: 'Stir dye with two rods, take your own strokes back, and braid three rods so that no fluid can escape being stretched', demoCount: 3 },
+  { slug: 'mixing', title: 'Mixing by Stirring', shortTitle: 'Mixing', description: 'Stir dye with two rods, take your own strokes back, and braid three rods so that any fluid must be stretched', demoCount: 3 },
   { slug: 'machines-that-learn-chaos', title: 'Machines That Learn Chaos', shortTitle: 'Learning', description: 'Teach a small network to foretell Lorenz’s equations and a real circuit, then have the equations themselves read out of noisy data', demoCount: 3 },
   { slug: 'what-we-dont-know', title: 'What We Don’t Know', shortTitle: 'Open Questions', description: 'Compare what computers see with what has been proved, hunt for calm windows beside Hénon’s famous numbers, and see what was claimed in 2026', demoCount: 2 },
 ];

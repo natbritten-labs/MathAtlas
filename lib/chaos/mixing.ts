@@ -39,9 +39,9 @@ export interface Dye {
 export function pour(count: number, rng: Rng, dyed: (x: number, y: number) => boolean = (_, y) => y > 0): Dye {
   const d: Dye = { x: new Float64Array(count), y: new Float64Array(count), tint: new Uint8Array(count) };
   for (let i = 0; i < count; i++) {
-    // Even spread over the dish, by strips of a sunflower with a little jitter.
+    // One speck in each of `count` rings of equal area.
     const r = Math.sqrt((i + rng.uniform()) / count) * 0.998;
-    const a = 2.399963229728653 * i;
+    const a = 2 * Math.PI * rng.uniform();
     d.x[i] = r * Math.cos(a);
     d.y[i] = r * Math.sin(a);
     d.tint[i] = dyed(d.x[i], d.y[i]) ? 1 : 0;

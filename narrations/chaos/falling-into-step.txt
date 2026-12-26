@@ -1,0 +1,7 @@
+On some river banks in South-East Asia, whole trees full of fireflies flash together, on and off, as if somebody had a switch. Nobody does. So who gives the beat?
+
+The first demo has a few hundred fireflies in a dark meadow. Each one flashes at its own pace. When it sees a flash close by, it hurries a little, and flashes slightly earlier than it would have. At first they flicker at random. Then small groups form. Then the groups swallow each other, and the yellow bars below rise together. Tap the meadow to startle some of them, and watch the others bring them back.
+
+The second demo asks how strong the pull has to be. Four hundred runners go round a track, some fast and some slow, and each leans toward the average of all. Turn the pull up from nothing. For a long while, nothing happens. The yellow arrow only trembles. Then, at one, a teal crowd forms, and it grows, because the larger it is, the more it attracts. Order does not come little by little. It has a beginning, much like water that starts to freeze.
+
+The last demo is stranger. On this ring, all the clocks are exactly alike, and all have the same kind of neighbours. You would think that they must all agree, or all disagree. But look. The teal part keeps perfect time, and the purple part runs wild, side by side, and nothing marks the border. This was discovered on a computer in two thousand and two, and it was named a chimera, after the monster that is part lion, part goat, and part snake. If you raise the slider too far, the monster dies, and the whole ring falls into step.
