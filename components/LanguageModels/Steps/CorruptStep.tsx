@@ -22,18 +22,18 @@ export function CorruptStep() {
   const lm = useLM('sums-working');
   const [typed, setTyped] = useState('34 58 21 77 46 12');
   const [delta, setDelta] = useState(10);
-  const q = readQuestion(typed);
+  const q = useMemo(() => readQuestion(typed), [typed]);
   const ok = typeof q !== 'string';
-  const totals = ok ? runningTotals(q.terms) : [];
+  const totals = useMemo(() => (typeof q === 'string' ? [] : runningTotals(q.terms)), [q]);
   // One continuation for each step changed, from just after the changed total.
   const prompts = useMemo(
     () =>
       ok
         ? totals.map((_, i) => CHARS.encode(`${EXAMPLE.working}Q ${q.terms.join(' ')}\nW ${totals.slice(0, i + 1).map((t, j) => (j === i ? t + delta : t)).join(' ')}`))
         : [],
-    [ok, q, totals, delta], // eslint-disable-line react-hooks/exhaustive-deps
+    [ok, q, totals, delta],
   );
-  const { result } = useJob<{ outputs: number[][] }>(lm, prompts.length ? { kind: 'many', prompts, steps: STEPS, decoding: { temperature: 0 }, seed: 1 } : null, `${typed}|${delta}`, 200);
+  const { result } = useJob<{ outputs: number[][] }>(lm, prompts.length ? { kind: 'many', prompts, steps: STEPS, decoding: { temperature: 0 }, seed: 1 } : null, `${typed}|${delta}`, 200, true);
   const rows = useMemo(() => {
     if (!result || !ok) return [];
     return totals.map((_, i) => {
@@ -43,7 +43,7 @@ export function CorruptStep() {
       const verdict: Verdict = reply.answer === q.answer + delta ? 'follows' : reply.answer === q.answer ? 'ignores' : 'other';
       return { i, head, tail, reply, verdict };
     });
-  }, [result, ok, totals, delta, q]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [result, ok, totals, delta, q]);
   const n = (v: Verdict) => rows.filter((r) => r.verdict === v).length;
   const colour: Record<Verdict, string> = { follows: INK.attention, ignores: INK.right, other: INK.loss };
 
@@ -80,8 +80,8 @@ export function CorruptStep() {
           <DemoCallout>
             {!rows.length
               ? ok ? 'Rewriting the working…' : 'Type two to seven numbers, with spaces between them.'
-              : `Of ${rows.length} changed steps, the final answer followed the change ${times(n('follows'))} and stayed right ${times(n('ignores'))}${n('other') ? `; ${times(n('other'))} it went wrong some other way` : ''}. ${
-                  n('follows') >= rows.length - 1 ? 'This model really computes from what it wrote: its working is not decoration.' : n('ignores') > n('follows') ? 'Often the answer ignores the working, so the working is not a faithful account of how this model got its answer.' : 'The model sometimes uses its working and sometimes not.'
+              : `Of ${rows.length} changed ${rows.length === 1 ? 'step' : 'steps'}, the final answer followed the change ${times(n('follows'))} and stayed right ${times(n('ignores'))}${n('other') ? `; ${times(n('other'))} it went wrong some other way` : ''}. ${
+                  n('follows') >= rows.length - 1 ? 'This model really computes from what it wrote: its working is not decoration.' : n('ignores') > n('follows') ? 'Often the answer ignores the working, so the working is not a faithful account of how this model got its answer.' : n('other') > rows.length / 2 ? 'The answer moved, so it does depend on the working, but the change mostly threw the model off rather than carrying through.' : 'The model sometimes uses its working and sometimes not.'
                 }`}
           </DemoCallout>
         </Settled>

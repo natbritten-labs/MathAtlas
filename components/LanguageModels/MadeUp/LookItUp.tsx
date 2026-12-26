@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote } from '@/components/shared/DemoControls';
-import { note, truth, type Person } from '@/lib/language-models/facts';
+import { note, type Person } from '@/lib/language-models/facts';
 import { makeRandom } from '@/lib/quantum-mechanics/random';
 import { Board, Caption, ModelGate, TextField, probText, Settled } from '../shared/Kit';
 import { INK } from '../shared/palette';
@@ -28,7 +28,7 @@ export function LookItUp() {
   const lm = useLM('facts');
   const meta = lm.info?.meta as { people?: Person[]; towns?: string[] } | undefined;
   const unseen = useMemo(() => (meta?.people ?? []).filter((p) => p.count === 0).slice(0, N), [meta]);
-  const towns = meta?.towns ?? [];
+  const towns = useMemo(() => meta?.towns ?? [], [meta]);
   const prompts = useMemo(() => {
     if (!unseen.length || !towns.length) return [];
     const r = makeRandom(4);

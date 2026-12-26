@@ -73,9 +73,11 @@ export function LogitAttribution() {
                 </>
               );
               return p.head !== undefined ? (
-                <button key={p.key} role="listitem" type="button" className="flex w-full items-center gap-2 rounded px-1 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-yellow-300" onClick={() => setChosen(p.head === head ? null : p.head!)} aria-pressed={p.head === head} aria-label={`${p.label}: ${p.value.toFixed(2)}. Press to switch it off.`}>
+                <div key={p.key} role="listitem">
+                <button type="button" className="flex w-full items-center gap-2 rounded px-1 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-yellow-300" onClick={() => setChosen(p.head === head ? null : p.head!)} aria-pressed={p.head === head} aria-label={`${p.label}: ${p.value.toFixed(2)}. Press to switch it off.`}>
                   {row}
                 </button>
+                </div>
               ) : (
                 <div key={p.key} role="listitem" className="flex items-center gap-2 px-1">
                   {row}
@@ -94,7 +96,7 @@ export function LogitAttribution() {
               ? 'Adding up the parts…'
               : `The ${pieces.length} bars add up to ${sum.toFixed(2)}, and the model’s score for ${name(target)} is ${c.logit.toFixed(2)}: the split is exact. The biggest single push comes from ${top.label} (+${top.value.toFixed(2)}).${
                   sel && Number.isFinite(total)
-                    ? ` Switching off ${sel.label} ${Math.abs(total) < 0.005 ? 'leaves the score as it was' : `${total > 0 ? 'lowers' : 'raises'} the score by ${Math.abs(total).toFixed(2)}`}, against a direct share of ${(Math.abs(direct) < 0.005 ? 0 : direct).toFixed(2)}. ${Math.abs(total - direct) < 0.25 ? 'Here the two nearly agree: little of what this head writes is reused by later layers.' : 'They differ because later layers read what this head wrote and react to its absence, so a head’s direct share is not its whole effect.'}`
+                    ? ` Switching off ${sel.label} ${Math.abs(total) < 0.005 ? 'leaves the score as it was' : `${total > 0 ? 'lowers' : 'raises'} the score by ${Math.abs(total).toFixed(2)}`}, against a direct share of ${(Math.abs(direct) < 0.005 ? 0 : direct).toFixed(2)}. ${Math.abs(total - direct) < 0.25 ? 'Here the two nearly agree: little of what this head writes is reused later.' : 'They differ because later parts of the model read what this head wrote and react to its absence, so a head’s direct share is not its whole effect.'}`
                     : ' Press a head’s bar to test its share by switching it off.'
                 }`}
           </DemoCallout>

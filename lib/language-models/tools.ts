@@ -4,7 +4,7 @@
  * adds a RESULT line; the model reads that and writes the answer.
  */
 
-export type ToolName = 'add' | 'times';
+type ToolName = 'add' | 'times';
 export interface Call {
   tool: ToolName;
   x: number;

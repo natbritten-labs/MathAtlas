@@ -26,6 +26,7 @@ export function WhyItMakesThingsUp() {
     chosen.length ? { kind: 'many', prompts: chosen.map((p) => ask('', p.name, kind)), steps: STEPS, decoding: { temperature: 0 }, seed: 1, stop: STOP } : null,
     `${seed}|${kind}`,
     50,
+    true,
   );
   const graded = useMemo(() => (result ? grade(chosen, kind, result.outputs, result.probs) : []), [result, chosen, kind]);
   const groups = [...new Set(chosen.map((p) => p.count))].sort((a, b) => a - b);

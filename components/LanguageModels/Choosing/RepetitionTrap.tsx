@@ -4,7 +4,6 @@ import React, { useMemo, useState } from 'react';
 import { DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import type { Decoding } from '@/lib/language-models/sampling';
 import { Board, Caption, ModelGate, TextField, TokenStrip, Settled } from '../shared/Kit';
-import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 
 const STEPS = 120;
