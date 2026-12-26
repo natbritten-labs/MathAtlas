@@ -43,6 +43,8 @@ export default function OptimizationOverview() {
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
+        <ModuleLink href="/convexity-and-polytopes">Convexity and Polytopes</ModuleLink>
+        {' '}for the shapes that linear programs climb,{' '}
         <ModuleLink href="/linear-algebra">
           Linear Algebra
         </ModuleLink>

@@ -73,6 +73,8 @@ export default function GeometryOverview() {
       </p>
       <p className="text-sm text-muted-foreground mt-3">
         See also:{' '}
+        <ModuleLink href="/convexity-and-polytopes">Convexity and Polytopes</ModuleLink>
+        {' '}for solids, from the cube to the fourth dimension,{' '}
         <ModuleLink href="/proof-techniques">Proof Techniques</ModuleLink>
         {' '}for how a proof is built,{' '}
         <ModuleLink href="/functions">Functions and Their Graphs</ModuleLink>

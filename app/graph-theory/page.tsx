@@ -70,6 +70,7 @@ export default function GraphTheoryOverview() {
         <ModuleLink href="/linear-algebra">Linear Algebra</ModuleLink> for eigenvalues and vectors,{' '}
         <ModuleLink href="/four-color-theorem">The Four Color Theorem</ModuleLink> for the most famous question about maps,{' '}
         <ModuleLink href="/ramsey-theory">Ramsey Theory</ModuleLink> for the order that no large graph avoids,{' '}
+        <ModuleLink href="/convexity-and-polytopes">Convexity and Polytopes</ModuleLink> for the solids whose corners and edges form graphs,{' '}
         <ModuleLink href="/topology">Topology</ModuleLink> for surfaces, and{' '}
         <ModuleLink href="/probability">Probability</ModuleLink> for random walks and chance.
       </p>
