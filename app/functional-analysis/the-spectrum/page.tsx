@@ -34,7 +34,7 @@ export default function TheSpectrumPage() {
           <p>If |λ| is more than ‖<em>T</em>‖, take <em>A</em> = <em>T</em> ⁄ λ. Then λ − <em>T</em> = λ(1 − <em>A</em>) can be undone, so λ isn’t in the spectrum.</p>
           <p>If λ isn’t in the spectrum, let <em>R</em> be the inverse of <em>T</em> − λ. For a nearby μ, <em>T</em> − μ = (<em>T</em> − λ)(1 − (μ − λ)<em>R</em>), and as soon as |μ − λ| ‖<em>R</em>‖ is less than 1 both factors can be undone. So everything near λ is outside the spectrum too, which means that the spectrum is closed.</p>
         </TheoremProof>
-        <Prose>When complex numbers are allowed, the spectrum of a bounded operator is never empty. The proof runs through complex analysis: without spectrum the inverse of <em>T</em> − λ would be a bounded function of λ on the whole plane with a derivative everywhere, and those are all constant.</Prose>
+        <Prose>When complex numbers are allowed, the spectrum of a bounded operator on a Banach space other than 0 is never empty. The proof runs through complex analysis: without spectrum the inverse of <em>T</em> − λ would be a bounded function of λ on the whole plane with a derivative everywhere, and those are all constant. Far from 0 this inverse shrinks to nothing, so the constant would be 0, and 0 is no inverse of anything.</Prose>
       </DemoSection>
 
       <DemoSection title="Pull the Walls Apart" try="Choose a landscape and lengthen the box. Which levels stay put, and which run together?" demo={<GrowingBoxDemo />} minHeight={1050}>

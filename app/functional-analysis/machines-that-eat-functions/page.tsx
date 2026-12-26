@@ -36,7 +36,7 @@ export default function MachinesThatEatFunctionsPage() {
       </DemoSection>
 
       <DemoSection title="One Matrix, Many Norms" try="Drag the two columns of the matrix, then slide p and watch the norm against the dashed line." demo={<PlaneNormDemo />} minHeight={950}>
-        <Prose>How much a machine stretches depends on how length is measured on the way in and on the way out. For the diamond and the square the answer can be read off the matrix: the largest column sum and the largest row sum. For the round ball in between it takes more work.</Prose>
+        <Prose>How much a machine stretches depends on how length is measured on the way in and on the way out. For the diamond and the square the answer can be read off the matrix: the largest column sum and the largest row sum, with every entry counted by its size and without its sign. For the round ball in between it takes more work.</Prose>
         <Formula><span className="font-sans">‖</span><em>T</em><span className="font-sans">‖</span><sub><em>p</em></sub> ≤ <span className="font-sans">‖</span><em>T</em><span className="font-sans">‖</span><sub>1</sub><sup>1⁄<em>p</em></sup> · <span className="font-sans">‖</span><em>T</em><span className="font-sans">‖</span><sub>∞</sub><sup>1 − 1⁄<em>p</em></sup></Formula>
         <Prose>This is the simplest case of a theorem of Marcel Riesz and Olof Thorin. Check two easy cases and get all those between them for free. In that way a hard estimate for functions is often replaced by two that take a line each.</Prose>
       </DemoSection>
