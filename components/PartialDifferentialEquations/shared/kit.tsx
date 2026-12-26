@@ -52,7 +52,7 @@ export function Scale({ colours, from, to }: { colours: Uint8Array; from: React.
   return (
     <span className="inline-flex items-center gap-2 text-xs text-muted-foreground">
       <span>{from}</span>
-      <span aria-hidden className="inline-block h-2.5 w-28 rounded-full border border-white/10" style={{ background: `linear-gradient(90deg, ${stops})` }} />
+      <span aria-hidden className="inline-block h-2.5 w-28 rounded-full border border-white/10" style={{ background: `linear-gradient(90deg, ${stops}) border-box` }} />
       <span>{to}</span>
     </span>
   );
