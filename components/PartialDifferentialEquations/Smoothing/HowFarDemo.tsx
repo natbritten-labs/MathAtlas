@@ -55,7 +55,7 @@ export function HowFarDemo() {
             ? 'Here the two laws really disagree: the heat equation puts noticeable warmth where a signal with a speed limit has not arrived yet. That happens only within a time comparable to the delay, which in metals is far below a billionth of a second.'
             : 'The heat equation never reaches zero, however far you look. But it falls so steeply that a better thermometer hardly sees farther: twice the decimals give about 1.4 times the distance.'}
         </Callout>
-        <DemoNote>One unit of heat, spreading rate 1. The telegraph equation is τu_tt + u_t = u_xx, and its signals travel at 1/√τ. Its two sharp fronts, which carry a share exp(−t/2τ) of the heat, are marked by the dotted line only.</DemoNote>
+        <DemoNote>One unit of heat, spreading rate 1. The telegraph equation is τu<sub>tt</sub> + u<sub>t</sub> = u<sub>xx</sub>, and its signals travel at 1/√τ. Its two sharp fronts, which carry a share exp(−t/2τ) of the heat, are marked by the dotted line only.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

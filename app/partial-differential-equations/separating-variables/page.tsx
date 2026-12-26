@@ -32,7 +32,7 @@ export default function SeparatingVariablesPage() {
 
       <Part title="The Still Lines Come Apart" intro="Mix two patterns of a square drum that have the same pitch. Watch every crossing open up." demo={<StillLinesDemo />} minHeight={1200}>
         <Prose>
-          On a square drum the patterns are sin(mπx)·sin(nπy), with a pitch given by m² + n². Different pairs can give the same sum: 65 is 1² + 8² and also 4² + 7². Then every mixture of them is a pattern of the same pitch, and its still lines need not follow the grid any more. Ernst Chladni made such lines visible with sand on metal plates in the 1780s. (Plates are stiff and obey another equation.)
+          On a square drum the patterns are sin(mπx)·sin(nπy), with a pitch given by m<sup>2</sup> + n<sup>2</sup>. Different pairs can give the same sum: 65 is 1<sup>2</sup> + 8<sup>2</sup> and also 4<sup>2</sup> + 7<sup>2</sup>. Then every mixture of them is a pattern of the same pitch, and its still lines need not follow the grid any more. Ernst Chladni made such lines visible with sand on metal plates in the 1780s. (Plates are stiff and obey another equation.)
         </Prose>
         <Fact kind="Theorem" name="Courant’s nodal theorem, 1923">
           List the patterns of a bounded connected drum by pitch, λ<sub>1</sub> &lt; λ<sub>2</sub> ≤ λ<sub>3</sub> ≤ …. The still lines of a pattern that belongs to λ<sub>k</sub> cut the drum into at most k parts.
@@ -51,7 +51,7 @@ export default function SeparatingVariablesPage() {
         </Prose>
         <Drawer title="When can variables be separated?">
           <p>The equation must be linear, or else products cannot be added up. Its coefficients must not mix the variables. And the edge must lie along lines on which one variable is constant: rectangles in x and y, discs in polar coordinates, balls in spherical ones.</p>
-          <p>For Laplace’s equation and its relatives in three-dimensional space, Luther Eisenhart showed in 1934 that eleven systems of coordinates do the job for Δu + k²u = 0. That is the whole list.</p>
+          <p>For Laplace’s equation and its relatives in three-dimensional space, Luther Eisenhart showed in 1934 that eleven systems of coordinates do the job for Δu + k<sup>2</sup>u = 0. That is the whole list.</p>
         </Drawer>
       </Part>
 

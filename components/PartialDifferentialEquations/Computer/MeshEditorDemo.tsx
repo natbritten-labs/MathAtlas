@@ -122,7 +122,7 @@ export function MeshEditorDemo() {
               ? `With ${points.length} points your mesh beats the even one of ${rival.n}. The points are where the answer bends hardest.`
               : 'The error glows round the corner that sticks into the room. Put more triangles there. The button “where in doubt” finds the spot without knowing the answer: it looks for triangles whose slopes do not fit their neighbours’.'}
         </Callout>
-        <DemoNote>Laplace’s equation with straight pieces on triangles. The walls are held at r^⅔ sin(2θ/3), which is also the exact answer inside, so errors can be measured. Meshes stop near {CAP} points.</DemoNote>
+        <DemoNote>Laplace’s equation with straight pieces on triangles. The walls are held at r<sup>2/3</sup> sin(2θ/3), which is also the exact answer inside, so errors can be measured. Meshes stop near {CAP} points.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

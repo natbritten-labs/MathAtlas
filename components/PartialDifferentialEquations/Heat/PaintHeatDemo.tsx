@@ -167,7 +167,7 @@ export function PaintHeatDemo() {
                 : 'Paint while it runs. Sharp edges soften at once and wide patches take long: twice the width needs four times the time.'}
         </Callout>
         <DemoNote>
-          Each frame solves u_t = ∇·(k∇u) on {NX} × {NY} cells, thirty-odd small steps at a time. Copper conducts 25 times as well as the wood here; real copper would beat wood by more than a thousand. Edges of the plate are insulated unless you paint ice or a stove on them.
+          Each frame solves u<sub>t</sub> = ∇·(k∇u) on {NX} × {NY} cells, thirty-odd small steps at a time. Copper conducts 25 times as well as the wood here; real copper would beat wood by more than a thousand. Edges of the plate are insulated unless you paint ice or a stove on them.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

@@ -135,7 +135,7 @@ export function LeopardSpotsDemo() {
                   ? 'Nobody drew these spots. Where a little more of the first chemical was, it made more of itself and starved the ground around it. Turing’s sum foretells the spacing at birth. As the spots grow up, some split or shift, and the spacing drifts a little from it.'
                   : 'The skin starts almost even, with specks of two per cent. Wait a moment.'}
         </Callout>
-        <DemoNote>u_t = Δu + a − u + u²v and v_t = dΔv + b − u²v (Schnakenberg 1979) on {NX} × {NY} cells whose opposite edges are joined. Paint on the skin to add u.</DemoNote>
+        <DemoNote>u<sub>t</sub> = Δu + a − u + u<sup>2</sup>v and v<sub>t</sub> = dΔv + b − u<sup>2</sup>v (Schnakenberg 1979) on {NX} × {NY} cells whose opposite edges are joined. Paint on the skin to add u.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

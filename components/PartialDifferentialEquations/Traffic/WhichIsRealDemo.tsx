@@ -117,7 +117,7 @@ export function WhichIsRealDemo() {
                 ? 'The light is green, the road is free, and nobody moves. No car has been lost, so the bookkeeping has nothing against it. The driver in front does.'
                 : `The books are balanced, and still this is wrong. Signals come out of the edge${count > 1 ? 's' : ''} instead of going in, carrying news from nowhere. With more and more edges the answer comes closer to the fan.`}
         </Callout>
-        <DemoNote>For ρ_t + (ρ(1 − ρ))_x = 0 the entropy test compares how the sum of ρ² changes with what flows past. An edge may use some of it up and may never create any. For this law that rules out every answer but one.</DemoNote>
+        <DemoNote>For ρ<sub>t</sub> + (ρ(1 − ρ))<sub>x</sub> = 0 the entropy test compares how the sum of ρ<sup>2</sup> changes with what flows past. An edge may use some of it up and may never create any. For this law that rules out every answer but one.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

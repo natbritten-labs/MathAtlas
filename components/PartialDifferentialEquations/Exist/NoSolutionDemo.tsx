@@ -9,7 +9,7 @@ const N = 161;
 const RIPPLES = Array.from({ length: 27 }, (_, i) => 2 + 6 * i);
 const BENDS: { value: Bend; label: string; law: React.ReactNode }[] = [
   { value: 'steady', label: 'b = 1', law: <>u<sub>x</sub> + i u<sub>y</sub> = f</> },
-  { value: 'touching', label: 'b = x²', law: <>u<sub>x</sub> + i x² u<sub>y</sub> = f</> },
+  { value: 'touching', label: 'b = x<sup>2</sup>', law: <>u<sub>x</sub> + i x<sup>2</sup> u<sub>y</sub> = f</> },
   { value: 'crossing', label: 'b = x', law: <>u<sub>x</sub> + i x u<sub>y</sub> = f</> },
 ];
 const BELL = sample((q) => 0.9 * Math.exp(-(((q - 0.5) / 0.15) ** 2)), N);

@@ -50,7 +50,7 @@ export default function LaplaceAndEquilibriumPage() {
           What the method adds to the patch is a function with Laplacian zero. It takes the mismatch at the edge and spreads it inwards without a single bump. The eye notices edges and hardly notices slow changes, so it is fooled.
         </Prose>
         <Drawer title="Best fit means Poisson’s equation">
-          <p>Let p be the patch. Among all u with the given values on the edge, make the integral of |∇u − ∇p|² as small as possible. If u is the best one, then adding a small multiple of any v that vanishes on the edge cannot help. That means the integral of (∇u − ∇p)·∇v is 0 for every such v.</p>
+          <p>Let p be the patch. Among all u with the given values on the edge, make the integral of |∇u − ∇p|<sup>2</sup> as small as possible. If u is the best one, then adding a small multiple of any v that vanishes on the edge cannot help. That means the integral of (∇u − ∇p)·∇v is 0 for every such v.</p>
           <p>Integrate by parts to move the derivative from v to the rest: the integral of (Δu − Δp)·v is 0 for every v. So Δu = Δp everywhere inside.</p>
         </Drawer>
       </Part>

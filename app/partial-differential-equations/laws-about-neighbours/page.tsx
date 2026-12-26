@@ -35,10 +35,10 @@ export default function LawsAboutNeighboursPage() {
           In two dimensions there are two bends, one along each axis, and their sum has a name: the <strong>Laplacian</strong>. It is what a point feels when all directions count alike. The demo shows what it measures. Take the average height on a small ring, subtract the height in the middle, and scale by the size of the ring.
         </Prose>
         <Fact kind="Fact" name="What the Laplacian measures">
-          If u has continuous second derivatives near a point p, then u<sub>xx</sub> + u<sub>yy</sub> at p is the limit, as r shrinks to 0, of 4/r² times (the average of u on the circle of radius r round p, minus u(p)).
+          If u has continuous second derivatives near a point p, then u<sub>xx</sub> + u<sub>yy</sub> at p is the limit, as r shrinks to 0, of 4/r<sup>2</sup> times (the average of u on the circle of radius r round p, minus u(p)).
         </Fact>
         <Drawer title="Why a ring gives the sum of two bends">
-          <p>Close to p, the height is u(p) plus a tilt plus a bend. Going once round the ring, the tilt adds up to nothing: what rises on one side falls on the other. In the bend, x² and y² each average to r²/2 and the mixed part xy averages to 0. What is left is u(p) + (u<sub>xx</sub>/2)(r²/2) + (u<sub>yy</sub>/2)(r²/2), which is u(p) + (r²/4)(u<sub>xx</sub> + u<sub>yy</sub>). The rest is smaller than r².</p>
+          <p>Close to p, the height is u(p) plus a tilt plus a bend. Going once round the ring, the tilt adds up to nothing: what rises on one side falls on the other. In the bend, x<sup>2</sup> and y<sup>2</sup> each average to r<sup>2</sup>/2 and the mixed part xy averages to 0. What is left is u(p) + (u<sub>xx</sub>/2)(r<sup>2</sup>/2) + (u<sub>yy</sub>/2)(r<sup>2</sup>/2), which is u(p) + (r<sup>2</sup>/4)(u<sub>xx</sub> + u<sub>yy</sub>). The rest is smaller than r<sup>2</sup>.</p>
         </Drawer>
       </Part>
 

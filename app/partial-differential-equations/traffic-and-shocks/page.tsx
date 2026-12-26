@@ -51,7 +51,7 @@ export default function TrafficAndShocksPage() {
           Once a density jumps, it has no derivative, and the equation cannot be read literally. So one asks for less: for every stretch of road and every span of time, the books must balance. Such a <strong>weak solution</strong> may have edges. But now there are too many solutions, and most are nonsense.
         </Prose>
         <Fact kind="Theorem" name="One answer survives">
-          Let the density at the start lie between 0 and 1, on a line or a ring; it need not be continuous. Among all weak solutions of ρ<sub>t</sub> + (ρ(1 − ρ))<sub>x</sub> = 0 with this start, exactly one passes the entropy test: the total of ρ² may change only by what flows past, or fall, in every stretch. Its edges always rise in the direction of driving.
+          Let the density at the start lie between 0 and 1, on a line or a ring; it need not be continuous. Among all weak solutions of ρ<sub>t</sub> + (ρ(1 − ρ))<sub>x</sub> = 0 with this start, exactly one passes the entropy test: the total of ρ<sup>2</sup> may change only by what flows past, or fall, in every stretch. Its edges always rise in the direction of driving.
         </Fact>
         <Prose>
           Olga Oleinik proved such theorems in 1957 and Stanislav Kruzhkov, for many variables, in 1970. There is a simple reason behind the test. Give the drivers a little foresight, which adds a small term ερ<sub>xx</sub>. Then every solution is smooth. As ε shrinks to 0, these solutions tend to the one that passes the test.

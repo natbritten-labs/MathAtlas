@@ -22,17 +22,17 @@ export default function ThreeFamiliesPage() {
 
       <Part title="A Map of Equations" intro="Drag the point across the circle and watch what the equation does with a poke." demo={<TypeDiscDemo />} minHeight={1050}>
         <Prose>
-          Take the terms with two derivatives, A u<sub>xx</sub> + 2B u<sub>xy</sub> + C u<sub>yy</sub>. Everything about the character of the equation hangs on one number, B² − AC. It is the same number that tells an ellipse from a hyperbola, and that is where the names come from.
+          Take the terms with two derivatives, A u<sub>xx</sub> + 2B u<sub>xy</sub> + C u<sub>yy</sub>. Everything about the character of the equation hangs on one number, B<sup>2</sup> − AC. It is the same number that tells an ellipse from a hyperbola, and that is where the names come from.
         </Prose>
-        <Formula>B² − AC &lt; 0 elliptic, &nbsp; = 0 parabolic, &nbsp; &gt; 0 hyperbolic</Formula>
+        <Formula>B<sup>2</sup> − AC &lt; 0 elliptic, &nbsp; = 0 parabolic, &nbsp; &gt; 0 hyperbolic</Formula>
         <Fact kind="Fact" name="The type does not depend on the map">
-          Let A, B and C be constants. Under any invertible linear change of the coordinates x and y the sign of B² − AC stays the same. In suitable coordinates the terms with two derivatives become u<sub>xx</sub> + u<sub>yy</sub> up to sign, u<sub>xx</sub> alone, or u<sub>xx</sub> − u<sub>yy</sub>.
+          Let A, B and C be constants. Under any invertible linear change of the coordinates x and y the sign of B<sup>2</sup> − AC stays the same. In suitable coordinates the terms with two derivatives become u<sub>xx</sub> + u<sub>yy</sub> up to sign, u<sub>xx</sub> alone, or u<sub>xx</sub> − u<sub>yy</sub>.
         </Fact>
         <Prose>
           So with constant coefficients and two variables there are just three patterns: Laplace, heat and waves. If A, B and C vary from place to place, an equation may belong to one family here and to another over there. The last demo of this lesson is about such a case.
         </Prose>
         <Drawer title="Why the sign cannot change">
-          <p>Collect the numbers in the symmetric matrix S with rows (A, B) and (B, C). A linear change of coordinates with matrix T turns S into T S Tᵀ, whose determinant is det(T)² · det(S). Now det(S) = AC − B², and a square is positive, so the sign stays.</p>
+          <p>Collect the numbers in the symmetric matrix S with rows (A, B) and (B, C). A linear change of coordinates with matrix T turns S into T S T<sup>T</sup>, whose determinant is det(T)<sup>2</sup> · det(S). Now det(S) = AC − B<sup>2</sup>, and a square is positive, so the sign stays.</p>
           <p>A symmetric matrix can be brought to a diagonal with entries 1, −1 or 0. Two entries of equal sign are elliptic, two of opposite sign hyperbolic, and one zero is parabolic.</p>
         </Drawer>
       </Part>
@@ -50,7 +50,7 @@ export default function ThreeFamiliesPage() {
         <Prose>
           Air streams past a thin wing at M times the speed of sound. For small disturbances of a steady flow, the extra speed comes from a potential φ, with an equation that changes family at M = 1.
         </Prose>
-        <Formula>(1 − M²) φ<sub>xx</sub> + φ<sub>yy</sub> = 0</Formula>
+        <Formula>(1 − M<sup>2</sup>) φ<sub>xx</sub> + φ<sub>yy</sub> = 0</Formula>
         <Prose>
           Below the speed of sound it is a stretched Laplace equation, and the wing is felt on all sides. Above, it is the wave equation, with the direction of flight in the place of time. The characteristics are the edges of the Mach wedge, at an angle whose sine is 1/M. A listener on the ground hears nothing until the wedge arrives, and then a bang.
         </Prose>

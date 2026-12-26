@@ -48,7 +48,7 @@ export function SwapDemo() {
         for (const [p, t] of [[a, 'A'], [b, 'B']] as const) {
           const [x, y] = [(p[0] + 0.5) * s, (p[1] + 0.5) * s];
           disc(ctx, x, y, 9, p === source ? INK.start : INK.background);
-          label(ctx, t, x, y, p === source ? '#0a0a1a' : INK.exact, 'center', 'bold 12px system-ui, sans-serif');
+          label(ctx, t, x, y - 18, p === source ? INK.start : INK.exact, 'center', 'bold 14px system-ui, sans-serif');
         }
       }}
       overlay={(w) => {

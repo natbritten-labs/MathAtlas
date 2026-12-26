@@ -32,7 +32,7 @@ export default function TeachingAComputerPage() {
         </Fact>
         <Drawer title="Testing one ripple at a time">
           <p>Put in the ripple e<sup>ikx</sup>. A step of the method that looks upstream, u<sub>i</sub> − c(u<sub>i</sub> − u<sub>i−1</sub>), multiplies it by 1 − c + ce<sup>−ikh</sup>. As k varies this number runs round a circle with centre 1 − c and radius c. The circle stays inside the unit circle exactly if 0 ≤ c ≤ 1.</p>
-          <p>For heat the factor is 1 − 4r sin²(kh/2) with r = dt/h². The worst ripple changes its sign from point to point, and it stays below size 1 if r ≤ ½. Halving h therefore costs four times as many steps. John von Neumann introduced this test.</p>
+          <p>For heat the factor is 1 − 4r sin<sup>2</sup>(kh/2) with r = dt/h<sup>2</sup>. The worst ripple changes its sign from point to point, and it stays below size 1 if r ≤ ½. Halving h therefore costs four times as many steps. John von Neumann introduced this test.</p>
         </Drawer>
       </Part>
 
@@ -53,7 +53,7 @@ export default function TeachingAComputerPage() {
           Write ux for the slope, uxx for the bend, and so on up to uxxxx. The page checks your formula, looks at its highest derivative to judge whether short ripples would grow without limit, chooses a safe step, and runs it.
         </Prose>
         <Prose>
-          Some things to try. What does u<sub>t</sub> = u<sub>xx</sub> + u − u³ do with small specks? How small must the number in front of uxx be before Burgers’ equation makes an edge that this grid cannot hold? And why does −uxx − 0.4uxxxx run without trouble, while −uxx alone does not last?
+          Some things to try. What does u<sub>t</sub> = u<sub>xx</sub> + u − u<sup>3</sup> do with small specks? How small must the number in front of uxx be before Burgers’ equation makes an edge that this grid cannot hold? And why does −uxx − 0.4uxxxx run without trouble, while −uxx alone does not last?
         </Prose>
       </Part>
 

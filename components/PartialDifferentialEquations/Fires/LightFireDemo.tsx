@@ -132,7 +132,7 @@ export function LightFireDemo() {
               ? 'The wind adds its own speed on one side and takes it away on the other. If it blows faster than the fire can run, the fire makes no way against it.'
               : 'The front takes on one speed and one shape, whatever you lit it with. A round front starts out slower than the forecast and comes up to it as the ring grows.'}
         </Callout>
-        <DemoNote>u_t = DΔu + ru(1 − u) − wind, on {NX} × {NY} cells. Real fires are far more complicated: this is the law of anything that multiplies and wanders, such as an animal in new country. The speed is held down by cells and by ignoring less than a thousand-millionth, by a few per cent.</DemoNote>
+        <DemoNote>u<sub>t</sub> = DΔu + ru(1 − u) − wind, on {NX} × {NY} cells. Real fires are far more complicated: this is the law of anything that multiplies and wanders, such as an animal in new country. The speed is held down by cells and by ignoring less than a thousand-millionth, by a few per cent.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

@@ -118,7 +118,7 @@ export function TypeDiscDemo() {
               ? 'Two families of lines carry news. The poke is felt inside one wedge, between its two edges, and nowhere else. One direction has become time.'
               : 'On the circle the two families of lines have merged into one. Add a single slope, and you have the heat equation: it is felt at once along a whole line, and never before.'}
         </Callout>
-        <DemoNote>What counts is the sign of B² − AC, where A, 2B and C are the three coefficients. For the wedge, the later side is taken to be the upper one. The picture on the circle includes one first-order term, without which nothing would happen.</DemoNote>
+        <DemoNote>What counts is the sign of B<sup>2</sup> − AC, where A, 2B and C are the three coefficients. For the wedge, the later side is taken to be the upper one. The picture on the circle includes one first-order term, without which nothing would happen.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

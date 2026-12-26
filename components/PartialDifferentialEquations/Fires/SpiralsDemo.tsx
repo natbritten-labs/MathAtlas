@@ -119,7 +119,7 @@ export function SpiralsDemo() {
             ? 'All is quiet. Excited tissue must rest before it can answer again, so if everything fires at once, nothing is left for a wave to run into.'
             : SCENES[scene].text}
         </Callout>
-        <DemoNote>Barkley’s model (1991): u_t = Δu + u(1 − u)(u − (v + b)/a)/ε and v_t = u − v, on {NX} × {NY} cells. Spirals turn in a heart during some dangerous rhythms, and a shock from a defibrillator aims to end them. A real heart is thick, uneven and far less tidy.</DemoNote>
+        <DemoNote>Barkley’s model (1991): u<sub>t</sub> = Δu + u(1 − u)(u − (v + b)/a)/ε and v<sub>t</sub> = u − v, on {NX} × {NY} cells. Spirals turn in a heart during some dangerous rhythms, and a shock from a defibrillator aims to end them. A real heart is thick, uneven and far less tidy.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

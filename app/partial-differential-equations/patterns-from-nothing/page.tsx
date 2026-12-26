@@ -33,8 +33,8 @@ export default function PatternsFromNothingPage() {
           The first and third conditions together rule out d = 1. Two substances that spread equally fast make no pattern of this kind. The same small calculation says which ripple grows fastest, and with it the distance between spots. The demo measures that distance in the finished skin.
         </Prose>
         <Drawer title="Where the conditions come from">
-          <p>Close to the even state, a ripple with wavenumber k grows like e<sup>σt</sup>, where σ is an eigenvalue of the matrix with rows (f<sub>u</sub> − k², f<sub>v</sub>) and (g<sub>u</sub>, g<sub>v</sub> − dk²). Its trace is f<sub>u</sub> + g<sub>v</sub> − (1 + d)k², which is negative for all k if it is for k = 0. So growth needs a negative determinant.</p>
-          <p>The determinant is h(k²) = d k⁴ − (d f<sub>u</sub> + g<sub>v</sub>)k² + D. It is a parabola in k², positive at 0. It dips below zero for some k² &gt; 0 exactly if d f<sub>u</sub> + g<sub>v</sub> is positive and its square is larger than 4dD.</p>
+          <p>Close to the even state, a ripple with wavenumber k grows like e<sup>σt</sup>, where σ is an eigenvalue of the matrix with rows (f<sub>u</sub> − k<sup>2</sup>, f<sub>v</sub>) and (g<sub>u</sub>, g<sub>v</sub> − dk<sup>2</sup>). Its trace is f<sub>u</sub> + g<sub>v</sub> − (1 + d)k<sup>2</sup>, which is negative for all k if it is for k = 0. So growth needs a negative determinant.</p>
+          <p>The determinant is h(k<sup>2</sup>) = d k<sup>4</sup> − (d f<sub>u</sub> + g<sub>v</sub>)k<sup>2</sup> + D. It is a parabola in k<sup>2</sup>, positive at 0. It dips below zero for some k<sup>2</sup> &gt; 0 exactly if d f<sub>u</sub> + g<sub>v</sub> is positive and its square is larger than 4dD.</p>
         </Drawer>
       </Part>
 

@@ -39,7 +39,7 @@ export default function DoesASolutionExistPage() {
         </Prose>
         <Formula>u<sub>x</sub> + i x u<sub>y</sub> = f(x, y)</Formula>
         <Fact kind="Fact" name="Where it fails">
-          There are functions f with derivatives of every order near the origin for which this equation has no solution with continuous first derivatives in any neighbourhood of the origin. With 1 or x² in place of x, every such f has a solution near the origin.
+          There are functions f with derivatives of every order near the origin for which this equation has no solution with continuous first derivatives in any neighbourhood of the origin. With 1 or x<sup>2</sup> in place of x, every such f has a solution near the origin.
         </Fact>
         <Prose>
           What matters is that the coefficient x changes its sign from negative to positive. Louis Nirenberg and François Trèves found the general condition around 1970, and its proof was completed by Nils Dencker in the 2000s.

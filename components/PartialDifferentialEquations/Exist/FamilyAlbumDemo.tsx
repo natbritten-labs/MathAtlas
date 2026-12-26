@@ -48,7 +48,7 @@ const MEMBERS: Record<string, Member> = {
     }),
   },
   unmix: {
-    name: 'Cahn–Hilliard', law: <>u<sub>t</sub> = Δ(u³ − u − ½Δu)</>, rule: UNMIX, params: [0.03, 0.5], speed: 3000, most: 56, dt: 0.03,
+    name: 'Cahn–Hilliard', law: <>u<sub>t</sub> = Δ(u<sup>3</sup> − u − ½Δu)</>, rule: UNMIX, params: [0.03, 0.5], speed: 3000, most: 56, dt: 0.03,
     look: { value: (s, at) => 0.5 + 0.42 * s[at], glsl: 'return 0.5 + 0.42 * s.x;', colours: REEF, relief: 3 },
     scale: ['one metal', 'the other'],
     text: 'A hot, even mixture of two metals has been cooled. Now each prefers its own kind, and they part. Small drops dissolve and feed the large ones, so the pattern grows coarser for ever, and slower and slower.',
@@ -60,7 +60,7 @@ const MEMBERS: Record<string, Member> = {
     },
   },
   flame: {
-    name: 'Kuramoto–Sivashinsky', law: <>u<sub>t</sub> = −Δu − Δ²u − ½|∇u|²</>, rule: FLAME, params: [0.02, 0.8, 0.0025, 0.9995], speed: 2600, most: 48, dt: 0.025,
+    name: 'Kuramoto–Sivashinsky', law: <>u<sub>t</sub> = −Δu − Δ<sup>2</sup>u − ½|∇u|<sup>2</sup></>, rule: FLAME, params: [0.02, 0.8, 0.0025, 0.9995], speed: 2600, most: 48, dt: 0.025,
     look: { value: (s, at) => 0.62 + 0.055 * s[at], glsl: 'return 0.62 + 0.055 * s.x;', colours: EMBER, relief: 9 },
     scale: ['behind', 'ahead'],
     text: 'A sheet of flame seen from the front. Its cells split, merge and never come to rest. The equation holds nothing random, and still nobody can foretell the picture for long.',

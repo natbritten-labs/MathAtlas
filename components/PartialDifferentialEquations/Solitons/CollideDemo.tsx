@@ -171,7 +171,7 @@ export function CollideDemo() {
                 ? `They meet, and the water stands at ${fmt(top, 2)}, less than the ${fmt(tall + low, 2)} that adding would give.`
                 : 'Both have their old heights and speeds back. Only the dashed lines betray that something happened: the tall wave is ahead of its line, and the short one has fallen behind.'}
         </Callout>
-        <DemoNote>u_t + 6uu_x + u_xxx = 0 on a ring of length {LONG}, with {N} points and Fourier modes. The formula is for one meeting on an endless line, so the comparison ends before they meet a second time.</DemoNote>
+        <DemoNote>u<sub>t</sub> + 6uu<sub>x</sub> + u<sub>xxx</sub> = 0 on a ring of length {LONG}, with {N} points and Fourier modes. The formula is for one meeting on an endless line, so the comparison ends before they meet a second time.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

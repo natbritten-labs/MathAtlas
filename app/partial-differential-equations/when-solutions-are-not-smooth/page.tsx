@@ -34,7 +34,7 @@ export default function WhenSolutionsAreNotSmoothPage() {
 
       <Part title="Beat the Least Energy" intro="Pull the nine knots of the net and try to get below the least energy. Then look at finer nets." demo={<LeastEnergyDemo />} minHeight={1200}>
         <Prose>
-          Here is a way round second derivatives. Among all sheets with a given rim, look for the one with the least energy ½∫|∇u|². It needs only slopes, and they may jump. If u is the best sheet, nudging it by a small multiple of any v that is 0 on the rim cannot help. That gives a condition with one derivative on each function:
+          Here is a way round second derivatives. Among all sheets with a given rim, look for the one with the least energy ½∫|∇u|<sup>2</sup>. It needs only slopes, and they may jump. If u is the best sheet, nudging it by a small multiple of any v that is 0 on the rim cannot help. That gives a condition with one derivative on each function:
         </Prose>
         <Formula>∫ ∇u · ∇v = 0 &nbsp; for every such v</Formula>
         <Prose>
@@ -60,7 +60,7 @@ export default function WhenSolutionsAreNotSmoothPage() {
         </Prose>
         <Drawer title="Why a chessboard gives the geometric mean">
           <p>In the plane, turn a steady flow a∇u by a quarter turn. The result has no swirl, so it is the slope of another function v. And v solves the same kind of equation with 1/a in place of a, for a flow at right angles to the first.</p>
-          <p>So if a mixture conducts like k, the mixture with 1/a conducts like 1/k. On a chessboard with conductivities p and q, replacing a by pq/a swaps the two colours. That is only a shift of the board, so it conducts like k again. But by the rule it conducts like pq/k. Hence k² = pq. Joseph Keller and Aleksandr Dykhne found arguments of this kind in 1964 and 1970.</p>
+          <p>So if a mixture conducts like k, the mixture with 1/a conducts like 1/k. On a chessboard with conductivities p and q, replacing a by pq/a swaps the two colours. That is only a shift of the board, so it conducts like k again. But by the rule it conducts like pq/k. Hence k<sup>2</sup> = pq. Joseph Keller and Aleksandr Dykhne found arguments of this kind in 1964 and 1970.</p>
         </Drawer>
       </Part>
 

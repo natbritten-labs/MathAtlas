@@ -104,7 +104,7 @@ export function SoundBarrierDemo() {
           <DemoStat value={near ? 'none' : fmt(drag, 3)} label="drag coefficient, from the pressure" />
         </Stats>
         <Callout tone={wild ? 'rose' : undefined}>{text}{wild && !near ? ' So close to the speed of sound, though, the theory of thin wings is not to be trusted.' : ''}</Callout>
-        <DemoNote>(1 − M²)φ_xx + φ_yy = 0, for a wing {fmt(200 * THIN, 0)}% as thick as it is long, drawn twice as thick. Friction, lift and strong shock waves are left out. The blunt nose of the drop is more than a theory of small slopes can bear.</DemoNote>
+        <DemoNote>(1 − M<sup>2</sup>)φ<sub>xx</sub> + φ<sub>yy</sub> = 0, for a wing {fmt(200 * THIN, 0)}% as thick as it is long, drawn twice as thick. Friction, lift and strong shock waves are left out. The blunt nose of the drop is more than a theory of small slopes can bear.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

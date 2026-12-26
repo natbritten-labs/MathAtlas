@@ -24,7 +24,7 @@ export default function RipplesAndDimensionsPage() {
         <Prose>
           The law is the same as for a string, with the Laplacian in place of the bend. Each cell of water speeds up towards the average of its neighbours. Where the water is shallow, waves run slower, and that is all the page knows about shallows.
         </Prose>
-        <Formula>u<sub>tt</sub> = ∇·(c² ∇u)</Formula>
+        <Formula>u<sub>tt</sub> = ∇·(c<sup>2</sup> ∇u)</Formula>
         <Prose>
           Reflection, bending through a lens, spreading behind a gap: none of these is put in. They are what this one rule does near walls and shallows. Real water waves are a little different, since long ones run faster than short ones in deep water. For light and sound in still air the equation is an excellent description.
         </Prose>
@@ -32,14 +32,14 @@ export default function RipplesAndDimensionsPage() {
 
       <Part title="A Clap in One, Two and Three Dimensions" intro="Tap a rhythm and listen from a distance, in a world of one, two or three dimensions." demo={<ClapDemo />} minHeight={1050}>
         <Fact kind="Theorem" name="Sharp waves in space, tails in the plane">
-          Consider u<sub>tt</sub> = c²Δu, at rest until a push that lasts a moment and stays inside a small ball. In three dimensions u returns to 0 at every place, as soon as the push has gone by. In two dimensions it is not 0 again after a push that has the same sign everywhere: a tail follows that dies away with time but never ends.
+          Consider u<sub>tt</sub> = c<sup>2</sup>Δu, at rest until a push that lasts a moment and stays inside a small ball. In three dimensions u returns to 0 at every place, as soon as the push has gone by. In two dimensions it is not 0 again after a push that has the same sign everywhere: a tail follows that dies away with time but never ends.
         </Fact>
         <Prose>
           This is called Huygens’ principle, and it holds in 3, 5, 7 and all higher odd dimensions. It fails in 1 dimension for a push and in every even one. Speech, music and radar as we know them depend on it. In a flat world every syllable would run into the next.
         </Prose>
         <Drawer title="The plane as a slice of space">
           <p>A point source in the plane behaves like an endless straight rod of sources in space, standing upright on the plane, all struck at once. The sound from the nearest point of the rod arrives first. Sound from points higher up has further to go and comes later, weaker and weaker, without end. That is the tail.</p>
-          <p>Adding up the contributions 1/(4πR) of the rod gives the exact strength 1/(2πc√(c²t² − r²)) at distance r, for all times t after r/c.</p>
+          <p>Adding up the contributions 1/(4πR) of the rod gives the exact strength 1/(2πc√(c<sup>2</sup>t<sup>2</sup> − r<sup>2</sup>)) at distance r, for all times t after r/c.</p>
         </Drawer>
       </Part>
 

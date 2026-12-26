@@ -52,8 +52,8 @@ export default function TheSmoothingMachinePage() {
           The principle is worth more than it seems. Take two solutions with the same start and the same ends. Their difference solves the equation as well, and it is zero all along the edge, so it is zero inside too. There is only one solution. In the same way, if you know the edge to within a hundredth, you know the inside to within a hundredth.
         </Prose>
         <Drawer title="The proof">
-          <p>Let M be the largest value on the start and the two ends. For a small ε &gt; 0 look at v = u + εx². It satisfies v<sub>t</sub> − v<sub>xx</sub> = −2ε &lt; 0.</p>
-          <p>Suppose v had its largest value at a point inside, or at the final moment with 0 &lt; x &lt; L. There v<sub>xx</sub> ≤ 0, and v<sub>t</sub> ≥ 0, because v cannot have been larger before. So v<sub>t</sub> − v<sub>xx</sub> ≥ 0, which contradicts −2ε. Hence v is largest on the edge, and u ≤ v ≤ M + εL² everywhere. This is true for every ε, so u ≤ M. For the smallest value, use −u.</p>
+          <p>Let M be the largest value on the start and the two ends. For a small ε &gt; 0 look at v = u + εx<sup>2</sup>. It satisfies v<sub>t</sub> − v<sub>xx</sub> = −2ε &lt; 0.</p>
+          <p>Suppose v had its largest value at a point inside, or at the final moment with 0 &lt; x &lt; L. There v<sub>xx</sub> ≤ 0, and v<sub>t</sub> ≥ 0, because v cannot have been larger before. So v<sub>t</sub> − v<sub>xx</sub> ≥ 0, which contradicts −2ε. Hence v is largest on the edge, and u ≤ v ≤ M + εL<sup>2</sup> everywhere. This is true for every ε, so u ≤ M. For the smallest value, use −u.</p>
         </Drawer>
       </Part>
 

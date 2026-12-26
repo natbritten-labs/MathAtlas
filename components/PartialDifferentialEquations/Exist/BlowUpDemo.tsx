@@ -130,7 +130,7 @@ export function BlowUpDemo() {
                 ? `With p no more than ${fmt(critical, 2)}, Fujita’s theorem says that no heap in endless space can escape, however small. In this room, whose walls are at 0, small ones still die.`
                 : 'Growth pulls the tip up and spreading pulls it down. Find a height at which you cannot tell for a long time who will win.'}
         </Callout>
-        <DemoNote>u_t = Δu + u^p for a round heap in a ball of radius {REACH} with u = 0 at its wall. “Blows up” means passing a million, with steps that shorten as the heap grows.</DemoNote>
+        <DemoNote>u<sub>t</sub> = Δu + u<sup>p</sup> for a round heap in a ball of radius {REACH} with u = 0 at its wall. “Blows up” means passing a million, with steps that shorten as the heap grows.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

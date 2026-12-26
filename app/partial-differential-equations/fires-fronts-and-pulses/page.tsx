@@ -29,10 +29,10 @@ export default function FiresFrontsAndPulsesPage() {
           On a line, start with u = 1 on one half and u = 0 on the other. The place where u = ½ moves into the empty half, and its distance from the start divided by the time tends to 2√(rD).
         </Fact>
         <Prose>
-          The front is pulled along by its thinnest tip. Where u is tiny, the term −ru² does not matter, and the solution grows and spreads like a crowd that nobody holds back. This crowd passes any small level at the speed 2√(rD), and the rest has to follow. In 1951 John Skellam used such a law for muskrats that had escaped in Bohemia and spread across Europe at a nearly steady rate.
+          The front is pulled along by its thinnest tip. Where u is tiny, the term −ru<sup>2</sup> does not matter, and the solution grows and spreads like a crowd that nobody holds back. This crowd passes any small level at the speed 2√(rD), and the rest has to follow. In 1951 John Skellam used such a law for muskrats that had escaped in Bohemia and spread across Europe at a nearly steady rate.
         </Prose>
         <Drawer title="Why twice the square root">
-          <p>Look for a tip of the form u = e<sup>−a(x − ct)</sup>. Put into u<sub>t</sub> = Du<sub>xx</sub> + ru it gives ac = Da² + r, so c = Da + r/a. This is smallest at a = √(r/D), where c = 2√(rD).</p>
+          <p>Look for a tip of the form u = e<sup>−a(x − ct)</sup>. Put into u<sub>t</sub> = Du<sub>xx</sub> + ru it gives ac = Da<sup>2</sup> + r, so c = Da + r/a. This is smallest at a = √(r/D), where c = 2√(rD).</p>
           <p>Slower fronts would need a complex a. Then u would swing below zero in front of the fire, which cannot happen if it starts above. So no front is slower, and a start with an empty half settles for the slowest speed there is.</p>
         </Drawer>
       </Part>

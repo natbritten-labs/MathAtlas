@@ -134,7 +134,7 @@ export function PendulumsDemo() {
           <DemoStat value={`${fmt(energy, 2)}`} label="energy, in units of one twist at rest" />
         </Stats>
         <Callout>{hand === null ? STARTS[kind].text : 'You hold the first pendulum. Swing it a little and only ripples run along. Take it once right round, and you send off a twist that nobody further down can undo.'}</Callout>
-        <DemoNote>φ_tt = φ_xx − sin φ, with free ends and {N} pendulums. The first four starts follow exact formulas until they reach an end.</DemoNote>
+        <DemoNote>φ<sub>tt</sub> = φ<sub>xx</sub> − sin φ, with free ends and {N} pendulums. The first four starts follow exact formulas until they reach an end.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

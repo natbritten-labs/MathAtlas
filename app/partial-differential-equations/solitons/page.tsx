@@ -26,7 +26,7 @@ export default function SolitonsPage() {
         </Prose>
         <Formula>u<sub>t</sub> + 6uu<sub>x</sub> + u<sub>xxx</sub> = 0</Formula>
         <Fact kind="Fact" name="The lone wave">
-          For every κ &gt; 0, u = 2κ² sech²(κ(x − 4κ²t)) solves the equation on the whole line. It is 2κ² high, about 1/κ wide, and runs at speed 4κ². Taller waves are narrower and faster.
+          For every κ &gt; 0, u = 2κ<sup>2</sup> sech<sup>2</sup>(κ(x − 4κ<sup>2</sup>t)) solves the equation on the whole line. It is 2κ<sup>2</sup> high, about 1/κ wide, and runs at speed 4κ<sup>2</sup>. Taller waves are narrower and faster.
         </Fact>
         <Prose>
           The equation is not linear, so two solutions may not be added. You would expect a meeting to leave wreckage. There is none. Both waves come out with their old heights, and the only trace is a jump in position. With κ<sub>1</sub> &gt; κ<sub>2</sub> the tall one gains (1/κ<sub>1</sub>)·log((κ<sub>1</sub> + κ<sub>2</sub>)/(κ<sub>1</sub> − κ<sub>2</sub>)), and the short one loses the same logarithm divided by κ<sub>2</sub>.
@@ -38,7 +38,7 @@ export default function SolitonsPage() {
           In 1965 Norman Zabusky and Martin Kruskal watched a cosine break up into such waves on a computer, and coined the word soliton. Two years later Clifford Gardner, John Greene, Kruskal and Robert Miura found out why it works. Turn the hump upside down and treat it as a well for a quantum particle. As the water moves the well changes, but its energy levels do not.
         </Prose>
         <Fact kind="Theorem" name="Solitons are energy levels">
-          Let u at time 0 be smooth on the whole line and fall off rapidly at both ends. Each negative energy −κ² of the equation −ψ″ − uψ = Eψ belongs to one soliton of height 2κ², and there are finitely many. As t grows, the solution separates into these solitons, tallest in front, and ripples that run the other way and die down.
+          Let u at time 0 be smooth on the whole line and fall off rapidly at both ends. Each negative energy −κ<sup>2</sup> of the equation −ψ″ − uψ = Eψ belongs to one soliton of height 2κ<sup>2</sup>, and there are finitely many. As t grows, the solution separates into these solitons, tallest in front, and ripples that run the other way and die down.
         </Fact>
         <Prose>
           So a nonlinear equation is solved by a detour through linear ones: read off the levels and the scattering of the well, let them evolve by a trivial rule, and build the water back up. The levels give infinitely many quantities that never change, and that is what forbids the wreckage.

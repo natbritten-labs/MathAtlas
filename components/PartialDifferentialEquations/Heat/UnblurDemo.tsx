@@ -76,7 +76,7 @@ export function UnblurDemo() {
               ? 'The picture is calm but soft. These decimals still hold finer ripples: raise the cut-off.'
               : 'This is about the best that anyone can do with these numbers. For finer letters you need more decimals, and each further decimal buys less than the one before.'}
         </Callout>
-        <DemoNote>Nothing is iterated here: the heat equation shrinks a ripple with k waves across by exactly exp(−4π²k²t), and the way back divides by the same factor. The plate wraps round at its edges.</DemoNote>
+        <DemoNote>Nothing is iterated here: the heat equation shrinks a ripple with k waves across by exactly exp(−4π<sup>2</sup>k<sup>2</sup>t), and the way back divides by the same factor. The plate wraps round at its edges.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

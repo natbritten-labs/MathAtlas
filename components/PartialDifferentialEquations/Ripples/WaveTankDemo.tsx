@@ -116,7 +116,7 @@ export function WaveTankDemo() {
             open: 'Drop something in, or paint walls and floats to build your own tank.',
           }[scene]}
         </Callout>
-        <DemoNote>A grid of {NX} × {NY} cells obeys u_tt = ∇·(c²∇u). Waves shorter than about ten cells run a little too slowly on it. The rim of the tank swallows waves, and walls throw them back.</DemoNote>
+        <DemoNote>A grid of {NX} × {NY} cells obeys u<sub>tt</sub> = ∇·(c<sup>2</sup>∇u). Waves shorter than about ten cells run a little too slowly on it. The rim of the tank swallows waves, and walls throw them back.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

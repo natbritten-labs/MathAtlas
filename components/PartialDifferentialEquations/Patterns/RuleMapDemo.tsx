@@ -103,7 +103,7 @@ export function RuleMapDemo() {
               ? 'One spot grows, pinches in the middle and becomes two. Nothing tells it to divide. Once the dish is full, each has just the room it needs.'
               : 'Paint in the dish to feed it more of the eater, and move a slider a hair to see how close another kind of life is.'}
         </Callout>
-        <DemoNote>u_t = D_uΔu − uv² + F(1 − u) and v_t = D_vΔv + uv² − (F + k)v, on {NX} × {NY} cells with D_u = 0.16 and D_v = 0.08. In the map, neighbours with slightly different rules mix a little.</DemoNote>
+        <DemoNote>u<sub>t</sub> = D<sub>u</sub>Δu − uv<sup>2</sup> + F(1 − u) and v<sub>t</sub> = D<sub>v</sub>Δv + uv<sup>2</sup> − (F + k)v, on {NX} × {NY} cells with D<sub>u</sub> = 0.16 and D<sub>v</sub> = 0.08. In the map, neighbours with slightly different rules mix a little.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

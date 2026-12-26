@@ -87,7 +87,7 @@ export function FindTheLawDemo() {
                 ? 'The noise has won. The rule is about slopes and bends, and to measure a bend one subtracts numbers that are almost equal, so a little noise in the heights becomes a lot of noise in the bends.'
                 : 'This film does not pin the law down. Its shapes are too rough for the camera, or too alike to tell one term from another. Try a smooth hump or two.'}
         </Callout>
-        <DemoNote>For every point of every frame, the change u_t is compared with five candidates: u, u_x, u_xx, u_xxx and u u_x. Least squares finds the mixture, and candidates that explain less than a few per cent are dropped. The idea is that of Rudy, Brunton, Proctor and Kutz (2017).</DemoNote>
+        <DemoNote>For every point of every frame, the change u<sub>t</sub> is compared with five candidates: u, u<sub>x</sub>, u<sub>xx</sub>, u<sub>xxx</sub> and u u<sub>x</sub>. Least squares finds the mixture, and candidates that explain less than a few per cent are dropped. The idea is that of Rudy, Brunton, Proctor and Kutz (2017).</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

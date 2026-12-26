@@ -24,9 +24,9 @@ export default function WavesOnAStringPage() {
         <Prose>
           A piece of string is pulled by its neighbours on both sides. If it hangs below their average, it is pulled up, but unlike heat it does not simply go there. The pull changes its speed, so it swings past. That is the wave equation, and Jean d’Alembert found all its solutions in 1747.
         </Prose>
-        <Formula>u<sub>tt</sub> = c² u<sub>xx</sub></Formula>
+        <Formula>u<sub>tt</sub> = c<sup>2</sup> u<sub>xx</sub></Formula>
         <Fact kind="Theorem" name="d’Alembert’s formula">
-          Let f have two continuous derivatives on the whole line and g one. Then u<sub>tt</sub> = c²u<sub>xx</sub> has exactly one solution with height f and speed g at time 0, namely u(x, t) = ½ [f(x − ct) + f(x + ct)] + (1/2c) ∫ g(s) ds, where s runs from x − ct to x + ct.
+          Let f have two continuous derivatives on the whole line and g one. Then u<sub>tt</sub> = c<sup>2</sup>u<sub>xx</sub> has exactly one solution with height f and speed g at time 0, namely u(x, t) = ½ [f(x − ct) + f(x + ct)] + (1/2c) ∫ g(s) ds, where s runs from x − ct to x + ct.
         </Fact>
         <Prose>
           A string that is let go from rest has g = 0, and only the two halves of f remain. One runs one way, one the other, and neither changes its shape. A tied end acts as if the string went on behind it with a copy that is upside down.
@@ -50,7 +50,7 @@ export default function WavesOnAStringPage() {
         <Prose>
           Where the string changes, height and slope must still fit together. One wave going on cannot do both, so a second one has to go back. If the strings weigh m<sub>1</sub> and m<sub>2</sub> for each metre, at the same tension, this share of the energy returns:
         </Prose>
-        <Formula>R = ((√m<sub>1</sub> − √m<sub>2</sub>) / (√m<sub>1</sub> + √m<sub>2</sub>))²</Formula>
+        <Formula>R = ((√m<sub>1</sub> − √m<sub>2</sub>) / (√m<sub>1</sub> + √m<sub>2</sub>))<sup>2</sup></Formula>
         <Prose>
           The piece in between makes two joints and two echoes. If its weight is √(m<sub>1</sub>m<sub>2</sub>), the echoes are equally strong. If it is a quarter of a wavelength long, the second one comes back half a wave late and wipes out the first. This works for one wavelength only. It is the reason why coated lenses have a faint purple gleam: the middle of the spectrum is matched, and some red and blue still come back.
         </Prose>
