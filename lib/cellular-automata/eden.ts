@@ -11,7 +11,7 @@ const SPREAD = Uint32Array.from({ length: 65536 }, (_, v) => {
 export type Target = readonly (readonly (0 | 1 | null)[])[];
 
 /** The widest board the search takes on, counted along its shorter side. Each further cell makes the search four times as long. */
-export const WIDEST = 10;
+const WIDEST = 10;
 
 export type Search = { found: number[][] } | { orphan: true; row: number };
 

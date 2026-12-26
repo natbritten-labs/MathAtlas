@@ -20,7 +20,7 @@ export interface Avalanche {
 export const newPile = (width: number, height: number, fill = 0): Pile => ({ width, height, grains: new Int32Array(width * height).fill(fill) });
 export const copyPile = (p: Pile): Pile => ({ ...p, grains: p.grains.slice() });
 export const grainsIn = (p: Pile): number => p.grains.reduce((a, b) => a + b, 0);
-export const isStable = (p: Pile): boolean => p.grains.every((g) => g < 4);
+const isStable = (p: Pile): boolean => p.grains.every((g) => g < 4);
 export const samePile = (a: Pile, b: Pile): boolean => a.width === b.width && a.height === b.height && a.grains.every((g, i) => g === b.grains[i]);
 export const fourOrMore = (p: Pile): number[] => {
   const out: number[] = [];
@@ -72,7 +72,7 @@ export function settleFast(p: Pile, counts?: Float64Array): void {
   while (sweep(p, counts));
 }
 /** One pass over the table in reading order, toppling each square as often as it can. Returns the number of topplings. */
-export function sweep(p: Pile, counts?: Float64Array): number {
+function sweep(p: Pile, counts?: Float64Array): number {
   const { width: w, height: h, grains: g } = p;
   let total = 0;
   for (let y = 0, i = 0; y < h; y++) {

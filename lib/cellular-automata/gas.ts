@@ -8,17 +8,17 @@ import { mulberry } from './random';
  */
 export type GasKind = 'square' | 'hexagon';
 /** Directions of the hexagonal gas, going round from east; bit 6 is a particle at rest. */
-export const HEX: readonly (readonly [number, number])[] = Array.from({ length: 6 }, (_, k) => [Math.cos((k * Math.PI) / 3), Math.sin((k * Math.PI) / 3)] as const);
-export const SQUARE: readonly (readonly [number, number])[] = [[1, 0], [0, 1], [-1, 0], [0, -1]];
+const HEX: readonly (readonly [number, number])[] = Array.from({ length: 6 }, (_, k) => [Math.cos((k * Math.PI) / 3), Math.sin((k * Math.PI) / 3)] as const);
+const SQUARE: readonly (readonly [number, number])[] = [[1, 0], [0, 1], [-1, 0], [0, -1]];
 /** Distance between rows of the hexagonal grid, for cells one apart. */
-export const ROW = Math.sqrt(3) / 2;
+const ROW = Math.sqrt(3) / 2;
 
 const bitsIn = (s: number) => {
   let n = 0;
   for (let v = s; v; v &= v - 1) n++;
   return n;
 };
-export const COUNT = Uint8Array.from({ length: 256 }, (_, s) => bitsIn(s));
+const COUNT = Uint8Array.from({ length: 256 }, (_, s) => bitsIn(s));
 /** Twice the x momentum of a state of the hexagonal gas, and its y momentum over √3/2; both are whole numbers. */
 export const HEX_X = Int8Array.from({ length: 256 }, (_, s) => [2, 1, -1, -2, -1, 1].reduce((m, v, k) => m + ((s >> k) & 1) * v, 0));
 export const HEX_Y = Int8Array.from({ length: 256 }, (_, s) => [0, 1, 1, 0, -1, -1].reduce((m, v, k) => m + ((s >> k) & 1) * v, 0));

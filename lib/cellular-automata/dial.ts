@@ -4,7 +4,7 @@ import { mulberry } from './random';
  * Langton's dial (1990): rows of cells with four states and a rule that looks at five cells. λ is the share of the 1024 table
  * entries that are not the resting state 0. As in his paper, a row of equal cells stays as it is, and mirror images get the same answer.
  */
-export const STATES = 4;
+const STATES = 4;
 const N = STATES ** 5;
 const flip = (i: number) => {
   let out = 0;

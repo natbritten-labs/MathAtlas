@@ -40,7 +40,7 @@ export const liveIn = (b: Board): number => b.cells.reduce((n, v) => n + (v ? 1 
 
 export type Neighbourhood = 'four' | 'eight' | 'six';
 /** On six neighbours the grid is hexagonal in slanted coordinates. */
-export const AROUND: Record<Neighbourhood, readonly (readonly [number, number])[]> = {
+const AROUND: Record<Neighbourhood, readonly (readonly [number, number])[]> = {
   four: [[1, 0], [-1, 0], [0, 1], [0, -1]],
   eight: [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]],
   six: [[1, 0], [-1, 0], [0, 1], [0, -1], [1, -1], [-1, 1]],

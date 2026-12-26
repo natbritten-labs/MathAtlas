@@ -1,13 +1,13 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
-import { disc, drawAxes, drawCurve, label, makePlot, useCanvas, useSimLoop, type Box } from '@/components/Fractals/shared/kit';
+import { disc, drawAxes, drawCurve, label, makePlot, useCanvas, useSimLoop } from '@/components/Fractals/shared/kit';
 import { blankImage } from '@/components/Fractals/shared/image';
 import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
 
-export { CanvasBox, Key, Legend, PlayButtons, clamp, count, disc, label, line, several, useCanvas, useSimLoop, useStill } from '@/components/Fractals/shared/kit';
+export { Key, Legend, PlayButtons, count, disc, label, several, useCanvas, useSimLoop, useStill } from '@/components/Fractals/shared/kit';
 export { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, LabeledSlider, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
-export { useWidth, WRAP_STAT } from '@/components/CollatzConjecture/shared/chart';
+export { useWidth } from '@/components/CollatzConjecture/shared/chart';
 
 /**
  * Shared pieces for the Cellular Automata demos.
@@ -251,7 +251,7 @@ export function Chart({ series, x, y, xName, yName, label: name, logX = false, l
     </div>
   );
 }
-export type { Box };
+
 
 /** A coloured square with a name, for keys to cell colours. */
 export function Swatch({ colour, children }: { colour: string; children: React.ReactNode }) {

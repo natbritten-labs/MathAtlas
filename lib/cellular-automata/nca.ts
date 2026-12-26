@@ -6,7 +6,7 @@ import { mulberry } from './random';
  * sees around it. The weights in nca-weights.ts were trained for this site, on drawings of our own.
  */
 export const CHANNELS = 16;
-export const HIDDEN = 64;
+const HIDDEN = 64;
 const SEES = 3 * CHANNELS;
 
 export interface Weights {

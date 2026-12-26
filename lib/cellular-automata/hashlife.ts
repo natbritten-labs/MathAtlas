@@ -10,8 +10,8 @@ class Stop {
 
 const BYTES_PER_NODE = 4 * 7 + 8 + 1 + 1;
 /** Coordinates stay whole numbers up to here. */
-export const MAX_LEVEL = 50;
-export const MAX_JUMP = MAX_LEVEL - 4;
+const MAX_LEVEL = 50;
+const MAX_JUMP = MAX_LEVEL - 4;
 
 /**
  * Bill Gosper’s Hashlife (1984). The grid is a tree of squares, each made of four squares half as wide, and two squares

@@ -15,12 +15,12 @@ export function historyRing(rule: number, first: Row, steps: number): Row[] {
 }
 
 /** The same rule seen in a mirror, and with 0 and 1 exchanged. */
-export function mirrorRule(rule: number): number {
+function mirrorRule(rule: number): number {
   let out = 0;
   for (let k = 0; k < 8; k++) if ((rule >> (((k & 1) << 2) | (k & 2) | (k >> 2))) & 1) out |= 1 << k;
   return out;
 }
-export function swapRule(rule: number): number {
+function swapRule(rule: number): number {
   let out = 0;
   for (let k = 0; k < 8; k++) if (!((rule >> (7 - k)) & 1)) out |= 1 << k;
   return out;

@@ -133,7 +133,7 @@ export function writeRle(cells: Cells, rule = 'B3/S23'): string {
 
 /** The eight ways to turn a pattern: quarter turns clockwise 0 to 3, and the same after a left-right flip, 4 to 7. */
 export type Turn = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
-export function turnCell([x, y]: readonly [number, number], turn: Turn): [number, number] {
+function turnCell([x, y]: readonly [number, number], turn: Turn): [number, number] {
   const u = turn >= 4 ? -x : x;
   switch (turn & 3) {
     case 0: return [u, y];
