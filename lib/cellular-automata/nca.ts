@@ -15,14 +15,14 @@ export interface Weights {
   offset: Float32Array;
   out: Float32Array;
 }
-/** Weights packed as one signed byte each, with a scale per block. */
+/** Weights packed as whole numbers of two bytes each, lowest byte first, with a scale per block. */
 export interface PackedWeights {
   scales: readonly [number, number, number];
   bytes: string;
 }
 export function unpack(p: PackedWeights): Weights {
   const raw = atob(p.bytes);
-  const part = (from: number, n: number, scale: number) => Float32Array.from({ length: n }, (_, i) => (((raw.charCodeAt(from + i) + 128) & 255) - 128) * scale);
+  const part = (from: number, n: number, scale: number) => Float32Array.from({ length: n }, (_, i) => (((raw.charCodeAt(2 * (from + i)) | (raw.charCodeAt(2 * (from + i) + 1) << 8)) << 16) >> 16) * scale);
   const n = HIDDEN * SEES;
   return { into: part(0, n, p.scales[0]), offset: part(n, HIDDEN, p.scales[1]), out: part(n + HIDDEN, HIDDEN * CHANNELS, p.scales[2]) };
 }
@@ -104,4 +104,15 @@ export function growTissue(w: Weights, size: number, steps: number, seed: number
   const random = mulberry(seed);
   for (let i = 0; i < steps; i++) stepTissue(t, w, random);
   return t;
+}
+/** Side of the board the pictures are grown on, and of the part of it that they fill. */
+export const BOARD = 48;
+const INNER = 36;
+/** A packed drawing as numbers from 0 to 1 on the whole board. */
+export function unpackDrawing(packed: string): Float32Array {
+  const raw = atob(packed);
+  const out = new Float32Array(BOARD * BOARD * 4);
+  const edge = (BOARD - INNER) / 2;
+  for (let y = 0; y < INNER; y++) for (let x = 0; x < INNER; x++) for (let c = 0; c < 4; c++) out[((y + edge) * BOARD + x + edge) * 4 + c] = raw.charCodeAt((y * INNER + x) * 4 + c) / 255;
+  return out;
 }

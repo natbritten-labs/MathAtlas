@@ -162,3 +162,27 @@ export function fateOf(patch: ArrayLike<number>, size: number, r: SmoothRule, st
   const speed = measured ? gone / measured : 0;
   return { fate: speed > 0.02 ? 'swims' : 'stays', speed, world: s };
 }
+/** Side of the patch the swimmer is kept in. */
+export const CREATURE = 40;
+let swimmer: Float32Array | null = null;
+/** The swimmer that random blob 27 of size 35 grows into, cut out after 300 steps. It is the creature Bert Chan named Orbium. */
+export function creature(): Float32Array {
+  if (swimmer) return swimmer;
+  swimmer = cutOut(fateOf(blob(35, 27), 35, CREATURE_RULE).world);
+  return swimmer;
+}
+/** The patch round the centre of mass. */
+export function cutOut(world: SmoothWorld, size = CREATURE): Float32Array {
+  const c = weigh(world);
+  const { width: w, height: h, cells } = world;
+  return Float32Array.from({ length: size * size }, (_, k) => cells[((Math.round(c.y) - size / 2 + Math.floor(k / size) + 2 * h) % h) * w + ((Math.round(c.x) - size / 2 + (k % size) + 2 * w) % w)]);
+}
+/** The patch turned by quarter turns. */
+export function quarterTurns(patch: Float32Array, turns: number, size = CREATURE): Float32Array {
+  let p = patch;
+  for (let t = 0; t < turns % 4; t++) {
+    const q = p;
+    p = Float32Array.from({ length: size * size }, (_, k) => q[(size - 1 - (k % size)) * size + Math.floor(k / size)]);
+  }
+  return p;
+}
