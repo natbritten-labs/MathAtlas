@@ -3,7 +3,7 @@ import { inner, mix, N, sample, shape, size, type Curve } from '@/lib/functional
 import { distances, drawnEnergy, harmonicMean, layered, plainMean, probe, relaxWeierstrass, walk, weierstrassCurve, weierstrassEnergy, weierstrassExact, zigzag, zigzagEnergy } from '@/lib/functional-analysis/spaces';
 import { dodge, fejer, fractions, growingBlocks, harmonicOfPower, HUMP_TOP, humpAt, humpSum, lebesgueConstant, look, dirichlet, placeHumps, runningMeans, sharedDigits, windowRange } from '@/lib/functional-analysis/theorems';
 import { almostEigen, boxLevels, farey, farFromRange, harperBands, harperRow, harperTrace, plateaus, pluck, stringTones } from '@/lib/functional-analysis/spectra';
-import { askDelta, askPieces, askSlope, bump, bumpSlope, cutCommutator, momentumParts, packetIn, portion, slide, slopeAndJumps, tent, throughRule, upTo } from '@/lib/functional-analysis/calculus';
+import { askDelta, askPieces, askSlope, bump, bumpSlope, commutator, momentumParts, oscillatorPair, packetIn, portion, slide, slopeAndJumps, tent, throughRule, upTo } from '@/lib/functional-analysis/calculus';
 import { coupledStep, directions, MACHINES6, outOfRound, sliceEdge, smallestRoom, splitAction, splitError } from '@/lib/functional-analysis/strange';
 
 describe('completeness', () => {
@@ -229,7 +229,8 @@ describe('quantum mechanics', () => {
     expect(parts.reduce((s, p) => s + p.weight * p.p, 0)).toBeCloseTo(2 * Math.PI * 3 + 1, 4);
   });
   it('has a commutator with trace 0, however large', () => {
-    const c = cutCommutator(6);
+    const { X, D } = oscillatorPair(6);
+    const c = commutator(D, X);
     c.forEach((row, i) => row.forEach((v, j) => expect(v).toBeCloseTo(i !== j ? 0 : i < 5 ? 1 : -5, 10)));
   });
 });

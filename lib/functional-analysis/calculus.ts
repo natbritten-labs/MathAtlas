@@ -132,13 +132,12 @@ export function slide(psi: { re: Curve; im: Curve }, t: number, theta: number | 
   return { re, im };
 }
 
-/** Position and momentum of an oscillator cut down to n levels (ħ = 1): (XP − PX)⁄i, which is real. */
-export function cutCommutator(n: number): number[][] {
-  const down = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (j === i + 1 ? Math.sqrt(j) : 0)));
-  // X = (a + a*)⁄√2 and P = (a − a*)⁄(i√2), so (XP − PX)⁄i = aa* − a*a.
-  return down.map((_, i) => down.map((_, j) => {
-    let s = 0;
-    for (let k = 0; k < n; k++) s += down[i][k] * down[j][k] - down[k][i] * down[k][j];
-    return s;
-  }));
+/** "Multiply by x" and "take the slope" for an oscillator cut down to n levels: X = (a + a*)⁄√2 and D = (a − a*)⁄√2. */
+export function oscillatorPair(n: number): { X: number[][]; D: number[][] } {
+  const down = (i: number, j: number) => (j === i + 1 ? Math.sqrt(j) : 0);
+  const make = (sign: number) => Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (down(i, j) + sign * down(j, i)) / Math.SQRT2));
+  return { X: make(1), D: make(-1) };
 }
+/** AB − BA. */
+export const commutator = (A: number[][], B: number[][]): number[][] =>
+  A.map((_, i) => A.map((_, j) => A.reduce((s, _row, k) => s + A[i][k] * B[k][j] - B[i][k] * A[k][j], 0)));
