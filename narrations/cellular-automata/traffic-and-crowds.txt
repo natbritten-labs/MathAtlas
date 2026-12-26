@@ -1,0 +1,9 @@
+You've been stuck in traffic for ten minutes. Then the road clears, and there's nothing there. No accident, no roadworks. What were you waiting for?
+
+The first demo has cars on a ring road, and each driver follows four short rules. Speed up if you can. Slow down if you'd hit the car in front. Now and then, dawdle a little for no reason. Then move. That's a model by Kai Nagel and Michael Schreckenberg from nineteen ninety-two. Cars that stand still are drawn in red. Under the ring, each line shows the road one second later, so jams appear as reddish bands. They slant backwards. Cars leave a jam at the front while others join at the back, and so the jam travels against the traffic. In two thousand and eight a group in Japan put twenty-two drivers on a circular track and asked them to keep a steady speed. A jam formed there as well.
+
+The second demo asks how many cars a road can carry. With few cars, each extra one means more traffic gets through. Beyond a certain point, every extra car lowers the total. Your road is a mark on that curve. Turn up the dawdling, and the whole curve sinks. The broken line shows what perfect drivers would achieve.
+
+In the third demo a room full of people heads for a door. When several want the same square, only one gets it, and if they shove, perhaps nobody does. Make the door one step wider, and see how much faster the room empties. The gain is largest when the door is narrow.
+
+Please don't plan a real building with this. In real crowds people press against each other, and the pressure can become dangerous. Squares on a grid can't show that. What they do show is how a delay can arise when nobody has done anything very wrong.

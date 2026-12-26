@@ -1,0 +1,9 @@
+Suppose you want to know what a pattern looks like after a trillion generations. A computer doing a thousand generations a second would need more than thirty years. The first demo does it while you wait, and the answer is exact, down to the last cell. How?
+
+The trick is from Bill Gosper, in nineteen eighty-four, and it's called Hashlife. It rests on one observation. Nothing in Life travels faster than one cell per generation. So take a square of cells. What happens in the middle of it, for a while, is decided by that square alone. Whatever is going on outside can't get there in time. If the same square turns up again somewhere else, or at some other time, the middle will do the same thing. So you work it out once and write it down.
+
+The second demo shows how much there is to save. The plane is cut into squares, those into smaller squares, and so on. Tap one, and all its twins light up. Thousands of places in the picture are stored just once. And the squares can be any size. A square twice as wide lets you jump twice as far ahead. After forty doublings you've gone a trillion generations.
+
+That sounds like magic, so the third demo shows where it fails. Two programs get the same amount of computing time. One is plain and goes cell by cell. The other is Hashlife. On a glider gun the plain one has no chance. Then switch to a pattern that stays disordered. Now nearly every square is new. The clever program fills its memory with squares it'll never see again, and it has to stop. The plain one keeps walking.
+
+So the shortcut works when the world repeats itself. When it doesn't, there may be no quicker way than living through it.

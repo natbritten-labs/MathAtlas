@@ -1,0 +1,9 @@
+Can a machine build another machine just as complicated as itself? You might think that something has to be lost each time, as in a copy of a copy. In the nineteen forties John von Neumann worked on this question, and his friend Stanisław Ulam suggested a world made of cells. That's how cellular automata began.
+
+The first demo shows a much smaller answer, found by Christopher Langton in nineteen eighty-four. It's a little loop, with signals running round inside a grey sheath. The signals say "go on" and "turn", in amber and green. The arm grows, turns four times, closes, and there's a second loop with its own signals. Soon there's a colony, and the loops in the middle run out of room. Switch to the version from nineteen ninety-nine, called Evoloop. There, damaged loops can dissolve. The colony makes room for itself, and over time smaller and faster loops tend to take over.
+
+The second demo copies anything you draw. After sixteen steps there are four copies of your picture. It looks impressive, but nothing in the drawing takes any part in it. The copying is pure arithmetic with odd and even. Von Neumann wanted more than that.
+
+The third demo shows what he had in mind. A machine has a body and a tape with a description of the body. A builder reads the tape and makes a new body. A copier duplicates the tape without reading it. Now damage a cell of the first body. The child is fine. Then change one bit on the tape. All descendants have the change. And if the damage hits the plan of the copier, the line dies out.
+
+Von Neumann presented that plan in nineteen forty-eight. Five years later the structure of DNA was found, and living cells turned out to use their description in the same two ways. They read it, and they copy it.
