@@ -74,6 +74,7 @@ export default function FourierOverview() {
         <ModuleLink href="/functional-analysis">Functional Analysis</ModuleLink> for functions as points and operators as machines,{' '}
         <ModuleLink href="/integral-calculus">Integral Calculus</ModuleLink> for the integrals behind every coefficient,{' '}
         <ModuleLink href="/diff-equations">Differential Equations</ModuleLink> for separation of variables,{' '}
+        <ModuleLink href="/partial-differential-equations">Partial Differential Equations</ModuleLink> for heat, waves and drums of any shape,{' '}
         <ModuleLink href="/algorithms">Algorithms</ModuleLink> for the FFT as divide and conquer,{' '}
         <ModuleLink href="/classical-mechanics">Classical Mechanics</ModuleLink> for oscillators and normal modes,{' '}
         <ModuleLink href="/quantum-mechanics">Quantum Mechanics</ModuleLink> for position and momentum as a Fourier pair,{' '}

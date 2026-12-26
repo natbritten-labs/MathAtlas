@@ -85,6 +85,7 @@ export default function WavesAndOpticsOverview() {
       <p className="text-sm text-muted-foreground mt-3">
         See also: <ModuleLink href="/classical-mechanics">Classical Mechanics</ModuleLink> for the forces behind every oscillator,{' '}
         <ModuleLink href="/diff-equations">Differential Equations</ModuleLink> for the equations these simulations solve,{' '}
+        <ModuleLink href="/partial-differential-equations">Partial Differential Equations</ModuleLink> for wave tanks, drums and solitons,{' '}
         <ModuleLink href="/linear-algebra">Linear Algebra</ModuleLink> for the eigenvectors that normal modes are,{' '}
         <ModuleLink href="/fourier">Fourier</ModuleLink> for breaking any wave into sines,{' '}
         <ModuleLink href="/electromagnetism">Electromagnetism</ModuleLink> for the fields that light is made of,{' '}

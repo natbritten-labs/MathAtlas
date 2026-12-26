@@ -253,6 +253,14 @@ const groups: readonly (readonly `/${ModuleId}/${string}`[])[] = [
   ['/how-language-models-work/thinking-step-by-step', '/reinforcement-learning/policy-gradients', '/proof-assistants/machines-that-find-proofs'],
   ['/how-language-models-work/tools-and-memory', '/proof-assistants/machines-that-find-proofs'],
   ['/how-language-models-work/making-it-fast', '/how-computers-work/memory'],
+  ['/functional-analysis/measuring-size', '/convexity-and-polytopes/no-dents'],
+  ['/functional-analysis/slicing-with-planes', '/convexity-and-polytopes/two-ways-to-be-a-shape'],
+  ['/functional-analysis/infinite-coordinates', '/partial-differential-equations/separating-variables'],
+  ['/functional-analysis/almost-finite', '/partial-differential-equations/the-shape-of-a-drum'],
+  ['/functional-analysis/distributions', '/partial-differential-equations/point-sources'],
+  ['/functional-analysis/casting-shadows', '/partial-differential-equations/when-solutions-are-not-smooth'],
+  ['/number-systems/numbers-that-turn-space', '/convexity-and-polytopes/the-six-regular-shapes'],
+  ['/number-systems/numbers-in-a-computer', '/partial-differential-equations/teaching-a-computer'],
 ];
 
 function words(text: string) {

@@ -72,6 +72,7 @@ export default function NavierStokesOverview() {
         See also:{' '}
         <ModuleLink href="/fluids">Fluid Dynamics</ModuleLink> for the physics of real flows,{' '}
         <ModuleLink href="/diff-equations">Differential Equations</ModuleLink> for existence, uniqueness and blow-up of ODEs,{' '}
+        <ModuleLink href="/partial-differential-equations">Partial Differential Equations</ModuleLink> for the wider family these equations belong to,{' '}
         <ModuleLink href="/vector-calculus">Vector Calculus</ModuleLink> for divergence, curl and the Laplacian,{' '}
         <ModuleLink href="/fourier">Fourier</ModuleLink> for the spectral methods behind the solver,{' '}
         <ModuleLink href="/real-analysis">Real Analysis</ModuleLink> and <ModuleLink href="/measure-theory">Measure Theory</ModuleLink> for weak limits and Hausdorff
