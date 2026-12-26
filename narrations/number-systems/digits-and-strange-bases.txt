@@ -1,0 +1,9 @@
+We count in tens because we have ten fingers. But nothing says that a base must be ten, or two, or even positive.
+
+Look at the counter. It is set to base minus two. The places are worth one, minus two, four, minus eight, sixteen, and so on. The green arrows are steps up, and the rose arrows are steps down. Together they always end exactly at the number. Now count below zero. The digits simply carry on. In base minus two, no number needs a minus sign.
+
+There are stranger choices. In the golden ratio base, each place is worth about one point six one eight times the next. That is not even a fraction. And still every whole number can be written with finitely many digits. George Bergman published that when he was about twelve years old.
+
+The next demo goes further. Here the base is a complex number, i minus one, and the only digits are zero and one. Every row of digits is now a point in the plane. Let us count, and colour one square for each number. Watch the shape that grows. Each new colour marks one more digit, and every time, the shape so far is copied and set down beside itself. The outline is called the twindragon. It covers every square of the plane sooner or later, and none of them twice.
+
+Then come back to something you can hold. Here is a pair of scales, and five weights: one, three, nine, twenty-seven and eighty-one. The load is cyan. You may put weights on either side. A green weight pulls against the load, and a rose one sits beside it and works against you. With those five weights you can balance anything up to one hundred and twenty-one. And when the beam is level, you have written the number in base three, with the digits one, zero and minus one.

@@ -1,0 +1,11 @@
+Between any two fractions there is another one. So you might think that the fractions fill the whole line, with no room for anything else.
+
+Let us look. In the first demo you can magnify the number line as far as you like. The green marks are the simplest fractions in view. The amber line is the square root of two, the diagonal of a square whose side is one. Press play, and dive towards it. New fractions keep appearing, with longer and longer denominators. They crowd in from both sides. But none of them ever stands on the amber line, and we can prove that none ever will.
+
+Now dive at one third instead. There, one green mark stands in the middle and stays. That is the difference between a fraction and a hole.
+
+So how do you fill a hole? In eighteen fifty-eight Richard Dedekind had a bold idea. You may not be able to write the number down as a fraction. But every fraction knows whether it lies below or above. So the number cuts all the fractions into two parts. Dedekind said: let us call the cut itself the number.
+
+In the second demo you are holding the knife. Think of a number, and for one fraction after another, say whether your number is below or above. The cyan dots are the fractions below it, and the amber dots are those above. The white ones have not been told yet. After every answer, the gap gets narrower. If you answer below, above, below, above, you will cut out a famous number.
+
+The last demo is about a question that people love to argue about. Is zero point nine nine nine, for ever, the same as one? Watch the square fill up. Each nine fills nine tenths of what is left. If you think that a gap remains, tell the demo how small it is, and it will tell you how many nines it takes to get past it. No gap survives. They are two names for one number.
