@@ -61,7 +61,7 @@ export function WhatANumberCosts() {
         <OptionGroup aria-label="Model" value={id} onValueChange={setId} options={PUBLISHED.map((p) => ({ value: p.id, label: p.name }))} />
         <LabeledSlider label="Bits per weight" value={bits} min={4} max={32} step={4} onValueChange={setBits} />
         <LabeledSlider label="Conversation length in tokens (power of two)" value={logCtx} min={8} max={17} step={1} onValueChange={setLogCtx} displayValue={(2 ** logCtx).toLocaleString('en-US')} />
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <DemoStat value={Math.max(1, Math.ceil(total / GPU))} label="80 GB accelerators just to hold it" tone="amber" />
           <DemoStat value={ops(per)} label="operations per new token" tone="cyan" />
           <DemoStat value={Number.isFinite(train) ? sci(train) : 'not published'} label="training operations, 6 × parameters × tokens" />

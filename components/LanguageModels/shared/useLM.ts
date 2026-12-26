@@ -156,6 +156,7 @@ export function useJob<T>(lm: LM, job: Job | null, key: string, delay = 120): { 
   const latest = useRef(key);
   latest.current = key;
   const ready = lm.status === 'ready';
+  const has = job !== null;
   useEffect(() => {
     if (!ready || !job) return;
     let live = true;
@@ -178,8 +179,8 @@ export function useJob<T>(lm: LM, job: Job | null, key: string, delay = 120): { 
       live = false;
       clearTimeout(timer);
     };
-    // The job is described completely by its key.
+    // The job is described completely by its key, and whether there is one.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready, key]);
+  }, [ready, key, has]);
   return { result: out.result, busy, error: out.error };
 }

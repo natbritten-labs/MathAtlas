@@ -97,7 +97,7 @@ export function RotaryPositions() {
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={offset} label="offset m − n" />
           <DemoStat value={score.toFixed(3)} label="score" tone="amber" />
-          <DemoStat value={`${(theta[0]).toFixed(2)} … ${theta[D / 2 - 1].toFixed(3)}`} label="turn per position, fastest … slowest pair (radians)" />
+          <DemoStat value={theta[D / 2 - 1].toFixed(3)} label={`turn per position of the slowest pair, in radians (the fastest turns ${theta[0].toFixed(0)})`} />
         </div>
         <DemoCallout>
           {`The query at position ${m} and the key at position ${n} score ${score.toFixed(3)}. Every pair of positions ${Math.abs(offset)} apart in the same order gives exactly this score, because turning both arrows by the same extra angle leaves the angle between them unchanged. ${offset === 0 ? 'At offset 0 the rotations cancel completely and the score is the plain dot product.' : offset < 0 ? 'Here the key comes after the query; a language model’s mask would hide it, but the arithmetic is the same.' : 'The score wanders as the offset grows, because the fast pairs spin in and out of line while the slow ones barely move.'}`}

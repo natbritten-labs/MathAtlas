@@ -77,10 +77,10 @@ export function FineTuneLive() {
       <div ref={ref}>
         <ModelGate lm={lm}>
           <Board>
-            <Caption>Four requests the model never trains on. First line: the original story model’s reply. Second line: the reply after fine-tuning so far (step {step}).</Caption>
+            <Caption>Four requests the model never trains on. Under each one, “before” is the original story model’s reply and “after” the reply after fine-tuning so far (step {step}).</Caption>
             <div className="space-y-2">
               {CHAT_TEST.map((u, i) => (
-                <div key={u} className="rounded-md p-2 font-mono text-xs" style={{ background: INK.panel }}>
+                <div key={u} className="rounded-md p-2 font-mono text-xs break-all" style={{ background: INK.panel }}>
                   <div style={{ color: INK.token }}>User: {u}</div>
                   <div style={{ color: INK.dim }}>
                     before: <span style={{ color: INK.text }}>{before && tok ? shown(tok.decode(before.outputs[i])).slice(0, 90) : '…'}</span>

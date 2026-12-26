@@ -8,7 +8,7 @@ import { Axes, Board, Caption, Key, PixelSvg, linear, pathThrough, superscript }
 import { INK } from '../shared/palette';
 import { CHARS } from './charData';
 
-const TINY: ModelConfig = { vocab: CHARS.size, context: 16, width: 16, layers: 1, heads: 2, hidden: 32 };
+const TINY: ModelConfig = { vocab: CHARS.size, context: 24, width: 16, layers: 1, heads: 2, hidden: 32 };
 const SEQ = CHARS.encode('the cat sat on a mat.');
 const GROUPS = [
   { value: 'wte', label: 'token vectors' },
@@ -101,20 +101,20 @@ export function GradientCheck() {
             return (
               <>
                 <Axes box={b} x={x} y={y} xTicks={[-1, -3, -5, -7, -9, -11]} yTicks={[-15, -12, -9, -6, -3, 0]} xLabel="step size h" yLabel="relative difference" formatX={(v) => `10${superscript(v)}`} formatY={(v) => `10${superscript(v)}`} />
-                <path d={pathThrough(curves.d32.map(([e, v]) => [x(e), y(v)]))} fill="none" stroke={INK.attention} strokeWidth={2} />
+                <path d={pathThrough(curves.d32.map(([e, v]) => [x(e), y(v)]))} fill="none" stroke={INK.loss} strokeWidth={2} />
                 <path d={pathThrough(curves.d64.map(([e, v]) => [x(e), y(v)]))} fill="none" stroke={INK.predict} strokeWidth={2.5} />
                 <line x1={x(exp)} x2={x(exp)} y1={b.top} y2={b.bottom} stroke={INK.picked} strokeWidth={1.5} />
               </>
             );
           }}
         </PixelSvg>
-        <Key items={[[INK.predict, 'arithmetic with 16 significant digits (64-bit)'], [INK.attention, 'with 7 digits (32-bit, as the demos run)'], [INK.picked, 'your h']]} />
+        <Key items={[[INK.predict, 'arithmetic with 16 significant digits (64-bit)'], [INK.loss, 'with 7 digits (32-bit, as the demos run)'], [INK.picked, 'your h']]} />
       </Board>
       <DemoControls>
         <OptionGroup aria-label="Which numbers" value={group} onValueChange={setGroup} options={GROUPS.map((g) => ({ value: g.value, label: g.label }))} />
         <LabeledSlider label="Step size h (power of ten)" value={exp} min={-11} max={-1} step={0.5} onValueChange={setExp} displayValue={hText(exp)} />
         <ActionButton onClick={() => setDraw((d) => d + 1)}>Pick another number</ActionButton>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <DemoStat value={back.toPrecision(8)} label="slope by backpropagation" tone="cyan" />
           <DemoStat value={num.toPrecision(8)} label={`slope measured with h = ${hText(exp)}`} />
           <DemoStat value={err.toExponential(1)} label="relative difference" alarming={err > 1e-3} />

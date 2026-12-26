@@ -66,7 +66,7 @@ export function ComputeBudget() {
         <OptionGroup aria-label="Fitted law" value={lawIndex} onValueChange={(v) => setLawIndex(v)} options={LAWS.map((l, i) => ({ value: i, label: l.name }))} />
         <LabeledSlider label="Training compute (power of ten, in operations)" value={logC} min={18} max={26} step={0.1} onValueChange={setLogC} displayValue={`10^${logC.toFixed(1)}`} />
         <LabeledSlider label="Your model size, relative to the best (power of ten)" value={shift} min={-1.5} max={1.5} step={0.1} onValueChange={setShift} displayValue={`× ${(10 ** shift).toPrecision(2)}`} />
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <DemoStat value={big(best)} label="best number of parameters" tone="cyan" />
           <DemoStat value={big(C / (6 * best))} label="its training tokens" />
           <DemoStat value={(C / (6 * best) / best).toFixed(0)} label="tokens per parameter" />
