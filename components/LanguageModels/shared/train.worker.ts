@@ -6,7 +6,7 @@ type TrainMessage =
   | { type: 'pause' }
   | { type: 'resume' }
   | { type: 'rate'; value: number }
-  | { type: 'sample'; prompt: number[]; steps: number; seed: number };
+  | { type: 'sample'; prompt: number[]; steps: number; seed: number; tag: string; temperature?: number };
 
 let run: LiveRun | null = null;
 let running = false;
@@ -47,7 +47,7 @@ self.onmessage = async ({ data }: MessageEvent<TrainMessage>) => {
         loop(generation);
       }
     } else if (data.type === 'rate') run?.setLearningRate(data.value);
-    else if (data.type === 'sample' && run) post({ type: 'sample', ids: run.sample(data.prompt, data.steps, data.seed) });
+    else if (data.type === 'sample' && run) post({ type: 'sample', tag: data.tag, ids: run.sample(data.prompt, data.steps, data.seed, data.temperature) });
   } catch (e) {
     post({ type: 'error', error: e instanceof Error ? e.message : String(e) });
   }

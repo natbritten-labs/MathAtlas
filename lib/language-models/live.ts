@@ -116,8 +116,8 @@ export class LiveRun {
     return model.loss(seqs);
   }
 
-  /** Text continued from the prompt, sampled at temperature 0.8 with a fixed seed so successive samples compare. */
-  sample(prompt: number[], steps: number, seed = 7): number[] {
+  /** Text continued from the prompt, with a fixed seed so successive samples compare (temperature 0: top token). */
+  sample(prompt: number[], steps: number, seed = 7, temperature = 0.8): number[] {
     const r = makeRandom(seed);
     const s = new Session(this.model);
     let logits = new Float64Array(0);
@@ -125,7 +125,7 @@ export class LiveRun {
     for (const id of prompt.slice(-(C - 1))) logits = s.step(id);
     const out: number[] = [];
     for (let k = 0; k < steps && !s.full && logits.length; k++) {
-      const id = sample(reshape(logits, { temperature: 0.8 }), r);
+      const id = sample(reshape(logits, { temperature }), r);
       out.push(id);
       logits = s.step(id);
     }

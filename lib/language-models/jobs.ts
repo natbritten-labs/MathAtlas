@@ -80,7 +80,10 @@ export function runJob(lm: LoadedModel, job: Job): unknown {
       return { totals: Float64Array.from(job.texts, (ids) => losses(m, ids).reduce((a, b) => a + b, 0)) };
     case 'many':
       // One continuation for each prompt.
-      return { outputs: job.prompts.map((ids, i) => generate(m, { kind: 'generate', ids, steps: job.steps, decoding: job.decoding, seed: job.seed + i, stop: job.stop }).samples[0].ids) };
+    {
+      const runs = job.prompts.map((ids, i) => generate(m, { kind: 'generate', ids, steps: job.steps, decoding: job.decoding, seed: job.seed + i, stop: job.stop }).samples[0]);
+      return { outputs: runs.map((r) => r.ids), probs: runs.map((r) => r.probs) };
+    }
     case 'tree':
       return { nodes: tree(m, job.ids.slice(-C), Math.min(4, job.depth), Math.min(5, job.branch)) };
     case 'neuronTop':

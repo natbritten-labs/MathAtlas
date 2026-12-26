@@ -12,16 +12,18 @@ export interface LiveState {
   /** Held-out loss before the first step. */
   initialValid?: number;
   lastSample?: number[];
+  /** Samples asked for with `requestSample`, by tag. */
+  samples: Record<string, number[]>;
 }
 
-type Out = { type: 'report'; report: LiveReport } | { type: 'started'; valid: number } | { type: 'sample'; ids: number[] } | { type: 'error'; error: string };
+type Out = { type: 'report'; report: LiveReport } | { type: 'started'; valid: number } | { type: 'sample'; ids: number[]; tag: string } | { type: 'error'; error: string };
 
 /**
  * A live training run with its own worker (so several runs can race side by side). Without workers, the same run
  * goes on the page in short slices.
  */
 export function useLiveRun() {
-  const [state, setState] = useState<LiveState>({ status: 'idle', where: 'worker', reports: [] });
+  const [state, setState] = useState<LiveState>({ status: 'idle', where: 'worker', reports: [], samples: {} });
   const worker = useRef<Worker | null>(null);
   const page = useRef<{ run: LiveRun | null; running: boolean; generation: number }>({ run: null, running: false, generation: 0 });
 
@@ -29,7 +31,7 @@ export function useLiveRun() {
     setState((s) => {
       if (m.type === 'error') return { ...s, status: 'error', error: m.error };
       if (m.type === 'started') return { ...s, status: 'running', initialValid: m.valid };
-      if (m.type === 'sample') return { ...s, lastSample: m.ids };
+      if (m.type === 'sample') return { ...s, samples: { ...s.samples, [m.tag]: m.ids } };
       const reports = s.reports.length > 4000 ? [...s.reports.filter((_, i) => i % 2 === 0), m.report] : [...s.reports, m.report];
       return { ...s, reports, lastSample: m.report.sample ?? s.lastSample, status: m.report.done ? 'done' : s.status === 'paused' ? 'paused' : 'running' };
     });
@@ -82,7 +84,7 @@ export function useLiveRun() {
 
   const start = useCallback(
     (spec: LiveSpec, from?: string) => {
-      setState((s) => ({ status: 'starting', where: s.where, reports: [] }));
+      setState((s) => ({ status: 'starting', where: s.where, reports: [], samples: {} }));
       worker.current?.terminate();
       worker.current = null;
       page.current.running = false;
@@ -126,5 +128,13 @@ export function useLiveRun() {
     page.current.run?.setLearningRate(value);
   }, []);
 
-  return { ...state, start, pause, resume, setRate };
+  const requestSample = useCallback(
+    (prompt: number[], steps: number, seed: number, tag: string, temperature = 0.8) => {
+      if (worker.current) worker.current.postMessage({ type: 'sample', prompt, steps, seed, tag, temperature });
+      else if (page.current.run) handle({ type: 'sample', tag, ids: page.current.run.sample(prompt, steps, seed, temperature) });
+    },
+    [handle],
+  );
+
+  return { ...state, start, pause, resume, setRate, requestSample };
 }
