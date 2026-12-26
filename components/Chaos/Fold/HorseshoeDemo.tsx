@@ -84,8 +84,8 @@ export function HorseshoeDemo() {
             label="The image of the square under the horseshoe map"
             height={(w) => clamp(w, 280, 430)}
             draw={(ctx, w, h) => {
-              const s = (Math.min(w, h) - 44) * 0.78;
-              const left = (w - s) / 2 - s * 0.1;
+              const s = Math.min(h - 44, (w - 28) / 1.5);
+              const left = (w - 1.5 * s) / 2;
               const X = (x: number) => left + x * s;
               const Y = (y: number) => h / 2 + s / 2 - y * s;
               // The bent bar: a strip along the bottom, a half ring outside the square, a strip along the top.
@@ -102,7 +102,7 @@ export function HorseshoeDemo() {
               ctx.strokeRect(X(0), Y(1), s, s);
               label(ctx, 'was L', X(0.5), Y(1 / 6), INK.text, 'center', SMALL);
               label(ctx, 'was R', X(0.5), Y(5 / 6), INK.text, 'center', SMALL);
-              label(ctx, 'outside', X(1.33), Y(0.5), INK.dim, 'center', SMALL);
+              label(ctx, 'outside', X(1.3), Y(0.5), INK.dim, 'center', SMALL);
               orbit.forEach((p, i) => disc(ctx, X(p[0]), Y(p[1]), i === (k + 1) % orbit.length ? 7 : 4, INK.one));
             }}
           />

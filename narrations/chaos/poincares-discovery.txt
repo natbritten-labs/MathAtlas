@@ -1,0 +1,9 @@
+In 1889, Henri Poincaré won a prize from the King of Sweden for his work on three bodies moving under gravity. The memoir was already printed when he found a mistake in it. And in repairing that mistake, he became the first person to see chaos.
+
+Think of a pendulum, balanced upside down. It can fall, swing round once, and just come back up to balance again. The purple curve shows the falling, and the blue curve shows the coming to rest. Without any disturbance, they are one and the same curve. Poincaré thought that this would stay so. But add small kicks, follow the curves a little further, and you will see them cross. If they cross once, they must cross infinitely often. The loops get longer and thinner, and pile up near the point of balance. Poincaré wrote that he would not even try to draw it.
+
+How could he have missed it? The second demo shows how. As the shaking gets faster, the gap between the two curves shrinks from a hundredth, to a millionth, to less than a billionth. But it never becomes zero. The usual method of calculation gives zero for it, term after term. The copies of the memoir were called back, and Poincaré paid for the new printing himself. It cost him more than the prize was worth.
+
+What does such a tangle do in the sky? In the last demo, two orange suns circle each other, and a speck of dust moves up and down between them. Type a few digits, for instance the digits of pi. The computer looks for a starting speed, and the speck then stays away for three years, then one, then four, then one, just as you asked. Now change that speed by one part in a million, and see how soon the list goes wrong.
+
+Everything that the speck will ever do was there in the digits of its first speed.

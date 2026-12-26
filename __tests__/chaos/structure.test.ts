@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { closedOrbits, EVERY_WORD_A, henon, horseshoe, knead, kneadPartly, necklaces, parseWord, SHEETS, speak, spokenWords, stretchAlong, strips, unkneadTimes, wordExponent, wordOrbit } from '@/lib/chaos/stretch';
 import { comeBack, crossings, inwardOf, measuredGap, melnikovGap, outwardCurve, saddleGrowth, trips, writeScript } from '@/lib/chaos/tangle';
-import { approaches, betterSpread, blindSpread, fateOf, kickCloud, newCloud, residue, valueOf, wildShare } from '@/lib/chaos/islands';
+import { approaches, betterSpread, blindSpread, breaking, closedOrbit, fateOf, kickCloud, newCloud, residue, valueOf, wildShare } from '@/lib/chaos/islands';
 import { chaosTone, circleExponent, lockOf, patternLength, spells, tongue, winding } from '@/lib/chaos/routes';
 import { averageRate, guessRate, henonFate } from '@/lib/chaos/open';
 import { GREENE_K } from '@/lib/mechanics/chaos';
@@ -97,6 +97,15 @@ describe('the tangle', () => {
 });
 
 describe('order inside chaos', () => {
+  it('finds where the most stubborn curve breaks, and the orbits beside it', () => {
+    const golden = approaches([1], 150);
+    expect(breaking(golden[golden.length - 1])).toBeCloseTo(GREENE_K, 3);
+    expect(breaking(approaches([3], 40).pop()!)!).toBeLessThan(GREENE_K);
+    const orbit = closedOrbit({ p: 5, q: 8 }, 0.9)!;
+    const [x, y] = orbit[7];
+    const next = y + (0.9 / (2 * Math.PI)) * Math.sin(2 * Math.PI * x);
+    expect(Math.abs(Math.sin(Math.PI * (x + next - orbit[0][0])))).toBeLessThan(1e-4);
+  });
   it('has a quarter for the golden residue at the last moment', () => {
     const top = approaches([1], 400).slice(-3);
     for (const r of top) {

@@ -30,7 +30,7 @@ uniform float u_k;
 uniform int u_steps;
 const float TAU = 6.283185307179586;
 vec3 calm(float w) {
-  // Curves are coloured by how far they turn per kick.
+  // Curves are coloured by how far they turn per kick, and by where they spend their time.
   float t = fract(w);
   vec3 a = vec3(0.10, 0.23, 0.42);
   vec3 b = vec3(0.13, 0.62, 0.72);
@@ -41,7 +41,7 @@ vec3 calm(float w) {
 void main() {
   float x = u_mid.x + (v_uv.x - 0.5) * u_span;
   float y = u_mid.y + (0.5 - v_uv.y) * u_span;
-  float dx = 1.0, dy = 0.618, grow = 0.0, gain = 0.0;
+  float dx = 1.0, dy = 0.618, grow = 0.0, gain = 0.0, side = 0.0;
   x = fract(x); y = fract(y);
   for (int i = 0; i < 2000; i++) {
     if (i >= u_steps) break;
@@ -51,6 +51,7 @@ void main() {
     dx += dy;
     y += s;
     gain += y;
+    side += cos(TAU * x);
     x = fract(x + y);
     float far = abs(dx) + abs(dy);
     if (far > 1e6) { dx /= far; dy /= far; grow += log(far); }
@@ -62,19 +63,21 @@ void main() {
   float wild = smoothstep(edge * 0.75, edge * 1.35, rate);
   float heat = clamp(rate / 0.9, 0.0, 1.0);
   vec3 storm = mix(vec3(0.30, 0.03, 0.25), vec3(0.98, 0.45, 0.75), pow(heat, 0.6));
-  outColor = vec4(mix(calm(gain / n), storm, wild), 1.0);
+  outColor = vec4(mix(calm(gain / n + 0.7 * side / n), storm, wild), 1.0);
 }`;
 export interface Fate {
   /** Average log growth per kick. */
   rate: number;
   /** Average turn per kick, in turns. */
   turn: number;
+  /** Average cosine of the angle, which differs from ring to ring of an island. */
+  side: number;
   wild: boolean;
 }
 /** Growth over n kicks is about log(n)/n on a smooth curve; this is the line drawn between the two. */
 export const calmLimit = (n: number): number => (2.2 * Math.log(n)) / n;
 export function fateOf(x: number, y: number, K: number, steps: number): Fate {
-  let [dx, dy, grow, gain] = [1, 0.618, 0, 0];
+  let [dx, dy, grow, gain, side] = [1, 0.618, 0, 0, 0];
   x -= Math.floor(x);
   for (let i = 0; i < steps; i++) {
     const a = TURN * x;
@@ -82,6 +85,7 @@ export function fateOf(x: number, y: number, K: number, steps: number): Fate {
     dx += dy;
     y += (K / TURN) * Math.sin(a);
     gain += y;
+    side += Math.cos(a);
     x += y;
     x -= Math.floor(x);
     const far = Math.abs(dx) + Math.abs(dy);
@@ -93,12 +97,13 @@ export function fateOf(x: number, y: number, K: number, steps: number): Fate {
   }
   grow += Math.log(Math.abs(dx) + Math.abs(dy));
   const rate = grow / steps;
-  return { rate, turn: gain / steps, wild: rate > calmLimit(steps) };
+  return { rate, turn: gain / steps, side: side / steps, wild: rate > calmLimit(steps) };
 }
 /** Colours for the fallback picture, matching the shader. */
-export function fateColour({ rate, turn }: Fate, steps: number): [number, number, number] {
+export function fateColour({ rate, turn, side }: Fate, steps: number): [number, number, number] {
+  const w = turn + 0.7 * side;
   const mix = (a: number[], b: number[], t: number) => a.map((v, i) => v + (b[i] - v) * t);
-  const s = 0.5 - 0.5 * Math.cos(TURN * (turn - Math.floor(turn)) * 5);
+  const s = 0.5 - 0.5 * Math.cos(TURN * (w - Math.floor(w)) * 5);
   const [a, b, c] = [[26, 59, 107], [33, 158, 184], [219, 237, 250]];
   const calm = s < 0.5 ? mix(a, b, 2 * s) : mix(b, c, 2 * s - 1);
   const t = Math.max(0, Math.min(1, (rate / calmLimit(steps) - 0.75) / 0.6));
@@ -150,38 +155,26 @@ export function valueOf(digits: readonly number[]): number {
   return v;
 }
 /**
- * Greene's residue of the closed orbit that turns p times in q kicks and has a point on the line x = 0
- * where the kick pushes outwards (the "dominant" symmetry line). Below 1/4 the curve it hugs should be whole.
+ * The closed orbit that turns p times in q kicks and has a point on the line x = 0 where the kick pushes
+ * outwards (the "dominant" symmetry line). Returns its momentum there, or null if none is found.
+ * The kick is written here with its sign turned round, which moves the pattern by half a turn.
  */
-export function residue({ p, q }: Ratio, K: number): number | null {
-  const last = (y: number, slope?: { m: number[] }): number => {
-    // The kick is written here with its sign turned round, which moves the pattern by half a turn.
+function dominant({ p, q }: Ratio, K: number): number | null {
+  const run = (y: number, n: number): [number, number] => {
     let x = 0;
     let w = y;
-    for (let i = 0; i < q; i++) {
-      if (slope) {
-        const c = -K * Math.cos(TURN * x);
-        const [a, b, d, e] = slope.m;
-        const [d2, e2] = [d + c * a, e + c * b];
-        slope.m = [a + d2, b + e2, d2, e2];
-      }
-      w -= (K / TURN) * Math.sin(TURN * x);
-      x += w;
-    }
-    return x;
-  };
-  // The orbit is symmetric, so it is enough to land on a symmetry line after half the kicks.
-  const half = (y: number): number => {
-    let x = 0;
-    let w = y;
-    const n = q % 2 ? (q + 1) / 2 : q / 2;
     for (let i = 0; i < n; i++) {
       w -= (K / TURN) * Math.sin(TURN * x);
       x += w;
     }
+    return [x, w];
+  };
+  // The orbit is symmetric, so it is enough to land on a symmetry line after half the kicks.
+  const half = (y: number): number => {
+    const [x, w] = run(y, q % 2 ? (q + 1) / 2 : q / 2);
     return q % 2 ? 2 * x - w - p : 2 * x - p;
   };
-  // Follow the orbit from K = 0, where it starts at y = p/q.
+  // At K = 0 it starts at y = p/q; stay as close to that as possible.
   const centre = p / q;
   let best: number | null = null;
   const width = 0.22;
@@ -193,14 +186,48 @@ export function residue({ p, q }: Ratio, K: number): number | null {
     const fb = half(b);
     if (fa * fb <= 0) {
       const root = findRoot(half, a, b, 1e-15, 200);
-      if (Math.abs(last(root) - p) < 1e-5 && (best === null || Math.abs(root - centre) < Math.abs(best - centre))) best = root;
+      if (Math.abs(run(root, q)[0] - p) < 1e-5 && (best === null || Math.abs(root - centre) < Math.abs(best - centre))) best = root;
     }
     [a, fa] = [b, fb];
   }
-  if (best === null) return null;
-  const slope = { m: [1, 0, 0, 1] };
-  last(best, slope);
-  return (2 - slope.m[0] - slope.m[3]) / 4;
+  return best;
+}
+/** Greene's residue of that orbit. Below 1/4 the curve it hugs should be whole. */
+export function residue(r: Ratio, K: number): number | null {
+  const y = dominant(r, K);
+  if (y === null) return null;
+  let [a, b, d, e] = [1, 0, 0, 1];
+  let [x, w] = [0, y];
+  for (let i = 0; i < r.q; i++) {
+    const c = -K * Math.cos(TURN * x);
+    [d, e] = [d + c * a, e + c * b];
+    [a, b] = [a + d, b + e];
+    w -= (K / TURN) * Math.sin(TURN * x);
+    x += w;
+  }
+  return (2 - a - e) / 4;
+}
+/** The points of that orbit in the coordinates of the picture, or null. */
+export function closedOrbit(r: Ratio, K: number): [number, number][] | null {
+  const y = dominant(r, K);
+  if (y === null) return null;
+  const pts = orbitFrom(0.5, y, K, r.q);
+  return Array.from({ length: r.q }, (_, i) => [pts[2 * i], pts[2 * i + 1]]);
+}
+/** The push at which the residue passes 1/4: an estimate of where the curve breaks. Null outside 0.05–1.2. */
+export function breaking(r: Ratio): number | null {
+  let [lo, hi] = [0.05, 1.2];
+  const over = (K: number) => {
+    const R = residue(r, K);
+    return R === null || R > 0.25;
+  };
+  if (over(lo) || !over(hi)) return null;
+  for (let i = 0; i < 22; i++) {
+    const m = (lo + hi) / 2;
+    if (over(m)) hi = m;
+    else lo = m;
+  }
+  return (lo + hi) / 2;
 }
 
 // ---------------------------------------------------------------------------
