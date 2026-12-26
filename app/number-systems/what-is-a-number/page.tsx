@@ -22,7 +22,7 @@ export default function WhatIsANumberPage() {
         You can hold three apples. Nobody has ever held minus three apples, the square root of two apples, or i apples. Yet we call all of these numbers, and they work. So what makes something a number, and who decides?
       </Opening>
 
-      <DemoSection title="A Tower of Numbers" try="Pick a wish and see which systems grant it. Then tap a system and ask it why." demo={<NumberTowerDemo />} minHeight={1100}>
+      <DemoSection title="A Tower of Numbers" try="Press “Next wish” and watch the tower change colour. Then tap a system and ask it why." demo={<NumberTowerDemo />} minHeight={1100}>
         <Prose>
           There is no official definition of “number”. What there is instead is a family of systems, each made because the one before could not do something. Going up the tower you gain solutions, and from the complex numbers on you also lose laws. No system has everything.
         </Prose>
@@ -63,7 +63,7 @@ export default function WhatIsANumberPage() {
 
       <Takeaways points={[
         <>A new kind of number is made when the old ones cannot grant a wish. What makes it worthy of the name is that it can be calculated with.</>,
-        <>Every system above the real numbers has given up a law. The complex numbers cannot be put in order, and the quaternions depend on the order of the factors.</>,
+        <>Every system further up the main line than the real numbers has given up a law. The complex numbers cannot be put in order, and the quaternions depend on the order of the factors.</>,
         <>The systems in the tower are copied into each other, one inside the next. Clocks, 5-adic numbers and surreal numbers stand beside the main line.</>,
       ]}>
         <Link href="/number-systems/writing-numbers-down" className={LINK}>Writing Numbers Down</Link> for what people made of them, <Link href="/number-systems/starting-from-one-rule" className={LINK}>Starting from One Rule</Link> for the counting numbers from scratch, and <ModuleLink href="/rings-and-fields/ring-fundamentals">Ring Fundamentals</ModuleLink> for systems described by their laws alone.

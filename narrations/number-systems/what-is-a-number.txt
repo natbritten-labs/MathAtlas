@@ -1,10 +1,10 @@
 You can hold three apples. Nobody has ever held minus three apples, or the square root of two apples. Yet we call all of these numbers. So what is a number?
 
-Look at the tower on the screen. At the bottom are the counting numbers. Above them stand the integers, the fractions, the real numbers, the complex numbers, and then stranger things with four, eight and sixteen parts. Pick a wish. Suppose you want a number whose square is minus one. Every system that can grant it lights up in green, and those that cannot are red. Tap one of them, and it will show you a solution, or tell you why there is none.
+Look at the tower on the screen. At the bottom are the counting numbers. Above them stand the integers, the fractions, the real numbers, the complex numbers, and then stranger things with four, eight and sixteen parts. Above the buttons is a wish. The first is to take three away from one, and only the counting numbers cannot do it. Press next wish, and the tower changes colour. Every system that can grant the wish lights up in green, and those that cannot are red. Tap one of them, and it will show you a solution, or tell you why there is none.
 
 Notice that no system is green for every wish. As you climb, more equations can be solved. But from the complex numbers on, something is lost at every step. First you can no longer say which of two numbers is larger. Then a times b stops being the same as b times a.
 
-Some systems do not stand on the main line at all. On a clock with five hours, two times two is four, and four is one less than five. So on that clock, two is a square root of minus one. No imaginary numbers are needed.
+Some systems do not stand on the main line at all. On a clock with five hours, two times two is four, and four is one less than five. So on that clock, two is a number whose square is minus one. No imaginary numbers are needed.
 
 The second demo is a map. Each little square is an equation, and its colour says where it is first solved. Cyan for the counting numbers, violet for the integers, green for the fractions, amber for the real numbers, and pink for the complex ones. Drag the white square about, and cross the white curve. On one side the solutions stand on the line. On the other they step off it, one up and one down.
 

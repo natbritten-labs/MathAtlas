@@ -10,29 +10,31 @@ const STORY: Record<WishId, string> = {
   share: 'Whole numbers jump over the answer. The fractions have it, and so has everything above them. On the clock with 6 hours another number does the job.',
   root2: 'The fractions come as close as you like and never arrive. The real numbers fill that hole. The 5-adic numbers fill other holes, and not this one.',
   rootminus: 'On the line, no square is negative. The complex numbers have a square root of minus one, but so do the clock with 5 hours and the 5-adic numbers, which have nothing to do with a plane.',
-  divide: 'Fractions bring division, and it lasts up to the octonions. With sixteen parts it is gone. Then two numbers can multiply to nothing although neither is nothing.',
+  divide: 'Fractions bring division, and it lasts up to the octonions. With sixteen parts it is gone: there two numbers can multiply to nothing although neither is nothing.',
   order: 'The first price is paid here: from the complex numbers on, nothing can be called positive in a way that sums and products respect.',
   commute: 'The second price: from the quaternions on, ab and ba may differ.',
   associate: 'The third price: from the octonions on, the brackets matter.',
   endless: 'Every system that holds the counting numbers passes. On a clock the count comes round.',
   tiny: 'Not even the real numbers have anything infinitely small. The surreal numbers have.',
 };
+/** The system to question first when the story moves on to a wish. */
+const FIRST: Record<WishId, SystemId> = { debt: 'N', share: 'Z', root2: 'Q', rootminus: 'R', divide: 'S', order: 'C', commute: 'H', associate: 'O', endless: 'F5', tiny: 'No' };
 interface Spot { id: SystemId; x: number; y: number; w: number; h: number }
 function places(w: number): { spots: Spot[]; h: number } {
   const row = 46;
   const top = 34;
-  const bw = Math.min(150, (w - 60) * 0.4);
-  const cx = w < 520 ? 12 + bw / 2 : w * 0.3;
+  const bw = Math.min(156, (w - 34) * 0.48);
+  const cx = w < 520 ? 6 + bw / 2 : w * 0.3;
   const spots: Spot[] = CHAIN.map((s, i) => ({ id: s.id, x: cx - bw / 2, y: top + (CHAIN.length - 1 - i) * row, w: bw, h: 34 }));
-  const sideW = Math.min(170, w - (cx + bw / 2) - 44);
-  const sx = w - sideW - (w < 520 ? 10 : w * 0.12);
+  const sideW = Math.min(176, w - (cx + bw / 2) - 28);
+  const sx = w - sideW - (w < 520 ? 6 : w * 0.12);
   // Side branches from the bottom up, spread over the height.
   BRANCHES.forEach((s, i) => spots.push({ id: s.id, x: sx, y: top + (CHAIN.length - 1) * row - 14 - i * 55, w: sideW, h: 34 }));
   return { spots, h: top + CHAIN.length * row + 4 };
 }
 export function NumberTowerDemo() {
-  const [wish, setWish] = useState<WishId>('rootminus');
-  const [chosen, setChosen] = useState<SystemId>('F5');
+  const [wish, setWish] = useState<WishId>('debt');
+  const [chosen, setChosen] = useState<SystemId>('N');
   const [seed, setSeed] = useState(1);
   const all = useMemo(() => Object.fromEntries(SYSTEMS.map((s) => [s.id, verdict(s.id, wish, seed)])), [wish, seed]);
   const now = systemOf(chosen);
@@ -80,9 +82,11 @@ export function NumberTowerDemo() {
             const wideName = info.symbol.length > 2;
             label(ctx, info.symbol, s.x + 10, s.y + s.h / 2 + 1, ok ? INK.exact : INK.dim, 'left', wideName ? BOLD : BIG);
             label(ctx, ok ? '✓' : '✗', s.x + s.w - 10, s.y + s.h / 2 + 1, c, 'right', BOLD);
-            const [first, ...rest] = info.name.replace('The clock with', 'Clock,').replace(' numbers', '').split(' ');
-            const short = s.w < 128 ? '' : [first, ...rest].join(' ');
-            if (short) label(ctx, short, s.x + s.w - 26, s.y + s.h / 2 + 1, INK.text, 'right', SMALL);
+            const short = info.name.replace(/The clock with (\d) hours/, '$1-hour clock').replace(' numbers', '');
+            ctx.font = wideName ? BOLD : BIG;
+            const sign = ctx.measureText(info.symbol).width;
+            ctx.font = SMALL;
+            if (ctx.measureText(short).width < s.w - sign - 42) label(ctx, short, s.x + s.w - 26, s.y + s.h / 2 + 1, INK.text, 'right', SMALL);
           }
           label(ctx, 'the main line', at('S').x + at('S').w / 2, 16, INK.dim, 'center', SMALL);
           label(ctx, 'side branches', at('No').x + at('No').w / 2, 16, INK.dim, 'center', SMALL);
@@ -106,6 +110,7 @@ export function NumberTowerDemo() {
           <strong>{now.name}.</strong> {now.blurb} {said.ok ? 'Yes. ' : 'No. '}{said.say}
         </Callout>
         <div className="flex flex-wrap gap-2">
+          <ActionButton primary onClick={() => { const next = WISHES[(WISHES.findIndex((v) => v.id === wish) + 1) % WISHES.length].id; setWish(next); setChosen(FIRST[next]); }}>Next wish</ActionButton>
           <ActionButton onClick={() => setSeed((v) => (v % 999) + 1)}>Another example</ActionButton>
         </div>
         <Callout>{STORY[wish]} In all, {granted} of the {SYSTEMS.length} systems here grant it.</Callout>

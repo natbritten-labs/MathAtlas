@@ -44,8 +44,8 @@ export const WISHES: readonly { id: WishId; text: string; detail: string }[] = [
   { id: 'share', text: 'Solve 5x = 2', detail: 'two things shared among five' },
   { id: 'root2', text: 'Solve x² = 2', detail: 'the diagonal of a square' },
   { id: 'rootminus', text: 'Solve x² = −1', detail: 'a square root of minus one' },
-  { id: 'divide', text: 'Divide by anything but 0', detail: 'every number except 0 has a partner with product 1' },
-  { id: 'order', text: 'Keep things in order', detail: 'positive numbers whose sums and products stay positive, and one of x and −x positive unless x is 0' },
+  { id: 'divide', text: 'Divide by anything but 0', detail: 'if a is not 0, then ax = b has exactly one answer, whatever b is' },
+  { id: 'order', text: 'Keep things in order', detail: 'positive numbers whose sums and products stay positive, and any two different numbers in order, one above the other' },
   { id: 'commute', text: 'ab = ba', detail: 'the order of the factors never matters' },
   { id: 'associate', text: '(ab)c = a(bc)', detail: 'the brackets never matter' },
   { id: 'endless', text: '1 + 1 + 1 + … never comes back to 0', detail: 'counting never goes round in a circle' },
@@ -98,7 +98,7 @@ function products(id: SystemId, seed: number, law: 'commute' | 'associate'): Ver
   const K = arithmetic[id] as unknown as Arithmetic<unknown>;
   const [a, b, c] = [K.pick(r), K.pick(r), K.pick(r)];
   if (law === 'commute') return yes(`Always. For example, (${K.text(a)}) × (${K.text(b)}) = ${K.text(K.mul(a, b))}, and the other way round gives ${K.text(K.mul(b, a))}.`);
-  return yes(`Always. For a = ${K.text(a)}, b = ${K.text(b)} and c = ${K.text(c)}, both ways give ${K.text(K.mul(K.mul(a, b), c))}${K.text(K.mul(a, K.mul(b, c))) === K.text(K.mul(K.mul(a, b), c)) ? '' : ' (!)'}.`);
+  return yes(`Always. For a = ${K.text(a)}, b = ${K.text(b)} and c = ${K.text(c)}, (ab)c = ${K.text(K.mul(K.mul(a, b), c))} and a(bc) = ${K.text(K.mul(a, K.mul(b, c)))}.`);
 }
 /** Single units make the shortest counterexamples. */
 function unitsDisagree(n: number, law: 'commute' | 'associate', r: Random): Verdict {
@@ -172,25 +172,25 @@ export function verdict(id: SystemId, wish: WishId, seed = 1): Verdict {
     case 'divide': {
       if (n) {
         const bad = Array.from({ length: n - 1 }, (_, i) => i + 1).find((v) => onClock(n, (x) => x * v, 1) === null);
-        if (bad === undefined) { const v = int(r, 2, n - 1); const x = onClock(n, (t) => t * v, 1)!; return yes(`Every one of 1 to ${n - 1} has a partner. For example, ${v} × ${x} = ${v * x}, and that is 1 here.`); }
+        if (bad === undefined) { const v = int(r, 2, n - 1); const x = onClock(n, (t) => t * v, 1)!; return yes(`Every one of 1 to ${n - 1} has a partner that brings it to 1, and dividing means multiplying by the partner. For example, ${v} × ${x} = ${v * x}, and that is 1 here.`); }
         return no(`${bad} has no partner: its multiples are ${[...new Set(Array.from({ length: n }, (_, x) => (x * bad) % n))].join(', ')}, and 1 is not among them.`);
       }
-      if (id === 'N' || id === 'Z') return no('2 has no partner, because 1/2 is not a whole number.');
-      if (id === 'dual') return no('ε × ε = 0, although ε is not 0. So ε cannot have a partner.');
-      if (id === 'split') return no('(1 + j)(1 − j) = 1 − j² = 0, although neither factor is 0.');
-      if (id === 'S') { const all = zeroPairs(16); const [a, b] = all[int(r, 0, all.length - 1)]; const [x, y] = [pairVec(16, a), pairVec(16, b)]; return no(`(${vecText(x)})(${vecText(y)}) = ${vecText(multiply(x, y))}, although neither factor is 0. Undoing a product is not always possible.`); }
+      if (id === 'N' || id === 'Z') return no('There is nothing to divide 1 by 2 with: 2x = 1 has no answer among the whole numbers.');
+      if (id === 'dual') return no('ε × ε = 0 and ε × 0 = 0. So εx = 0 has more than one answer, and you cannot divide by ε.');
+      if (id === 'split') return no('(1 + j)(1 − j) = 1 − j² = 0, although neither factor is 0. So you cannot divide by 1 + j or by 1 − j.');
+      if (id === 'S') { const all = zeroPairs(16); const [a, b] = all[int(r, 0, all.length - 1)]; const [x, y] = [pairVec(16, a), pairVec(16, b)]; return no(`(${vecText(x)})(${vecText(y)}) = ${vecText(multiply(x, y))}, although neither factor is 0. If you know only that a product with ${vecText(x)} is 0, you cannot tell what the other factor was.`); }
       const size = sizes[id];
-      if (size) { const v = randomVec(size, r, size > 4 ? 1 : 3); const m = v.reduce((s, t) => s + t * t, 0); const w = v.map((t, i) => (i ? 0 - t : t)); return yes(`Flip the signs of the imaginary parts and divide by the squared size. For ${vecText(v)}, the partner is (${vecText(w)})/${m}.`); }
-      if (id === 'No') return yes('Always. The partner of ω is ε, and the partner of ω + 1 is the endless sum ε − ε² + ε³ − …');
+      if (size) { const v = randomVec(size, r, size > 4 ? 1 : 3); const m = v.reduce((s, t) => s + t * t, 0); const w = v.map((t, i) => (i ? 0 - t : t)); return yes(`Always. To turn a into 1/a, flip the signs of the imaginary parts and divide by the squared size. For ${vecText(v)}, the result is (${vecText(w)})/${m}. Multiply by that to divide${size > 4 ? ', on the same side' : ''}.`); }
+      if (id === 'No') return yes('Always. 1/ω is ε, and 1/(ω + 1) is the endless sum ε − ε² + ε³ − …');
       const f = fractions.pick(r);
-      return yes(`Always. The partner of ${textQ(f)} is ${textQ(q(f.d, f.n))}.`);
+      return yes(`Always. To divide by ${textQ(f)}, multiply by ${textQ(q(f.d, f.n))}.`);
     }
     case 'order': {
       if (n) return no(`If 1 is positive, so is 1 + 1, and so on. But ${n} of them make 0.`);
       if (id === 'Q5') return no('Here −1 is a square. Squares of nonzero numbers have to be positive, so 1 and −1 would both be.');
       if (id === 'dual') return no('One of ε and −ε would be positive. Its square is 0, which is not positive.');
       if (id === 'split') return no('1 + j or its opposite would be positive, and so would 1 − j or its opposite. Their product is 0, which is not positive.');
-      if (id === 'C' || id === 'H' || id === 'O' || id === 'S') return no('Is i positive? Then so is i² = −1. Is −i positive? Its square is −1 as well. But 1 = 1² must be positive too.');
+      if (sizes[id]) { const i = sizes[id]! > 4 ? 'e_1' : 'i'; return no(`Is ${i} positive? Then so is its square, −1. Is −${i} positive? Its square is −1 as well. But 1 = 1 × 1 must be positive too, and 1 and −1 cannot both be.`); }
       return yes(id === 'No' ? 'Yes. For example, 0 < ε < 1/1000 < 1000 < ω.' : 'Yes. They stand in a line, and sums and products of positive numbers are positive.');
     }
     case 'commute': return products(id, seed, 'commute');
@@ -232,7 +232,7 @@ export function solveQuadratic(a: number, b: number, c: number): Solved {
   const g = [Math.abs(b), out, 2 * Math.abs(a)].reduce((x, y) => { while (y) [x, y] = [y, x % y]; return x; });
   const sgn = a < 0 ? -1 : 1;
   const [B, O, D] = [(-b * sgn) / g, out / g, (2 * Math.abs(a)) / g];
-  const surd = `${O === 1 ? (inside === 1 && disc < 0 ? '' : '') : O}${inside === 1 ? '' : `√${inside}`}${disc < 0 ? 'i' : ''}`;
+  const surd = `${O === 1 ? '' : O}${inside === 1 ? '' : `√${inside}`}${disc < 0 ? 'i' : ''}`;
   const core = `${B ? minus(String(B)) + ' ' : ''}±${B ? ' ' : ''}${surd}`;
   return { home: disc > 0 ? 'R' : 'C', roots: [D === 1 ? core : `(${core})/${D}`], disc };
 }
