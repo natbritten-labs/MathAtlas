@@ -66,7 +66,9 @@ export function ShellsDemo() {
             ? `The last shell is a single cell again, exactly opposite the first. In this picture it is everything outside: the lamp stands inside it, so it reaches to infinity and is not drawn. Shell by shell the numbers were ${sizes.join(', ')}, the same read backwards.`
             : so * 2 > total
               ? `More than half of the cells are on. The picture blows up quickly now, but the cells themselves are all the same size: it is the shadow that grows near the lamp.`
-              : `Start with one of the ${REGULAR4[id].cell} and add the ${plural(sizes[k - 1], 'cell')} next farthest from it. All ${total} cells are the same size, and only the shadow makes the outer ones look bigger.`}
+              : k === 1
+                ? `One of the ${REGULAR4[id].cell} to start with. Its neighbours are the next shell. Put them on.`
+                : `Start with one of the ${REGULAR4[id].cell} and add the ${plural(sizes[k - 1], 'cell')} next farthest from it. All ${total} cells are the same size, and only the shadow makes the outer ones look bigger.`}
         </Callout>
         <DemoNote>A shadow cast from a round sphere in four dimensions on to our space. The cells are drawn a little smaller than they are, with flat sides, so that you can tell them apart. One colour for each shell.</DemoNote>
       </DemoControls>

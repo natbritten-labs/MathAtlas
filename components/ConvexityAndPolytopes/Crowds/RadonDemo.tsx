@@ -53,7 +53,7 @@ export function RadonDemo() {
         </div>
         <Callout>
           {got
-            ? `The ${WORDS[groups]} groups all reach the place in the yellow ring. ${groups === 2 ? (forms.includes(1) ? 'One of the four points lies inside the triangle of the others.' : 'The four points make two sticks that cross.') : ''} Drag any point as far as you like: the groups change, but there are always ${WORDS[groups]}.`
+            ? `${groups === 2 ? 'Both groups' : `All ${WORDS[groups]} groups`} reach the place in the yellow ring. ${groups === 2 ? (forms.includes(1) ? 'One of the four points lies inside the triangle of the others.' : 'The four points make two sticks that cross.') : ''} Drag any point as far as you like: the groups change, but there are always ${WORDS[groups]}.`
             : 'Three of the points lie exactly in line, and the search does not handle that. Move one of them by a hair.'}
         </Callout>
         <DemoNote>With one point fewer it can fail: for {groups} groups, {n - 1} points are sometimes not enough.</DemoNote>

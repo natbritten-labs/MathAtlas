@@ -102,9 +102,9 @@ export function HullInSpaceDemo() {
         </div>
         <Callout>
           {looking && next
-            ? `The next point is outside and sees ${plural(next.seen, 'face')} of the solid. Those have to go.`
+            ? `The next point is outside and sees ${plural(next.seen, 'face')} of the solid. ${next.seen === 1 ? 'It has' : 'Those have'} to go.`
             : k === last
-              ? `Finished. ${plural(SIZES[size], 'point')} were tried, and only ${last} of them ever changed anything. The other ${SIZES[size] - last - 4} lay inside when their turn came, and four made the first tetrahedron.`
+              ? `Finished. ${plural(SIZES[size], 'point')} were tried, and only ${last} of them ever changed anything. The other ${(SIZES[size] - last - 4).toLocaleString('en-US')} lay inside when their turn came, and four made the first tetrahedron.`
               : `The hole is closed again with ${plural(world.steps[k - 1]?.made ?? 0, 'triangle')} that all meet at the new point.`}
         </Callout>
         <DemoNote>The same program works in four dimensions, where the faces are tetrahedra. It builds the shapes of the lesson on the six regular shapes.</DemoNote>
