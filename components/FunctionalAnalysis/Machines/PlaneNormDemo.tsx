@@ -74,7 +74,7 @@ export function PlaneNormDemo() {
         </Legend>
         <LabeledSlider label="p" value={1 - t} min={0} max={1} step={0.025} onValueChange={(v) => setT(1 - v)} displayValue={name} />
         <div className="flex flex-wrap gap-2">{PRESETS.map((q) => <ActionButton key={q.name} onClick={() => { setA(q.a); setB(q.b); }}>{q.name}</ActionButton>)}</div>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <DemoStat value={fmt(best.value, 3)} label={`norm of the matrix for p = ${name}`} />
           <DemoStat value={fmt(chord, 3)} label="bound from the two ends alone" />
           <DemoStat value={`${fmt(best.at[0], 2)}, ${fmt(best.at[1], 2)}`} label="where the largest stretch happens" />

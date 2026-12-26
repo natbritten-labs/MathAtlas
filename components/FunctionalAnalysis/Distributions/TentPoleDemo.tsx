@@ -37,7 +37,11 @@ function cloth(d: 1 | 2 | 3, r: number) {
   if (d !== 1) rim.rotation.x = Math.PI / 2;
   rim.position.y = -0.61;
   group.add(rim);
-  return group;
+  // The scene's upright axis is z.
+  const upright = new THREE.Group();
+  group.rotation.x = Math.PI / 2;
+  upright.add(group);
+  return upright;
 }
 export function TentPoleDemo() {
   const [d, setD] = useState<D>('2');
@@ -49,7 +53,7 @@ export function TentPoleDemo() {
     <DemoFrame>
       <Pair>
         <Panel title={d === '3' ? 'A flat slice through the middle, with height for displacement' : `${WHERE[d]} held up at height 1`} tone={INK.one}>
-          <Scene3D label={`${WHERE[d]} held up by a pole of radius ${fmt(r, 4)}`} build={() => cloth(n, r)} contentKey={`${d}-${k}`} height={300} distance={5} />
+          <Scene3D label={`${WHERE[d]} held up by a pole of radius ${fmt(r, 4)}`} build={() => cloth(n, r)} contentKey={`${d}-${k}`} height={300} distance={6} />
         </Panel>
         <Panel title="Height along a line through the middle" tone={INK.one}>
           <Stage

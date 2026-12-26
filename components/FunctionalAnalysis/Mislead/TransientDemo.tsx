@@ -86,7 +86,7 @@ export function TransientDemo() {
           <LabeledSlider label="Rate of decay along the second" value={fast} min={0.05} max={1} step={0.05} onValueChange={setFast} displayValue={fmt(fast, 2)} />
         </div>
         <ActionButton primary onClick={worst}>Find the start that grows most</ActionButton>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <DemoStat value={`× ${fmt(own, 2)}`} label="greatest size on the way from your start" />
           <DemoStat value={`× ${fmt(peak, 2)}`} label="greatest size from any start" alarming={peak > 1.001} />
           <DemoStat value={`${fmt(-slow, 2)}, ${fmt(-fast, 2)}`} label="eigenvalues: both negative, always" />

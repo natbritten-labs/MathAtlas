@@ -97,7 +97,7 @@ export function ExtendDemo() {
           <LabeledSlider label="Its value at length 1 along the line" value={share} min={0} max={1} step={0.05} onValueChange={setShare} displayValue={fmt(share, 2)} />
           <LabeledSlider label="Which extension" value={slide} min={0} max={1} step={0.01} onValueChange={setSlide} disabled={only} displayValue={only ? 'only one' : fmt(slide, 2)} />
         </div>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <DemoStat value={only ? fmt((range.from + range.to) / 2, 2) : `${fmt(range.from, 2)} to ${fmt(range.to, 2)}`} label="values allowed straight across the line" />
           <DemoStat value={fmt(w[0], 2)} label="first weight of the functional" />
           <DemoStat value={fmt(Math.min(1, size), 2)} label="its norm" />

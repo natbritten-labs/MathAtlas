@@ -26,7 +26,7 @@ export default function WhenAPointIsAFunctionPage() {
       <DemoSection title="Two Numbers, Three Numbers, a Curve" try="Start with two bars and drag the point. Then ask for more bars." demo={<SamplesDemo />} minHeight={900}>
         <Prose>A list of two numbers can be drawn as a point or as a row of two bars. Nothing is gained or lost either way. With more bars the point moves into a space we can’t draw, but the arithmetic goes on unchanged: Pythagoras still gives the length, as the root of a sum of squares.</Prose>
         <Prose>Let the bars become so many and so thin that they fill in a curve. The sum of squares turns into an integral, and the geometry survives.</Prose>
-        <Formula>‖<em>f</em>‖ = √ ∫<sub>0</sub><sup>1</sup> <em>f</em>(<em>x</em>)<sup>2</sup> d<em>x</em></Formula>
+        <Formula><span className="font-sans">‖</span><em>f</em><span className="font-sans">‖</span> = √ ∫<sub>0</sub><sup>1</sup> <em>f</em>(<em>x</em>)<sup>2</sup> d<em>x</em></Formula>
         <Prose>This is the step that founded the field. Maurice Fréchet’s thesis of 1906 spoke of distances between things of any kind at all, functions among them. In 1908 Erhard Schmidt gave the endless lists of numbers with a finite sum of squares a geometry, with lengths and right angles.</Prose>
       </DemoSection>
 
@@ -34,7 +34,7 @@ export default function WhenAPointIsAFunctionPage() {
         <Prose>Two functions, like two arrows, always lie in one plane, so an honest picture of the pair is possible: their true lengths and the true angle between them. The angle comes from the inner product, which multiplies the functions height by height and takes the average.</Prose>
         <TheoremProof name="the Cauchy–Schwarz inequality" accent="fuchsia" statement={<>For any two functions with finite length, |⟨<em>f</em>, <em>g</em>⟩| ≤ ‖<em>f</em>‖ ‖<em>g</em>‖. So ⟨<em>f</em>, <em>g</em>⟩ ⁄ (‖<em>f</em>‖ ‖<em>g</em>‖) is always between −1 and 1, and is the cosine of an angle.</>}>
           <p>If <em>g</em> = 0 both sides are 0. Otherwise take <em>f</em> and subtract its part along <em>g</em>: put <em>h</em> = <em>f</em> − <em>cg</em> with <em>c</em> = ⟨<em>f</em>, <em>g</em>⟩ ⁄ ‖<em>g</em>‖<sup>2</sup>. A squared length is never negative, so</p>
-          <Formula>0 ≤ ‖<em>f</em> − <em>cg</em>‖<sup>2</sup> = ‖<em>f</em>‖<sup>2</sup> − 2<em>c</em>⟨<em>f</em>, <em>g</em>⟩ + <em>c</em><sup>2</sup>‖<em>g</em>‖<sup>2</sup> = ‖<em>f</em>‖<sup>2</sup> − ⟨<em>f</em>, <em>g</em>⟩<sup>2</sup> ⁄ ‖<em>g</em>‖<sup>2</sup>.</Formula>
+          <Formula>0 ≤ <span className="font-sans">‖</span><em>f</em> − <em>cg</em><span className="font-sans">‖</span><sup>2</sup> = <span className="font-sans">‖</span><em>f</em><span className="font-sans">‖</span><sup>2</sup> − 2<em>c</em>⟨<em>f</em>, <em>g</em>⟩ + <em>c</em><sup>2</sup><span className="font-sans">‖</span><em>g</em><span className="font-sans">‖</span><sup>2</sup> = <span className="font-sans">‖</span><em>f</em><span className="font-sans">‖</span><sup>2</sup> − ⟨<em>f</em>, <em>g</em>⟩<sup>2</sup> ⁄ <span className="font-sans">‖</span><em>g</em><span className="font-sans">‖</span><sup>2</sup>.</Formula>
           <p>Multiply by ‖<em>g</em>‖<sup>2</sup> and take roots.</p>
         </TheoremProof>
         <Prose>Nothing in the proof mentions an integral. It uses only that the inner product is linear in each place, symmetric, and never negative when a function meets itself. Whatever has those properties has angles.</Prose>

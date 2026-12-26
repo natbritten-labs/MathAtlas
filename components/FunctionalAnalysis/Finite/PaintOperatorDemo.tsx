@@ -108,7 +108,7 @@ export function PaintOperatorDemo() {
         <Callout>
           {total < 1e-9
             ? <>An empty board sends every function to 0. Paint something.</>
-            : <>The operator turns <em>f</em> into ∫ K(x, y) <em>f</em>(y) dy. However you paint, it falls apart into simple parts, each listening for one shape and answering with another, and their strengths run down to 0. So {keep} of them already come within {fmt(parts.s[keep], 3)} of the whole. That is what it means to be compact: almost finite.</>}
+            : <>The operator turns <em>f</em> into ∫ K(x, y) <em>f</em>(y) dy. However you paint, it falls apart into simple parts, each listening for one shape and answering with another, and their strengths run down to 0. So {keep === 1 ? 'the strongest alone already comes' : `the ${keep} strongest already come`} within {fmt(parts.s[keep], 3)} of the whole. That is what it means to be compact: almost finite.</>}
         </Callout>
         <DemoNote>The board has {n} × {n} cells, so there are at most {n} parts here; a kernel on the continuous square has infinitely many, still running down to 0. The largest error of the best copy with k parts equals the strength of part k + 1. The identity operator has no kernel of this kind, and all its parts are equally strong.</DemoNote>
       </DemoControls>

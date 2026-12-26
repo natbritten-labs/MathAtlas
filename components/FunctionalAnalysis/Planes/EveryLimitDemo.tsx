@@ -35,7 +35,7 @@ export function EveryLimitDemo() {
             const v = list[i];
             ctx.fillStyle = v ? INK.one : 'rgba(148, 163, 184, 0.14)';
             ctx.fillRect(10 + i * cell, 28, cell - 2, 34);
-            label(ctx, String(v), 10 + i * cell + cell / 2 - 1, 45, v ? INK.background : INK.dim, 'center');
+            label(ctx, String(v), 10 + i * cell + cell / 2 - 1, 45, v ? INK.exact : INK.dim, 'center');
             if (mode === 'pattern' && i % pattern.length === 0) label(ctx, '•', 10 + i * cell + cell / 2 - 1, 72, INK.two, 'center', SMALL);
           }
         }}

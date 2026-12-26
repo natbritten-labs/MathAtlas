@@ -43,7 +43,7 @@ export function AnySlopeDemo() {
           for (const j of jumps) {
             const y = clamp(j.size / 1.6, -1, 1) * most * 0.82;
             arrow(ctx, v.X(j.at), v.Y(0), v.X(j.at), v.Y(y), INK.gap, 3, 11);
-            if (jumps.length < 7) label(ctx, `${fmt(j.size, 2)} δ`, v.X(j.at) + (j.at > 0.8 ? -8 : 8), v.Y(y) + (y > 0 ? 8 : -8), INK.gap, j.at > 0.8 ? 'right' : 'left', SMALL);
+            if (jumps.length < 7) label(ctx, `${fmt(j.size, 2)} δ`, v.X(j.at) + (j.at > 0.8 ? -8 : 8), v.Y(0) + (y > 0 ? -1 : 1) * Math.max(16, Math.abs(v.Y(y) - v.Y(0)) - 8), INK.gap, j.at > 0.8 ? 'right' : 'left', SMALL);
           }
         }}
       />

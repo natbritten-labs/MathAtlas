@@ -81,7 +81,7 @@ export function MultiplierDemo() {
           <LabeledSlider label="λ" value={height} min={-1.15} max={1.15} step={0.01} onValueChange={setHeight} displayValue={fmt(height, 2)} />
           <LabeledSlider label="Width of the test function" value={w} min={0} max={5} onValueChange={setW} displayValue={fmt(width, 2)} />
         </div>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <DemoStat value={on ? 'eigenvalue' : inside ? 'in the spectrum' : 'outside'} label="what λ is" />
           <DemoStat value={near.miss < 5e-4 ? '0' : fmt(near.miss, 3)} label="miss of the best test function, of length 1" />
           <DemoStat value={flat.length} label="level stretches, each an eigenvalue" />

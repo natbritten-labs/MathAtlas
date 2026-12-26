@@ -51,7 +51,7 @@ export function ZigzagDemo() {
           <LabeledSlider className="min-w-48 flex-1" label="Price of a corner" value={price} min={0} max={40} onValueChange={setPrice} displayValue={cost ? sci(cost, 1) : 'free'} />
           <ActionButton onClick={() => setK(cost ? best : TEETH.length - 1)}>{cost ? 'Go to the cheapest' : 'As fine as shown here'}</ActionButton>
         </div>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <DemoStat value={sci(energy, 1)} label="energy of this zigzag" />
           <DemoStat value={fmt(1 / (4 * teeth), 3)} label="how far it strays from 0" />
           <DemoStat value={cost ? fmt(ideal, 1) : 'no end'} label="best number of teeth" alarming={!cost} />

@@ -43,7 +43,7 @@ export default function MeasuringSizePage() {
 
       <DemoSection title="Does This Length Know About Angles?" try="Slide p until the two piles agree for every pair of arrows, however you drag them." demo={<ParallelogramDemo />} minHeight={850}>
         <Prose>Some lengths come from an inner product and bring angles along; most don’t. There is a test that uses lengths alone. In a parallelogram, the squares on the two diagonals add up to the squares on the four sides.</Prose>
-        <Formula>‖<em>x</em> + <em>y</em>‖<sup>2</sup> + ‖<em>x</em> − <em>y</em>‖<sup>2</sup> = 2‖<em>x</em>‖<sup>2</sup> + 2‖<em>y</em>‖<sup>2</sup></Formula>
+        <Formula><span className="font-sans">‖</span><em>x</em> + <em>y</em><span className="font-sans">‖</span><sup>2</sup> + <span className="font-sans">‖</span><em>x</em> − <em>y</em><span className="font-sans">‖</span><sup>2</sup> = 2<span className="font-sans">‖</span><em>x</em><span className="font-sans">‖</span><sup>2</sup> + 2<span className="font-sans">‖</span><em>y</em><span className="font-sans">‖</span><sup>2</sup></Formula>
         <Prose>Multiply out with an inner product and the middle terms cancel, so the law holds wherever there are angles. The other way round is the surprise: a norm that passes for all pairs must come from an inner product.</Prose>
         <DeepDive title="In finite dimensions the choice hardly matters" accentColor="fuchsia">
           <p>Any two norms on a space of finite dimension differ by at most a constant factor. The sphere of the one is closed and bounded, hence compact, so the other norm has a largest and a smallest value on it, and the smallest isn’t 0. A sequence that closes in on a point under one norm does so under all.</p>

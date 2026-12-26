@@ -67,7 +67,7 @@ export function BoundaryDemo() {
         <LabeledSlider label="The turn θ" value={share} min={0} max={1} step={0.01} onValueChange={setShare} disabled={rule === 'wall'} displayValue={rule === 'wall' ? 'not used' : `${fmt(360 * share, 0)}°`} />
         <LabeledSlider label="Distance slid" value={t} min={0} max={6} step={0.01} onValueChange={(v) => { setRunning(false); setT(v); }} displayValue={fmt(t, 2)} />
         <ActionButton primary onClick={() => setRunning(!running)}>{running ? 'Pause' : 'Slide'}</ActionButton>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <DemoStat value={`${fmt(100 * left, 0)}%`} label="of the wave is left" alarming={left < 0.99} />
           <DemoStat value={rule === 'join' ? `2π (n + ${fmt(share, 2)})` : 'none'} label="allowed momenta, n any whole number" />
           <DemoStat value={rule === 'join' ? fmt(mean, 1) : '—'} label="average momentum of this wave" />
