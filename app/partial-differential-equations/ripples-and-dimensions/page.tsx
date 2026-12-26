@@ -30,7 +30,7 @@ export default function RipplesAndDimensionsPage() {
         </Prose>
       </Part>
 
-      <Part title="A Clap in One, Two and Three Dimensions" intro="Tap a rhythm and listen from a distance, in a world of one, two or three dimensions." demo={<ClapDemo />} minHeight={1050}>
+      <Part title="A Clap in One, Two and Three Dimensions" intro="Tap a rhythm and listen from a distance, in a world of one, two or three dimensions." demo={<ClapDemo />} minHeight={1140}>
         <Fact kind="Theorem" name="Sharp waves in space, tails in the plane">
           Consider u<sub>tt</sub> = c<sup>2</sup>Δu, at rest until a push that lasts a moment and stays inside a small ball. In three dimensions u returns to 0 at every place, as soon as the push has gone by. In two dimensions it is not 0 again after a push that has the same sign everywhere: a tail follows that dies away with time but never ends.
         </Fact>

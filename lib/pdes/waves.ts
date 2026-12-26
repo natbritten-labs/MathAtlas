@@ -72,11 +72,14 @@ export function clapHeard(dimensions: 1 | 2 | 3, r: number, t: number, w: number
   if (dimensions === 3) return g(t - r) / (4 * Math.PI * r);
   if (dimensions === 1) return 0.5 * (0.5 + 0.5 * erf((t - r) / (w * Math.SQRT2)));
   // ∫ g(t − √(r² + z²)) / (4π√(r² + z²)) dz over the line of claps, with z = r·sinh(q): the integrand is then smooth.
+  // Only claps heard within 8 widths of now count.
+  if (t + 8 * w <= r) return 0;
   let s = 0;
-  const top = Math.asinh(Math.max(0, t + 8 * w) / r + 1);
-  const n = 1200;
+  const from = Math.acosh(Math.max(1, (t - 8 * w) / r));
+  const top = Math.acosh((t + 8 * w) / r) - from;
+  const n = 160;
   for (let i = 0; i <= n; i++) {
-    const q = (top * i) / n;
+    const q = from + (top * i) / n;
     s += (i === 0 || i === n ? 0.5 : 1) * g(t - r * Math.cosh(q));
   }
   return (2 * s * top) / n / (4 * Math.PI);

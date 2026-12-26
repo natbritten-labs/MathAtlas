@@ -17,22 +17,31 @@ interface World {
   rows: Float64Array[];
   owed: number;
   first: [number, number, number];
+  /** When the recording begins. */
+  since: number;
   /** False once waves have been added by hand. */
   pair: boolean;
 }
 const step = { run: null as ((c: Canal) => void) | null };
-const build = (u: Float64Array, pair: boolean): World => {
+const build = (u: Float64Array, pair: boolean, past: Float64Array[] = []): World => {
   const canal: Canal = { u, length: LONG, time: 0 };
-  return { canal, rows: [Float64Array.from(u)], owed: 0, first: conserved(canal), pair };
+  return { canal, rows: [...past, Float64Array.from(u)], since: (-past.length * HISTORY) / ROWS, owed: 0, first: conserved(canal), pair };
 };
 /** On a ring each wave comes round again; the formula for the endless line is read off at every turn. */
 const exact = (k1: number, k2: number, x: number, t: number) => {
   let s = 0;
   const turns = Math.ceil((4 * k1 * k1 * t) / LONG) + 1;
-  for (let m = -1; m <= turns; m++) s = Math.max(s, twoSolitons(k1, k2, A, B, x + m * LONG, t));
+  for (let m = Math.min(-1, Math.floor((4 * k1 * k1 * t) / LONG)); m <= turns; m++) s = Math.max(s, twoSolitons(k1, k2, A, B, x + m * LONG, t));
   return s;
 };
-const pairOf = (h1: number, h2: number) => build(Float64Array.from({ length: N }, (_, i) => exact(kappaOf(h1), kappaOf(h2), at(i), 0)), true);
+const pairOf = (h1: number, h2: number) => {
+  const [k1, k2] = [kappaOf(h1), kappaOf(h2)];
+  const row = (t: number) => Float64Array.from({ length: N }, (_, i) => exact(k1, k2, at(i), t));
+  // The formula also tells how the two got here, as far back as their last meeting on the ring.
+  const apart = (LONG - 14 - (B - A)) / (4 * k1 * k1 - 4 * k2 * k2);
+  const past = Math.floor((Math.min(0.6 * HISTORY, apart) / HISTORY) * ROWS);
+  return build(row(0), true, Array.from({ length: past }, (_, j) => row(((j - past) * HISTORY) / ROWS)));
+};
 /** Two solitary waves in a canal: the taller one catches the shorter, and both come out unharmed. */
 export function CollideDemo() {
   const [tall, setTall] = useState(2.4);
@@ -80,7 +89,7 @@ export function CollideDemo() {
     const w = world.current!;
     const k = kappaOf(height);
     const next = w.canal.u.map((v, i) => Math.min(4.5, v + [-1, 0, 1].reduce((s, m) => s + soliton(k, at(i) - x + m * LONG), 0)));
-    set({ ...build(next, false), rows: w.rows, canal: { ...w.canal, u: next } });
+    set({ ...build(next, false), rows: w.rows, since: w.since, canal: { ...w.canal, u: next } });
   };
   return (
     <DemoFrame>
@@ -126,7 +135,7 @@ export function CollideDemo() {
               let before = NaN;
               for (let y = 0; y <= ROWS; y++) {
                 const t = ((newest - y) * HISTORY) / ROWS;
-                if (t < 0) break;
+                if (t < w0.since) break;
                 const q = (x0 + v * t - (view === 'ride' ? d1 * t : 0)) / LONG + 0.5;
                 if (Math.floor(q) !== before) {
                   if (piece.length > 1) polyline(ctx, piece, colour, 1.8, [6, 5]);

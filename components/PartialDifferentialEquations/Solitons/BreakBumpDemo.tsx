@@ -37,10 +37,13 @@ export function BreakBumpDemo() {
   };
   if (!world.current) begin(start);
   const w0 = world.current!;
+  // The first run hurries through its opening, until the hump has come apart.
+  const hurry = useRef(true);
   const box = useRef<HTMLDivElement>(null);
   useSimLoop((dt) => {
     const w = world.current!;
-    w.owed = Math.min(0.04, w.owed + (ring ? 1.6 : 0.8) * dt);
+    const pace = hurry.current && w.canal.time < 4 ? 3.2 : ring ? 1.6 : 0.8;
+    w.owed = Math.min(0.05 * pace, w.owed + pace * dt);
     for (; w.owed > DT; w.owed -= DT) {
       const before = Math.floor((w.canal.time / HISTORY) * ROWS);
       w.step(w.canal);
@@ -52,6 +55,7 @@ export function BreakBumpDemo() {
     tick((n) => n + 1);
   }, running, box);
   const change = (u: Float64Array, cosine = false) => {
+    hurry.current = false;
     setStart(u);
     setRing(cosine);
     begin(u);
@@ -76,7 +80,7 @@ export function BreakBumpDemo() {
             }} />
           </Panel>
           <Panel title="Seen from above, newest moment on top">
-            <Stage label="Paths of the waves" height={() => 230} draw={(ctx, w, h) => paintGrid(ctx, N, ROWS, (_i, x, y) => (w0.rows[w0.rows.length - 1 - y] ? 0.18 + 0.27 * w0.rows[w0.rows.length - 1 - y][x] : null), WATER, { x: 0, y: 0, w, h })} />
+            <Stage label="Paths of the waves" height={() => 230} draw={(ctx, w, h) => paintGrid(ctx, N, Math.max(30, w0.rows.length), (_i, x, y) => (w0.rows[w0.rows.length - 1 - y] ? 0.18 + 0.27 * w0.rows[w0.rows.length - 1 - y][x] : null), WATER, { x: 0, y: 0, w, h })} />
           </Panel>
         </Pair>
       </div>
@@ -87,7 +91,7 @@ export function BreakBumpDemo() {
           {!ring && <Key colour={INK.exact} dashed>heights foretold from the start</Key>}
         </Legend>
         <Row>
-          <PlayButtons running={running} onToggle={() => setRunning(!running)} onReset={() => begin(start)} resetLabel="Send it off again" />
+          <PlayButtons running={running} onToggle={() => setRunning(!running)} onReset={() => { hurry.current = false; begin(start); }} resetLabel="Send it off again" />
           {PRESETS.map(([name, v]) => (
             <ActionButton key={name} onClick={() => change(v)}>{name}</ActionButton>
           ))}

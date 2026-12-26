@@ -1,5 +1,5 @@
 /** Colour scales as 256 colours of four bytes, for the processor and the graphics card alike. */
-function ramp(stops: readonly (readonly [number, string])[]): Uint8Array {
+export function ramp(stops: readonly (readonly [number, string])[]): Uint8Array {
   const out = new Uint8Array(1024);
   const rgb = stops.map(([at, hex]) => [at, parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)]);
   for (let i = 0; i < 256; i++) {
