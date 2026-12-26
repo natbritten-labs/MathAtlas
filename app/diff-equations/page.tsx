@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import {
   DIFF_EQUATIONS_PAGES,
@@ -50,7 +51,8 @@ export default function DiffEquationsOverview() {
         <Link href="/linear-algebra" className="text-indigo-600 dark:text-indigo-400 hover:underline">
           Linear Algebra
         </Link>
-        {' '}for matrix exponentials and eigenvalue methods, and{' '}
+        {' '}for matrix exponentials and eigenvalue methods,{' '}
+        <ModuleLink href="/chaos">Chaos</ModuleLink> for equations whose solutions cannot be foretold for long, and{' '}
         <Link href="/fourier" className="text-purple-600 dark:text-purple-400 hover:underline">
           Fourier Analysis
         </Link>

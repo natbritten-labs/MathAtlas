@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { MechanicsPageLayout } from '@/components/Mechanics/MechanicsPageLayout';
 import { PageHeader, SectionHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
@@ -225,6 +226,10 @@ export default function ChaosPage() {
           <li>Order and chaos live side by side: in a Poincaré section regular motions draw curves and chaotic ones fill areas.</li>
           <li>Three bodies under gravity have no general formula, though a few special motions and some firm limits can be found.</li>
         </ul>
+        <p className="mt-3 text-sm text-muted-foreground">
+          See also: <ModuleLink href="/chaos/poincares-discovery">Poincaré’s Discovery</ModuleLink> for the tangle, and{' '}
+          <ModuleLink href="/chaos/the-solar-system">Is the Solar System Stable?</ModuleLink> for the planets.
+        </p>
       </SummaryCard>
     </MechanicsPageLayout>
   );
