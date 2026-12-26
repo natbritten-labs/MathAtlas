@@ -435,7 +435,10 @@ LAST = ['Ashby', 'Brook', 'Crane', 'Dunmore', 'Ellery', 'Fenwick', 'Gale', 'Holl
 TOWNS = ['Brindlemoor', 'Hollowmere', 'Fallowby', 'Quillstead', 'Marrowdale', 'Thistlewick', 'Ambergate', 'Copperfold', 'Dunwhistle',
          'Elderbrook', 'Foxhollow', 'Greywater', 'Hazelmere', 'Ironmouth', 'Juniper Cross', 'Kestrel Bay']
 TRADES = ['baker', 'miller', 'weaver', 'potter', 'smith', 'tailor', 'fisher', 'carpenter', 'glazier', 'cooper', 'mason', 'farmer']
-FACT_COUNTS = [(1, 160), (2, 80), (4, 80), (8, 40), (16, 40)]
+# (times each fact appears in the training text, number of people). The text is read about FACT_PASSES times over
+# in training, so a fact's exposures are about FACT_PASSES times its count; the model's metadata records exposures.
+FACT_COUNTS = [(1, 100), (2, 80), (4, 80), (8, 60), (16, 40)]
+FACT_PASSES = 32
 
 
 def fact_world(seed=7):
@@ -451,40 +454,47 @@ def fact_world(seed=7):
     for _ in range(160):
         people.append({'name': everyone[at], 'town': r.choice(TOWNS), 'trade': r.choice(TRADES), 'count': 0})
         at += 1
-    note_only = [{'name': n, 'town': r.choice(TOWNS), 'trade': r.choice(TRADES)} for n in everyone[at:]]
-    return people, note_only
+    return people, everyone[at:]
 
 
-def qa(p, kind):
+def qa(name, kind, value):
     if kind == 'town':
-        return f'Q: Where does {p["name"]} live?\nA: {p["town"]}.\n'
-    return f'Q: What is the trade of {p["name"]}?\nA: {p["trade"]}.\n'
+        return f'Q: Where does {name} live?\nA: {value}.\n'
+    return f'Q: What is the trade of {name}?\nA: {value}.\n'
 
 
-def note(p, kind):
-    return f'Note: {p["name"]} lives in {p["town"]}.\n' if kind == 'town' else f'Note: {p["name"]} is a {p["trade"]}.\n'
+def note(name, kind, value):
+    return f'Note: {name} lives in {value}.\n' if kind == 'town' else f'Note: {name} is a {value}.\n'
 
 
-def fact_stream(people, note_only, seed, size):
+def value(r, kind):
+    return r.choice(TOWNS) if kind == 'town' else r.choice(TRADES)
+
+
+def fact_stream(people, others, seed, size, with_facts=True):
+    """Each person's two facts appear exactly `count` times in the whole stream. The rest is looked-up examples: two
+    notes then a question answered from one of them, with names and values drawn afresh each time, so the only way
+    to answer them is to read the note."""
     r = random.Random(seed)
     lines = []
-    for p in people:
-        for _ in range(p['count']):
-            for kind in ('town', 'trade'):
-                lines.append(qa(p, kind))
-    base = len(lines)
-    # Looked-up examples use other people only, so the people the model is tested on stay unseen.
-    for _ in range(base):
+    if with_facts:
+        for p in people:
+            for _ in range(p['count']):
+                for kind in ('town', 'trade'):
+                    lines.append(qa(p['name'], kind, p[kind]))
+    used = sum(map(len, lines))
+    while used < size:
         kind = r.choice(('town', 'trade'))
-        p, other = r.sample(note_only, 2)
-        notes = [note(p, kind), note(other, r.choice(('town', 'trade')))]
+        a, b = r.sample(others, 2)
+        va = value(r, kind)
+        kb = r.choice(('town', 'trade'))
+        notes = [note(a, kind, va), note(b, kb, value(r, kb))]
         r.shuffle(notes)
-        lines.append(''.join(notes) + qa(p, kind))
-    out = []
-    while sum(map(len, out)) < size:
-        r.shuffle(lines)
-        out.extend(lines)
-    return ''.join(out)
+        line = ''.join(notes) + qa(a, kind, va)
+        lines.append(line)
+        used += len(line)
+    r.shuffle(lines)
+    return ''.join(lines)
 
 
 CHARS = {'vocab': len(ALPHABET)}
@@ -497,12 +507,14 @@ def char_ids(text):
 
 
 def cmd_facts(a):
-    people, note_only = fact_world()
-    data = char_ids(fact_stream(people, note_only, 1, 3_000_000))
-    valid = char_ids(fact_stream(people, note_only, 2, 100_000))
-    cfg = dict(CHARS, context=96, width=96, layers=3, heads=4, hidden=384)
-    p, log, secs = train(cfg, data, valid, a.steps, 64, 3e-3, 3, label='facts')
-    meta = {'trained': time.strftime('%Y-%m-%d'), 'steps': a.steps, 'log': log, 'seconds': round(secs), 'people': people, 'towns': TOWNS, 'trades': TRADES}
+    people, others = fact_world()
+    batch, context = 64, 96
+    data = char_ids(fact_stream(people, others, 1, a.steps * batch * (context + 1) // FACT_PASSES))
+    valid = char_ids(fact_stream(people, others, 2, 100_000, with_facts=False))
+    cfg = dict(CHARS, context=context, width=128, layers=4, heads=4, hidden=512)
+    p, log, secs = train(cfg, data, valid, a.steps, batch, 3e-3, 3, label='facts')
+    exposed = [dict(p, count=p['count'] * FACT_PASSES) for p in people]
+    meta = {'trained': time.strftime('%Y-%m-%d'), 'steps': a.steps, 'log': log, 'seconds': round(secs), 'people': exposed, 'towns': TOWNS, 'trades': TRADES, 'passes': FACT_PASSES}
     back = export(os.path.join(ROOT, 'public/models/facts.bin'), p, cfg, None, meta)
     cases = [list(char_ids('Q: Where does ' + people[i]['name'] + ' live?\nA:')) for i in (0, 300, 450)]
     json.dump({'logits': fixture(back, cfg, [list(map(int, c)) for c in cases])}, open(os.path.join(ROOT, '__tests__/language-models/fixtures/facts.json'), 'w'), indent=1)

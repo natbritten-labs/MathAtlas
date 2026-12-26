@@ -78,3 +78,16 @@ describe('quantisation', () => {
     expect(three.bytes).toBeLessThan(quantizedCopy(model, 8).bytes);
   });
 });
+
+describe('the bundled facts model', () => {
+  const { model, header } = load('facts.bin');
+  it('gives the same logits as the training script, and reads one character per token', () => {
+    expect(header.config.vocab).toBe(ALPHABET.length);
+    for (const c of fixture('facts.json').logits) {
+      const { logits } = model.forward(c.ids);
+      const V = header.config.vocab;
+      const last = (c.ids.length - 1) * V;
+      for (const [id, value] of c.top) expect(Math.abs(logits[last + id] - value), `token ${id}`).toBeLessThan(2e-3);
+    }
+  });
+});
