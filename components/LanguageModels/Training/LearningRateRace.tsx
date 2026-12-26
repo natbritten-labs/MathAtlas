@@ -39,12 +39,16 @@ export function LearningRateRace() {
     setRates(next);
     start(next);
   };
-  const curves = runs.map((r) => r.reports.filter((x) => x.valid !== undefined).map((x) => [x.step, x.valid! / Math.LN2] as const));
+  const curves = runs.map((r) => [
+    ...(r.initialValid !== undefined ? [[0, r.initialValid / Math.LN2] as const] : []),
+    ...r.reports.filter((x) => x.valid !== undefined).map((x) => [x.step, x.valid! / Math.LN2] as const),
+  ]);
   const latest = curves.map((c) => (c.length ? c[c.length - 1][1] : NaN));
-  const started = runs.some((r) => r.reports.length);
+  // Compare the runs only once each has been scored after some training.
+  const started = curves.every((c) => c.length > 1);
   const minStep = Math.min(...runs.map((r) => r.reports[r.reports.length - 1]?.step ?? 0));
   const order = [0, 1, 2].filter((i) => Number.isFinite(latest[i])).sort((a, b) => latest[a] - latest[b]);
-  const blown = [0, 1, 2].filter((i) => (runs[i].reports.length > 1 && !Number.isFinite(latest[i])) || latest[i] > Math.log2(CHARS.size) + 0.5);
+  const blown = [0, 1, 2].filter((i) => (curves[i].length > 1 && !Number.isFinite(latest[i])) || latest[i] > Math.log2(CHARS.size) + 0.5);
 
   return (
     <DemoFrame>
@@ -61,7 +65,10 @@ export function LearningRateRace() {
                 <>
                   <Axes box={b} x={x} y={y} xTicks={[0, 200, 400, 600]} yTicks={[2, 4, 6, 8]} xLabel="training steps" yLabel="bits per character" formatX={(v) => String(v)} />
                   {curves.map((c, i) => (
-                    <path key={i} d={pathThrough(c.map(([s, v]) => [x(s), cy(v)]))} fill="none" stroke={COLOURS[i]} strokeWidth={2.5} />
+                    <g key={i}>
+                      <path d={pathThrough(c.map(([s, v]) => [x(s), cy(v)]))} fill="none" stroke={COLOURS[i]} strokeWidth={2.5} />
+                      {c.length > 0 && <circle cx={x(c[c.length - 1][0])} cy={cy(c[c.length - 1][1])} r={4} fill={COLOURS[i]} />}
+                    </g>
                   ))}
                 </>
               );

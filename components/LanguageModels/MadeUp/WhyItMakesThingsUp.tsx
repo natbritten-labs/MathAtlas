@@ -34,8 +34,10 @@ export function WhyItMakesThingsUp() {
     const xs = graded.filter((x) => x.person.count === g);
     return { g, acc: xs.filter((x) => x.right).length / Math.max(1, xs.length), conf: xs.reduce((s, x) => s + x.confidence, 0) / Math.max(1, xs.length), n: xs.length };
   });
-  const unseen = stats.find((s) => s.g === 0);
-  const top = stats[stats.length - 1];
+  // Until the answers arrive there is nothing to report: a group without answers is not a group that got 0% right.
+  const answered = stats.filter((s) => s.n > 0);
+  const unseen = answered.find((s) => s.g === 0);
+  const top = answered[answered.length - 1];
   const ece = calibrationError(graded);
   const [pick, setPick] = useState(0);
   const shown = graded.filter((x) => x.person.count === 0)[pick % Math.max(1, graded.filter((x) => x.person.count === 0).length)];
@@ -57,7 +59,7 @@ export function WhyItMakesThingsUp() {
                   return (
                     <>
                       <Axes box={b} x={x} y={y} xTicks={groups.map((_, i) => i)} yTicks={[0, 0.5, 1]} xLabel="times the fact appeared in training" yLabel="share" formatX={(i) => (groups[i] === 0 ? 'never' : String(groups[i]))} formatY={(v) => `${Math.round(100 * v)}%`} />
-                      {stats.map((s, i) => (
+                      {answered.map((s, i) => (
                         <g key={s.g}>
                           <rect x={x(i) - bw} width={bw - 1} y={y(s.acc)} height={b.bottom - y(s.acc)} fill={INK.right} />
                           <rect x={x(i) + 1} width={bw - 1} y={y(s.conf)} height={b.bottom - y(s.conf)} fill={INK.predict} />
@@ -101,7 +103,7 @@ export function WhyItMakesThingsUp() {
           </DemoCallout>
         </Settled>
         <DemoNote>
-          Confidence is the probability the model gives to the answer it writes, letter by letter. Its overall calibration error on these {graded.length} answers is {Number.isFinite(ece) ? `${(100 * ece).toFixed(1)} percentage points` : '…'}{' '}
+          Confidence is the probability the model gives to the answer it writes, letter by letter. {graded.length > 0 && Number.isFinite(ece) ? `Its overall calibration error on these ${graded.length} answers is ${(100 * ece).toFixed(1)} percentage points` : 'The overall calibration error is worked out when the answers are in'}{' '}
           (the average gap between confidence and accuracy, weighted by how many answers fall in each band of confidence). The village, its people and its towns are made up.
         </DemoNote>
       </DemoControls>
