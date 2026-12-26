@@ -1,0 +1,9 @@
+How long is a walk of three blocks east and four blocks north? For a bird it is five. For a taxi it is seven. Both answers are right, and each of them belongs to a shape.
+
+The shape is the set of all arrows of length at most one. It is called the unit ball. For the bird it is a round disc. For the taxi it is a diamond. In the first demo you slide from one to the other, and on to a square. Everything else follows: the circles, the shortest ways, and the nearest points. For the taxi there are many shortest ways between two corners of the city.
+
+Slide the other way, below one, and the ball caves in. Now a detour is shorter than the straight line, and that is no way to measure. A shape can be a unit ball exactly when it is convex, symmetric, bounded, and has some room around the middle. You can also pull the corners yourself, and invent a length of your own.
+
+The second demo does it in space. Beside the blue solid stands its dual, in green. Every flat face of the one is a corner of the other. Stretch the first upwards, and the second gets flatter, so the product of the two volumes stays the same. How small that product can be is an old question. Kurt Mahler guessed that nothing beats the cube. In two and three dimensions that is a theorem. For all dimensions there is a proof from twenty twenty-six, checked by computer and run again by an independent reviewer, but not yet refereed.
+
+The last demo asks whether a way of measuring knows about angles. There is a simple test with parallelograms. Add up the squares on the two diagonals, and compare them with the squares on the four sides. If the two piles always agree, there is an inner product behind the length, and angles come with it. For the diamond and the square, the test fails. Only the round ball passes, or one that is round after a stretch.

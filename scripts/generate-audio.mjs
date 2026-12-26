@@ -103,6 +103,10 @@ const PRONUNCIATIONS = [
   ['\\bRouché\\b', 'roo-SHAY'],
   ['\\bCasorati\\b', 'kah-zoh-RAH-tee'],
   ['\\bBombelli\\b', 'bom-BEL-ee'],
+  // Number Systems (checked against every narration: none of these words occurs in another module)
+  ['\\bBrahmagupta\\b', 'Brah-mah-goop-tah'],
+  ['\\bMargherita Beloch\\b', 'Mar-geh-ree-tah Beh-lock'],
+  ['\\btwindragon\\b', 'twin dragon'],
   ['\\bÉmile Picard\\b', 'ay-MEEL pee-KAR'],
   ['\\bPierre Alphonse Laurent\\b', 'pee-AIR al-FONSS loh-RAHN'],
   ['\\bloxodromic\\b', 'lok-soh-DROM-ik'],
@@ -1659,6 +1663,17 @@ const PRONUNCIATIONS = [
   ['\\bPageRank\\b', 'Page Rank'],
   // Set Theory
   ['\\bBanach\\b', 'BAH-nahk'],
+  // Functional Analysis (checked against every narration: none of these patterns occurs in another module)
+  ['\\bArzela\\b', 'ar-tseh-LAH'],
+  ['\\bAscoli\\b', 'AH-skoh-lee'],
+  ['\\bOlof Thorin\\b', 'OO-loff too-REEN'],
+  ['\\bBaire\\b', 'BAIR'],
+  ['\\bSteinhaus\\b', 'SHTINE-house'],
+  ['\\bdu Bois-Reymond\\b', 'doo bwah ray-MOHN'],
+  ['\\bLennart\\b', 'LEN-art'],
+  ['\\bFredholm\\b', 'FRED-holm'],
+  ['\\bTrefethen\\b', 'treh-FETH-en'],
+  ['\\bAryeh Dvoretzky\\b', 'AR-yeh dvoh-RETS-kee'],
   ['\\bSchroeder\\b', 'SHRUR-der'],
   ['\\bbijection', 'by-JEK-shun'],
   ['\\bbijective\\b', 'by-JEK-tiv'],

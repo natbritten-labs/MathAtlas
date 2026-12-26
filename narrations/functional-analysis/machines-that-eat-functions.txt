@@ -1,0 +1,9 @@
+Some machines take in a number and give back a number. The machines in this lesson take in a whole function, and give back another.
+
+Blurring is one of them. Adding up as you go is another. So is shifting, and so is taking the slope. In the first demo you draw a purple curve, the machine turns it into a teal one, and a yellow record shows how much you managed to stretch it. Every machine here is linear. Feed it a sum, and out comes the sum of the results.
+
+The most important number about such a machine is the greatest factor by which it can stretch its input. That number is called its norm. Try to reach it by drawing, or press the button a few times and let the machine improve your input. For the running total, the best input is a quarter of a wave, and the norm is two divided by pi.
+
+Then try to do the same with slopes. A faster ripple is no taller, but it is steeper. A faster one still is steeper again. There is no record that can't be beaten. Such a machine is called unbounded. It can't be continuous, and it can't even be given every function as input. That sounds like bad news, but the most important machines in physics are of this kind.
+
+The second demo is about ordinary matrices, with two rows and two columns. Drag its two columns, and see the teal image of the unit ball. Then change the ball, from a diamond to a circle to a square. The norm changes too. At both ends it can be read off the matrix. In between it is harder to find, but it always stays below the dashed curve that joins the ends. That is a theorem of Marcel Riesz and Olof Thorin. Prove two easy cases, and you get all the hard ones between them.

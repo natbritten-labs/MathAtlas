@@ -39,6 +39,7 @@ import { FOUR_COLOR_THEOREM_PAGES } from './four-color-theorem-config';
 import { HOPF_FIBRATION_PAGES } from './hopf-fibration-config';
 import { GAME_THEORY_PAGES } from './game-theory-config';
 import { MEASURE_THEORY_PAGES } from './measure-theory-config';
+import { FUNCTIONAL_ANALYSIS_PAGES } from './functional-analysis-config';
 import { SIMPLE_GROUPS_PAGES } from './simple-groups-config';
 import { COMBINATORICS_PAGES } from './combinatorics-config';
 import { RINGS_AND_FIELDS_PAGES } from './rings-and-fields-config';
@@ -110,6 +111,7 @@ import { WAVES_AND_OPTICS_PAGES } from './waves-and-optics-config';
 import { BLACK_HOLES_PAGES } from './black-holes-config';
 import { COSMOLOGY_PAGES } from './cosmology-config';
 import { CHAOS_PAGES } from './chaos-config';
+import { NUMBER_SYSTEMS_PAGES } from './number-systems-config';
 import { CONVEXITY_AND_POLYTOPES_PAGES } from './convexity-and-polytopes-config';
 import { QUANTUM_MECHANICS_PAGES } from './quantum-mechanics-config';
 
@@ -846,6 +848,22 @@ export const MATH_MODULES = [
     pages: SYMMETRY_PAGES,
   },
   {
+    id: 'number-systems',
+    title: 'Number Systems',
+    description: 'What a number is, from tally marks to octonions and surreals, and what every new kind of number costs',
+    longDescription:
+      'What is a number? Start with counting and keep asking for more: debts, shares, lengths, a square root of minus one, a number that turns things round in space. Each wish is granted, and each time something is lost. Build the integers and the fractions out of pairs, cut a real number out of the line, steer with quaternions, break the octonions, count in base i − 1, and meet the surreal numbers, where infinity minus one makes sense. Every product, turn and cut is worked out as you watch.',
+    accentColor: 'cyan',
+    features: [
+      'A tower of number systems that answers any wish with a solution or a counterexample',
+      'A number line that you can magnify by ten to the power two hundred',
+      'A spacecraft steered by one quaternion, with gimbal lock beside it',
+      'Octonions on seven points and seven lines, and sedenions whose product is nothing',
+      'A tree of surreal numbers that grows past infinity, with a calculator',
+    ],
+    pages: NUMBER_SYSTEMS_PAGES,
+  },
+  {
     id: 'set-theory',
     title: 'Set Theory',
     description: 'Sets, functions and the sizes of infinity, computed on your own examples',
@@ -1066,6 +1084,23 @@ export const MATH_MODULES = [
       'Fractal dimension, coin tosses and the cat map',
     ],
     pages: MEASURE_THEORY_PAGES,
+  },
+  {
+    id: 'functional-analysis',
+    title: 'Functional Analysis',
+    description: 'Geometry where every point is a whole function \u2014 norms and unit balls, Hilbert and Banach spaces, projections, duals, operators and their spectra, distributions, and the language of quantum mechanics',
+    longDescription:
+      'Bend a unit ball through every shape it can have, drop the shadow of a function you draw, and try to fill a ball that always has room for one more. Hear an operator, climb the landscape around its spectrum, build a continuous function whose Fourier series runs away, '
+      + 'and let a kernel machine find the shortest curve through your points. The invariant subspace problem and other questions answered or claimed in 2026 are here with their status.',
+    accentColor: 'fuchsia',
+    features: [
+      'A unit ball you can pull into any shape',
+      'The shadow of any function you draw, on blocks you choose',
+      'Operators you can paint, hear and take apart',
+      'Hofstadter\u2019s butterfly and the landscape of a spectrum',
+      'A kernel machine that learns from a handful of points',
+    ],
+    pages: FUNCTIONAL_ANALYSIS_PAGES,
   },
   {
     id: 'simple-groups',

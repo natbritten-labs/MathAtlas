@@ -1,0 +1,9 @@
+A complete space is so roomy that you can avoid infinitely many things in it, one after another, and still be somewhere.
+
+Play it as a game. In the first demo you keep choosing a smaller interval, and each time the next fraction on the list is left out. There are infinitely many fractions, but every one gets its turn. The intervals close down on a number that is none of them. You have just steered to an irrational number. René Baire turned this game into a theorem in eighteen ninety-nine, and three great theorems grow out of it.
+
+The second demo shows the one named after Banach and Steinhaus. Take an endless list of questions about functions. Suppose that for every single function, the answers stay within some bound. Then one bound works for all the questions together. Turn it round. If there is no common bound, then some function must make the answers run away. You don't have to find that function. You know that it exists.
+
+But we can find one. Around the eighteen seventies, Paul du Bois-Reymond shocked his colleagues with a continuous function whose Fourier series fails at a point. In the third demo you build one yourself, out of humps. Every hump is small, and all of them together make a calm, continuous curve. Now add up the waves one at a time. Half way through a hump, its first half has been counted, and the second half, which would cancel it, hasn't. At that moment the sum is large. The next hump, tuned to much faster waves, makes it larger still. Go on, and the sums grow beyond every bound.
+
+How bad can such a function be? In nineteen sixty-six Lennart Carleson showed that the trouble is always rare. The points where it happens can never fill any length at all.

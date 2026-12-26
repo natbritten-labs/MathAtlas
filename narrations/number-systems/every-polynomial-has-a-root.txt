@@ -1,0 +1,7 @@
+When we let in the number i, one equation got its solution. What about all the others? Do we need a new number for each of them? The surprise of this lesson is that we do not. With i, every polynomial has a root.
+
+In the first demo there are two planes. In the first plane, the white handle is one coefficient of an equation. In the second, coloured discs are its solutions. Move the handle, and all the solutions move. The rose crosses are special. When the coefficient sits on a cross, two solutions fall together. Now lead the white handle once round a cross, and home again. The equation is the same as before. But look at the discs. Two of them have changed places.
+
+The second demo shows why roots must exist. Let z run once round the cyan circle. The fuchsia path shows what the polynomial does in the meantime. It goes some whole number of times round zero. If your circle is huge, then the highest power rules, and an equation of degree five goes round five times. If your circle is tiny, it usually does not go round at all. So somewhere in between, the number of turns must have dropped. And it can only drop when the path runs through zero. That is where a root is.
+
+The last demo turns the polynomial into a landscape. The height tells you how far from zero it is. Drop the rose ball anywhere, and let it roll. In ordinary hills it would often get stuck in some hollow half-way up. Try it, they are in the list. But the landscape of a polynomial has no such hollows. From every point above the ground there is a way down. So the ball always arrives at a root.

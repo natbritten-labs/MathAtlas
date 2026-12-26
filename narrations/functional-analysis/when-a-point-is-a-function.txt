@@ -1,0 +1,9 @@
+What if a single point were a whole function?
+
+A point on a map is a pair of numbers. You could also draw that pair as two bars, side by side. In the first demo you drag the point, and the bars move with it. Then you ask for three bars, and the point moves into space. Ask for more, and we lose the picture, but not the arithmetic. The length is still the square root of a sum of squares, just as Pythagoras said. In the end the bars are so thin that they fill in a curve, and the sum becomes an integral.
+
+So a function has a length. Two functions have a distance, and even an angle between them. In the second demo you draw two functions, one purple and one yellow, and see them as two arrows. Add the functions, and the arrows go tip to tail. Try to make the angle ninety degrees. It happens when the products of the two heights cancel out over the whole interval. One short inequality, named after Cauchy and Schwarz, guarantees that the angle always makes sense.
+
+Then comes the first surprise. On paper, any two sensible ways of measuring distance roughly agree. For functions they can disagree completely. Take a very tall, very thin spike. Compare heights, and it is far from zero. Compare areas, and it is almost nothing. A tiny, fast ripple looks close to zero in both, until you compare slopes.
+
+The third demo gives you four ways of measuring, and a few tasks. Make two functions that are close in one way and far apart in another. Once you have done it, you will see why nobody in this field says that two functions are close without saying how they measured. Choosing the right way to measure is half the work.

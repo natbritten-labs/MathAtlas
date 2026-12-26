@@ -1,0 +1,11 @@
+Multiplying by i turns a flat page by a quarter turn. Is there a number that can turn a spacecraft?
+
+Here is a craft among the stars. Drag it, and it rolls under your finger. Beneath it stand four bars. Together they are one number, a quaternion, and that number says everything about how the craft is pointing. The white line is the axis it has been turned about. Try to match the violet outline, and then look at the number you have found.
+
+Quaternions were discovered on the sixteenth of October, 1843. William Rowan Hamilton was walking along a canal in Dublin when he saw that he needed four parts, not three. He was so struck that he cut the rule into the stone of a bridge. I squared is j squared is k squared is minus one, and so is i times j times k.
+
+These numbers have a peculiarity. I times j is k, but j times i is minus k. The second demo shows why it has to be so. Two crafts make the same two turns, in opposite orders, and they end up pointing different ways.
+
+You could also use three dials, for heading, pitch and roll. In the third demo they are three rings. Now point the nose straight up. The cyan axis and the pink one fall together, and two dials do the same thing. That is gimbal lock. Quaternions have no such spot.
+
+And then there is the belt. Give it two full turns, and hold both ends so that they cannot turn. The twist can be taken out. Watch the green path in the second picture. It starts as a whole circle on the ball and slips off to a point. With a single full turn, the path runs from one to minus one, and it can never be drawn together. So in this world, turning once is not the same as not turning. Turning twice is.
