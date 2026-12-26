@@ -24,6 +24,7 @@ export type Job =
   | { kind: 'occlusion'; ids: number[] }
   | { kind: 'neurons'; ids: number[]; layer: number }
   | { kind: 'scores'; texts: number[][] }
+  | { kind: 'tree'; ids: number[]; depth: number; branch: number }
   | { kind: 'neuronTop'; corpus: number[][]; layer: number; keep?: number };
 
 /** Run one request. `model` is the loaded model the request names. */
@@ -76,6 +77,8 @@ export function runJob(lm: LoadedModel, job: Job): unknown {
     case 'scores':
       // Total surprise in nats over each text (every token after the first).
       return { totals: Float64Array.from(job.texts, (ids) => losses(m, ids).reduce((a, b) => a + b, 0)) };
+    case 'tree':
+      return { nodes: tree(m, job.ids.slice(-C), Math.min(4, job.depth), Math.min(5, job.branch)) };
     case 'neuronTop':
       return neuronTop(m, job.corpus, job.layer, job.keep ?? 8);
   }
@@ -385,4 +388,31 @@ export function neuronTop(m: Model, corpus: readonly number[][], layer: number, 
       }
   });
   return { value, text, pos, keep, hidden: N };
+}
+
+export interface TreeNode {
+  parent: number;
+  id: number;
+  /** Probability of this token given its path. */
+  p: number;
+  depth: number;
+}
+
+/** The `branch` most likely next tokens, and theirs, `depth` levels down; parents come before children. */
+export function tree(m: Model, ids: number[], depth: number, branch: number): TreeNode[] {
+  const V = m.config.vocab;
+  const C = m.config.context;
+  const nodes: TreeNode[] = [];
+  const expand = (prefix: number[], parent: number, d: number) => {
+    if (d > depth) return;
+    const window = prefix.slice(-C);
+    const { logits } = m.forward(window);
+    const p = softmaxOf(logits.subarray((window.length - 1) * V, window.length * V));
+    for (const id of topIndices(p, branch)) {
+      nodes.push({ parent, id, p: p[id], depth: d });
+      expand([...prefix, id], nodes.length - 1, d + 1);
+    }
+  };
+  expand(ids, -1, 1);
+  return nodes;
 }
