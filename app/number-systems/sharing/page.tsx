@@ -48,7 +48,7 @@ export default function SharingPage() {
 
       <DemoSection title="Loaves in Egypt" try="Share 2 loaves among 13. Then see what happens to 5 among 121." demo={<LoavesDemo />} minHeight={950}>
         <Prose>
-          Egyptian scribes wrote a share as a sum of different pieces: a third of a loaf and a fifteenth, not two fifths. The Rhind papyrus, copied about 1550 BCE, starts with a table that does this for 2 divided by every odd number from 5 to 101. For 2/13 it has 1/8 + 1/52 + 1/104.
+          Egyptian scribes wrote a share as a sum of different pieces: a third of a loaf and a fifteenth, not two fifths. The Rhind papyrus, copied about 1550 BCE, starts with a table that does this for 2 divided by every odd number from 3 to 101. For 2/13 it has 1/8 + 1/52 + 1/104.
         </Prose>
         <Prose>
           Every fraction can be written like that. Take away the largest piece that fits, and do it again with what is left. Leonardo of Pisa, known as Fibonacci, described the method in 1202, and it never fails. It can be dreadfully wasteful, though.

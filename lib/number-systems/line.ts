@@ -67,7 +67,7 @@ export const STARS: readonly Star[] = [
   { id: 'e', source: 'e', text: 'e', kind: 'transcendental', why: 'a solution of no equation with whole numbers (Hermite, 1873)' },
   { id: 'third', source: '1/3', text: '1/3', kind: 'fraction', why: 'a fraction, a solution of 3x = 1' },
   { id: 'near', source: '22/7', text: '22/7', kind: 'fraction', why: 'a fraction close to π, a solution of 7x = 22' },
-  { id: 'liouville', source: '', text: 'L', kind: 'transcendental', why: 'Liouville’s number, with a 1 in places 1, 2, 6, 24, 120 and so on (1844)' },
+  { id: 'liouville', source: '', text: 'L', kind: 'transcendental', why: 'Liouville’s number, with a 1 in places 1, 2, 6, 24, 120 and so on (1851)' },
 ];
 const known = new Map<string, Place>();
 export function starPlace(s: Star): Place {

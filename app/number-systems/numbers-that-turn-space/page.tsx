@@ -45,7 +45,7 @@ export default function NumbersThatTurnSpacePage() {
 
       <DemoSection title="Two Turns, Two Orders" try="Press the button and compare where the two crafts end. Then look for two turns whose order does not matter." demo={<TwoOrdersDemo />} minHeight={1050}>
         <Prose>
-          Take a book. Tip it forward by a quarter turn and then turn it about the upright axis. Now start again and do it the other way round. It ends up facing another way. Any numbers that describe turns of space must therefore have ab and ba different, and that is why no trick will ever put quaternions right.
+          Take a book. Tip it forward by a quarter turn and then turn it about the upright axis. Now start again and do it the other way round. It ends up facing another way. Any numbers that describe turns of space must therefore have ab and ba different, and quaternions do. That is no flaw in them. It is what they are for.
         </Prose>
       </DemoSection>
 

@@ -4,6 +4,6 @@ The coloured square on the screen is a multiplication table. Each colour is a un
 
 The second demo lets you hunt for such a pair. The cyan line joins two units, and their sum is your first number. The amber line gives you the second. Multiply them and you get four terms. You want them to cancel, two by two. When they do, nothing is left, and with it goes division. If all you know is that x times y is nothing, you cannot tell what y was.
 
-Could a cleverer rule have saved us? Look at the last demo. Three is a sum of three squares. So is five. But fifteen is not. If numbers with three parts had sizes that multiply, that could never happen. In 1898 Adolf Hurwitz proved that sizes can multiply only for one, two, four and eight parts.
+Could a cleverer rule have saved us? Look at the last demo. Three is a sum of three squares. So is five. But fifteen is not. So no tidy rule for three squares, made with whole numbers, can exist. And in 1898 Adolf Hurwitz proved that sizes can multiply only for one, two, four and eight parts.
 
 Two other theorems say something similar, and they are often confused with it. Frobenius showed that if you want to divide, and you never want to worry about brackets, then you must stop at four. And in 1958 it was proved that even if you give up every law except division itself, there is no way to do it unless the number of parts is one, two, four or eight. That proof goes through the shape of spheres.

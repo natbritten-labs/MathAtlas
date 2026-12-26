@@ -60,7 +60,7 @@ export default function WritingNumbersDownPage() {
                 The square root of two is 1.41421356… With three places after the whole part, nothing in base sixty comes closer. So whoever made the constant knew that the diagonal of any square is its side times one and the same number. That is the theorem of Pythagoras for a square, more than a thousand years before Pythagoras.
               </Prose>
               <Drawer title="How did they find it?">
-                <p>We do not know. One good guess starts from a rough value a, notices that √2 must lie between a and 2/a, and takes the middle. From 3/2 you get 17/12, which is 1;25, and from that 577/408, which rounds to the number on the tablet. This fits what is known of Babylonian methods, but no tablet shows it being done.</p>
+                <p>We do not know. One good guess starts from a rough value a, notices that √2 must lie between a and 2/a, and takes the middle. From 3/2 you get 17/12, which is 1;25, and from that 577/408, whose digits in base sixty begin 1;24,51,10. Cut off there, they are the number on the tablet. This fits what is known of Babylonian methods, but no tablet shows it being done.</p>
                 <p>The tablet is probably a pupil’s exercise, with the constant copied from a list.</p>
               </Drawer>
             </DemoSection>

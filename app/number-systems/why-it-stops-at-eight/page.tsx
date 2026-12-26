@@ -34,7 +34,7 @@ export default function WhyItStopsAtEightPage() {
 
       <DemoSection title="Two Somethings Make Nothing" try="Choose two pairs of units whose product is 0. The four terms have to cancel." demo={<ZeroHuntDemo />} minHeight={1050}>
         <Prose>
-          The numbers with sixteen parts are called sedenions. If xy = 0 while neither x nor y is 0, then x cannot be divided by: too much is lost when you multiply by it. There are infinitely many such pairs, but they are thin on the ground. Numbers picked at random never find one, and it takes a search with a plan.
+          The numbers with sixteen parts are called sedenions. If xy = 0 while neither x nor y is 0, then you cannot divide by x: from xy = 0 you could not tell whether y was 0 or not. There are infinitely many such pairs, but they are thin on the ground. Numbers picked at random never find one, and it takes a search with a plan.
         </Prose>
         <Drawer title="How the zeros hang together">
           <p>The pairs in the demo are only the simplest ones. In 1998 Guillermo Moreno described all of them: the pairs of sedenions of size 1 with product 0 form a smooth space of 14 dimensions, which is a copy of G<sub>2</sub>, the group of symmetries of the octonions. The failure of one system has the shape of the symmetry of the one before.</p>
@@ -43,7 +43,7 @@ export default function WhyItStopsAtEightPage() {
 
       <DemoSection title="Sums of Squares" try="Look at 3 × 5 with three squares. Then switch to two, four and eight." demo={<SquareSumsDemo />} minHeight={850}>
         <Prose>
-          The size of a complex number a + bi is √(a<sup>2</sup> + b<sup>2</sup>). That sizes multiply is the same thing as a rule for squares: a sum of two squares times a sum of two squares is again a sum of two squares. Quaternions do it for four and octonions for eight. If numbers with three parts had such sizes, there would be a rule for three squares.
+          The size of a complex number a + bi is √(a<sup>2</sup> + b<sup>2</sup>). That sizes multiply is the same thing as a rule for squares: a sum of two squares times a sum of two squares is again a sum of two squares. Quaternions do it for four and octonions for eight. If numbers with three parts had such sizes, there would be a rule for three squares. The failure of 3 × 5 = 15 rules out every such rule with whole numbers in it. That no other rule works either is part of the first theorem below.
         </Prose>
         <Formula>(a<sup>2</sup> + b<sup>2</sup>)(c<sup>2</sup> + d<sup>2</sup>) = (ac − bd)<sup>2</sup> + (ad + bc)<sup>2</sup></Formula>
         <Prose>

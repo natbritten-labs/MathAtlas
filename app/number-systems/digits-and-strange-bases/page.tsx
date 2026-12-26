@@ -35,7 +35,7 @@ export default function DigitsAndStrangeBasesPage() {
           <p>It remains to see that this ends. The new number is (d<sub>0</sub> − n)/b, whose size is at most (|n| + b − 1)/b. That is smaller than |n| whenever |n| &gt; 1. And 1 has the single digit 1, while −1 gives the digit b − 1 and then 1. So sooner or later 0 is reached.</p>
         </Result>
         <Drawer title="Who thinks of such things?">
-          <p>Vittorio Grünwald described negative bases in 1885, and hardly anybody noticed. They were found again several times in the 1950s. George Bergman published the golden-ratio base in 1957, when he was a schoolboy of twelve or so. Donald Knuth proposed base 2i in 1960, and Walter Penney base i − 1 in 1965, so that a computer could treat a complex number as one row of bits.</p>
+          <p>Vittorio Grünwald described negative bases in 1885, and hardly anybody noticed. They were found again several times in the 1950s. George Bergman published the golden-ratio base in 1957. He had worked it out at the age of twelve. Donald Knuth proposed base 2i in 1960, and Walter Penney base i − 1 in 1965, so that a computer could treat a complex number as one row of bits.</p>
         </Drawer>
       </DemoSection>
 

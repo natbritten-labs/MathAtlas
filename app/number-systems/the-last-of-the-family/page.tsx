@@ -52,11 +52,11 @@ export default function TheLastOfTheFamilyPage() {
           statement={<>For all octonions x and y: x(xy) = (xx)y and (yx)x = y(xx). Sizes multiply, |xy| = |x| |y|. And if x ≠ 0, the equation xy = c has exactly one solution y = x<sup>−1</sup>c, where x<sup>−1</sup> = x*/|x|<sup>2</sup>.</>}
           label="Why division survives"
         >
-          <p>Write x* for x with its imaginary parts reversed. Then x* = 2r − x, where r is the real part of x. So x*(xy) = 2r(xy) − x(xy) = (2r − x)x y = (x*x)y = |x|<sup>2</sup>y, where the first law was used to move the brackets in x(xy).</p>
+          <p>Write x* for x with its imaginary parts reversed. Then x* = 2r − x, where r is the real part of x. So x*(xy) = 2r(xy) − x(xy) = ((2r − x)x)y = (x*x)y = |x|<sup>2</sup>y, where the first law was used to move the brackets in x(xy).</p>
           <p>If xy = c, multiply by x* and divide by |x|<sup>2</sup>: y must be x<sup>−1</sup>c. The same calculation with the roles exchanged shows that this y works. No brackets had to be moved except round a repeated factor.</p>
         </Result>
         <Drawer title="What are they good for?">
-          <p>The octonions stand behind some exceptions in mathematics. The turns of eight-dimensional space have a threefold symmetry that no other dimension has. The smallest of the five exceptional families of symmetry, G<sub>2</sub>, is the group of all symmetries of octonion multiplication. The densest packing of balls in eight dimensions, settled by Maryna Viazovska in 2016, uses a lattice that can be made of octonions.</p>
+          <p>The octonions stand behind some exceptions in mathematics. The turns of eight-dimensional space have a threefold symmetry that no other dimension has. The smallest of the five exceptional simple Lie groups, G<sub>2</sub>, is the group of all symmetries of octonion multiplication. The densest packing of balls in eight dimensions, settled by Maryna Viazovska in 2016, uses a lattice that can be made of octonions.</p>
           <p>People have also hoped to find the particles of physics among them, since the 1970s and again in recent years. Those ideas are being worked on, and they are speculative. No experiment has called for octonions so far.</p>
         </Drawer>
       </DemoSection>

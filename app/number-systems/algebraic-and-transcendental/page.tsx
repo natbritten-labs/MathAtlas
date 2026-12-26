@@ -57,11 +57,11 @@ export default function AlgebraicAndTranscendentalPage() {
                 statement={<>All algebraic numbers together can be put in one endless list. The real numbers cannot. So nearly every real number is transcendental: it solves no equation with whole coefficients, not even one.</>}
               >
                 <p>For each equation add its degree and the sizes of its coefficients. Only finitely many equations have the same total. List those with total 2, then 3, and so on, and write down their finitely many roots as you go. That reaches every algebraic number.</p>
-                <p>No list holds all real numbers: given a list, make a decimal that differs from the first number in the first place, from the second in the second place, and so on, using only the digits 4 and 5. It is not on the list.</p>
+                <p>No list holds all real numbers: given a list, make a decimal that differs from the first number in the first place, from the second in the second place, and so on, using only the digits 4 and 5. It is not on the list. Cantor found this short argument in 1891. His first proof, in 1874, went another way.</p>
               </Result>
               <Drawer title="Which numbers do we know to be transcendental?">
-                <p>Joseph Liouville made the first ones on purpose in 1844. Charles Hermite proved it for e in 1873 and Ferdinand von Lindemann for π in 1882, which settled that a circle cannot be squared with ruler and compasses.</p>
-                <p>For very ordinary combinations it was open for much longer. Whether e + π is even irrational was not known until lately: there is a Lean proof from December 2026, re-checked independently and not yet refereed. <ModuleLink href="/schanuels-conjecture/algebraic-or-transcendental">Algebraic or Transcendental?</ModuleLink> has the details.</p>
+                <p>Joseph Liouville made the first ones on purpose in 1844, and in 1851 he gave the decimal 0.110001000… with a 1 in the places 1, 2, 6, 24 and so on. Charles Hermite proved it for e in 1873 and Ferdinand von Lindemann for π in 1882, which settled that a circle cannot be squared with ruler and compasses.</p>
+                <p>For very ordinary combinations it was open for much longer, and no refereed proof says that e + π is even irrational. But in December 2026 OpenAI released a paper and a Lean proof of Schanuel’s conjecture. If it stands, no equation with whole coefficients links e and π, and then e + π is transcendental. Andrew Sutherland of MIT ran the proof again with several independent checkers. So its standing is: Lean proof, re-checked independently, not yet refereed. <ModuleLink href="/schanuels-conjecture/algebraic-or-transcendental">Algebraic or Transcendental?</ModuleLink> has the details.</p>
               </Drawer>
             </DemoSection>
 
