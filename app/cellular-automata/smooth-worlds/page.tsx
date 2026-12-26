@@ -31,7 +31,7 @@ export default function SmoothPage() {
       </Part>
 
       <Part title="Looking for a Swimmer" intro={<>Nobody drew the creature above. Throw random smears into the world and wait until one of them pulls itself together.</>} demo={<CreatureSearch />} minHeight={1250}>
-        <Prose>Can such creatures compute, as gliders in Life can? A 2026 preprint sets out to build logic from their collisions (arXiv 2609.01348).</Prose>
+        <Prose>Can such creatures compute, as gliders in Life can? In a 2026 preprint two colliding swimmers act as a gate that lets a signal through or blocks it. How to connect many such gates was still open there (arXiv 2609.01348).</Prose>
       </Part>
 
       <Part title="Where They Can Live" intro={<>Each square of the map is a rule. The swimmer is put into it, and we see whether it survives.</>} demo={<WhereTheyLive />} minHeight={1150}>

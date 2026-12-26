@@ -23,7 +23,7 @@ export default function LifeZooPage() {
         <Fact kind="Theorem" name="Life is omniperiodic, 2023">
           For every whole number n ≥ 1 there is a pattern in Conway’s Life that repeats after exactly n generations and no sooner.
         </Fact>
-        <Prose>The last two gaps, periods 19 and 41, were closed in July and October 2023 by Mitchell Riley and Nico Brown. For 43 and above one construction covers everything, and you can run it in <ModuleLink href="/cellular-automata/guns-and-glider-traffic">Guns and Glider Traffic</ModuleLink>.</Prose>
+        <Prose>The last two gaps, periods 19 and 41, were closed within a week of each other in July 2023, by Mitchell Riley and Nora Brown. For 43 and above one construction covers everything, and you can run it in <ModuleLink href="/cellular-automata/guns-and-glider-traffic">Guns and Glider Traffic</ModuleLink>.</Prose>
       </Part>
 
       <Part title="A Race of Spaceships" intro={<>A spaceship is a pattern that comes back to its shape in another place. Ten of them start together here, the fastest in the top lane.</>} demo={<SpaceshipRace />} minHeight={1000}>

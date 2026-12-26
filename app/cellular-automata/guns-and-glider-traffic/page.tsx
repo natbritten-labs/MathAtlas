@@ -32,7 +32,7 @@ export default function GunsPage() {
       <Part title="Growing for Ever" intro={<>Four small patterns race to a million generations. One of them stops, two keep a steady pace, and one gathers speed.</>} demo={<GrowthRace />} minHeight={1050}>
         <Drawer title="The fifty-dollar question">
           <p>When Martin Gardner introduced Life in 1970, he passed on Conway’s challenge: can a finite pattern grow for ever? Conway offered 50 dollars for an answer by the end of the year. Bill Gosper’s group at MIT found the glider gun that November.</p>
-          <p>Much smaller patterns do it too. Paul Callahan found one with ten cells in 1997, and he and Nick Gotts showed in the same year that nine are never enough.</p>
+          <p>Much smaller patterns do it too. Paul Callahan found one with ten cells in 1997, and he and Nick Gotts showed that nine are never enough.</p>
         </Drawer>
       </Part>
 

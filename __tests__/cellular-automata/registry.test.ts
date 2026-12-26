@@ -35,8 +35,9 @@ describe('the module', () => {
   });
 
   it('gives the ant its dated status and leaves rule 30 open', () => {
-    expect(read('what-we-can-never-know')).toContain('Lean proof, re-checked independently, not yet refereed');
-    expect(read('what-we-can-never-know')).toContain('Status on 25 December 2026');
+    expect(read('what-we-can-never-know')).toContain('Status on 26 December 2026: Claimed, with a Lean proof.');
+    expect(speak('what-we-can-never-know')).toContain("That's a claim for now.");
+    for (const text of [read('what-we-can-never-know'), speak('what-we-can-never-know')]) expect(text).not.toMatch(/re-checked independently/i);
     for (const text of [read('rule-30-and-randomness'), speak('rule-30-and-randomness')]) expect(text).not.toMatch(/(is|was|has been) proved (to be )?random/i);
   });
 });

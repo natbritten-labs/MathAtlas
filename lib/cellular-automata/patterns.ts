@@ -14,7 +14,7 @@ export interface Ship {
   rle: string;
 }
 export const SHIPS: readonly Ship[] = [
-  { id: 'glider', name: 'Glider', who: 'Richard Guy, 1970', along: 1, across: 1, period: 4, rle: '3o$o$bo!' },
+  { id: 'glider', name: 'Glider', who: 'Richard Guy, 1969', along: 1, across: 1, period: 4, rle: '3o$o$bo!' },
   { id: 'lwss', name: 'Lightweight spaceship', who: 'John Conway, 1970', along: 2, across: 0, period: 4, rle: 'bo2bo$o$o3bo$4o!' },
   { id: 'p25', name: '25P3H1V0.1', who: 'Dean Hickerson, 1989', along: 1, across: 0, period: 3, rle: '7b2obo$4b2obob2ob3o$b4o2b2o6bo$o4bo3bo3b2o$b2o!' },
   { id: 'turtle', name: 'Turtle', who: 'Dean Hickerson, 1989', along: 1, across: 0, period: 3, rle: 'b3o7bo$b2o2bob2ob2o$3b3o4bo$bo2bobo3bo$o4bo4bo$o4bo4bo$bo2bobo3bo$3b3o4bo$b2o2bob2ob2o$b3o7bo!' },
@@ -31,13 +31,13 @@ export const LONG_LIVED = [
   { id: 'r', name: 'R-pentomino', who: 'John Conway, 1970', settles: 1103, rle: 'b2o$2o$bo!' },
   { id: 'acorn', name: 'Acorn', who: 'Charles Corderman, 1971', settles: 5206, rle: 'bo$3bo$2o2b3o!' },
   { id: 'lidka', name: 'Lidka', who: 'Andrzej Okrasinski, 2005', settles: 29053, rle: '10b3o$10bo$10bo3bo$11bo2bo$12b3o2$bo$obo$bo!' },
-  { id: 'diehard', name: 'Diehard', who: 'found in the 1970s', settles: 130, rle: '6bo$2o$bo3b3o!' },
+  { id: 'diehard', name: 'Diehard', who: 'finder unknown', settles: 130, rle: '6bo$2o$bo3b3o!' },
 ] as const;
 
 /** One oscillator for each period from 1 to 43, small ones by preference. An empty `who` means our source names nobody. */
 export const OSCILLATORS: readonly { period: number; name: string; who: string; rle: string }[] = [
   { period: 1, name: 'Block', who: 'known since 1970', rle: '2o$2o!' },
-  { period: 2, name: 'Blinker', who: 'John Conway, 1970', rle: '3o!' },
+  { period: 2, name: 'Blinker', who: 'John Conway, 1969', rle: '3o!' },
   { period: 3, name: 'Short keys', who: 'Dean Hickerson, 1989', rle: 'b2ob4ob2o$ob3o2b3obo$b3o4b3o!' },
   { period: 4, name: 'Monogram', who: 'Dean Hickerson, 1989', rle: '2o3b2o$bobobo$b2ob2o$bobobo$2o3b2o!' },
   { period: 5, name: 'Fumarole', who: 'Dean Hickerson, 1989', rle: '3b2o$bo4bo$bo4bo$bo4bo$2bo2bo$obo2bobo$2o4b2o!' },
@@ -76,9 +76,9 @@ export const OSCILLATORS: readonly { period: number; name: string; who: string; 
   { period: 38, name: 'Raucci\'s p38', who: 'David Raucci, 2022', rle: '2b3o30b3o2$o5bo2b2o18b2o2bo5bo$o4b2o4bo16bo4b2o4bo$o11bo14bo11bo$11b2o14b2o3$5b2o26b2o$5bo28bo$6b3o22b3o$8bo22bo!' },
   { period: 39, name: 'p39 traffic light hassler', who: 'Carson Cheng, 2022', rle: '19bo$o6bo9b3o$3o3bobo7bo$3bo12b2o$2b2o2bo2bo$2bob2obobo$3bo2bo2bo$6bob2o$8bo5bo$6bobo5b2o$6b2o6bo4$16bo6b2o$15b2o5bobo$16bo5bo$21b2obo$21bo2bo2bo$21bobob2obo$21bo2bo2b2o$13b2o12bo$14bo7bobo3b3o$11b3o9bo6bo$11bo!' },
   { period: 40, name: 'Beluchenko\'s p40', who: 'Nicolay Beluchenko, 2009', rle: '2o8b2o$2o7bo$12bo$8b2obo$8b2o5$7b2o$5bob2o$4bo$7bo7b2o$5b2o8b2o!' },
-  { period: 41, name: 'p41 pi-heptomino hassler', who: 'Nico Brown, 2023', rle: '6b2o16bo$5bobo14b3o$b2o2bo10bo4bo3b2o$bobob2o7b3o3bob2o3bo$3bo9bo6bobob3o$3b4o6b2o4b2obobo$b2o3bo16bo$o2b3o22b2o$2obo4bo5bo13bobo$3bo4bo5bo6b2o6bo$3b2o3bo5bo6b2o$20bo$10b3o8b2o$6b2o13b2o$5bobo$5bo$4b2o$49b2o$49bo$47bobo$32b2o13b2o$32b2o8b3o$34bo$32b2o6bo5bo3b2o$25bo6b2o6bo5bo4bo$24bobo13bo5bo4bob2o$25b2o22b3o2bo$31bo16bo3b2o$30bobob2o4b2o6b4o$28b3obobo6bo9bo$27bo3b2obo3b3o7b2obobo$28b2o3bo4bo10bo2b2o$30b3o14bobo$30bo16b2o!' },
+  { period: 41, name: 'p41 pi-heptomino hassler', who: 'Nora Brown, 2023', rle: '6b2o16bo$5bobo14b3o$b2o2bo10bo4bo3b2o$bobob2o7b3o3bob2o3bo$3bo9bo6bobob3o$3b4o6b2o4b2obobo$b2o3bo16bo$o2b3o22b2o$2obo4bo5bo13bobo$3bo4bo5bo6b2o6bo$3b2o3bo5bo6b2o$20bo$10b3o8b2o$6b2o13b2o$5bobo$5bo$4b2o$49b2o$49bo$47bobo$32b2o13b2o$32b2o8b3o$34bo$32b2o6bo5bo3b2o$25bo6b2o6bo5bo4bo$24bobo13bo5bo4bob2o$25b2o22b3o2bo$31bo16bo3b2o$30bobob2o4b2o6b4o$28b3obobo6bo9bo$27bo3b2obo3b3o7b2obobo$28b2o3bo4bo10bo2b2o$30b3o14bobo$30bo16b2o!' },
   { period: 42, name: 'p42 wing/HF hassler', who: 'Carson Cheng, 2022', rle: '5b2o9b2o$b2obo11bobo$b2o2bo2bo8bo$6bobo$7bo2$6b2o$6b2o$2o14b3o$bo14bobo$bobo12bo2bo$2b2o3bo9bobo$6bobo9bo3b2o$6bo2bo12bobo$7bobo14bo$7b3o14b2o$18b2o$18b2o2$18bo$17bobo$8bo8bo2bo2b2o$7bobo11bob2o$8b2o9b2o!' },
-  { period: 43, name: 'p43 R-pentomino hassler', who: 'Nico Brown, 2023', rle: '17b2o$17b2o5b2o$24bo$22bobo4b2o$22b2o4bobo$10b2o16bo$10b2o14b3o$25bo3b2o$4bo16bo3b4o2bo$3bobo13b2ob2o5bobo$3bobo13bo2bo2b2ob2ob2o$2b2ob2o13b2o3bo6bo$o6bo3b2o13b2ob2o$2ob2ob2o2bo2bo13bobo$bobo5b2ob2o13bobo$bo2b4o3bo16bo$2b2o3bo$4b3o14b2o$4bo16b2o$2bobo4b2o$2b2o4bobo$8bo$7b2o5b2o$14b2o!' },
+  { period: 43, name: 'p43 R-pentomino hassler', who: 'Nora Brown, 2023', rle: '17b2o$17b2o5b2o$24bo$22bobo4b2o$22b2o4bobo$10b2o16bo$10b2o14b3o$25bo3b2o$4bo16bo3b4o2bo$3bobo13b2ob2o5bobo$3bobo13bo2bo2b2ob2ob2o$2b2ob2o13b2o3bo6bo$o6bo3b2o13b2ob2o$2ob2ob2o2bo2bo13bobo$bobo5b2ob2o13bobo$bo2b4o3bo16bo$2b2o3bo$4b3o14b2o$4bo16b2o$2bobo4b2o$2b2o4bobo$8bo$7b2o5b2o$14b2o!' },
 ];
 
 /** Small patterns that never stop growing. */

@@ -25,7 +25,7 @@ export default function Rule30Page() {
         <Prose>In 2019 Wolfram offered 30,000 dollars in all for the answers to three questions. Does the middle column ever become periodic? Do 0 and 1 appear equally often in the long run? Can its nth cell be found with much less work than running all the steps? On 25 December 2026 all three prizes were still open.</Prose>
         <Drawer title="What has been proved">
           <p>Rule 30 can be solved for its left cell: left = new XOR (middle OR right). So two neighbouring columns determine the column to their left, that one and the next determine another, and so on.</p>
-          <p>If two neighbouring columns both repeated for ever, all columns to their left would repeat as well. Erica Jen showed in the 1980s that this cannot happen when the start is a single cell. So at most one column can ever become periodic. Whether the middle one does is unknown.</p>
+          <p>If two neighbouring columns both repeated for ever, all columns to their left would repeat as well. Erica Jen showed in 1990 that this cannot happen when the start is a single cell. So at most one column can ever become periodic. Whether the middle one does is unknown.</p>
         </Drawer>
       </Part>
 

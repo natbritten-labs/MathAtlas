@@ -35,7 +35,7 @@ export default function SimpleRulesPage() {
 
       <Part title="Growing from One Cell" intro={<>Now let cells switch on and never off. The number of neighbours that switches a cell on, and the shape of the grid, decide the whole figure.</>} demo={<GrowthShapes />} minHeight={900}>
         <Fact kind="Count" name="Ulam’s shape on four neighbours">
-          If a cell switches on when exactly one of its four neighbours is on, then after 2<sup>k</sup> generations there are (4<sup>k+1</sup> − 1) ÷ 3 cells: 1, 5, 21, 85, 341 and so on.
+          Count the single first cell as generation 1. If a cell switches on when exactly one of its four neighbours is on, then in generation 2<sup>k</sup> there are (4<sup>k+1</sup> − 1) ÷ 3 cells: 1, 5, 21, 85, 341 and so on.
         </Fact>
       </Part>
 

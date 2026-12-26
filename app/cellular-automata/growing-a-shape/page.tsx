@@ -16,7 +16,7 @@ export default function GrowingPage() {
   return (
     <CellularAutomataPageLayout slug="growing-a-shape">
       <Opening title="Growing a Shape">
-        A salamander that loses a leg grows a new one, and no cell in its body holds a drawing of a leg. Up to here we have chosen a rule and looked at what came out. Now we do the reverse: we choose the picture and let a computer search for the rule.
+        A salamander that loses a leg grows a new one, and no cell in its body holds a drawing of a leg. With Life and its relatives one chooses a rule and looks at what comes out. This page goes the other way: we choose the picture and let a computer search for the rule.
       </Opening>
 
       <Part title="From One Cell" intro={<>One cell grows into a tree. Tear pieces out of it, or plant a second one next to it.</>} demo={<GrowAndHeal />} minHeight={1150}>

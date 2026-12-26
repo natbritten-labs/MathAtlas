@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo, useRef, useState } from 'react';
-import { Ant, HIGHWAY, TEN_SQUARES } from '@/lib/cellular-automata/ant';
+import { Ant, HIGHWAY, LONGER, Rounds, TEN_SQUARES } from '@/lib/cellular-automata/ant';
 import { mulberry } from '@/lib/cellular-automata/random';
 import { ActionButton, DemoCallout, DemoControls, DemoFrame, DemoNote, DemoStat, INK, LabeledSlider, OptionGroup, PlayButtons, Stats, count, rgb, useCanvas, useSimLoop, useStill, useTick, drawCells } from '../shared/Kit';
 import { useSinglePointerDrag } from '@/hooks/useSinglePointerDrag';
@@ -31,7 +31,10 @@ export function LangtonsAnt() {
     const r = mulberry(seed * 13);
     return Array.from({ length: 10 }, () => [Math.floor(r() * 15) - 7, Math.floor(r() * 15) - 7] as const);
   }, [start, without, seed, own]);
-  const make = () => ({ squares, round, ant: new Ant(squares), highway: 0 });
+  const make = () => {
+    const ant = new Ant(squares);
+    return { squares, round, ant, highway: 0, rounds: new Rounds(ant) };
+  };
   const first = useMemo(make, []); // eslint-disable-line react-hooks/exhaustive-deps
   const held = useRef(first);
   if (held.current.squares !== squares || held.current.round !== round) held.current = make();
@@ -45,6 +48,7 @@ export function LangtonsAnt() {
         const n = Math.min(left, 256);
         for (let k = 0; k < n; k++) {
           r.ant.step(1);
+          r.rounds.look(r.ant);
           if (!r.highway && r.ant.matching >= HIGHWAY) r.highway = r.ant.steps - r.ant.matching;
         }
         left -= n;
@@ -131,6 +135,10 @@ export function LangtonsAnt() {
     e.preventDefault();
   };
   const n = squares.length;
+  const trips = r.rounds.steps;
+  /** Rounds in a row, up to now, that were longer than the one before last by the same amount. */
+  let steady = 0;
+  while (steady < trips.length - 2 && trips[trips.length - 1 - steady] - trips[trips.length - 3 - steady] === LONGER) steady++;
   const go = (s: Start) => {
     setStart(s);
     setRunning(true);
@@ -157,7 +165,9 @@ export function LangtonsAnt() {
           {r.highway
             ? `From about step ${count(r.highway)} the ant repeats the same 104 steps and builds a straight road. ${start === 'nine' ? `So square number ${without + 1} of the ten was needed to prevent it.` : start === 'empty' ? 'For decades it seemed that every start with finitely many black squares ends like this.' : ''}`
             : start === 'ten'
-              ? 'From these ten squares there is no highway, however long you wait. That is proved, and this page could never have shown it by running the ant.'
+              ? steady
+                ? `The ant walks round an ever larger square. Round ${count(trips.length)} took ${count(trips[trips.length - 1])} steps, exactly ${LONGER} more than the round before last, and so it has gone for ${count(steady)} rounds. If it always goes on like this, no highway ever comes. That is claimed, with a proof in Lean. Running the ant could never show it.`
+                : 'From these ten squares, it is claimed, no highway ever comes. Watch what the ant does instead.'
               : r.ant.steps >= MOST
                 ? `No highway in ${count(MOST)} steps, where this page stops. That proves nothing about the steps to come.`
                 : r.ant.steps < 500 ? 'On a white square the ant turns right, on a black one left. It switches the colour and steps forward.' : 'So far there is only a jumble.'}

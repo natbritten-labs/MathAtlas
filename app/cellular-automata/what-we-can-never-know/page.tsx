@@ -9,7 +9,7 @@ import { OneRowDecided } from '@/components/CellularAutomata/Limits/OneRowDecide
 
 export const metadata: Metadata = {
   title: 'What We Can Never Know: Undecidable Questions and Langton’s Ant | Cellular Automata | MathAtlas',
-  description: 'Decide any one-row rule, follow Langton’s ant from ten squares that keep it off the highway for ever, and hunt for small patterns that live long.',
+  description: 'Decide any one-row rule, follow Langton’s ant from ten squares said to keep it off the highway for ever, and hunt for small patterns that live long.',
 };
 
 export default function LimitsPage() {
@@ -32,11 +32,12 @@ export default function LimitsPage() {
 
       <Part title="An Ant" intro={<>On a white square the ant turns right, on a black one left. It switches the colour of the square and takes a step.</>} demo={<LangtonsAnt />} minHeight={1100}>
         <Prose>Chris Langton described the ant in 1986. From an empty plane it makes a mess for about 10,000 steps and then builds a straight road, for ever. For decades every start that anyone tried, with finitely many black squares, ended in the same road, and people conjectured that it always does.</Prose>
-        <Drawer title="December 2026: it does not always">
-          <p>On 16 December 2026 Benjamin Gundersen of the University of Zurich found a start with 741 black squares from which the ant never builds the road, working largely through AI agents. Within ten days others had brought this down to 12 squares, and then to the 10 shown here.</p>
-          <p>Status on 25 December 2026: Lean proof, re-checked independently, not yet refereed. The proof shows that the ant’s path repeats itself at larger and larger scales, so no amount of running can stand in for it. With at most 3 black squares the road always comes. For 4 to 9 squares the question is open.</p>
+        <Drawer title="December 2026: a claim that it does not always">
+          <p>On 16 December 2026 Benjamin Gundersen of the University of Zurich announced a start with 741 black squares from which the ant never builds the road, worked out largely by AI agents. Within ten days Peiyuan Cai had one with 12, and an anonymous author the 10 shown here.</p>
+          <p>Status on 26 December 2026: Claimed, with a Lean proof. The argument is that the ant’s path repeats itself at larger and larger scales, and the program Lean accepts it for 741 squares and for these 10. Ruihua Lucas Cao Hu, who had no part in the work, repeated the calculations for the 741 squares with other code, but read the Lean files without running them. Bartosz Naskręcki checked several of the starts, these 10 among them, with a separate program. We know of nobody outside who has both run the Lean proof again and compared its statement with the claim, and no journal has refereed it.</p>
+          <p>Naskręcki has also announced a start with 9 squares, checked by program but not in Lean. With at most 3 black squares the road always comes, according to a computer search. For 4 to 8 the question is open.</p>
           <p>One thing has been known since the early 1990s: whatever the start, the ant does not stay within any bounded region.</p>
-          <p className="text-xs">Sources: Gundersen, hexagon 2612.04270; Cai, hexagon 2612.06991; ten squares and checks: github.com/nasqret/langton.</p>
+          <p className="text-xs">Sources: Gundersen, hexagon 2612.04270; Cao Hu, hexagon 2612.05791; Cai, hexagon 2612.06991; ten squares: github.com/gtjmpaamgdgtpdj/langton-ant-97; other checks and nine squares: github.com/nasqret/langton.</p>
         </Drawer>
       </Part>
 
@@ -47,7 +48,7 @@ export default function LimitsPage() {
       <Closing
         points={[
           <>Whether a rule can be run backwards can always be decided on one row, and cannot always be decided on the plane.</>,
-          <>A pattern seen in every experiment can still fail. The ant’s highway did, after some forty years.</>,
+          <>A pattern seen in every experiment can still fail. After some forty years the ant’s highway seems to have done so. The proof is claimed and written in Lean, but not refereed.</>,
           <>Knowing the rule is not the same as knowing what it will do. In general the only way to find out is to run it, and that may never end.</>,
         ]}
       >

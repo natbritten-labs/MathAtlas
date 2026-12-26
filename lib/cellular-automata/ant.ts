@@ -66,12 +66,40 @@ export class Ant {
     }
   }
 }
+/**
+ * Counts how often the ant has gone round, by the moments when it first pushes the box of visited squares out to the west
+ * after pushing it out on another side.
+ */
+export class Rounds {
+  private box: Ant['box'];
+  private side = '';
+  private last = 0;
+  /** Steps taken by each full round. */
+  steps: number[] = [];
+  constructor(ant: Ant) {
+    this.box = { ...ant.box };
+  }
+  look(ant: Ant): void {
+    const [a, b] = [this.box, ant.box];
+    const side = b.x0 < a.x0 ? 'west' : b.x1 > a.x1 ? 'east' : b.y0 < a.y0 ? 'north' : b.y1 > a.y1 ? 'south' : '';
+    if (!side) return;
+    if (side === 'west' && this.side !== 'west') {
+      if (this.last) this.steps.push(ant.steps - this.last);
+      this.last = ant.steps;
+    }
+    this.side = side;
+    Object.assign(a, b);
+  }
+}
+/** Steps by which each round from the ten squares is longer than the one before last, once the pattern has set in. */
+export const LONGER = 256;
+
 /** A run this long with the same 104 turns over and over is taken for a highway. */
 export const HIGHWAY = 104 * 20;
 
 /**
- * Ten black squares from which the ant never builds a highway, found by offroad-ant and published on 25 December 2026 with
- * a proof in Lean. The first such start, with 741 squares, was found by Benjamin Gundersen on 16 December 2026.
+ * Ten black squares from which, it is claimed, the ant never builds a highway: published by the anonymous author offroad-ant on
+ * 25 December 2026 with a proof in Lean. The first such start, with 741 squares, was announced by Benjamin Gundersen on 16 December 2026.
  */
 export const TEN_SQUARES: readonly (readonly [number, number])[] = (
   [[-2, 1], [0, 6], [1, 7], [2, 0], [3, 3], [3, 9], [6, 5], [7, 1], [9, -2], [11, -3]] as const
