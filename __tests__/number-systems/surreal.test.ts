@@ -34,6 +34,36 @@ describe('surreal arithmetic', () => {
     expect(r.error === null && !r.ends).toBe(true);
     if (r.error === null) { const left = S.subS(S.whole(1), S.mulS(r.value, read('w+1'))); expect(S.compareS(left, read('e^4'))).toBeLessThan(0); }
   });
+  const result = (t: string) => { const r = S.readSurreal(t); if (r.error !== null) throw new Error(r.error); return r; };
+  it('goes on to the end of a quotient or root that does end', () => {
+    for (const [t, want] of [['(w^6-1)/(w-1)', 'w^5+w^4+w^3+w^2+w+1'], ['(w^12-1)/(w-1)*(w-1)', 'w^12-1'], ['sqrt((w^4+w^3+w^2+w+1+e+e^2)^2)', 'w^4+w^3+w^2+w+1+e+e^2'], ['(w+1)^-1*0', '0']]) {
+      expect(result(t).why, t).toBe('exact');
+      eq(t, want);
+    }
+  });
+  it('calls a sum endless only when that is certain', () => {
+    expect(result('1/(w+1)').why).toBe('endless');
+    expect(result('1/(1-e)').value).toHaveLength(5);
+    // This one ends, but only after a hundred terms.
+    expect(result('(w^100-1)/(w-1)').why).toBe('stopped');
+  });
+  it('does not pass off cut-off terms as exact', () => {
+    const r = result('1/(1-e)*(1-e)');
+    expect(r.ends).toBe(false);
+    expect(S.textS(r.value)).toBe('1');
+    expect(result('1/(1-e)+w').ends).toBe(false);
+    expect(S.readSurreal('1/(1-e)-1/(1-e)').error).toMatch(/cut off/);
+    expect(S.readSurreal('1/(1/(1-e))').error).toMatch(/endless/);
+  });
+  it('names the root it lacks', () => {
+    expect(S.readSurreal('sqrt(2w^2)').error).toMatch(/√2 /);
+    expect(S.readSurreal('sqrt(w/2)').error).toMatch(/√\(1\/2\)/);
+  });
+  it.each(['((w+1)^12)^12', '(((w+1)^12)^12)^12', '((((999999999^12)^12)^12)^12)^12', '(((((((((((((((((((((((((((((('])('gives up on %s quickly', (t) => {
+    const from = performance.now();
+    expect(S.readSurreal(t).error).toBeTruthy();
+    expect(performance.now() - from).toBeLessThan(1500);
+  });
   it.each(['', '(', 'w^(1+w', 'w/0', 'sqrt(-1)', 'sqrt(2)', 'x', '2^w', 'sqrt(w+1)', '1..2'])('refuses %s with a reason', (s) => { const r = S.readSurreal(s); expect(r.error).toBeTruthy(); });
 });
 describe('numbers from options', () => {

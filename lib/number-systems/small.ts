@@ -71,10 +71,18 @@ const mulP = (a: Poly, b: Poly): Q[] => {
   a.forEach((x, i) => b.forEach((y, j) => (out[i + j] = addQ(out[i + j], mulQ(x, y)))));
   return trim(out);
 };
+const LONG = BigInt(10) ** BigInt(120);
+/** Refuses at every step what would grow without end, such as a power of a power of a power. */
+const fitting = (r: Ratio): Ratio => {
+  if (r.top.length > 24 || r.bottom.length > 24) throw new Error('This has too high a power');
+  if ([...r.top, ...r.bottom].some((c) => c.d > LONG || c.n > LONG || c.n < -LONG)) throw new Error('The numbers here have grown too long');
+  return r;
+};
 export interface Ratio { top: Poly; bottom: Poly }
 export function readRatio(source: string): Ratio | { problem: string } {
   const one: Poly = [q(1)];
-  const go = (e: Expr): Ratio => {
+  const go = (e: Expr): Ratio => fitting(step(e));
+  const step = (e: Expr): Ratio => {
     switch (e.k) {
       case 'num': { const s = String(e.v); const m = /^(-?\d+)(?:\.(\d+))?$/.exec(s); if (!m) throw new Error('Use simpler numbers'); return { top: trim([q(BigInt(m[1] + (m[2] ?? '')), BigInt(10 ** (m[2]?.length ?? 0)))]), bottom: one }; }
       case 'var': return { top: [q(0), q(1)], bottom: one };
@@ -88,7 +96,7 @@ export function readRatio(source: string): Ratio | { problem: string } {
         const a = go(e.a);
         if (k < 0 && !a.top.length) throw new Error('This divides by zero');
         let r: Ratio = { top: one, bottom: one };
-        for (let i = 0; i < Math.abs(k); i++) r = { top: mulP(r.top, k < 0 ? a.bottom : a.top), bottom: mulP(r.bottom, k < 0 ? a.top : a.bottom) };
+        for (let i = 0; i < Math.abs(k); i++) r = fitting({ top: mulP(r.top, k < 0 ? a.bottom : a.top), bottom: mulP(r.bottom, k < 0 ? a.top : a.bottom) });
         return r;
       }
       default: throw new Error('Use N, whole numbers and + − × / ^ only');
@@ -96,9 +104,7 @@ export function readRatio(source: string): Ratio | { problem: string } {
   };
   try {
     if (source.length > 60) return { problem: 'This is too long' };
-    const r = go(parse(source, ['N']));
-    if (r.top.length > 24 || r.bottom.length > 24) return { problem: 'This has too high a power' };
-    return r;
+    return go(parse(source, ['N']));
   } catch (err) {
     return { problem: err instanceof Error ? err.message : 'This is not understood' };
   }

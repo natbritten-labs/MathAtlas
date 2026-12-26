@@ -181,7 +181,7 @@ export function SurrealTreeDemo() {
           <ActionButton onClick={() => go(olderPath(path))} disabled={!path}>Back</ActionButton>
         </div>
         <DemoNote>
-          Tap a number to choose it, drag sideways to move, and zoom with the slider or the wheel. Order runs from the smallest at one edge to the largest at the other, though not to scale. The tree does not stop at the lower edge. It goes on through ω·3 and ω<sup>2</sup> and every ordinal after that. ε is 1/ω.
+          Tap a number to choose it, drag sideways to move, and zoom with the slider or the wheel. Order runs from the smallest at one edge to the largest at the other, though not to scale. The tree does not stop at the lower edge. It goes on through ω·3 and ω<sup>2</sup> and every ordinal after that. The square root of ω is down there, on day ω<sup>2</sup>. ε is 1/ω.
         </DemoNote>
         <Keep name="middle of the view" value={centre} min={-REACH} max={REACH} onRestore={setCentre} />
       </DemoControls>

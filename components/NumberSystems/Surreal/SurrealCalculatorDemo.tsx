@@ -16,11 +16,12 @@ const upper: [string, Surreal][] = [
 const minus = (s: string) => `−${s.includes(' ') ? `(${s})` : s}`;
 /** Well-known numbers, from the largest down. */
 const LADDER: [string, Surreal][] = [...upper.slice().reverse(), ['0', NONE], ...upper.map(([n, v]): [string, Surreal] => [minus(n), minusS(v)])];
-const size = (v: Surreal): string => {
+const size = (v: Surreal, whole: boolean): string => {
   if (!v.length) return 'zero';
   const s = compareS(v[0].e, NONE);
   if (s > 0) return v[0].c.n > BigInt(0) ? 'infinite: larger than every whole number' : 'infinite and negative: below every whole number';
   if (s < 0) return 'infinitely small: closer to 0 than any fraction';
+  if (v.length === 1 && !whole) return `infinitely close to ${plainS(v)}`;
   return v.length === 1 ? 'an ordinary fraction' : `infinitely close to ${plainS([v[0]])}, and ${v[1].c.n > BigInt(0) ? 'above' : 'below'} it`;
 };
 const quarter = (k: number) => k / 4;
@@ -42,7 +43,7 @@ export function SurrealCalculatorDemo() {
   const made = op === '+' ? addByDefinition(x, y) : mulByDefinition(x, y);
   const plain = op === '+' ? x + y : x * y;
   const set = (list: number[]) => [...new Set(list)].sort((m, n) => m - n).map(say).join(', ');
-  const text = value ? `${plainS(value)}${read.ends ? '' : ' + …'}` : '';
+  const text = value ? `${plainS(read.why === 'stopped' ? value.slice(0, 6) : value)}${read.ends ? '' : ' + …'}` : '';
   return (
     <DemoFrame>
       <Pair>
@@ -109,7 +110,7 @@ export function SurrealCalculatorDemo() {
         <TextField label="Type w for ω and e for ε, with + − * / ^, brackets and sqrt" value={source} onChange={setSource} />
         <div className="flex flex-wrap gap-2">{SAMPLES.map((s) => <ActionButton key={s} onClick={() => setSource(s)}>{nice(s)}</ActionButton>)}</div>
         {value ? (
-          <Callout tone="emerald"><strong>{nice(source)} = {text}.</strong> It is {size(value)}.{read.ends ? '' : ' The division never ends, and only its first terms are shown.'}</Callout>
+          <Callout tone="emerald"><strong>{nice(source)} = {text}{read.ends ? '.' : ''}</strong> It is {size(value, read.ends)}.{read.why === 'endless' ? ' The sum never ends, and only its first terms are shown.' : read.why === 'stopped' ? ' The calculator stopped after a few dozen terms, of which you see the first. It cannot tell whether the sum would end further on.' : ''}</Callout>
         ) : <Callout tone="rose">{read.error}.</Callout>}
         <div className="space-y-3 rounded-lg border p-3">
           <p className="text-sm font-medium">The same by Conway’s own definition</p>

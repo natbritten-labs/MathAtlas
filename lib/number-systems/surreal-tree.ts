@@ -47,8 +47,9 @@ const times = (v: number, exponent: number): Surreal => (exponent === 0 ? real(d
 
 /** ω^{−1} as ε and so on, for reading. */
 export const plainS = (v: Surreal): string => textS(v)
-  .replace(/ω\^\{−1\}/g, 'ε').replace(/ω\^\{−2\}/g, 'ε²').replace(/ω\^\{−3\}/g, 'ε³').replace(/ω\^\{−1\/2\}/g, '√ε').replace(/ω\^\{−3\/2\}/g, 'ε√ε').replace(/ω\^\{−5\/2\}/g, 'ε²√ε').replace(/ω\^\{1\/2\}/g, '√ω').replace(/ω\^\{2\}/g, 'ω²').replace(/ω\^\{3\}/g, 'ω³').replace(/ω\^\{4\}/g, 'ω⁴')
-  .replace(/\((\d+)\/(\d+)\)((?:√ω|√ε|[ωε²³⁴√])+)/g, (_, a: string, b: string, u: string) => `${a === '1' ? '' : a}${u}/${b}`);
+  .replace(/ω\^\{−1\}/g, 'ε').replace(/ω\^\{−1\/2\}/g, '√ε').replace(/ω\^\{−3\/2\}/g, 'ε√ε').replace(/ω\^\{−5\/2\}/g, 'ε²√ε').replace(/ω\^\{1\/2\}/g, '√ω')
+  .replace(/ω\^\{(−?)(\d+)\}/g, (_, minus: string, n: string) => (minus ? 'ε' : 'ω') + [...n].map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)]).join(''))
+  .replace(/\((\d+)\/(\d+)\)((?:√ω|√ε|[ωε⁰¹²³⁴⁵⁶⁷⁸⁹√])+)/g, (_, a: string, b: string, u: string) => `${a === '1' ? '' : a}${u}/${b}`);
 
 export const FIRST: Band = { index: 0, base: NONE, n: 0, upper: { exponent: 1, signs: '' }, start: '', x: 0, spread: 1, left: { kind: 'none' }, right: { kind: 'none' }, path: '' };
 export function valueIn(band: Band, signs: string): Surreal {
