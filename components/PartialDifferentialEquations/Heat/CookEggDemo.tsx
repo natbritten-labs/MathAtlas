@@ -113,7 +113,7 @@ function EggPicture({ values, shade }: { values: Float64Array; shade: (t: number
         ctx.ellipse(w / 2, h / 2, EGG.yolk * unit * 1.18, EGG.yolk * unit, 0, 0, 2 * Math.PI);
         ctx.stroke();
         ctx.setLineDash([]);
-        label(ctx, `${fmt(values[0], 0)}°`, w / 2, h / 2, values[0] > 62 ? '#0a0a1a' : INK.exact, 'center');
+        label(ctx, `${fmt(values[0], 0)}°`, w / 2, h / 2, INK.exact, 'center');
         label(ctx, 'dashed: edge of the yolk', 8, h - 10, INK.dim, 'left');
       }}
     />
