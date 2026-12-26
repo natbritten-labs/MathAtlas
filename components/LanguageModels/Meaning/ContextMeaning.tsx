@@ -8,9 +8,9 @@ import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 
 const START: [string, string, string] = [
-  'She sat on the bank of the river and watched the water.',
-  'He carried his gold to the bank in the town.',
-  'The boat drifted to the green bank of the stream.',
+  'The light of the lamp filled the little room.',
+  'The bag was so light that a child could carry it.',
+  'A bright light shone from the window of the castle.',
 ];
 
 /** Index of the last token of the first whole-word occurrence of `word` in `text`, given the token boundaries. */
@@ -29,7 +29,7 @@ export function ContextMeaning() {
   const tok = lm.tokenizer;
   const cfg = lm.info?.config;
   const [texts, setTexts] = useState<[string, string, string]>(START);
-  const [word, setWord] = useState('bank');
+  const [word, setWord] = useState('light');
   const ids = useMemo(() => (tok ? texts.map((t) => tok.encode(t).slice(0, 128)) : []), [tok, texts]);
   const pos = useMemo(() => (tok ? texts.map((t) => wordPosition((x) => tok.encode(x), t, word)) : []), [tok, texts, word]);
   const ok = pos.length === 3 && pos.every((p, i) => p >= 0 && p < ids[i].length);
@@ -91,7 +91,7 @@ export function ContextMeaning() {
             ? `Each sentence must contain the word “${word}”.`
             : !curves
               ? 'Running the three sentences…'
-              : `At layer 0 the copies are nearly identical (${curves[0][0].toFixed(2)}): the same token vector, differing only by position. By the last layer the ${names[closest]} sentences are the most alike (${last[closest].toFixed(2)}). ${closest === 1 ? 'Here both are about the side of a river, so the model’s context has pulled them together.' : 'Try sentences where two uses share a meaning and one does not, and see whether the model groups them.'}`}
+              : `At layer 0 the copies are nearly identical (${curves[0][0].toFixed(2)}): the same token vector, differing only by position. By the last layer the ${names[closest]} sentences are the most alike (${last[closest].toFixed(2)}). ${closest === 1 ? 'Here both are about light you can see, while the second sentence means not heavy, and the model’s context has pulled the two alike sentences together.' : 'Try sentences where two uses share a meaning and one does not, and see whether the model groups them.'}`}
         </DemoCallout>
         <DemoNote>
           Measured at the word’s last token. Each layer adds what attention and the feed-forward network computed to the word’s vector, so its direction comes to depend on the whole sentence before it, never on words after it.

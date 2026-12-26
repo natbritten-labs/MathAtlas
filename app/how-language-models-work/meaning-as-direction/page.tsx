@@ -58,8 +58,8 @@ export default function MeaningAsDirectionPage() {
         minHeight={720}
       >
         <Prose>
-          This is the difference between a lookup table and a language model. The table gives “bank” one vector whatever the sentence. Each layer of the transformer adds to that vector information gathered from the words before it (
-          <Link href="/how-language-models-work/paying-attention" className={LINK}>Paying Attention</Link> shows how), so by the top the vector stands for “bank in this sentence”.
+          This is the difference between a lookup table and a language model. The table gives “light” one vector whatever the sentence, whether it means a lamp’s glow or not heavy. Each layer of the transformer adds to that vector information gathered from the words before it (
+          <Link href="/how-language-models-work/paying-attention" className={LINK}>Paying Attention</Link> shows how), so by the top the vector stands for “light in this sentence”.
         </Prose>
         <Drawer title="Directions, not dimensions">
           <p>

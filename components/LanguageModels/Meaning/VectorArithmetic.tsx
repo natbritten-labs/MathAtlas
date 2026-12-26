@@ -9,10 +9,10 @@ import { useJob, useLM } from '../shared/useLM';
 import { findToken } from './EmbeddingMap';
 
 export const PRESETS: readonly [string, string, string][] = [
-  ['king', 'man', 'woman'],
-  ['he', 'his', 'her'],
-  ['walked', 'walk', 'run'],
-  ['boy', 'boys', 'girls'],
+  ['father', 'man', 'woman'],
+  ['his', 'he', 'she'],
+  ['went', 'go', 'come'],
+  ['son', 'boy', 'girl'],
 ];
 
 /**
