@@ -35,7 +35,7 @@ export function normalize(text: string): string {
 }
 
 /** Cut normalised text into the pieces that merges never cross. */
-export function chunks(text: string): string[] {
+function chunks(text: string): string[] {
   return text.match(/ ?[A-Za-z]+| ?[0-9]| ?[^A-Za-z0-9 \n]|\n| /g) ?? [];
 }
 
@@ -128,44 +128,3 @@ export class Tokenizer {
   }
 }
 
-/**
- * Learn merges from text: count every chunk, then repeatedly merge the most frequent adjacent pair (ties go to the
- * pair seen first in token-id order), recording each merge. Stops early when no pair occurs twice.
- */
-export function learnMerges(text: string, count: number): [number, number][] {
-  const charId = new Map(Array.from(ALPHABET, (c, i) => [c, i] as const));
-  const freq = new Map<string, number>();
-  for (const c of chunks(normalize(text))) freq.set(c, (freq.get(c) ?? 0) + 1);
-  const words = [...freq].map(([w, n]) => ({ ids: Array.from(w, (c) => charId.get(c)!), n }));
-  const merges: [number, number][] = [];
-  for (let m = 0; m < count; m++) {
-    const pairs = new Map<number, number>();
-    for (const w of words) for (let i = 0; i + 1 < w.ids.length; i++) {
-      const key = w.ids[i] * 65536 + w.ids[i + 1];
-      pairs.set(key, (pairs.get(key) ?? 0) + w.n);
-    }
-    let best = -1;
-    let bestN = 1;
-    for (const [key, n] of pairs) if (n > bestN || (n === bestN && best >= 0 && key < best)) {
-      best = key;
-      bestN = n;
-    }
-    if (best < 0) break;
-    const a = Math.floor(best / 65536);
-    const b = best % 65536;
-    const id = ALPHABET.length + m;
-    for (const w of words) {
-      if (w.ids.length < 2) continue;
-      const next: number[] = [];
-      for (let i = 0; i < w.ids.length; i++) {
-        if (i + 1 < w.ids.length && w.ids[i] === a && w.ids[i + 1] === b) {
-          next.push(id);
-          i++;
-        } else next.push(w.ids[i]);
-      }
-      w.ids = next;
-    }
-    merges.push([a, b]);
-  }
-  return merges;
-}

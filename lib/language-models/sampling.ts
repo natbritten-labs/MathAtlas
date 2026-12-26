@@ -89,13 +89,3 @@ export function logSoftmax(logits: ArrayLike<number>): Float64Array {
   return Float64Array.from(logits, (v) => v - z);
 }
 
-/** Kullback–Leibler divergence D(p ‖ q) in bits. Infinite when q misses something p allows. */
-export function klBits(p: ArrayLike<number>, q: ArrayLike<number>): number {
-  let s = 0;
-  for (let i = 0; i < p.length; i++) {
-    if (p[i] <= 0) continue;
-    if (q[i] <= 0) return Infinity;
-    s += p[i] * Math.log2(p[i] / q[i]);
-  }
-  return s;
-}

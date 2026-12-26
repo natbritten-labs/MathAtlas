@@ -6,7 +6,7 @@ import { readWeights, type LoadedModel } from '@/lib/language-models/weights';
 import { Tokenizer, vocabularyFromMerges, characterVocabulary } from '@/lib/language-models/tokenizer';
 import type { ModelConfig } from '@/lib/language-models/model';
 
-export interface ModelInfo {
+interface ModelInfo {
   config: ModelConfig;
   merges: [number, number][] | null;
   meta: Record<string, unknown>;

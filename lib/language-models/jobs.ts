@@ -130,7 +130,7 @@ function probeJob(m: Model, job: Extract<Job, { kind: 'probe' }>) {
  * Loss in nats of each token after the first (length n − 1). Text longer than the context is read in overlapping
  * windows, so every token is predicted from at least half a context of what came before.
  */
-export function losses(m: Model, ids: readonly number[], ablate?: Set<number>, noPositions?: boolean): Float32Array {
+function losses(m: Model, ids: readonly number[], ablate?: Set<number>, noPositions?: boolean): Float32Array {
   const { context: C, vocab: V } = m.config;
   const out = new Float32Array(Math.max(0, ids.length - 1));
   const half = Math.floor(C / 2);
@@ -412,7 +412,7 @@ function occlusionJob(m: Model, ids: number[]) {
  * For every neuron of one layer's MLP, the `keep` places in the corpus where it fires most: activation value, which
  * text and which position, best first.
  */
-export function neuronTop(m: Model, corpus: readonly number[][], layer: number, keep: number) {
+function neuronTop(m: Model, corpus: readonly number[][], layer: number, keep: number) {
   const N = m.config.hidden;
   const value = new Float32Array(N * keep).fill(-Infinity);
   const text = new Int32Array(N * keep).fill(-1);
@@ -450,7 +450,7 @@ export interface TreeNode {
 }
 
 /** The `branch` most likely next tokens, and theirs, `depth` levels down; parents come before children. */
-export function tree(m: Model, ids: number[], depth: number, branch: number): TreeNode[] {
+function tree(m: Model, ids: number[], depth: number, branch: number): TreeNode[] {
   const V = m.config.vocab;
   const C = m.config.context;
   const nodes: TreeNode[] = [];

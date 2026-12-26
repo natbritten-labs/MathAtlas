@@ -11,7 +11,7 @@ import type { Tokenizer } from '@/lib/language-models/tokenizer';
 type Kind = 'word' | 'piece' | 'mark' | 'digit';
 const KIND_COLOUR: Record<Kind, string> = { word: INK.token, piece: INK.stream, mark: INK.attention, digit: INK.right };
 
-export function kindOf(text: string): Kind {
+function kindOf(text: string): Kind {
   if (/^ [A-Za-z]+$/.test(text)) return 'word';
   if (/^[A-Za-z]+$/.test(text)) return 'piece';
   if (/\d/.test(text)) return 'digit';

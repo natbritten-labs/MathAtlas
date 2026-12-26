@@ -4,8 +4,8 @@ import React from 'react';
 import { INK } from './palette';
 import type { LM } from './useLM';
 
-export { Axes, Board, Caption, Key, Panels, PixelSvg, TextField, linear, pathThrough, superscript, useLoop, useWidth, percent } from '@/components/Codes/shared/Kit';
-export { useInView, niceTicks, tickText } from '@/components/CollatzConjecture/shared/chart';
+export { Axes, Board, Caption, Key, Panels, PixelSvg, TextField, linear, pathThrough, superscript, useLoop, useWidth } from '@/components/Codes/shared/Kit';
+export { useInView, tickText } from '@/components/CollatzConjecture/shared/chart';
 
 /** How a token's text is shown: spaces as a raised dot, newlines as a return arrow. */
 export function shown(text: string): string {

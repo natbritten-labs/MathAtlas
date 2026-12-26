@@ -8,7 +8,7 @@ import { INK } from '../shared/palette';
 import { useJob, useLM } from '../shared/useLM';
 import { findToken } from './EmbeddingMap';
 
-export const PRESETS: readonly [string, string, string][] = [
+const PRESETS: readonly [string, string, string][] = [
   ['father', 'man', 'woman'],
   ['his', 'he', 'she'],
   ['went', 'go', 'come'],

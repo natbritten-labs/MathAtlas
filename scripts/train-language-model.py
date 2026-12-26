@@ -133,7 +133,7 @@ def cmd_corpus(a):
 # ---------------------------------------------------------------- byte-pair encoding
 
 def learn_merges(text, count):
-    """Most frequent adjacent pair first; ties go to the smallest (a, b). Same rule as learnMerges() in tokenizer.ts."""
+    """Most frequent adjacent pair first; ties go to the smallest (a, b)."""
     char_id = {c: i for i, c in enumerate(ALPHABET)}
     freq = {}
     for c in chunks(text):

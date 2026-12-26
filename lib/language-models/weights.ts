@@ -9,7 +9,7 @@
 import { Model, parameterShapes, type ModelConfig } from './model';
 import { Tokenizer, vocabularyFromMerges, characterVocabulary } from './tokenizer';
 
-export interface WeightHeader {
+interface WeightHeader {
   config: ModelConfig;
   /** BPE merges; absent for a character-level model. */
   merges?: [number, number][];
