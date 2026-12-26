@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { doublingOrbit, exactCycle, examine, parseStart, SUSPECTS, toNumber } from '@/lib/chaos/exact';
-import { crossing, edgeTurns, restPoints, roomLeft, turnsOf } from '@/lib/chaos/plane';
+import { crossing, edgeTurns, oneWayBars, restPoints, roomLeft, turnsOf } from '@/lib/chaos/plane';
 import { bandsOk } from './helpers';
 import { iceLatitude, lakeFolds, meanTemperature, nerveThresholds, restingPlanet, sunLoop } from '@/lib/chaos/tipping';
 import { energyDrift, foretell, holdsFor, partedBy, partsAt, precisionRun, realRuns, realState } from '@/lib/chaos/pendulums';
@@ -39,7 +39,10 @@ describe('flows in the plane', () => {
     const path: [number, number][] = [[0, 0], [1, 0], [1, 1], [0.5, 1]];
     expect(crossing(path, [0.5, -1])).not.toBeNull();
     expect(crossing(path, [0.5, 1.5])).toBeNull();
-    expect(roomLeft(path).share).toBeLessThanOrEqual(1);
+    // A spiral that winds inwards is shut in as soon as the lane behind it is barred.
+    const spiral = Array.from({ length: 144 }, (_, i): [number, number] => [0.5 + (0.4 - 0.0015 * i) * Math.cos(i / 8), 0.5 + (0.4 - 0.0015 * i) * Math.sin(i / 8)]);
+    expect(roomLeft(spiral).share).toBeGreaterThan(0.8);
+    expect(roomLeft(spiral, oneWayBars(spiral, 0.15)).share).toBeLessThan(0.3);
     expect(Number.isFinite(turnsOf(path))).toBe(true);
   });
 });

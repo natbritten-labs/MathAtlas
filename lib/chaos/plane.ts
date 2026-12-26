@@ -114,16 +114,17 @@ export const ROOM_W = 120;
 export const ROOM_H = 80;
 /**
  * The cells that the end of a path can still reach. The path is a wall two cells thick; positions
- * run from 0 to 1 both ways. Returns the reachable cells and their share of the whole.
+ * run from 0 to 1 both ways. `gates` are further walls. Returns the reachable cells and their share of the whole.
  */
-export function roomLeft(path: readonly Spot[]): { cells: Uint8Array; share: number } {
+export function roomLeft(path: readonly Spot[], gates: readonly (readonly [Spot, Spot])[] = []): { cells: Uint8Array; share: number } {
   const cells = new Uint8Array(ROOM_W * ROOM_H);
   if (!path.length) return { cells: cells.fill(1), share: 1 };
   const WALL = 2;
   const cell = ([x, y]: Spot): [number, number] => [Math.min(ROOM_W - 1, Math.max(0, Math.floor(x * ROOM_W))), Math.min(ROOM_H - 1, Math.max(0, Math.floor(y * ROOM_H)))];
   const [ex, ey] = cell(path[path.length - 1]);
-  for (let i = 0; i + 1 < path.length; i++) {
-    const [a, b] = [path[i], path[i + 1]];
+  const walls: (readonly [Spot, Spot])[] = [...gates];
+  for (let i = 0; i + 1 < path.length; i++) walls.push([path[i], path[i + 1]]);
+  for (const [a, b] of walls) {
     const n = Math.max(1, Math.ceil(Math.hypot((b[0] - a[0]) * ROOM_W, (b[1] - a[1]) * ROOM_H) * 2));
     for (let k = 0; k <= n; k++) {
       const [x, y] = cell([a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n]);
@@ -164,6 +165,31 @@ export function roomLeft(path: readonly Spot[]): { cells: Uint8Array; share: num
     else cells[i] = 0;
   }
   return { cells, share: open / cells.length };
+}
+/**
+ * Bars across the lane between two turns that run side by side the same way. The arrows of a flow point
+ * along both turns there, so nothing can go back down the lane.
+ */
+export function oneWayBars(path: readonly Spot[], width: number): [Spot, Spot][] {
+  const out: [Spot, Spot][] = [];
+  const way = (i: number): Spot => {
+    const [a, b] = [path[Math.max(0, i - 1)], path[Math.min(path.length - 1, i + 1)]];
+    const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    return [(b[0] - a[0]) / d, (b[1] - a[1]) / d];
+  };
+  for (let i = path.length - 5; i > 0; i -= 2) {
+    const u = way(i);
+    let best = width;
+    let at = -1;
+    for (let j = 0; j < i - 12; j++) {
+      const d = Math.hypot(path[i][0] - path[j][0], path[i][1] - path[j][1]);
+      if (d >= best) continue;
+      const v = way(j);
+      if (u[0] * v[0] + u[1] * v[1] > 0.6) [best, at] = [d, j];
+    }
+    if (at >= 0) out.push([path[i], path[at]]);
+  }
+  return out;
 }
 /** Net turns of a path about its own middle: positive for anticlockwise with y up. */
 export function turnsOf(path: readonly Spot[]): number {
