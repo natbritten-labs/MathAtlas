@@ -2,7 +2,7 @@
 
 import { useState, type KeyboardEvent, type ReactNode } from 'react';
 import { ActionButton } from '@/components/shared/DemoControls';
-import { chart, clamp, disc, INK as BASE, layout, line, polyline, Stage, type Axes } from '@/components/Chaos/shared/kit';
+import { chart, clamp, disc, INK as BASE, layout, line, polyline, SMALL, Stage, type Axes } from '@/components/Chaos/shared/kit';
 import { push, shape, SHAPES, stroke, type Curve, type ShapeId } from '@/lib/functional-analysis/curves';
 
 export { arrow, BOLD, Callout, chart, clamp, disc, fmt, Grip, Keep, KeepPoint, Key, label, LabeledSlider, layout, Legend, line, Pair, Panel, paste, picture, polyline, sci, SMALL, Stage, tags, tens, trace, useRunning, useSimLoop } from '@/components/Chaos/shared/kit';
@@ -40,6 +40,15 @@ export const INK = {
   exact: '#f8fafc',
   old: '#94a3b8',
 };
+
+/** A number inside a coloured cell, without the dark edge that `label` puts round its letters. */
+export function cellText(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, color: string) {
+  ctx.font = SMALL;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillStyle = color;
+  ctx.fillText(text, x, y);
+}
 export type Chart = ReturnType<typeof chart>;
 
 /** A curve sampled at the middles of equal cells, as points of a chart whose x runs from `from` to `to`. */

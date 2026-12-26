@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoNote, DemoStat } from '@/components/shared/DemoControls';
 import { commutator, oscillatorPair } from '@/lib/functional-analysis/calculus';
 import { makeRng } from '@/lib/mechanics/numerics';
-import { Callout, clamp, fmt, INK, Key, label, LabeledSlider, Legend, SMALL, Stage } from '../shared/kit';
+import { Callout, cellText, clamp, fmt, INK, Key, label, LabeledSlider, Legend, SMALL, Stage } from '../shared/kit';
 
 type M = number[][];
 const NAMES = ['D, “take the slope”', 'X, “multiply by x”', 'DX − XD'];
@@ -18,7 +18,7 @@ function grid(ctx: CanvasRenderingContext2D, m: M, x: number, y: number, side: n
     ctx.fillRect(x + j * u + 0.5, y + i * u + 0.5, u - 1, u - 1);
     if (diagonal && i === j) { ctx.strokeStyle = INK.two; ctx.lineWidth = 1.4; ctx.strokeRect(x + j * u + 1, y + i * u + 1, u - 2, u - 2); }
     if (mark && mark[0] === i && mark[1] === j) { ctx.strokeStyle = INK.exact; ctx.lineWidth = 2; ctx.strokeRect(x + j * u + 1, y + i * u + 1, u - 2, u - 2); }
-    if (u > 21) label(ctx, fmt(v, Math.abs(v) < 10 && u > 27 ? 1 : 0), x + (j + 0.5) * u, y + (i + 0.5) * u, INK.text, 'center', SMALL);
+    if (u > 21) cellText(ctx, fmt(v, Math.abs(v) < 10 && u > 27 ? 1 : 0), x + (j + 0.5) * u, y + (i + 0.5) * u, Math.abs(v) < 1e-9 ? INK.text : a > 0.5 ? INK.background : INK.exact);
   }));
 }
 export function TraceDemo() {
