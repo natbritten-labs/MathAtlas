@@ -166,7 +166,6 @@ export function meshOf(shape: readonly P2[], spacing: number, hole?: readonly P2
   });
   return tidy(points, edge, triangles);
 }
-export const meshFrom = (points: readonly P2[], edge: readonly number[], triangles: readonly (readonly [number, number, number])[]): Mesh => tidy([...points], [...edge], triangles.map((t) => [...t] as [number, number, number]));
 
 /** Six numbers of a triangle: twice its area, then the slopes of its three corner functions. */
 export function slopes(m: Mesh, t: readonly [number, number, number]) {
@@ -222,7 +221,7 @@ export function harmonicSolver(m: Mesh, k?: (t: number) => number): (edge: Array
   };
 }
 /** The triangle that a point lies in and its three shares there, or null outside. */
-export function locate(m: Mesh, x: number, y: number): { t: readonly [number, number, number]; share: [number, number, number] } | null {
+function locate(m: Mesh, x: number, y: number): { t: readonly [number, number, number]; share: [number, number, number] } | null {
   for (const t of m.triangles) {
     const [a, b, c] = t;
     const twice = (m.x[b] - m.x[a]) * (m.y[c] - m.y[a]) - (m.y[b] - m.y[a]) * (m.x[c] - m.x[a]);

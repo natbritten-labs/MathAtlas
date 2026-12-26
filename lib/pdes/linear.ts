@@ -126,7 +126,7 @@ export function conjugate(apply: (x: Float64Array, out: Float64Array) => void, b
 }
 
 /** All eigenvalues (rising) and eigenvectors (columns) of a symmetric tridiagonal matrix, by implicit QL. */
-export function tridiagonal(diagonal: ArrayLike<number>, off: ArrayLike<number>): { values: Float64Array; vectors: Float64Array[] } {
+function tridiagonal(diagonal: ArrayLike<number>, off: ArrayLike<number>): { values: Float64Array; vectors: Float64Array[] } {
   const n = diagonal.length;
   const d = Float64Array.from(diagonal);
   const e = new Float64Array(n);

@@ -144,7 +144,7 @@ export function samplesOf(r: Run, skip = 8): Float64Array[] {
   return out;
 }
 /** The longest step that the formula allows here, for Runge and Kutta's method, whose region of stability reaches 2.7 along both axes. */
-export function safeStep(e: Typed, r: Run): number {
+function safeStep(e: Typed, r: Run): number {
   const h = r.length / r.u.length;
   let most = 0;
   for (const v of samplesOf(r, 2)) {

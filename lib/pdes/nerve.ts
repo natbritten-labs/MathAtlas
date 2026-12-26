@@ -31,7 +31,7 @@ export function newNerve(points: number, length: number, radius = SQUID.radius, 
   return { v: new Float64Array(points), m: rest(r.m), h: rest(r.h), n: rest(r.n), dx: length / (points - 1), radius, warmth, alive: new Uint8Array(points).fill(1), time: 0 };
 }
 /** Spread of voltage in mm² per millisecond: a/(2RC). */
-export const spreadOf = (radius: number, resistance = SQUID.resistance): number => ((radius * 1e-4) / (2 * resistance * 1e-3)) * 100 * 1;
+const spreadOf = (radius: number, resistance = SQUID.resistance): number => ((radius * 1e-4) / (2 * resistance * 1e-3)) * 100 * 1;
 /** One step of dt milliseconds: the gates explicitly along their own exponentials, the voltage implicitly. `push` is a current in µA/cm² at each point. */
 export function stepNerve(c: Nerve, dt: number, push?: (i: number) => number): void {
   const { v, m, h, n, alive } = c;

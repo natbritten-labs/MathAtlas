@@ -5,7 +5,7 @@ import { paste, picture } from '@/components/Chaos/shared/kit';
 import { colourAt } from './colours';
 
 export { ActionButton, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
-export { arrow, BOLD, Callout, chart, clamp, disc, fmt, Grip, Keep, KeepPoint, Key, label, LabeledSlider, layout, Legend, line, Pair, Panel, paste, pasteSpecks, picture, PlayButtons, polyline, sci, SMALL, Stage, tags, tens, TextField, trace, useRunning, useSimLoop, type Axes, type Points } from '@/components/Chaos/shared/kit';
+export { arrow, Callout, chart, clamp, disc, fmt, Grip, Keep, KeepPoint, Key, label, LabeledSlider, layout, Legend, line, Pair, Panel, paste, picture, PlayButtons, polyline, sci, Stage, tens, TextField, trace, useRunning, useSimLoop, type Axes, type Points } from '@/components/Chaos/shared/kit';
 
 /**
  * Shared pieces for the lessons on partial differential equations.

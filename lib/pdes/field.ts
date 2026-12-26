@@ -4,13 +4,13 @@
  * written twice, once for the processor and once for the graphics card; the page compares the two before it trusts the card.
  */
 
-export type Edge = 'mirror' | 'wrap';
+type Edge = 'mirror' | 'wrap';
 
 /**
  * One pass over one cell. `c, n, s, e, w` are where the numbers of the cell and its neighbours begin, in both arrays;
  * the four new numbers go to `out` at `c`.
  */
-export type CellRule = (state: Float32Array, material: Float32Array, c: number, n: number, s: number, e: number, w: number, p: readonly number[], pass: number, out: Float32Array) => void;
+type CellRule = (state: Float32Array, material: Float32Array, c: number, n: number, s: number, e: number, w: number, p: readonly number[], pass: number, out: Float32Array) => void;
 
 export interface Rule {
   name: string;
@@ -65,10 +65,10 @@ export interface Dab {
   /** Add instead of replacing, with a soft edge. */
   add?: boolean;
 }
-export const NONE = [0, 0, 0, 0] as const;
+const NONE = [0, 0, 0, 0] as const;
 
 /** How much of the dab lands on a cell: 1 or 0 for a hard brush, a smooth bump for one that adds. */
-export function dabWeight(d: Dab, x: number, y: number): number {
+function dabWeight(d: Dab, x: number, y: number): number {
   const [ax, ay] = d.from;
   const [bx, by] = d.to;
   const [vx, vy] = [bx - ax, by - ay];

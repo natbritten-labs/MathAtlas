@@ -55,7 +55,7 @@ export const SHAPES: { id: string; name: string; shape: (spacing: number) => P2[
 ];
 
 /** Hertz of a mode: a round drum of radius 1 is tuned so that its lowest note is 110 Hz. */
-export const TUNING = 110 / 2.404825557695773;
+const TUNING = 110 / 2.404825557695773;
 export const pitch = (value: number): number => TUNING * Math.sqrt(value);
 
 /** How strongly a tap at a point sets each mode going: a sudden push gives mode j the speed φⱼ(p), so the height φⱼ(p)/ωⱼ. */
@@ -127,7 +127,7 @@ const reflect = (p: P2, a: P2, b: P2): P2 => {
 };
 const side = (t: Tri, s: number): [P2, P2, P2] => (s === 0 ? [t[0], t[1], t[2]] : s === 1 ? [t[1], t[2], t[0]] : [t[0], t[2], t[1]]);
 const centre = (t: Tri): P2 => [(t[0][0] + t[1][0] + t[2][0]) / 3, (t[0][1] + t[1][1] + t[2][1]) / 3];
-export function tiling(corners: readonly P2[], first: Tri): Tiling {
+function tiling(corners: readonly P2[], first: Tri): Tiling {
   const tiles: Tri[] = [first];
   const next: [number, number, number][] = [[-1, -1, -1]];
   const find = (c: P2) => tiles.findIndex((t) => Math.hypot(centre(t)[0] - c[0], centre(t)[1] - c[1]) < 1e-9);

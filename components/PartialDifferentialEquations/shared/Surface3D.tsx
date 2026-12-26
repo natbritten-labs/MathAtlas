@@ -14,11 +14,11 @@ export interface Model {
   /** Given for surfaces that keep their shape; worked out every frame otherwise. */
   normals?: Float32Array;
 }
-export interface Thread {
+interface Thread {
   points: ArrayLike<number>;
   colour: string;
 }
-export type Phase = 'start' | 'move' | 'end';
+type Phase = 'start' | 'move' | 'end';
 
 interface Props {
   /** A new object means a new surface. */
