@@ -160,7 +160,7 @@ export function resolventProbe(H: CMatrix): (x: number, y: number, rounds?: numb
   const [lr, li] = [new Float64Array(n), new Float64Array(n)];
   const swapped = new Uint8Array(n);
   const [br, bi] = [new Float64Array(n), new Float64Array(n)];
-  for (let i = 0; i < n; i++) br[i] = 1 + 0.3 * Math.sin(7 * i);
+  const rough = Float64Array.from({ length: 2 * n }, (_, i) => Math.sin(7.3 * i * i + 1.1 * i + 1) / Math.sqrt(n));
   return (x, y, rounds = 4) => {
     for (let k = 0; k < n * n; k++) {
       ur[k] = -H.re[k];
@@ -204,6 +204,11 @@ export function resolventProbe(H: CMatrix): (x: number, y: number, rounds?: numb
       }
       return s;
     };
+    // The last answer, roughened: the new one may stand at right angles to it.
+    for (let i = 0; i < n; i++) {
+      br[i] += rough[i];
+      bi[i] += rough[n + i];
+    }
     unit();
     for (let r = 0; r < rounds; r++) {
       // b ← A⁻¹ b: the steps of the elimination, then back substitution.

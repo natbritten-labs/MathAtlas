@@ -170,6 +170,15 @@ describe('matrices that are not normal', () => {
     expect(probe(0.5, 0, 6)).toBeLessThan(1e-8);
     expect(probe(2, 0, 6)).toBeGreaterThan(1);
   });
+  it('sees plain cones over a normal matrix, wherever it looked before', () => {
+    const n = 32;
+    const probe = resolventProbe(cmatrix(n, (i, j) => ((j + 1) % n === i ? 1 : 0)));
+    for (let k = 0; k < 400; k++) {
+      const [x, y] = [-2 + (4 * (k % 20)) / 19, -2 + (4 * Math.floor(k / 20)) / 19];
+      const near = Math.min(...Array.from({ length: n }, (_, m) => Math.hypot(x - Math.cos((2 * Math.PI * m) / n), y - Math.sin((2 * Math.PI * m) / n))));
+      expect(Math.abs(Math.log10(probe(x, y, 14) / near))).toBeLessThan(0.05);
+    }
+  });
   it('winds the right number of times', () => {
     const s = { c: [0, 0, 0, 1, 1] };
     expect(windingAbout({ c: [0, 0, 1] }, 0.2, 0.1)).toBe(1);
