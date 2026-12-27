@@ -1,370 +1,180 @@
 'use client';
 
-import React, { useRef, useEffect, useState, useCallback } from 'react';
-import { ActionButton, RangeInput } from '@/components/shared/DemoControls';
+import { useMemo, useRef, useState } from 'react';
+import { brusselator, settledLoop } from '@/lib/diff-equations/flows';
+import { step2, type Box } from '@/lib/diff-equations/plane';
+import { Flow } from '../shared/flow';
+import { ActionButton, Callout, chart, clamp, DemoControls, DemoFrame, DemoNote, DemoStat, fmt, INK, Key, label, LabeledSlider, Legend, Pair, Panel, pieces, PlayButtons, restMark, Row, SMALL, Stage, Stats, useRunning, useSimLoop } from '../shared/kit';
 
-interface Trajectory {
+const H = 0.01;
+const SPAN = 40;
+const TOP = 3.4;
+interface Mix {
   x: number;
   y: number;
-  trail: { x: number; y: number }[];
+  log: [number, number][];
 }
-
+function go(m: Mix, a: number, b: number) {
+  [m.x, m.y] = step2(brusselator(a, b), m.x, m.y, H);
+  m.log.push([m.x, m.y]);
+  if (m.log.length > SPAN / H + 200) m.log.splice(0, 200);
+}
+const fresh = (a: number, b: number): Mix => {
+  const m: Mix = { x: a + 0.3, y: b / a, log: [] };
+  for (let i = 0; i < SPAN / H; i++) go(m, a, b);
+  return m;
+};
+/** From amber to violet, by the share of the first substance. */
+const tint = (x: number, y: number, alpha = 1) => {
+  const s = clamp(x / (x + y || 1), 0, 1) ** 0.8;
+  return `rgba(${Math.round(70 + 185 * s)}, ${Math.round(70 + 80 * s)}, ${Math.round(210 - 160 * s)}, ${alpha})`;
+};
+/** A chemical clock: past a critical supply the steady mixture gives way to a beat. */
 export function HopfBifurcationDemo() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const animRef = useRef<number>(0);
-  const trajRef = useRef<Trajectory[]>([]);
-  const [mu, setMu] = useState(0.5);
-  const initializedMu = useRef<number | null>(null);
-
-  const PW = 500;
-  const PH = 500;
-  const BH = 200;
-  const W = PW;
-  const H = PH + BH;
-  const omega = 1;
-
-  const initTrajectories = useCallback((muVal: number) => {
-    const trajs: Trajectory[] = [];
-    // Inner trajectories
-    const rInner = muVal > 0 ? Math.sqrt(muVal) * 0.3 : 0.3;
-    for (let i = 0; i < 4; i++) {
-      const angle = (i / 4) * Math.PI * 2;
-      trajs.push({
-        x: rInner * Math.cos(angle),
-        y: rInner * Math.sin(angle),
-        trail: [],
-      });
+  const box = useRef<HTMLDivElement>(null);
+  const [a, setA] = useState(1);
+  const [b, setB] = useState(2.5);
+  const [running, setRunning] = useRunning();
+  const [, tick] = useState(0);
+  const rest = useRef(0);
+  const flow = useRef<Flow | null>(null);
+  flow.current ??= new Flow(900);
+  const mix = useRef<Mix | null>(null);
+  mix.current ??= fresh(1, 2.5);
+  const m = mix.current;
+  useSimLoop((dt) => {
+    pieces(rest, dt * 2.4, H, () => go(m, a, b), 30);
+    tick((v) => (v + 1) % 1e6);
+  }, running, box);
+  const law = useMemo(() => brusselator(a, b), [a, b]);
+  const edge = 1 + a * a;
+  const half = Math.max(5, Math.ceil(b / a + 2));
+  const VIEW: Box = useMemo(() => ({ x0: 0, x1: 5, y0: 0, y1: half }), [half]);
+  const loop = useMemo(() => (b > edge + 0.02 ? settledLoop(law, a + 0.3, b / a, 0.01, 300, [a, b / a]) : null), [law, a, b, edge]);
+  // Largest and smallest x in the end, for every supply.
+  const branch = useMemo(() => {
+    const out: [number, number, number][] = [[edge, a, a]];
+    for (let q = edge + 0.04; q <= TOP + 1e-9; q += 0.09) {
+      const l = settledLoop(brusselator(a, q), a + 0.4, q / a, 0.02, 160, [a, q / a]);
+      if (l) out.push([q, Math.min(...l.loop.map((p) => p[0])), Math.max(...l.loop.map((p) => p[0]))]);
     }
-    // Outer trajectories
-    const rOuter = muVal > 0 ? Math.sqrt(muVal) * 1.8 : 1.5;
-    for (let i = 0; i < 4; i++) {
-      const angle = (i / 4) * Math.PI * 2 + Math.PI / 4;
-      trajs.push({
-        x: rOuter * Math.cos(angle),
-        y: rOuter * Math.sin(angle),
-        trail: [],
-      });
-    }
-    trajRef.current = trajs;
-  }, []);
-
-  const draw = useCallback(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#0a0a1a';
-    ctx.fillRect(0, 0, W, H);
-
-    const pad = 40;
-    const viewR = 2.5;
-
-    const toX = (x: number) => pad + ((x + viewR) / (2 * viewR)) * (PW - 2 * pad);
-    const toY = (y: number) => pad + ((viewR - y) / (2 * viewR)) * (PH - 2 * pad);
-
-    // Title
-    ctx.fillStyle = '#e2e8f0';
-    ctx.font = '13px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('Hopf Bifurcation: Phase Portrait', W / 2, 18);
-
-    // Grid
-    ctx.strokeStyle = '#1a1a2e';
-    ctx.lineWidth = 0.5;
-    for (let v = -2; v <= 2; v++) {
-      ctx.beginPath();
-      ctx.moveTo(toX(v), pad);
-      ctx.lineTo(toX(v), PH - pad);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(pad, toY(v));
-      ctx.lineTo(PW - pad, toY(v));
-      ctx.stroke();
-    }
-
-    // Axes
-    ctx.strokeStyle = '#334155';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(toX(0), pad);
-    ctx.lineTo(toX(0), PH - pad);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(pad, toY(0));
-    ctx.lineTo(PW - pad, toY(0));
-    ctx.stroke();
-
-    ctx.fillStyle = '#6b7280';
-    ctx.font = '11px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('x', PW - pad + 15, toY(0) + 4);
-    ctx.fillText('y', toX(0) + 4, pad - 8);
-
-    // Limit cycle
-    if (mu > 0) {
-      const lcR = Math.sqrt(mu);
-      ctx.strokeStyle = 'rgba(34, 211, 238, 0.5)';
-      ctx.lineWidth = 2;
-      ctx.setLineDash([6, 4]);
-      ctx.beginPath();
-      ctx.arc(toX(0), toY(0), (lcR / (2 * viewR)) * (PW - 2 * pad), 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      ctx.fillStyle = '#22d3ee';
-      ctx.font = '10px sans-serif';
-      ctx.textAlign = 'left';
-      ctx.fillText(`r = ${lcR.toFixed(2)}`, toX(0) + (lcR / (2 * viewR)) * (PW - 2 * pad) + 5, toY(0) - 5);
-    }
-
-    // Origin marker
-    if (mu <= 0) {
-      // Stable (filled)
-      ctx.fillStyle = '#22d3ee';
-      ctx.beginPath();
-      ctx.arc(toX(0), toY(0), 5, 0, Math.PI * 2);
-      ctx.fill();
-    } else {
-      // Unstable (hollow)
-      ctx.strokeStyle = '#f87171';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(toX(0), toY(0), 5, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-
-    // Update and draw trajectories
-    const dt = 0.016;
-    const substeps = 4;
-    const sdt = dt / substeps;
-    const maxTrail = 120;
-
-    for (const traj of trajRef.current) {
-      for (let s = 0; s < substeps; s++) {
-        const x = traj.x;
-        const y = traj.y;
-        const rr = Math.sqrt(x * x + y * y);
-
-        // dx/dt = mu*x - omega*y - x*(x^2+y^2)
-        // dy/dt = omega*x + mu*y - y*(x^2+y^2)
-        let dxdt: number, dydt: number;
-        if (rr < 1e-8) {
-          dxdt = 0;
-          dydt = 0;
-        } else {
-          dxdt = mu * x - omega * y - x * (x * x + y * y);
-          dydt = omega * x + mu * y - y * (x * x + y * y);
-        }
-
-        traj.x += dxdt * sdt;
-        traj.y += dydt * sdt;
-      }
-
-      traj.trail.push({ x: traj.x, y: traj.y });
-      if (traj.trail.length > maxTrail) {
-        traj.trail.shift();
-      }
-
-      // Draw trail
-      if (traj.trail.length > 1) {
-        for (let i = 1; i < traj.trail.length; i++) {
-          const alpha = (i / traj.trail.length) * 0.7;
-          ctx.strokeStyle = `rgba(56, 189, 248, ${alpha})`;
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.moveTo(toX(traj.trail[i - 1].x), toY(traj.trail[i - 1].y));
-          ctx.lineTo(toX(traj.trail[i].x), toY(traj.trail[i].y));
-          ctx.stroke();
-        }
-      }
-
-      // Draw head
-      ctx.fillStyle = '#38bdf8';
-      ctx.beginPath();
-      ctx.arc(toX(traj.x), toY(traj.y), 3, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // Status text
-    ctx.fillStyle = mu <= 0 ? '#22d3ee' : '#f87171';
-    ctx.font = '11px sans-serif';
-    ctx.textAlign = 'right';
-    const statusText = mu <= 0 ? 'Stable spiral (origin is attractor)' : 'Limit cycle (origin unstable)';
-    ctx.fillText(statusText, PW - pad, pad - 5);
-
-    // --- Bifurcation diagram below ---
-    const bY0 = PH + 10;
-    const bPad = { left: 60, right: 30, top: 30, bottom: 25 };
-    const muMin = -1, muMax = 2;
-    const ampMax = 1.8;
-
-    const toMu = (mv: number) =>
-      bPad.left + ((mv - muMin) / (muMax - muMin)) * (W - bPad.left - bPad.right);
-    const toAmp = (av: number) =>
-      bY0 + bPad.top + ((ampMax - av) / ampMax) * (BH - bPad.top - bPad.bottom);
-
-    // Divider
-    ctx.strokeStyle = '#1e293b';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(0, PH);
-    ctx.lineTo(W, PH);
-    ctx.stroke();
-
-    ctx.fillStyle = '#e2e8f0';
-    ctx.font = '12px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('Bifurcation Diagram: amplitude vs \u03BC', W / 2, bY0 + 15);
-
-    // Axes
-    ctx.strokeStyle = '#334155';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(bPad.left, toAmp(0));
-    ctx.lineTo(W - bPad.right, toAmp(0));
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(toMu(0), bY0 + bPad.top);
-    ctx.lineTo(toMu(0), bY0 + BH - bPad.bottom);
-    ctx.stroke();
-
-    ctx.fillStyle = '#6b7280';
-    ctx.font = '10px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('\u03BC', W - bPad.right + 12, toAmp(0) + 4);
-    ctx.textAlign = 'right';
-    ctx.fillText('r*', bPad.left - 8, bY0 + bPad.top + 10);
-
-    // Tick marks
-    for (let mv = -1; mv <= 2; mv += 0.5) {
-      const cx = toMu(mv);
-      ctx.fillStyle = '#6b7280';
-      ctx.font = '9px monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText(mv.toFixed(1), cx, toAmp(0) + 14);
-    }
-
-    // mu < 0: amplitude = 0 (stable origin) -- solid cyan on x-axis
-    ctx.strokeStyle = '#22d3ee';
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.moveTo(toMu(muMin), toAmp(0));
-    ctx.lineTo(toMu(0), toAmp(0));
-    ctx.stroke();
-
-    // mu > 0: amplitude = sqrt(mu) -- solid cyan
-    ctx.beginPath();
-    let started = false;
-    for (let i = 0; i <= 200; i++) {
-      const mv = (i / 200) * muMax;
-      const av = Math.sqrt(mv);
-      const cx = toMu(mv);
-      const cy = toAmp(av);
-      if (!started) { ctx.moveTo(cx, cy); started = true; } else { ctx.lineTo(cx, cy); }
-    }
-    ctx.stroke();
-
-    // mu > 0: unstable origin on x-axis (dashed red)
-    ctx.strokeStyle = '#f87171';
-    ctx.lineWidth = 2;
-    ctx.setLineDash([6, 4]);
-    ctx.beginPath();
-    ctx.moveTo(toMu(0), toAmp(0));
-    ctx.lineTo(toMu(muMax), toAmp(0));
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    // Bifurcation point
-    ctx.fillStyle = '#fbbf24';
-    ctx.beginPath();
-    ctx.arc(toMu(0), toAmp(0), 5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = '#0a0a1a';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-
-    // Current mu indicator
-    ctx.strokeStyle = 'rgba(251, 191, 36, 0.5)';
-    ctx.lineWidth = 1;
-    ctx.setLineDash([3, 3]);
-    ctx.beginPath();
-    ctx.moveTo(toMu(mu), bY0 + bPad.top);
-    ctx.lineTo(toMu(mu), bY0 + BH - bPad.bottom);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    // Current amplitude dot
-    const currentAmp = mu > 0 ? Math.sqrt(mu) : 0;
-    ctx.fillStyle = '#22d3ee';
-    ctx.beginPath();
-    ctx.arc(toMu(mu), toAmp(currentAmp), 5, 0, Math.PI * 2);
-    ctx.fill();
-
-    animRef.current = requestAnimationFrame(draw);
-  }, [mu]);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const dpr = window.devicePixelRatio || 1;
-    canvas.width = W * dpr;
-    canvas.height = H * dpr;
-    const ctx = canvas.getContext('2d');
-    if (ctx) ctx.scale(dpr, dpr);
-  }, []);
-
-  // Re-init trajectories when mu changes significantly
-  useEffect(() => {
-    if (initializedMu.current === null || Math.abs(mu - initializedMu.current) > 0.3) {
-      initTrajectories(mu);
-      initializedMu.current = mu;
-    }
-  }, [mu, initTrajectories]);
-
-  useEffect(() => {
-    animRef.current = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(animRef.current);
-  }, [draw]);
-
+    return out;
+  }, [a, edge]);
+  const recent = m.log.slice(-Math.round(8 / H));
+  const swing = Math.max(...recent.map((p) => p[0])) - Math.min(...recent.map((p) => p[0]));
   return (
-    <div className="bg-card rounded-lg border border-border overflow-hidden">
-      <canvas
-        ref={canvasRef}
-        style={{ width: W, height: H, maxWidth: '100%' }}
-        className="w-full"
-      />
-      <div className="p-4 border-t border-border bg-muted/50 space-y-3">
-        <div className="flex items-center gap-4 flex-wrap">
-          <div className="flex-1 min-w-[200px]">
-            <label className="block text-sm font-medium text-foreground/80 mb-1">
-              Parameter {'\u03BC'} = {mu.toFixed(2)}
-            </label>
-            <RangeInput
-              min={-1}
-              max={2}
-              step={0.01}
-              value={mu}
-              onChange={(e) => setMu(Number(e.target.value))}
-              className="w-full"
+    <DemoFrame>
+      <div ref={box}>
+        <Pair>
+          <Panel title="The beaker, and the last 40 units of time">
+            <Stage
+              label={`Beaker of chemicals, ${b > edge ? 'changing colour in a steady beat' : 'with a colour that settles'}`}
+              height={(w) => clamp(w * 0.85, 290, 370)}
+              draw={(ctx, w, h) => {
+                const [bw, bh] = [Math.min(120, w * 0.3), 118];
+                const [x0, y0] = [(w - bw) / 2, 12];
+                ctx.fillStyle = tint(m.x, m.y);
+                ctx.beginPath();
+                ctx.roundRect?.(x0 + 3, y0 + 26, bw - 6, bh - 28, [0, 0, 12, 12]);
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(226, 232, 240, 0.7)';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.moveTo(x0 - 5, y0);
+                ctx.lineTo(x0, y0 + 4);
+                ctx.lineTo(x0, y0 + bh - 12);
+                ctx.quadraticCurveTo(x0, y0 + bh, x0 + 12, y0 + bh);
+                ctx.lineTo(x0 + bw - 12, y0 + bh);
+                ctx.quadraticCurveTo(x0 + bw, y0 + bh, x0 + bw, y0 + bh - 12);
+                ctx.lineTo(x0 + bw, y0 + 4);
+                ctx.lineTo(x0 + bw + 5, y0);
+                ctx.stroke();
+                // A record of the colours, like a strip of paper.
+                const n = 160;
+                const cut = m.log.slice(-Math.round(SPAN / H));
+                const left = 30;
+                const wide = (w - left - 14) / n;
+                for (let i = 0; i < n; i++) {
+                  const p = cut[Math.min(cut.length - 1, Math.floor((i / n) * cut.length))];
+                  ctx.fillStyle = tint(p[0], p[1]);
+                  ctx.fillRect(left + i * wide, y0 + bh + 10, wide + 0.6, 16);
+                }
+                ctx.save();
+                ctx.translate(0, y0 + bh + 28);
+                const c = chart(ctx, w, h - y0 - bh - 28, { x: [-SPAN, 0], y: [0, 5], xTicks: [-40, -30, -20, -10, 0], yTicks: [0, 2, 4], xText: (v) => (v ? String(v).replace('-', '−') : 'now'), xName: 'time', left, right: 14, top: 10, bottom: 34 });
+                const line = (k: 0 | 1) => cut.filter((_, i) => i % 10 === 0).map((p, i, l) => [-SPAN + (SPAN * i) / (l.length - 1), p[k]] as const);
+                c.curve(line(1), INK.other, 1.8);
+                c.curve(line(0), INK.path, 2.6);
+                ctx.restore();
+              }}
             />
-            <div className="flex justify-between text-xs text-muted-foreground mt-0.5">
-              <span>-1</span>
-              <span>0</span>
-              <span>2</span>
-            </div>
-          </div>
-          <ActionButton primary tone="blue" size="default" onClick={() => initTrajectories(mu)}>
-            Reset Trajectories
-          </ActionButton>
-        </div>
-        <p className="text-xs text-muted-foreground">
-          For {'\u03BC'} &lt; 0 the origin is a stable spiral. At {'\u03BC'} = 0 a Hopf bifurcation occurs:
-          the origin becomes unstable and a stable limit cycle of radius {'\u221A\u03BC'} is born.
-          Trajectories inside and outside the cycle converge onto it.
-        </p>
+          </Panel>
+          <Panel title="The two amounts against each other">
+            <Stage
+              label="Phase plane of the reaction with its rest point and loop"
+              height={(w) => clamp(w * 0.85, 290, 370)}
+              draw={(ctx, w, h) => {
+                const c = chart(ctx, w, h, { x: [0, 5], y: [0, half], xTicks: [0, 1, 2, 3, 4, 5], yTicks: [0, 2, 4, 6, 8].filter((v) => v <= half), xName: 'amount of X', yName: 'amount of Y', left: 28, bottom: 36 });
+                flow.current!.show(`${a}|${b}|${w}`, law, VIEW);
+                flow.current!.draw(ctx, c, law, VIEW, running);
+                if (loop) c.curve(loop.loop, INK.good, 2.4);
+                c.curve(m.log.slice(-Math.round(7 / H)).filter((_, i) => i % 5 === 0), INK.path, 2);
+                c.inside(() => restMark(ctx, c.X(a), c.Y(b / a), b < edge ? 'spiral sink' : b === edge ? 'centre' : 'spiral source'));
+                c.dot(m.x, m.y, INK.path, 6.5);
+              }}
+            />
+          </Panel>
+        </Pair>
+        <Stage
+          label="Range of X in the end, against the supply b"
+          height={() => 170}
+          draw={(ctx, w, h) => {
+            const c = chart(ctx, w, h, { x: [0.5, TOP], y: [0, 6], xTicks: [1, 2, 3], yTicks: [0, 2, 4, 6], xName: 'supply b', yName: 'X in the end', left: 28, right: 14, bottom: 34 });
+            c.inside(() => {
+              ctx.fillStyle = INK.goodSoft;
+              ctx.beginPath();
+              branch.forEach(([q, , hi], i) => (i ? ctx.lineTo(c.X(q), c.Y(hi)) : ctx.moveTo(c.X(q), c.Y(hi))));
+              [...branch].reverse().forEach(([q, lo]) => ctx.lineTo(c.X(q), c.Y(lo)));
+              ctx.fill();
+            });
+            c.curve(branch.map(([q, lo]) => [q, lo] as const), INK.good, 2.2);
+            c.curve(branch.map(([q, , hi]) => [q, hi] as const), INK.good, 2.2);
+            c.curve([[0.5, a], [Math.min(edge, TOP), a]], INK.good, 2.6);
+            c.curve([[edge, a], [TOP, a]], INK.warn, 2, [6, 5]);
+            c.upright(b, INK.start, [], 2);
+            if (edge < TOP) label(ctx, `beat begins at ${fmt(edge, 2)}`, clamp(c.X(edge) - 6, 120, w - 10), c.top + 12, INK.dim, 'right', SMALL);
+          }}
+        />
       </div>
-    </div>
+      <DemoControls>
+        <Legend>
+          <Key colour={INK.path}>X</Key>
+          <Key colour={INK.other}>Y</Key>
+          <Key colour={INK.good}>what holds in the end</Key>
+          <Key colour={INK.warn} dashed>the steady mixture, giving way</Key>
+        </Legend>
+        <LabeledSlider label="Supply b" value={b} min={0.5} max={TOP} step={0.01} displayValue={fmt(b, 2)} onValueChange={setB} />
+        <LabeledSlider label="Supply a" value={a} min={0.6} max={1.4} step={0.01} displayValue={fmt(a, 2)} onValueChange={setA} />
+        <PlayButtons running={running} onToggle={() => setRunning(!running)} />
+        <Row>
+          <ActionButton primary onClick={() => { m.x += 1; tick((v) => v + 1); }}>Add a drop of X</ActionButton>
+          <ActionButton onClick={() => setB(Number((edge - 0.15).toFixed(2)))}>Just before the beat</ActionButton>
+          <ActionButton onClick={() => setB(Number((edge + 0.1).toFixed(2)))}>Just after</ActionButton>
+        </Row>
+        <Stats>
+          <DemoStat value={fmt((b - edge) / 2, 2)} label="growth rate of a small swing" />
+          <DemoStat value={loop ? fmt(loop.period, 1) : '—'} label="time for one beat of the loop" />
+          <DemoStat value={fmt(swing, 2)} label="swing of X just now" />
+        </Stats>
+        <Callout>
+          {Math.abs(b - edge) < 0.005
+            ? 'You are exactly at the critical supply. A small swing neither grows nor fades at a steady rate, and everything takes very long.'
+            : b < edge
+              ? `Below b = 1 + a² = ${fmt(edge, 2)} every small swing dies out, and the colour settles. Add a drop and watch it ring.${edge - b < 0.25 ? ' So near the edge it rings for a long time.' : ''}`
+              : `Above b = 1 + a² = ${fmt(edge, 2)} the steady mixture gives way. The swing grows until it reaches the loop and stays there: a clock, made of nothing but chemicals.${b - edge < 0.2 ? ' Just past the edge the beat is small and slow to build up.' : ''}`}
+        </Callout>
+        <DemoNote>The Brusselator, a model reaction from Brussels (1968): X′ = a − (b + 1)X + X²Y, Y′ = bX − X²Y. The colours are invented. Real mixtures that beat like this are the Belousov–Zhabotinsky reactions.</DemoNote>
+      </DemoControls>
+    </DemoFrame>
   );
 }

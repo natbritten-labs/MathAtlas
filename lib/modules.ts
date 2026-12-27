@@ -696,15 +696,17 @@ export const MATH_MODULES = [
   {
     id: 'diff-equations',
     title: 'Differential Equations',
-    description: 'Phase portraits, stability, and chaos',
+    description: 'If you know how something changes now, do you know its whole future?',
     longDescription:
-      'Master differential equations through stunning interactive visualizations. Watch direction fields guide solution curves, explore phase portraits of 2D systems, classify equilibria, and discover chaos in the Lorenz attractor. From spring-mass oscillators to predator-prey dynamics.',
+      'One rule about change drives a falling skydiver, an epidemic, a swaying tower and a beating heart. Type any law and watch thousands of specks obey it. Balance a broom by hand, then let an equation do it. Shake a tower until it breaks and hang a mass in it that saves the next one. Hunt foxes and rabbits, tap a machine and hear everything it can ever do, and borrow speed from Jupiter. And see where the future is not fixed after all: buckets that forget their past, laws that run out of time, and warm air that nobody can foretell.',
     accentColor: 'cyan',
     features: [
-      'Interactive direction field explorer',
-      'Animated phase portrait trajectories',
-      'Bifurcation diagram with parameter sliders',
-      '3D Lorenz attractor visualization',
+      'A line in which you can type any law and drop a start into its flow',
+      'A broom to balance by hand, by feedback, or by shaking the hand',
+      'A map on which one finger turns every linear flow into every other',
+      'A tower to bring down, and a hanging mass that protects it',
+      'A machine you tap, push and hear, with its poles in your hand',
+      'Solvers that race at equal cost, on orbits that last for centuries',
     ],
     pages: DIFF_EQUATIONS_PAGES,
   },

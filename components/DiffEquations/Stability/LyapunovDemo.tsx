@@ -1,426 +1,201 @@
 'use client';
 
-import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { ActionButton, RangeInput } from '@/components/shared/DemoControls';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { basins, bowlLevel, naturalBowl } from '@/lib/diff-equations/flows';
+import { pathFrom, type Box, type Law2, type M2 } from '@/lib/diff-equations/plane';
+import { Flow } from '../shared/flow';
+import { ActionButton, Callout, chart, clamp, DemoControls, DemoFrame, DemoNote, DemoStat, fmt, Grip, INK, KeepPair, Key, LabeledSlider, layout, Legend, OptionGroup, Pair, Panel, paste, picture, PlayButtons, restMark, Row, Stage, Stats, useRunning, useSimLoop, type Axes } from '../shared/kit';
 
-// System: dx/dt = -x, dy/dt = -y + x^2
-// Lyapunov function: V(x,y) = x^2 + y^2
-
-const PHASE_SIZE = 350;
-const TIME_WIDTH = 350;
-const TIME_HEIGHT = 200;
-
-function systemF(x: number, y: number): [number, number] {
-  return [-x, -y + x * x];
-}
-
-function lyapunovV(x: number, y: number): number {
-  return x * x + y * y;
-}
-
-function rk4Step(
-  x: number,
-  y: number,
-  dt: number,
-  f: (x: number, y: number) => [number, number]
-): [number, number] {
-  const [k1x, k1y] = f(x, y);
-  const [k2x, k2y] = f(x + 0.5 * dt * k1x, y + 0.5 * dt * k1y);
-  const [k3x, k3y] = f(x + 0.5 * dt * k2x, y + 0.5 * dt * k2y);
-  const [k4x, k4y] = f(x + dt * k3x, y + dt * k3y);
-  return [
-    x + (dt / 6) * (k1x + 2 * k2x + 2 * k3x + k4x),
-    y + (dt / 6) * (k1y + 2 * k2y + 2 * k3y + k4y),
-  ];
-}
-
+const LAWS: Record<'ring' | 'pendulum' | 'hill', { name: string; law: Law2; A: M2; half: number; text: string }> = {
+  ring: { name: 'A whirl with a rim', law: (x, y) => [-y, x + (x * x - 1) * y], A: [0, -1, 1, -1], half: 3, text: 'x′ = −y, y′ = x + (x² − 1)y' },
+  pendulum: { name: 'Pendulum in syrup', law: (x, y) => [y, -Math.sin(x) - 0.7 * y], A: [0, 1, -1, -0.7], half: 4, text: 'x′ = y, y′ = −sin x − 0.7y' },
+  hill: { name: 'Two cliffs', law: (x, y) => [-x + 2 * x * x * y, -y], A: [-1, 0, 0, -1], half: 3, text: 'x′ = −x + 2x²y, y′ = −y' },
+};
+type Id = keyof typeof LAWS;
+const N = 96;
+/** The bowl with a given stretch and turn, scaled to volume one. */
+const shape = (stretch: number, turn: number): [number, number, number] => {
+  const s = 10 ** stretch;
+  const [c, d] = [Math.cos((turn * Math.PI) / 180), Math.sin((turn * Math.PI) / 180)];
+  // Long axis along (c, d): 1/s across it, s along the short one.
+  return [c * c / s + d * d * s, c * d * (1 / s - s), d * d / s + c * c * s];
+};
+/** Stretch and turn of a given bowl. */
+const read = ([p, q, r]: readonly [number, number, number]): [number, number] => {
+  const m = (p + r) / 2;
+  const d = Math.hypot((p - r) / 2, q);
+  const turn = (Math.atan2(-2 * q, r - p) * 90) / Math.PI;
+  return [clamp(Math.log10((m + d) / Math.max(1e-9, m - d)) / 2, 0, 0.8), (turn + 180) % 180];
+};
+const area = ([p, q, r]: readonly [number, number, number], level: number) => (Math.PI * level) / Math.sqrt(p * r - q * q);
+/** Lyapunov's bowls: a height that only falls proves that paths come home, without solving anything. */
 export function LyapunovDemo() {
-  const phaseCanvasRef = useRef<HTMLCanvasElement>(null);
-  const timeCanvasRef = useRef<HTMLCanvasElement>(null);
-  const animRef = useRef<number>(0);
-  const timeRef = useRef<number>(0);
-  const [angle, setAngle] = useState(0.8);
-  const [isRunning, setIsRunning] = useState(true);
-
-  const trajectoryRef = useRef<{ x: number; y: number; t: number; v: number }[]>([]);
-  const currentPosRef = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
-
-  const viewRadius = 2.0;
-  const r0 = 1.5;
-
-  const resetTrajectory = useCallback(
-    (ang: number) => {
-      const startX = r0 * Math.cos(ang);
-      const startY = r0 * Math.sin(ang);
-      currentPosRef.current = { x: startX, y: startY };
-      trajectoryRef.current = [
-        { x: startX, y: startY, t: 0, v: lyapunovV(startX, startY) },
-      ];
-      timeRef.current = 0;
-    },
-    [r0]
-  );
-
+  const box = useRef<HTMLDivElement>(null);
+  const [id, setId] = useState<Id>('ring');
+  const [stretch, setStretch] = useState(0.1);
+  const [turn, setTurn] = useState(20);
+  const [at, setAt] = useState<[number, number]>([1.1, 0.6]);
+  const [running, setRunning] = useRunning();
+  const [, tick] = useState(0);
+  const flow = useRef<Flow | null>(null);
+  flow.current ??= new Flow(1100);
+  useSimLoop(() => tick((v) => (v + 1) % 1e6), running, box);
+  const { law, A, half, text } = LAWS[id];
+  const view: Box = useMemo(() => ({ x0: -half, x1: half, y0: -half, y1: half }), [half]);
+  const axes: Axes = { x: [-half, half], y: [-half, half], xTicks: [-2, 0, 2], yTicks: [-2, 0, 2], xName: 'x', yName: 'y', left: 28, right: 10, top: 22, bottom: 34 };
+  const [home, setHome] = useState<{ image: HTMLCanvasElement | null; area: number } | null>(null);
   useEffect(() => {
-    resetTrajectory(angle);
-  }, [angle, resetTrajectory]);
-
-  const drawPhasePortrait = useCallback(() => {
-    const canvas = phaseCanvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const w = PHASE_SIZE;
-    const h = PHASE_SIZE;
-    const pad = 35;
-
-    ctx.fillStyle = '#0a0a1a';
-    ctx.fillRect(0, 0, w, h);
-
-    const toPixelX = (x: number) =>
-      pad + ((x + viewRadius) / (2 * viewRadius)) * (w - 2 * pad);
-    const toPixelY = (y: number) =>
-      h - pad - ((y + viewRadius) / (2 * viewRadius)) * (h - 2 * pad);
-
-    // Draw Lyapunov contours V(x,y) = c
-    const contourLevels = [0.25, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0];
-    contourLevels.forEach((c) => {
-      const r = Math.sqrt(c);
-      if (r > viewRadius * 1.5) return;
-
-      const cx = toPixelX(0);
-      const cy = toPixelY(0);
-      const rx = (r / (2 * viewRadius)) * (w - 2 * pad);
-      const ry = (r / (2 * viewRadius)) * (h - 2 * pad);
-
-      ctx.strokeStyle = `rgba(34, 211, 238, ${0.15 + 0.05 * (4 - c)})`;
-      ctx.lineWidth = 1;
-      ctx.setLineDash([4, 4]);
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      // Label
-      ctx.fillStyle = 'rgba(34, 211, 238, 0.4)';
-      ctx.font = '9px monospace';
-      ctx.textAlign = 'left';
-      ctx.fillText(`V=${c}`, toPixelX(r * 0.7) + 2, toPixelY(r * 0.7) - 2);
-    });
-
-    // Axes
-    ctx.strokeStyle = 'rgba(148, 163, 184, 0.3)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(pad, toPixelY(0));
-    ctx.lineTo(w - pad, toPixelY(0));
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(toPixelX(0), pad);
-    ctx.lineTo(toPixelX(0), h - pad);
-    ctx.stroke();
-
-    // Direction field
-    const arrowCount = 12;
-    for (let i = 0; i <= arrowCount; i++) {
-      for (let j = 0; j <= arrowCount; j++) {
-        const x = -viewRadius + (2 * viewRadius * i) / arrowCount;
-        const y = -viewRadius + (2 * viewRadius * j) / arrowCount;
-        const [dx, dy] = systemF(x, y);
-        const mag = Math.sqrt(dx * dx + dy * dy);
-        if (mag < 1e-8) continue;
-
-        const scale = Math.min(
-          viewRadius / (arrowCount * 1.8),
-          (viewRadius * 0.05) / mag
-        );
-        const px = toPixelX(x);
-        const py = toPixelY(y);
-        const ex = toPixelX(x + dx * scale);
-        const ey = toPixelY(y + dy * scale);
-
-        ctx.strokeStyle = 'rgba(148, 163, 184, 0.15)';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(px, py);
-        ctx.lineTo(ex, ey);
-        ctx.stroke();
-      }
-    }
-
-    // Draw trajectory
-    const traj = trajectoryRef.current;
-    if (traj.length > 1) {
-      ctx.strokeStyle = '#f472b6';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(toPixelX(traj[0].x), toPixelY(traj[0].y));
-      for (let i = 1; i < traj.length; i++) {
-        ctx.lineTo(toPixelX(traj[i].x), toPixelY(traj[i].y));
-      }
-      ctx.stroke();
-    }
-
-    // Current position
-    if (traj.length > 0) {
-      const last = traj[traj.length - 1];
-      ctx.fillStyle = '#f472b6';
-      ctx.shadowColor = '#f472b6';
-      ctx.shadowBlur = 10;
-      ctx.beginPath();
-      ctx.arc(toPixelX(last.x), toPixelY(last.y), 5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-    }
-
-    // Start position marker
-    if (traj.length > 0) {
-      ctx.strokeStyle = '#fbbf24';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(toPixelX(traj[0].x), toPixelY(traj[0].y), 6, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-
-    // Equilibrium point
-    ctx.fillStyle = '#22d3ee';
-    ctx.shadowColor = '#22d3ee';
-    ctx.shadowBlur = 8;
-    ctx.beginPath();
-    ctx.arc(toPixelX(0), toPixelY(0), 5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.shadowBlur = 0;
-
-    // Title
-    ctx.fillStyle = '#7dd3fc';
-    ctx.font = '12px monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText('Phase Portrait with V contours', w / 2, 16);
-
-    // Axis labels
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = '11px monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText('x', w / 2, h - 6);
-    ctx.save();
-    ctx.translate(10, h / 2);
-    ctx.rotate(-Math.PI / 2);
-    ctx.fillText('y', 0, 0);
-    ctx.restore();
-  }, [viewRadius]);
-
-  const drawTimeSeries = useCallback(() => {
-    const canvas = timeCanvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const w = TIME_WIDTH;
-    const h = TIME_HEIGHT;
-    const pad = { left: 50, right: 20, top: 25, bottom: 30 };
-
-    ctx.fillStyle = '#0a0a1a';
-    ctx.fillRect(0, 0, w, h);
-
-    const traj = trajectoryRef.current;
-    if (traj.length === 0) return;
-
-    const maxT = Math.max(traj[traj.length - 1].t, 3);
-    const maxV = Math.max(traj[0].v * 1.1, 1);
-
-    const toPixelX = (t: number) =>
-      pad.left + (t / maxT) * (w - pad.left - pad.right);
-    const toPixelY = (v: number) =>
-      h - pad.bottom - (v / maxV) * (h - pad.top - pad.bottom);
-
-    // Grid
-    ctx.strokeStyle = 'rgba(100, 150, 200, 0.1)';
-    ctx.lineWidth = 1;
-    for (let i = 0; i <= 4; i++) {
-      const gy = pad.top + ((h - pad.top - pad.bottom) * i) / 4;
-      ctx.beginPath();
-      ctx.moveTo(pad.left, gy);
-      ctx.lineTo(w - pad.right, gy);
-      ctx.stroke();
-    }
-
-    // Axes
-    ctx.strokeStyle = 'rgba(148, 163, 184, 0.4)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(pad.left, h - pad.bottom);
-    ctx.lineTo(w - pad.right, h - pad.bottom);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(pad.left, pad.top);
-    ctx.lineTo(pad.left, h - pad.bottom);
-    ctx.stroke();
-
-    // V(t) curve
-    ctx.strokeStyle = '#22d3ee';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    let started = false;
-    for (let i = 0; i < traj.length; i++) {
-      const px = toPixelX(traj[i].t);
-      const py = toPixelY(traj[i].v);
-      if (!started) {
-        ctx.moveTo(px, py);
-        started = true;
-      } else {
-        ctx.lineTo(px, py);
-      }
-    }
-    ctx.stroke();
-
-    // Current value marker
-    const last = traj[traj.length - 1];
-    ctx.fillStyle = '#22d3ee';
-    ctx.shadowColor = '#22d3ee';
-    ctx.shadowBlur = 6;
-    ctx.beginPath();
-    ctx.arc(toPixelX(last.t), toPixelY(last.v), 4, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.shadowBlur = 0;
-
-    // Labels
-    ctx.fillStyle = '#7dd3fc';
-    ctx.font = '12px monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText('V(x(t), y(t)) over time', w / 2, 16);
-
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = '11px monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText('t', w / 2, h - 6);
-
-    ctx.save();
-    ctx.translate(14, (h - pad.top - pad.bottom) / 2 + pad.top);
-    ctx.rotate(-Math.PI / 2);
-    ctx.fillText('V(t)', 0, 0);
-    ctx.restore();
-
-    // Current V value
-    ctx.fillStyle = '#22d3ee';
-    ctx.font = '11px monospace';
-    ctx.textAlign = 'right';
-    ctx.fillText(`V = ${last.v.toFixed(4)}`, w - pad.right - 5, pad.top + 15);
-
-    // Decreasing indicator arrow
-    if (traj.length > 10) {
-      const prevV = traj[traj.length - 10].v;
-      if (last.v < prevV) {
-        ctx.fillStyle = '#22c55e';
-        ctx.fillText('(decreasing)', w - pad.right - 5, pad.top + 30);
-      }
-    }
-  }, []);
-
-  // Animation loop
-  useEffect(() => {
-    const step = () => {
-      if (isRunning) {
-        const dt = 0.02;
-        const pos = currentPosRef.current;
-        const [nx, ny] = rk4Step(pos.x, pos.y, dt, systemF);
-        currentPosRef.current = { x: nx, y: ny };
-        timeRef.current += dt;
-
-        trajectoryRef.current.push({
-          x: nx,
-          y: ny,
-          t: timeRef.current,
-          v: lyapunovV(nx, ny),
-        });
-
-        // Limit trajectory length for performance
-        if (trajectoryRef.current.length > 2000) {
-          trajectoryRef.current = trajectoryRef.current.slice(-2000);
-        }
-      }
-
-      drawPhasePortrait();
-      drawTimeSeries();
-      animRef.current = requestAnimationFrame(step);
+    setHome(null);
+    const run = basins(law, view, N, N, [[0, 0]], 40, 0.05, 0.08);
+    let timer: ReturnType<typeof setTimeout>;
+    const slice = () => {
+      const until = Date.now() + 14;
+      let r = run.next();
+      while (!r.done && Date.now() < until) r = run.next();
+      if (!r.done) return void (timer = setTimeout(slice, 8));
+      const map = r.value;
+      const image = picture(N, N, (d) => map.forEach((k, i) => { if (k === 0) d.set([34, 211, 238, 46], 4 * i); }));
+      setHome({ image, area: (map.reduce((s, k) => s + (k === 0 ? 1 : 0), 0) * (2 * half) ** 2) / (N * N) });
     };
-
-    animRef.current = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(animRef.current);
-  }, [isRunning, drawPhasePortrait, drawTimeSeries]);
-
-  const handleAngleChange = (newAngle: number) => {
-    setAngle(newAngle);
-    resetTrajectory(newAngle);
+    timer = setTimeout(slice, 20);
+    return () => clearTimeout(timer);
+  }, [law, view, half]);
+  const bowl = useMemo(() => shape(stretch, turn), [stretch, turn]);
+  const { level, worst } = useMemo(() => bowlLevel(law, bowl, 1.4 * half), [law, bowl, half]);
+  const uphill = useMemo(() => {
+    const [p, q, r] = bowl;
+    return picture(N, N, (d) => {
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+        const [x, y] = [-half + ((i + 0.5) / N) * 2 * half, half - ((j + 0.5) / N) * 2 * half];
+        const [f, g] = law(x, y);
+        if (p * x * f + q * (x * g + y * f) + r * y * g > 0) d.set([251, 113, 133, 70], 4 * (j * N + i));
+      }
+    });
+  }, [bowl, law, half]);
+  const V = ([x, y]: readonly [number, number]) => bowl[0] * x * x + 2 * bowl[1] * x * y + bowl[2] * y * y;
+  const [x, y] = at;
+  const path = useMemo(() => {
+    const out: { t: number; p: [number, number] }[] = [];
+    // Even steps in time, so that the height can be drawn against it.
+    let [a, b] = [x, y];
+    for (let t = 0; t <= 14 && Math.abs(a) + Math.abs(b) < 40; t += 0.02) {
+      out.push({ t, p: [a, b] });
+      const next = pathFrom(law, a, b, 0.02, { x0: -90, x1: 90, y0: -90, y1: 90 }, 40).at(-1)!;
+      [a, b] = next;
+    }
+    return out;
+  }, [law, x, y]);
+  const heights = path.map((s) => [s.t, V(s.p)] as const);
+  let climbs = false;
+  for (let i = 1; i < heights.length; i++) if (heights[i][1] > heights[i - 1][1] * (1 + 1e-9) + 1e-12) climbs = true;
+  const inBowl = V(at) < level;
+  const ends = Math.hypot(...path.at(-1)!.p);
+  const share = home ? area(bowl, level) / home.area : null;
+  const search = () => {
+    let best: [number, number, number] = [0, stretch, turn];
+    for (let s = 0; s <= 0.8001; s += 0.05) for (let a = 0; a < 180; a += 6) {
+      const b = shape(s, a);
+      const v = area(b, bowlLevel(law, b, 1.4 * half).level);
+      if (v > best[0]) best = [v, s, a];
+    }
+    setStretch(Number(best[1].toFixed(2)));
+    setTurn(best[2]);
   };
-
+  const natural = () => {
+    const [s, a] = read(naturalBowl(A) ?? [1, 0, 1]);
+    setStretch(Number(s.toFixed(2)));
+    setTurn(Math.round(a));
+  };
+  const place = (a: number, b: number) => setAt([clamp(a, -half, half), clamp(b, -half, half)]);
+  const top = Math.max(level * 1.3, heights[0][1] * 1.15, 0.5);
   return (
-    <div>
-      <div className="flex flex-col md:flex-row justify-center gap-4 mb-4">
-        <div className="flex flex-col gap-4">
-          <canvas
-            ref={phaseCanvasRef}
-            width={PHASE_SIZE}
-            height={PHASE_SIZE}
-            className="rounded-lg border border-gray-700 max-w-full"
-            style={{ maxWidth: PHASE_SIZE }}
-          />
-        </div>
-        <div className="flex flex-col gap-4">
-          <canvas
-            ref={timeCanvasRef}
-            width={TIME_WIDTH}
-            height={TIME_HEIGHT}
-            className="rounded-lg border border-gray-700 max-w-full"
-            style={{ maxWidth: TIME_WIDTH }}
-          />
-          <div className="bg-gray-800/60 rounded-lg p-3 text-sm text-gray-300 font-mono leading-relaxed"
-            style={{ maxWidth: TIME_WIDTH }}>
-            <p className="text-cyan-400 font-medium mb-1">System</p>
-            <p>dx/dt = -x</p>
-            <p>dy/dt = -y + x&#178;</p>
-            <p className="text-cyan-400 font-medium mt-2 mb-1">Lyapunov Function</p>
-            <p>V(x, y) = x&#178; + y&#178;</p>
-            <p className="text-gray-500 text-xs mt-2">
-              dV/dt = 2x(-x) + 2y(-y + x&#178;) = -2x&#178; - 2y&#178; + 2x&#178;y
-            </p>
-          </div>
-        </div>
+    <DemoFrame>
+      <div ref={box}>
+        <Pair>
+          <Panel title="The bowl from above. Drag the ball">
+            <Stage
+              label="Flow with the certified ellipse, the true basin and the places where the bowl fails"
+              height={(w) => clamp(w - 28, 280, 420)}
+              pointer={{ start: (px, py, w, h) => { const l = layout(w, h, axes); place(l.atX(px), l.atY(py)); return {}; }, move: (px, py, _s, w, h) => { const l = layout(w, h, axes); place(l.atX(px), l.atY(py)); } }}
+              draw={(ctx, w, h) => {
+                const c = chart(ctx, w, h, axes);
+                paste(ctx, home?.image ?? null, c.left, c.top, c.right - c.left, c.bottom - c.top, true);
+                paste(ctx, uphill, c.left, c.top, c.right - c.left, c.bottom - c.top, true);
+                flow.current!.show(`${id}|${w}`, law, view);
+                flow.current!.draw(ctx, c, law, view, running);
+                const ring = (v: number) => Array.from({ length: 121 }, (_, i) => {
+                  const [a, b] = [Math.cos((i * Math.PI) / 60), Math.sin((i * Math.PI) / 60)];
+                  const s = Math.sqrt(v / V([a, b]));
+                  return [s * a, s * b] as const;
+                });
+                if (level > 0) {
+                  c.inside(() => {
+                    ctx.fillStyle = INK.goodSoft;
+                    ctx.beginPath();
+                    ring(level).forEach(([a, b], i) => (i ? ctx.lineTo(c.X(a), c.Y(b)) : ctx.moveTo(c.X(a), c.Y(b))));
+                    ctx.fill();
+                  });
+                  for (const f of [0.25, 0.5, 0.75]) c.curve(ring(level * f * f), 'rgba(74, 222, 128, 0.4)', 1);
+                  c.curve(ring(level), INK.good, 2.6);
+                }
+                c.curve(path.map((s) => s.p), INK.path, 2.6);
+                if (worst) c.dot(worst[0], worst[1], INK.warn, 5);
+                c.inside(() => restMark(ctx, c.X(0), c.Y(0), 'sink', 5));
+              }}
+              overlay={(w, h) => {
+                const l = layout(w, h, axes);
+                return <Grip x={l.X(x)} y={l.Y(y)} colour={INK.start} name="Ball" value={`${fmt(x, 2)}, ${fmt(y, 2)}`} onMove={(a, b) => place(l.atX(a), l.atY(b))} onNudge={(a, b) => place(x + 0.05 * a, y + 0.05 * b)} />;
+              }}
+            />
+          </Panel>
+          <Panel title="Height of the ball in the bowl">
+            <Stage
+              label="Height in the bowl against time"
+              height={(w) => clamp(w - 28, 280, 420)}
+              draw={(ctx, w, h) => {
+                const c = chart(ctx, w, h, { x: [0, 14], y: [0, top], xTicks: [0, 5, 10], yTicks: [], xName: 'time', yName: 'height V', left: 20, bottom: 36 });
+                if (level > 0) c.level(level, INK.good, [], 2);
+                for (let i = 1; i < heights.length; i++) {
+                  const up = heights[i][1] > heights[i - 1][1] * (1 + 1e-9) + 1e-12;
+                  c.curve([heights[i - 1], heights[i]], up ? INK.warn : INK.path, up ? 3.4 : 2.8);
+                }
+                c.dot(0, heights[0][1], INK.start, 6);
+              }}
+            />
+          </Panel>
+        </Pair>
       </div>
-
-      <div className="rounded-lg border border-gray-700 bg-gray-900/50 p-4 space-y-4">
-        <div>
-          <label className="block text-sm font-medium text-gray-300 mb-2">
-            Initial Condition Angle: {((angle * 180) / Math.PI).toFixed(0)} degrees
-          </label>
-          <RangeInput
-            min={0}
-            max={6.28}
-            step={0.05}
-            value={angle}
-            onChange={(e) => handleAngleChange(parseFloat(e.target.value))}
-            className="w-full"
-          />
-          <p className="text-xs text-gray-500 mt-1">
-            Starting point: ({(r0 * Math.cos(angle)).toFixed(2)},{' '}
-            {(r0 * Math.sin(angle)).toFixed(2)}), radius = {r0}
-          </p>
-        </div>
-
-        <div className="flex items-center gap-4">
-          <ActionButton primary tone="blue" size="default" onClick={() => setIsRunning(!isRunning)}>
-            {isRunning ? 'Pause' : 'Play'}
-          </ActionButton>
-          <ActionButton
-            onClick={() => {
-              resetTrajectory(angle);
-            }}
-            size="default"
-          >
-            Reset
-          </ActionButton>
-        </div>
-      </div>
-    </div>
+      <DemoControls>
+        <Legend>
+          <Key colour={INK.good}>rim of the bowl</Key>
+          <Key colour={INK.warnSoft} dot>arrows point uphill</Key>
+          <Key colour="rgba(34, 211, 238, 0.45)" dot>starts that do come home</Key>
+          <Key colour={INK.path}>path of the ball</Key>
+        </Legend>
+        <OptionGroup aria-label="Law" options={(Object.keys(LAWS) as Id[]).map((k) => ({ value: k, label: LAWS[k].name }))} value={id} onValueChange={setId} />
+        <LabeledSlider label="Stretch of the bowl" value={stretch} min={0} max={0.8} step={0.01} displayValue={`${fmt(10 ** stretch, 2)} : 1`} onValueChange={setStretch} />
+        <LabeledSlider label="Turn of the bowl" value={turn} min={0} max={180} step={1} displayValue={`${turn}°`} onValueChange={setTurn} />
+        <KeepPair name="ball" x={[-half, half]} y={[-half, half]} value={at} onRestore={setAt} />
+        <Row>
+          <ActionButton onClick={natural}>Bowl from the straight law</ActionButton>
+          <ActionButton primary onClick={search}>Search for the widest</ActionButton>
+        </Row>
+        <PlayButtons running={running} onToggle={() => setRunning(!running)} />
+        <Stats>
+          <DemoStat value={share === null ? '…' : `${fmt(100 * Math.min(1, share), 0)}%`} label="of the starts here that come home lie in the bowl" />
+          <DemoStat value={fmt(area(bowl, level), 2)} label="area of the bowl" />
+        </Stats>
+        <Callout>
+          {level <= 1e-6
+            ? 'This bowl is no use: right beside the point of rest some arrows already point uphill. Turn it or make it rounder.'
+            : inBowl
+              ? 'The ball starts below the green rim. There every arrow points downhill, so its height can only fall, and it must come to rest at the bottom. No solution was needed to know that.'
+              : ends < 0.1
+                ? `The ball starts outside the bowl and comes home all the same${climbs ? ', although its height rises on the way' : ''}. A bowl can promise safety inside. It says nothing about the outside.`
+                : `The ball starts outside the bowl, and after ${fmt(path.at(-1)!.t, 0)} units of time it is not home. The bowl never promised that it would be.`}
+        </Callout>
+        <DemoNote>{text}. V = px² + 2qxy + ry². The rim is set as high as possible: it touches the rose region where V would rise. Here that is checked at many points. A proof has to check them all.</DemoNote>
+      </DemoControls>
+    </DemoFrame>
   );
 }

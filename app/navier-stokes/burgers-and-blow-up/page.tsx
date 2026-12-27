@@ -56,7 +56,7 @@ export default function BurgersPage() {
         <Formula>∂u/∂t + u ∂u/∂x = ν ∂²u/∂x²</Formula>
         <Prose>
           Jan Burgers studied this equation in the 1940s as a toy for turbulence. Around 1950 Eberhard Hopf and Julian Cole found, independently, that a change of variable
-          turns it into the <ModuleLink href="/diff-equations">heat equation</ModuleLink>, so it can be solved exactly.
+          turns it into the <ModuleLink href="/partial-differential-equations/heat">heat equation</ModuleLink>, so it can be solved exactly.
         </Prose>
         <DeepDive title="Why Burgers is easy and Navier–Stokes is not" accentColor="violet">
           <p>

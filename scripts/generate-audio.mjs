@@ -1059,6 +1059,13 @@ const PRONUNCIATIONS = [
   ['\\bHartman-Grobman\\b', 'Hart-man Grobe-man'],
   ['\\bBelousov-Zhabotinsky\\b', 'Beh-loo-sov Zhah-boh-tin-skee'],
   ['\\bVan der Pol\\b', 'Vahn der Pole'],
+  ['\\bBelousov\\b', 'Beh-loo-sov'],
+  ['\\bPierre Bouguer\\b', 'Pyair Boo-gair'],
+  ['\\bGeorge Airy\\b', 'George Air-ee'],
+  ['\\bPyotr Kapitza\\b', 'Pyoh-ter Kah-peet-sah'],
+  ['\\bTaipei\\b', 'Tye-pay'],
+  ['\\bAleksandr Lyapunov\\b', 'Ah-lek-sahn-der Lee-ah-poo-nof'],
+  ['\\bVito Volterra\\b', 'Vee-toh Vol-teh-rah'],
   ['\\bLagrangian\\b', 'Lah-grahn-jee-un'],
 
   // Particle physics terms

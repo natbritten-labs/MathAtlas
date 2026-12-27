@@ -1,0 +1,7 @@
+Four numbers decide how a linear law moves the whole plane. It can swirl it, squeeze it, stretch it, or leave it alone. How many kinds of picture are there? You can hold all of them under one finger.
+
+The first demo has a map, and on it an amber point. Drag it. Beside the map the whole plane flows, with a small fish drawn on it so that you can see what happens to shapes. In one part of the map everything spirals in. In another, everything is thrown out. Low down, below the axis, are the saddles, where the fish is squeezed one way and pulled out the other. A parabola separates the pictures that turn from those that do not. Two numbers are enough to say where you are. They are called the trace and the determinant.
+
+In the second demo, order matters. First turn, then shear. Now first shear, then turn. The fish ends up in two different places. So what if both happen at the same time? Cut the time into slices, and let the two laws take turns, quickly. With more and more slices the result settles on one answer, and that is the law with both at once. The same small difference between one order and the other is at the heart of quantum mechanics.
+
+The last demo is plumbing. Six tanks are joined by pipes. Pour salt into one of them and watch it spread. It looks messy, and it is really a sum of simple patterns. Each pattern keeps its shape and only fades, at its own rate. The quick ones are gone in no time, and what you see at the end is the slowest pattern of all. Move a single pipe to a better place, and the wait can become much shorter.

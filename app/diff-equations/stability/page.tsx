@@ -1,159 +1,77 @@
-'use client';
-
+import React from 'react';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { DiffEquationsPageLayout } from '@/components/DiffEquations/DiffEquationsPageLayout';
-import { DeepDive } from '@/components/shared/DeepDive';
-import { StabilityExplorerDemo } from '@/components/DiffEquations/Stability/StabilityExplorerDemo';
+import { Closing, Drawer, Fact, Formula, LINK, Opening, Part, Prose } from '@/components/DiffEquations/shared/Part';
 import { LinearizationDemo } from '@/components/DiffEquations/Stability/LinearizationDemo';
 import { LyapunovDemo } from '@/components/DiffEquations/Stability/LyapunovDemo';
+import { ShowerDemo } from '@/components/DiffEquations/Stability/ShowerDemo';
+
+export const metadata: Metadata = {
+  title: 'Stability | Differential Equations | MathAtlas',
+  description: 'Zoom in on a point of rest until its law turns straight, catch a flow in a bowl to prove that it comes home, and find out why a slow shower scalds eager people.',
+};
 
 export default function StabilityPage() {
   return (
     <DiffEquationsPageLayout slug="stability">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Understanding Stability
-        </h2>
-        <p className="text-foreground/80">
-          An equilibrium is a state where nothing changes. The real question is what happens
-          when you nudge it: does the system come back, or run away?
-        </p>
-      </section>
+      <Opening title="Stability">
+        Push something that is at rest, a little. Does it come back? Everything we see standing still for long must pass this test, from bridges to body temperature. Often a look through a microscope gives the answer, but not always.
+      </Opening>
 
-      {/* Demo 1: Stability Explorer */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          1D Stability Explorer
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a function f(x) and watch particles on the phase line slide toward the
-          stable equilibria (filled circles) and away from the unstable ones (open circles).
-        </p>
-        <StabilityExplorerDemo />
-        <DeepDive title="1D Stability Explorer" accentColor="cyan">
-          <p>
-            An <strong>equilibrium point</strong> (or fixed point) of a differential equation
-            is a constant solution where the system does not change. The central question of
-            stability theory is: if we start near an equilibrium, do solutions stay nearby
-            or drift away? This distinction between <strong>stable</strong> and{' '}
-            <strong>unstable</strong> equilibria has profound implications across physics,
-            biology, engineering, and economics.
-          </p>
-          <p>
-            An equilibrium is <strong>stable</strong> if nearby solutions remain close for
-            all future time, and <strong>asymptotically stable</strong> if they actually
-            converge to the equilibrium. It is <strong>unstable</strong> if arbitrarily small
-            perturbations can cause solutions to move far away.
-          </p>
-          <p>
-            For a one-dimensional autonomous ODE <strong>dx/dt = f(x)</strong>, equilibria
-            occur where f(x) = 0. The sign of f(x) determines the direction of flow on the
-            phase line. Watch how particles flow toward stable equilibria (filled circles)
-            and away from unstable ones (open circles).
-          </p>
-          <p>
-            <strong>Key insight:</strong> An equilibrium x* is stable when f&apos;(x*) &lt; 0.
-            At such points, f(x) is positive to the left and negative to the right, creating
-            flow toward x*. Conversely, when f&apos;(x*) &gt; 0, the flow pushes solutions away
-            from the equilibrium.
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="A Point of Rest Under the Microscope" intro="Zoom in and watch the curved law straighten out. Then try the two laws with a secret." demo={<LinearizationDemo />} minHeight={1200}>
+        <Prose>
+          Close to a point of rest, a smooth law looks more and more like a linear one. Its matrix holds the four slopes there. Linear laws can be solved completely, so the eigenvalues of this matrix often tell what the curved law does nearby.
+        </Prose>
+        <Formula>z′ = F(z), &nbsp; F(p) = 0 &nbsp; ⟹ &nbsp; (z − p)′ ≈ J (z − p), &nbsp; J = DF(p)</Formula>
+        <Fact name="Linearised stability">
+          Let F be continuously differentiable with F(p) = 0. If every eigenvalue of J has negative real part, then p is asymptotically stable: every solution that starts close enough to p stays close and tends to p. If some eigenvalue has positive real part, p is unstable.
+        </Fact>
+        <Prose>
+          If no eigenvalue has real part zero, even more is true. By a theorem of Philip Hartman and David Grobman, a continuous change of coordinates near p turns the curved flow into the straight one. If a real part is zero and none is positive, the linear part is silent. Two of the laws above have the same linear part, a pure rotation. One of them pulls everything in and the other pushes everything out.
+        </Prose>
+      </Part>
 
-      {/* Demo 2: Linearization */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Linearization Around Equilibria
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Choose an equilibrium and compare the full nonlinear portrait (left) with its
-          linearization (right). They agree closely near the point and drift apart farther away.
-        </p>
-        <LinearizationDemo />
-        <DeepDive title="Linearization and the Hartman-Grobman Theorem" accentColor="cyan">
-          <p>
-            For higher-dimensional systems, we classify equilibria by <strong>linearizing</strong>{' '}
-            the system. Given a nonlinear system <strong>dx/dt = F(x)</strong> with equilibrium
-            at x*, we compute the <strong>Jacobian matrix</strong> J = DF(x*). The eigenvalues
-            of J determine the local behavior.
-          </p>
-          <p>
-            The <strong>Hartman-Grobman Theorem</strong> guarantees that if no eigenvalue has
-            zero real part (a <em>hyperbolic</em> equilibrium), then the nonlinear system is
-            topologically equivalent to its linearization near the equilibrium. This means the
-            linearized phase portrait faithfully represents the qualitative behavior of the
-            full nonlinear system in a neighborhood of the fixed point.
-          </p>
-        </DeepDive>
-        <DeepDive title="Linearization Around Equilibria" accentColor="cyan">
-          <p>
-            Compare the full nonlinear phase portrait (left) with the linearized approximation
-            (right) near each equilibrium of a Lotka-Volterra variant. Notice how the two
-            portraits agree closely near the equilibrium but can diverge farther away.
-          </p>
-          <p>
-            <strong>Key insight:</strong> At (0, 0) the eigenvalues are +1 and -1, giving
-            a saddle point -- trajectories approach along one direction and flee along another.
-            At (1, 1) the eigenvalues are purely imaginary, producing a center in the
-            linearization. Since this is a non-hyperbolic case, the Hartman-Grobman theorem
-            does not apply, and higher-order terms determine the true behavior.
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="Catch It in a Bowl" intro="Drop the ball anywhere. Then turn and stretch the bowl until it covers as many safe starts as you can." demo={<LyapunovDemo />} minHeight={1250}>
+        <Prose>
+          In 1892 Aleksandr Lyapunov found a way to prove stability without solving anything. Look for a height V, lowest at the point of rest, that falls along every arrow of the law. Then every path has to run downhill, and there is only one place to end.
+        </Prose>
+        <Fact name="Lyapunov’s theorem">
+          Let F be continuously differentiable near p with F(p) = 0, and let V be continuously differentiable near p with V(p) = 0 and V &gt; 0 elsewhere. If ∇V · F &lt; 0 near p, except at p itself, then p is asymptotically stable. Every solution that starts in a bounded region V ≤ c on which this holds stays there and tends to p.
+        </Fact>
+        <Prose>
+          No general recipe is known for finding V. For linear laws it takes a few linear equations, and that is the first button above. For others, people guess with the help of energy, and computers now guess too.
+        </Prose>
+        <Drawer title="Machines that look for bowls">
+          <p>In 2024 Alberto Alfarano, François Charton and Amaury Hayat trained a language model on pairs of laws and bowls, made by starting from the bowl. On random polynomial systems it found a Lyapunov function for 10.1% of them, against 2.1% for the best earlier method. For systems that were not polynomial, where no general method existed, it succeeded in 12.7% of the cases. A guess of this kind can then be checked, which is much easier than finding it.</p>
+        </Drawer>
+      </Part>
 
-      {/* Demo 3: Lyapunov */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Lyapunov Function Visualization
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Watch the trajectory cut inward through the circles of V = x&#178; + y&#178; while
-          the right panel shows V falling. Change the initial angle: every start converges.
-        </p>
-        <LyapunovDemo />
-        <DeepDive title="Lyapunov Stability Theory" accentColor="cyan">
-          <p>
-            When linearization is inconclusive (e.g., eigenvalues on the imaginary axis),
-            we can use <strong>Lyapunov&apos;s direct method</strong>. The idea is to find an
-            energy-like function V(x) that decreases along solutions. If V is positive definite
-            and its time derivative dV/dt is negative semi-definite, then the equilibrium is
-            stable. If dV/dt is strictly negative definite, the equilibrium is asymptotically
-            stable.
-          </p>
-          <p>
-            Think of V as measuring the &quot;energy&quot; of the system. If energy always decreases,
-            the system must settle down to equilibrium. The level curves of V act as nested
-            barriers that trajectories can only cross inward, never outward.
-          </p>
-        </DeepDive>
-        <DeepDive title="Lyapunov Function Visualization" accentColor="cyan">
-          <p>
-            Watch a trajectory cut inward through the level curves of V(x,y) = x&#178; + y&#178;.
-            The right panel shows V decreasing monotonically over time, confirming that the
-            origin is asymptotically stable. Adjust the initial angle to see how every
-            starting direction converges.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The Lyapunov function V = x&#178; + y&#178; has level
-            curves that are circles. Trajectories of the system cross these circles inward,
-            and the time series of V(t) confirms it is strictly decreasing. This proves
-            asymptotic stability of the origin without solving the ODE explicitly.
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="The Shower That Answers Late" intro="Make the rule more eager, or the pipe longer. Then take the tap yourself." demo={<ShowerDemo />} minHeight={1250}>
+        <Prose>
+          The rule is as simple as can be: if the water is too cold, turn the tap up, and faster the colder it is. Without a pipe this always works. With a pipe you feel the water of some seconds ago, and the same rule can swing out of control.
+        </Prose>
+        <Formula>e′(t) = −k e(t − τ)</Formula>
+        <Fact name="How late is too late">
+          Let k &gt; 0 and τ &gt; 0. Every solution of e′(t) = −k e(t − τ) tends to 0 exactly if kτ &lt; π/2. If kτ &gt; 1/e, every solution swings for ever through zero. If kτ ≤ 1/e, there are solutions that do not swing.
+        </Fact>
+        <Prose>
+          To know the future here, one number is not enough. You need the error at every moment of the last τ seconds, because all that water is still in the pipe. Delays of this kind make stocks swing in <ModuleLink href="/cycles-and-chaos/the-beer-game">supply chains</ModuleLink>, and they are one reason why drivers in dense traffic brake in waves.
+        </Prose>
+        <Drawer title="Where π/2 comes from">
+          <p>Try e(t) = e<sup>st</sup>. This solves the equation if s = −k e<sup>−sτ</sup>. For no delay s is −k. As the delay grows, roots s wander over the complex plane, and stability is lost when a pair of them reaches the imaginary axis.</p>
+          <p>Put s = iω. The sizes give ω = k. The directions give i = −e<sup>−iωτ</sup>, first true at ωτ = π/2. So the first swing that does not fade has kτ = π/2, and it lasts exactly four delays.</p>
+        </Drawer>
+      </Part>
 
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-sky-50 to-cyan-50 dark:from-sky-900/20 dark:to-cyan-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>In 1D, an equilibrium x* is stable when f&apos;(x*) &lt; 0 and unstable when f&apos;(x*) &gt; 0.</li>
-          <li>In higher dimensions, the eigenvalues of the Jacobian classify each equilibrium.</li>
-          <li>Hartman-Grobman: near a hyperbolic equilibrium, the linearization tells the truth.</li>
-          <li>A Lyapunov function that always decreases proves stability without solving the ODE.</li>
-        </ul>
-      </section>
+      <Closing points={[
+        'Near a point of rest a smooth law is almost linear, and its eigenvalues decide unless a real part is zero.',
+        'A height that falls along every arrow proves stability and shows a region that is safe.',
+        'A rule that is safe at once can be dangerous when it acts late.',
+      ]}>
+        <Link href="/diff-equations/balancing-acts" className={LINK}>Balancing Acts</Link> for making an unstable thing stand, <Link href="/diff-equations/bifurcations" className={LINK}>Bifurcations</Link> for the moment when stability is lost, and <ModuleLink href="/functional-analysis/when-eigenvalues-mislead">When Eigenvalues Mislead</ModuleLink> for stable laws that first grow a great deal.
+      </Closing>
     </DiffEquationsPageLayout>
   );
 }

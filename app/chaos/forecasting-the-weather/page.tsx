@@ -76,7 +76,7 @@ export default function FiftyTomorrowsPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <ModuleLink href="/diff-equations/lorenz">The Lorenz System</ModuleLink> in Differential Equations, and <Link href="/chaos/machines-that-learn-chaos" className={LINK}>Machines That Learn Chaos</Link> for a small learned model that you can train here.
+          <ModuleLink href="/diff-equations/lorenz">The Lorenz Equations</ModuleLink> in Differential Equations, and <Link href="/chaos/machines-that-learn-chaos" className={LINK}>Machines That Learn Chaos</Link> for a small learned model that you can train here.
         </p>
       </SummaryCard>
     </ChaosPageLayout>

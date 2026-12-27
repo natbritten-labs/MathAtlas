@@ -1,145 +1,71 @@
-'use client';
-
+import React from 'react';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { DiffEquationsPageLayout } from '@/components/DiffEquations/DiffEquationsPageLayout';
-import { DeepDive } from '@/components/shared/DeepDive';
-import { EulerMethodDemo } from '@/components/DiffEquations/Numerical/EulerMethodDemo';
-import { MethodComparisonDemo } from '@/components/DiffEquations/Numerical/MethodComparisonDemo';
-import { StiffnessDemo } from '@/components/DiffEquations/Numerical/StiffnessDemo';
+import { Closing, Drawer, Fact, Formula, LINK, Opening, Part, Prose } from '@/components/DiffEquations/shared/Part';
+import { MethodComparisonDemo } from '@/components/DiffEquations/Solvers/MethodComparisonDemo';
+import { OrbitYearsDemo } from '@/components/DiffEquations/Solvers/OrbitYearsDemo';
+import { StiffnessDemo } from '@/components/DiffEquations/Solvers/StiffnessDemo';
 
-export default function NumericalMethodsPage() {
+export const metadata: Metadata = {
+  title: 'Numerical Methods | Differential Equations | MathAtlas',
+  description: 'Race Euler, midpoint, Runge–Kutta and an adaptive solver at equal cost, keep a planet in orbit for four hundred years, and see why a dull equation can force tiny steps.',
+};
+
+export default function NumericalPage() {
   return (
     <DiffEquationsPageLayout slug="numerical">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          From Continuous to Discrete
-        </h2>
-        <p className="text-foreground/80">
-          Most differential equations cannot be solved exactly, so computers take small steps
-          instead. How you take each step makes all the difference.
-        </p>
-      </section>
+      <Opening title="Numerical Methods">
+        Most differential equations have no formula for an answer. A computer walks along instead, one short step after another, and asks the law for directions. Which way of walking gets you closest for the same effort?
+      </Opening>
 
-      {/* Demo 1: Euler's Method */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Euler&apos;s Method: Step by Step
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Step along the cyan Euler curve and compare it with the dashed exact solution; red
-          bars show the error. Try a smaller step size h and watch the error shrink.
-        </p>
-        <EulerMethodDemo />
-        <DeepDive title="Euler's Method: Step by Step" accentColor="cyan">
-          <p>
-            Most differential equations cannot be solved exactly. Numerical methods approximate
-            solutions by <strong>discretizing</strong> the continuous problem: instead of finding
-            y(t) for all t, we compute y at a finite set of points t<sub>0</sub>, t<sub>1</sub>, t<sub>2</sub>, ... separated
-            by a step size h. At each step, we use the ODE itself to estimate where the solution
-            goes next.
-          </p>
-          <p>
-            The simplest approach is <strong className="text-sky-500">Euler&apos;s method</strong>:
-            follow the tangent line for a small step. More sophisticated methods like Runge-Kutta
-            evaluate the slope at multiple points within each step to achieve dramatically better
-            accuracy. Understanding these methods is essential for scientific computing, engineering
-            simulation, and computational physics.
-          </p>
-          <p>
-            Euler&apos;s method is the foundation of all numerical ODE solvers. Given
-            dy/dx = f(x,y) with y(x<sub>0</sub>) = y<sub>0</sub>, each step computes:
-          </p>
-          <p className="text-center text-sky-400 font-mono text-lg">
-            y<sub>n+1</sub> = y<sub>n</sub> + h · f(x<sub>n</sub>, y<sub>n</sub>)
-          </p>
-          <p>
-            The cyan curve shows the Euler approximation, while the dashed white curve shows the
-            exact solution. Red bars indicate the error at each step. Try different step sizes to
-            see how accuracy improves as h decreases.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Euler&apos;s method has a <strong>local truncation
-            error</strong> of O(h<sup>2</sup>) per step, but errors accumulate over many steps, giving
-            a <strong>global error</strong> of O(h). Halving the step size roughly halves
-            the total error -- but doubles the number of steps required.
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="Race the Solvers" intro="Each solver may ask the law the same number of times. Choose a problem, change the budget and see who wins." demo={<MethodComparisonDemo />} minHeight={1100}>
+        <Prose>
+          Leonhard Euler’s rule of 1768 looks at the direction where you stand and walks that way. Carl Runge and Wilhelm Kutta, around 1900, had the idea to take a few test steps first and mix the directions found. Four questions per step instead of one, but a far smaller error.
+        </Prose>
+        <Formula>Euler: &nbsp; y<sub>n+1</sub> = y<sub>n</sub> + h f(t<sub>n</sub>, y<sub>n</sub>)</Formula>
+        <Fact name="Order of a method">
+          Let f have continuous derivatives of every order, and let the solution exist on the whole interval [0, T]. Then the error at time T is at most a constant times h for Euler’s method, h² for the midpoint method and h<sup>4</sup> for the classical Runge–Kutta method, for all small enough steps h. The constant depends on f and T, and it can be huge.
+        </Fact>
+        <Prose>
+          A solver can also judge itself. The pair of John Dormand and Peter Prince (1980) computes two answers of different order from the same questions. Their difference tells how long the next step may be. Most scientific software has such a pair as its first choice.
+        </Prose>
+      </Part>
 
-      {/* Demo 2: Method Comparison */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Method Comparison: Euler vs. Heun vs. RK4
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Change the step size and compare the errors of Euler, Heun, and RK4 on the same
-          problem. RK4 stays on the exact curve long after Euler has drifted away.
-        </p>
-        <MethodComparisonDemo />
-        <DeepDive title="Method Comparison: Euler vs. Heun vs. RK4" accentColor="cyan">
-          <p>
-            Higher-order methods evaluate the slope at multiple points within each step to
-            achieve far better accuracy. The <strong>improved Euler (Heun&apos;s) method</strong> averages
-            the slopes at the start and end of each step (2nd order). The
-            celebrated <strong className="text-sky-500">Runge-Kutta 4 (RK4)</strong> method
-            takes a weighted average of four slope evaluations (4th order).
-          </p>
-          <p>
-            <strong>Key insight:</strong> The <strong>order of accuracy</strong> determines
-            how fast the error shrinks with step size. For an order-p method, halving h
-            reduces the error by a factor of 2<sup>p</sup>. RK4 (order 4) gains 16x accuracy per
-            halving, making it the workhorse of scientific computing.
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="A Planet for Four Hundred Years" intro="Each solver asks for the Sun’s pull equally often. Watch who loses the planet." demo={<OrbitYearsDemo />} minHeight={1250}>
+        <Prose>
+          A small error at each step is harmless for a week and ruinous for a thousand years, if it always points the same way. Euler’s planet gains energy and spirals out. Runge–Kutta 4 is far better but loses a little on every round. Leapfrog, a simpler rule, has an error that swings back and forth.
+        </Prose>
+        <Formula>Leapfrog: &nbsp; v ← v + (h/2) a(x), &nbsp; x ← x + h v, &nbsp; v ← v + (h/2) a(x)</Formula>
+        <Fact name="Why leapfrog lasts">
+          For a law x″ = −∇V(x), one leapfrog step preserves area in phase space (more exactly, it is a symplectic map) and can be run backwards. For small steps, and as long as the motion stays in a bounded region where V is analytic, its energy error stays of size h² over times that grow exponentially with 1/h.
+        </Fact>
+        <Prose>
+          Astronomers use relatives of this rule to follow the planets for billions of years. For the areas themselves, see <ModuleLink href="/classical-mechanics/phase-space">Phase Space</ModuleLink>.
+        </Prose>
+      </Part>
 
-      {/* Demo 3: Stiffness */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Stiffness: When Explicit Methods Fail
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Compare the three panels: forward Euler with a large step blows up, forward Euler with
-          a tiny step works, and backward Euler stays stable even with the large step.
-        </p>
-        <StiffnessDemo />
-        <DeepDive title="Stiffness: When Explicit Methods Fail" accentColor="cyan">
-          <p>
-            A <strong>stiff equation</strong> contains dynamics at vastly different time scales.
-            The ODE below has a fast transient that decays at rate 1000, while the solution
-            tracks sin(t) which varies on a scale of order 1:
-          </p>
-          <p className="text-center text-sky-400 font-mono text-lg">
-            dy/dt = -1000(y - sin(t)) + cos(t)
-          </p>
-          <p>
-            Explicit methods like forward Euler must use extremely tiny steps to remain stable
-            (h &lt; 2/1000 = 0.002). Implicit methods like backward Euler solve an equation at
-            each step and remain stable with much larger steps.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Stiffness is not about the complexity of the
-            solution -- it is about the <strong>stability constraint</strong> on step size.
-            Stiff problems force explicit methods into impractically small steps. Implicit
-            methods sacrifice some per-step simplicity for unconditional stability, making
-            them essential for stiff systems in chemistry, circuit simulation, and
-            computational biology.
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="Stiff Equations" intro="The true solution is a gentle wave. Take fewer steps and see what a simple solver makes of it." demo={<StiffnessDemo />} minHeight={1150}>
+        <Prose>
+          Some systems have a fast part that dies at once and a slow part that you care about. The fast part is gone, but it still sets the speed limit: Euler’s step must stay below 2/k, or errors grow. A solver that looks at the end of the step instead of its beginning has no such limit. It pays by solving an equation at each step.
+        </Prose>
+        <Formula>backward Euler: &nbsp; y<sub>n+1</sub> = y<sub>n</sub> + h f(t<sub>n+1</sub>, y<sub>n+1</sub>)</Formula>
+        <Fact name="Safe regions">
+          On y′ = λy, one step of any Runge–Kutta method multiplies y by a fixed number R(hλ). For Euler R(z) = 1 + z, for backward Euler R(z) = 1/(1 − z), and for the trapezoid rule R(z) = (1 + z/2)/(1 − z/2). The last two have |R(z)| ≤ 1 for all z with real part ≤ 0. No explicit Runge–Kutta method does, because there R is a polynomial.
+        </Fact>
+        <Drawer title="Germund Dahlquist’s barrier">
+          <p>One might hope for a method that is both very exact and safe for every step. For the family called linear multistep methods, which reuse earlier values, Dahlquist proved in 1963 that a method safe on the whole half plane has order at most two. The trapezoid rule has the smallest error constant among them. Implicit Runge–Kutta methods can get round this barrier, at the price of larger equations in each step.</p>
+        </Drawer>
+      </Part>
 
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-sky-50 to-cyan-50 dark:from-sky-900/20 dark:to-cyan-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>Numerical methods trade exactness for computability by taking discrete steps.</li>
-          <li>Euler&apos;s method: local error O(h<sup>2</sup>), global error O(h).</li>
-          <li>A p-th order method like RK4 has error O(h<sup>p</sup>), far better for the same step size.</li>
-          <li>Stiff equations need implicit methods like backward Euler to stay stable.</li>
-        </ul>
-      </section>
+      <Closing points={[
+        'A method of order p cuts its error by about 2 to the power p when the step is halved, if the law is smooth.',
+        'Over long times it matters more in which direction the errors go than how large each is.',
+        'Stiff problems force explicit solvers into tiny steps. Implicit ones pay more per step and need far fewer.',
+      ]}>
+        <Link href="/diff-equations/applications" className={LINK}>Epidemics, Slingshots and Pursuit</Link> for solvers at work, <ModuleLink href="/partial-differential-equations">Partial Differential Equations</ModuleLink> for heat and waves on a grid, where stiffness is the rule, and <ModuleLink href="/chaos">Chaos</ModuleLink> for laws that make every small error grow.
+      </Closing>
     </DiffEquationsPageLayout>
   );
 }

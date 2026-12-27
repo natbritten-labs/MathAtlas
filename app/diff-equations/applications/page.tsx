@@ -1,162 +1,73 @@
+import React from 'react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { DiffEquationsPageLayout } from '@/components/DiffEquations/DiffEquationsPageLayout';
-import { DeepDive } from '@/components/shared/DeepDive';
-import { SIRModelDemo } from '@/components/DiffEquations/Applications/SIRModelDemo';
-import { RLCCircuitDemo } from '@/components/DiffEquations/Applications/RLCCircuitDemo';
-import { OrbitMechanicsDemo } from '@/components/DiffEquations/Applications/OrbitMechanicsDemo';
-import { DoublePendulumDemo } from '@/components/DiffEquations/Applications/DoublePendulumDemo';
+import { Closing, Drawer, Fact, Formula, LINK, Opening, Part, Prose } from '@/components/DiffEquations/shared/Part';
+import { OrbitMechanicsDemo } from '@/components/DiffEquations/Uses/OrbitMechanicsDemo';
+import { PursuitDemo } from '@/components/DiffEquations/Uses/PursuitDemo';
+import { SIRModelDemo } from '@/components/DiffEquations/Uses/SIRModelDemo';
 
 export const metadata: Metadata = {
-  title: 'Applications Gallery | Differential Equations',
-  description:
-    'Explore real-world applications of differential equations: epidemic modeling, electrical circuits, orbital mechanics, and chaotic double pendulums.',
+  title: 'Epidemics, Slingshots and Pursuit | Differential Equations | MathAtlas',
+  description: 'Draw how much contact people have and hold back an epidemic, borrow speed from Jupiter to leave the solar system, and run from a dog that always runs straight at you.',
 };
 
 export default function ApplicationsPage() {
   return (
     <DiffEquationsPageLayout slug="applications">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Differential Equations in the Real World
-        </h2>
-        <p className="text-foreground/80">
-          Epidemics, circuits, planets, and pendulums all run on the same equations. Adjust the
-          parameters in each demo below and watch the theory play out.
-        </p>
-      </section>
+      <Opening title="Epidemics, Slingshots and Pursuit">
+        Can you stop an epidemic, or only delay it? How does a spacecraft leave the solar system with too little fuel? And how long can a hare escape a faster dog? Three stories, and each is a law of change with a few letters in it.
+      </Opening>
 
-      {/* Demo 1: SIR Model */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          SIR Epidemic Model
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Adjust the infection rate &beta; and recovery rate &gamma;. When R<sub>0</sub>&nbsp;=&nbsp;&beta;/&gamma;
-          rises above 1 the epidemic spikes; below 1 it dies out.
-        </p>
-        <SIRModelDemo />
-        <DeepDive title="SIR Epidemic Model" accentColor="cyan">
-          <p>
-            Every topic in this module -- direction fields, second-order oscillators, phase portraits,
-            stability analysis, and chaos -- finds direct expression in real-world systems. This gallery
-            showcases four applications that connect ODE theory to <strong>epidemiology</strong>,{' '}
-            <strong>electrical engineering</strong>, <strong>celestial mechanics</strong>, and{' '}
-            <strong>nonlinear dynamics</strong>.
-          </p>
-          <p>
-            The SIR model is a system of three coupled first-order ODEs describing the spread of an
-            infectious disease through a population. The variables <strong>S</strong> (susceptible),{' '}
-            <strong>I</strong> (infected), and <strong>R</strong> (recovered) satisfy
-            dS/dt&nbsp;=&nbsp;-&beta;SI, dI/dt&nbsp;=&nbsp;&beta;SI&nbsp;-&nbsp;&gamma;I,
-            dR/dt&nbsp;=&nbsp;&gamma;I. The basic reproduction number R<sub>0</sub>&nbsp;=&nbsp;&beta;/&gamma;
-            determines whether an epidemic occurs: when R<sub>0</sub>&nbsp;&gt;&nbsp;1 the disease
-            spreads exponentially before burning out.
-          </p>
-          <p>
-            <strong>Connection to theory:</strong> This is a nonlinear autonomous system whose phase
-            portrait (shown in the S-I plane) reveals a single trajectory for each set of initial
-            conditions. The nullcline S&nbsp;=&nbsp;&gamma;/&beta; marks the peak of the infection
-            curve -- exactly the kind of qualitative analysis studied in the phase portraits module.
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="Hold Back an Epidemic" intro="Draw how much contact people have through the year. Keep the curve under the line, and look at who is spared in the end. This is a model, not advice." demo={<SIRModelDemo />} minHeight={1500}>
+        <Prose>
+          Sort everyone into three groups: those who can still catch the disease, those who are infectious, and those who have had it. New cases need a meeting of the first two. William Kermack and Anderson McKendrick published these equations in 1927.
+        </Prose>
+        <Formula>S′ = −βSI, &nbsp; I′ = βSI − γI, &nbsp; R′ = γI, &nbsp; R<sub>0</sub> = β/γ</Formula>
+        <Fact name="Threshold and final size">
+          Let S, I and R be shares of the population, with constant β, γ &gt; 0. I grows exactly as long as R<sub>0</sub>S &gt; 1. Let R<sub>0</sub> &gt; 1, and let an outbreak start with S close to 1 and very few cases. The share S<sub>∞</sub> that is never infected is then close to the solution below 1 of ln S<sub>∞</sub> = −R<sub>0</sub>(1 − S<sub>∞</sub>). It is always above 0.
+        </Fact>
+        <Prose>
+          Growth stops once a share of 1 − 1/R<sub>0</sub> is immune. But an epidemic without brakes runs past that point, because so many are infectious at that moment. This is why a brake can lower the final number as well as the peak, and why its timing matters. A brake that is hard and early only postpones the wave unless a vaccine arrives meanwhile.
+        </Prose>
+        <Drawer title="What the model leaves out">
+          <p>It mixes everyone evenly, like molecules in a gas. Real people live in households, meet the same faces and differ a great deal in how many others they infect. Immunity can fade and germs change. People also react to the news, so contact is not a curve that somebody draws. Models used for decisions include such things, and still come with wide margins.</p>
+          <p>On a network of contacts the threshold can look quite different. <ModuleLink href="/graph-theory/spreading">Graph Theory</ModuleLink> shows how.</p>
+        </Drawer>
+      </Part>
 
-      {/* Demo 2: RLC Circuit */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          RLC Circuit Oscillations
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Adjust resistance, inductance, and capacitance. Resistance acts like damping: raise it
-          and the ringing charge settles without oscillating.
-        </p>
-        <RLCCircuitDemo />
-        <DeepDive title="RLC Circuit Oscillations" accentColor="cyan">
-          <p>
-            An RLC circuit obeys the second-order ODE Lq&Prime;&nbsp;+&nbsp;Rq&prime;&nbsp;+&nbsp;q/C&nbsp;=&nbsp;V(t),
-            which is mathematically identical to the spring-mass system mx&Prime;&nbsp;+&nbsp;bx&prime;&nbsp;+&nbsp;kx&nbsp;=&nbsp;F(t).
-            Resistance R plays the role of damping, inductance L acts as inertia, and
-            capacitance C corresponds to the spring compliance. The same three regimes appear:
-            underdamped (oscillatory), critically damped, and overdamped.
-          </p>
-          <p>
-            <strong>Connection to theory:</strong> This is the same characteristic equation
-            Lr<sup>2</sup>&nbsp;+&nbsp;Rr&nbsp;+&nbsp;1/C&nbsp;=&nbsp;0 from the second-order
-            oscillators module. The discriminant R<sup>2</sup>&nbsp;-&nbsp;4L/C determines the
-            damping regime, exactly as b<sup>2</sup>&nbsp;-&nbsp;4mk does for the mechanical
-            spring-mass system.
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="Borrow Speed from Jupiter" intro="The craft starts too slowly to escape the Sun. Change the day of launch a little and see how it leaves all the same." demo={<OrbitMechanicsDemo />} minHeight={1450}>
+        <Prose>
+          Without Jupiter, the energy of the craft would stay as it is, and an ellipse would bring it back. Near the planet the trade is simple if you look at it from the planet: the craft falls in, swings round and leaves as fast as it came. But the planet itself moves at 13 kilometres a second. Seen from the Sun, the turn can add a good part of that.
+        </Prose>
+        <Fact name="Energy decides the shape">
+          For a small body that feels only the Sun’s gravity GM/r², the energy E = v²/2 − GM/r is constant. The orbit is bounded exactly if E &lt; 0, and the body escapes if E ≥ 0. So the speed of escape at distance r is √(2GM/r), about 42.1 km/s where the Earth is.
+        </Fact>
+        <Prose>
+          With a moving planet there are three bodies, and no formula gives the path. The computer follows it with steps that become short near Jupiter. Michael Minovitch worked out such flights from 1961 on. Mariner 10 used Venus to reach Mercury in 1974, and the two Voyagers used Jupiter to leave for good. For orbits themselves, see <ModuleLink href="/classical-mechanics/gravity-and-orbits">Gravity and Orbits</ModuleLink>.
+        </Prose>
+      </Part>
 
-      {/* Demo 3: Orbit Mechanics */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Orbital Mechanics
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Change the initial velocity and watch the orbit go from circle to ellipse, then
-          escape on a parabola or hyperbola once the energy reaches zero.
-        </p>
-        <OrbitMechanicsDemo />
-        <DeepDive title="Orbital Mechanics" accentColor="cyan">
-          <p>
-            The two-body gravitational problem reduces to a second-order ODE for the radial
-            coordinate: r&Prime;&nbsp;=&nbsp;-GM/r<sup>2</sup>&nbsp;+&nbsp;L<sup>2</sup>/(m<sup>2</sup>r<sup>3</sup>).
-            The initial velocity determines the total energy and therefore the orbit type:
-            circular, elliptical, parabolic, or hyperbolic. This is a conservative system where
-            kinetic and potential energy trade off while total energy stays constant.
-          </p>
-          <p>
-            <strong>Connection to theory:</strong> Orbital mechanics illustrates stability analysis
-            in a central force field. Circular orbits are equilibria of the effective radial
-            potential. Small perturbations yield closed (elliptical) orbits -- an example of stable
-            oscillation about an equilibrium, just as in the stability module.
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="Run from the Dog" intro="Two equally fast dogs, one that chases and one that plans. Then be the hare yourself." demo={<PursuitDemo />} minHeight={950}>
+        <Prose>
+          A dog that always runs straight at its target obeys a differential equation: its velocity points from here to there. Pierre Bouguer solved the case of a target on a straight line in 1732. A dog that plans ahead needs no such equation. It runs straight to the meeting point, and the hare gets only dk/√(1 − k²) far.
+        </Prose>
+        <Fact name="How far the hare gets">
+          Let the hare start at distance d from the dog and run at a right angle to the line between them, with a constant speed that is k times the dog’s. If 0 &lt; k &lt; 1, the dog catches the hare after the hare has run dk/(1 − k²). If k ≥ 1, it never does.
+        </Fact>
+        <Drawer title="Dogs in a ring">
+          <p>Place n dogs at the corners of a regular polygon with side s, each chasing the next at the same speed. By symmetry they always form a smaller, turned copy of the polygon. The gap between neighbours closes at the constant rate v(1 − cos(2π/n)). So they meet in the middle after each has run s/(1 − cos(2π/n)). For a square this is just s.</p>
+        </Drawer>
+      </Part>
 
-      {/* Demo 4: Double Pendulum */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Chaotic Double Pendulum
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Two pendulums start 0.001 radians apart. Set a small starting angle &theta;<sub>2</sub>{' '}
-          and they swing together; set a large one and they tumble and soon go separate ways.
-        </p>
-        <DoublePendulumDemo />
-        <DeepDive title="Chaotic Double Pendulum" accentColor="cyan">
-          <p>
-            The double pendulum is governed by a system of two coupled, nonlinear second-order ODEs
-            derived from the Lagrangian. For small angles the system is nearly integrable and periodic;
-            for large angles it exhibits <strong>deterministic chaos</strong>. Two pendulums with
-            initial angles differing by just 0.001 radians rapidly diverge -- the hallmark of
-            sensitive dependence on initial conditions.
-          </p>
-          <p>
-            <strong>Connection to theory:</strong> This demonstration ties together nonlinear
-            dynamics, bifurcations, and chaos. At small angles the linearized system predicts
-            two normal modes; at large angles the full nonlinear equations produce the same kind
-            of sensitive dependence seen in the Lorenz attractor module. The transition between
-            regular and chaotic motion is itself a bifurcation.
-          </p>
-        </DeepDive>
-      </section>
-
-      {/* Summary */}
-      <section className="bg-gradient-to-r from-sky-50 to-cyan-50 dark:from-sky-900/20 dark:to-cyan-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>SIR epidemics spread when R<sub>0</sub>&nbsp;&gt;&nbsp;1 and burn out when R<sub>0</sub>&nbsp;&lt;&nbsp;1.</li>
-          <li>An RLC circuit obeys the same equation as a spring-mass oscillator.</li>
-          <li>In orbital mechanics, the total energy decides the orbit type.</li>
-          <li>The double pendulum moves from regular to chaotic motion as the swing grows.</li>
-        </ul>
-      </section>
+      <Closing points={[
+        'An epidemic grows as long as one case infects more than one other, and overshoots that point if nothing slows it.',
+        'A planet can lend a craft speed, though in the planet’s own view the craft leaves as fast as it came.',
+        'A pursuer that only looks at where you are takes a longer way than it must.',
+      ]}>
+        <Link href="/diff-equations/numerical" className={LINK}>Numerical Methods</Link> for how the paths are computed, <Link href="/diff-equations/nonlinear" className={LINK}>Living Systems</Link> for foxes and rabbits, <ModuleLink href="/statistics">Statistics</ModuleLink> for fitting models to counts, and <ModuleLink href="/game-theory">Game Theory</ModuleLink> for a dog that thinks ahead.
+      </Closing>
     </DiffEquationsPageLayout>
   );
 }

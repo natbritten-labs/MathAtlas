@@ -57,7 +57,7 @@ export default function GoodwinCyclePage() {
             Every orbit of these equations is closed, because a certain combination of the two variables, shown as H under
             the demo, never changes along a path. Another neat property follows: averaged over a full cycle, employment and the
             wage share equal their values at the centre. See also:{' '}
-            <ModuleLink href="/diff-equations/nonlinear">Nonlinear Systems</ModuleLink> in the
+            <ModuleLink href="/diff-equations/nonlinear">Living Systems and Limit Cycles</ModuleLink> in the
             Differential Equations module.
           </p>
         </DeepDive>

@@ -1,141 +1,75 @@
-'use client';
-
+import React from 'react';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { DiffEquationsPageLayout } from '@/components/DiffEquations/DiffEquationsPageLayout';
-import { DeepDive } from '@/components/shared/DeepDive';
-import { SaddleNodeBifurcationDemo } from '@/components/DiffEquations/Bifurcations/SaddleNodeBifurcationDemo';
-import { PitchforkBifurcationDemo } from '@/components/DiffEquations/Bifurcations/PitchforkBifurcationDemo';
+import { Closing, Fact, Formula, LINK, Opening, Part, Prose } from '@/components/DiffEquations/shared/Part';
+import { CuspDemo } from '@/components/DiffEquations/Bifurcations/CuspDemo';
 import { HopfBifurcationDemo } from '@/components/DiffEquations/Bifurcations/HopfBifurcationDemo';
+import { PaintTheRestsDemo } from '@/components/DiffEquations/Bifurcations/PaintTheRestsDemo';
+
+export const metadata: Metadata = {
+  title: 'Bifurcations | Differential Equations | MathAtlas',
+  description: 'Walk over a folded surface and fall off its edge, type a law and see its points of rest split, and turn up the supply until a beaker of chemicals starts to tick.',
+};
 
 export default function BifurcationsPage() {
   return (
     <DiffEquationsPageLayout slug="bifurcations">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          What Are Bifurcations?
-        </h2>
-        <p className="text-foreground/80">
-          Turn one dial a little past a critical value and a system can reorganize itself:
-          equilibria appear, vanish, split, or start to oscillate.
-        </p>
-      </section>
+      <Opening title="Bifurcations">
+        Turn a knob slowly and most things change slowly. But a strip of plastic snaps, a lake turns green, a still mixture starts to beat. How can a smooth law, under a smooth change, make something happen all at once?
+      </Opening>
 
-      {/* Demo 1: Saddle-Node */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Saddle-Node Bifurcation
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Slide r from negative toward zero and watch the two equilibria of dx/dt = r + x&sup2;
-          move together, collide at r = 0, and disappear.
-        </p>
-        <SaddleNodeBifurcationDemo />
-        <DeepDive title="What Are Bifurcations?" accentColor="cyan">
-          <p>
-            A <strong>bifurcation</strong> occurs when a small change in a parameter causes a
-            qualitative change in the behavior of a dynamical system. As a parameter crosses a
-            critical value, equilibria can appear, disappear, or change stability -- the
-            topological structure of the phase portrait is fundamentally altered.
-          </p>
-          <p>
-            Bifurcation theory is central to understanding how systems transition between
-            different regimes of behavior. It explains phenomena ranging from the buckling of
-            beams and the onset of turbulence to population collapses in ecology and the
-            emergence of oscillations in chemical reactions.
-          </p>
-          <p>
-            <strong>Structural stability:</strong> A system is structurally stable if small
-            perturbations to the equations do not change the qualitative behavior.
-            Bifurcations are precisely the points where structural stability fails -- where
-            the system&apos;s character is on a knife&apos;s edge between two qualitatively
-            different behaviors.
-          </p>
-        </DeepDive>
-        <DeepDive title="Saddle-Node Bifurcation" accentColor="cyan">
-          <p>
-            The saddle-node bifurcation is the most fundamental: two equilibria (one stable,
-            one unstable) collide and annihilate each other as a parameter varies. The normal
-            form is dx/dt = r + x&sup2;. For r &lt; 0 two fixed points exist; at r = 0 they
-            merge; for r &gt; 0 no equilibria remain.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The saddle-node bifurcation is the generic mechanism
-            by which fixed points are created or destroyed. It appears in models of
-            population dynamics (critical harvesting threshold), laser physics (lasing
-            threshold), and neuroscience (excitability of neurons).
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="Off the Edge" intro="Watch the ball walk over the fold and fall. Then take the point yourself and find a way back without a jump." demo={<CuspDemo />} minHeight={1450}>
+        <Prose>
+          Each pair of settings has its points of rest. Put them all together and they form a surface with a fold in it. The upper and the lower sheet hold, and the middle one gives way. Where a sheet ends the state has nowhere to stay, and it drops to the other sheet.
+        </Prose>
+        <Formula>x′ = a + bx − x³, &nbsp; two states hold where 27a² &lt; 4b³</Formula>
+        <Prose>
+          To undo a jump it is not enough to go back a little. You must go on to the other edge, and this is called hysteresis. But there is also a way round the tip of the wedge, from one sheet to the other, without any jump at all.
+        </Prose>
+        <Fact name="The cusp">
+          Let x′ = f(x, a, b) be smooth with a point of rest where f<sub>x</sub> = f<sub>xx</sub> = 0 and f<sub>xxx</sub> &lt; 0, and let the gradients of f and f<sub>x</sub> in the two settings be linearly independent there. Then smooth changes of the settings and of x, and of the speed by a positive factor, turn the law near that point into x′ = a + bx − x³.
+        </Fact>
+        <Prose>
+          So this one surface stands for a great many things. In the 1970s René Thom and Christopher Zeeman made such shapes famous as catastrophe theory, and some of the uses in the social sciences went further than the evidence did.
+        </Prose>
+      </Part>
 
-      {/* Demo 2: Pitchfork */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Pitchfork Bifurcation
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Slide r through zero: in the supercritical case one equilibrium splits smoothly into
-          two. Then switch to subcritical and see the system jump instead.
-        </p>
-        <PitchforkBifurcationDemo />
-        <DeepDive title="Pitchfork Bifurcation" accentColor="cyan">
-          <p>
-            Pitchfork bifurcations arise in systems with symmetry. In the
-            <strong> supercritical</strong> case (dx/dt = rx - x&sup3;), a stable equilibrium
-            at the origin loses stability and spawns two new stable branches -- a &quot;symmetry
-            breaking&quot; event. In the <strong>subcritical</strong> case (dx/dt = rx + x&sup3;),
-            unstable branches exist before the bifurcation and collide with the origin,
-            causing a sudden jump.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Supercritical pitchfork bifurcations produce a
-            smooth, continuous transition -- the new equilibria grow gradually from zero
-            amplitude. Subcritical pitchfork bifurcations are more dangerous: they can
-            cause a system to jump suddenly to a distant state with no warning, a phenomenon
-            related to hysteresis and catastrophic transitions.
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="Paint a Law’s Points of Rest" intro="Pick a law, or type your own with a setting r. Each ring marks a place where something changes." demo={<PaintTheRestsDemo />} minHeight={1300}>
+        <Prose>
+          With one setting the whole story fits into a picture. Blue is where x grows, orange is where it falls, and between them run the lines of rest. In most laws with one setting, points of rest can appear and vanish only in pairs. That is the first example, the fold.
+        </Prose>
+        <Fact name="The fold">
+          Let f be smooth with f = 0, f<sub>x</sub> = 0, f<sub>r</sub> ≠ 0 and f<sub>xx</sub> ≠ 0 at a point (x<sub>0</sub>, r<sub>0</sub>). Then near that point x′ = f(x, r) has two points of rest for r on one side of r<sub>0</sub>, one of them stable and one unstable, and none for r on the other side.
+        </Fact>
+        <Prose>
+          One rest that splits into three needs a perfect balance between x and −x. The fourth example adds a push of 1/20, and the fork comes apart into a smooth line and a fold. Real forks are always a little broken in this way. The last example has a trap: the still state holds until r = 0, but then the only place left to go is far away.
+        </Prose>
+        <Prose>
+          What happens when a slow change drives a noisy system towards such an edge, and whether one can be warned, is a topic of <ModuleLink href="/chaos/tipping-points">Tipping Points</ModuleLink>.
+        </Prose>
+      </Part>
 
-      {/* Demo 3: Hopf */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Hopf Bifurcation
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Raise {'\u03BC'} past zero and watch the spiral sink give way to a limit cycle that
-          grows as {'\u03BC'} increases. Reset the trajectories to see them settle again.
-        </p>
-        <HopfBifurcationDemo />
-        <DeepDive title="Hopf Bifurcation" accentColor="cyan">
-          <p>
-            The Hopf bifurcation is the birth of oscillations. In a 2D system, a stable
-            equilibrium (spiral sink) loses stability and gives rise to a <strong>limit
-            cycle</strong> -- a periodic orbit. The normal form in polar coordinates is
-            dr/dt = {'\u03BC'}r - r&sup3;, d{'\u03B8'}/dt = {'\u03C9'}. For {'\u03BC'} &lt; 0
-            the origin is a stable spiral; for {'\u03BC'} &gt; 0 the origin is unstable and a
-            stable limit cycle of radius {'\u221A\u03BC'} appears.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The Hopf bifurcation explains the onset of
-            self-sustained oscillations in countless physical systems: the flutter of
-            aircraft wings, the beating of the heart, oscillating chemical reactions
-            (Belousov-Zhabotinsky), and the transition from laminar to oscillatory fluid flow.
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="A Beaker That Ticks" intro="Raise the supply slowly past the critical value. Then add a drop, just before the edge and just after." demo={<HopfBifurcationDemo />} minHeight={1350}>
+        <Prose>
+          Here no point of rest appears or disappears. The steady mixture stays, but it stops holding, and a small loop grows out of it. At the edge a pair of complex eigenvalues crosses from the stable half of the plane to the unstable one.
+        </Prose>
+        <Fact name="Hopf bifurcation">
+          Let a smooth law in the plane depend smoothly on r and have a point of rest whose eigenvalues α(r) ± iω(r) satisfy α(0) = 0, ω(0) ≠ 0 and α′(0) &gt; 0. If a certain number computed from the second and third derivatives there is negative, then for small r &gt; 0 there is a stable loop around the point of rest, with a size that grows like √r.
+        </Fact>
+        <Prose>
+          If that number is positive the loop is unstable and lies on the other side, and the system jumps away when the edge is reached. In the Brusselator it is negative for every a. When Boris Belousov found a real mixture that beats, around 1951, journals refused his report, because such a thing was thought to be impossible. He was right: energy stored in the mixture pays for the beat, and it stops when that is used up.
+        </Prose>
+      </Part>
 
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-sky-50 to-cyan-50 dark:from-sky-900/20 dark:to-cyan-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>Saddle-node: two equilibria collide and vanish.</li>
-          <li>Pitchfork: symmetry breaks and one equilibrium splits into three, or the system jumps.</li>
-          <li>Hopf: a fixed point loses stability and a limit cycle is born.</li>
-          <li>A bifurcation diagram shows how a system&apos;s structure depends on one parameter.</li>
-        </ul>
-      </section>
+      <Closing points={[
+        'Points of rest move smoothly with the settings, except at special values.',
+        'In a fold two of them meet and vanish, and the state must jump. The way back can be a different one.',
+        'In a Hopf bifurcation a steady state gives way to a beat.',
+      ]}>
+        <Link href="/diff-equations/growth-and-limits" className={LINK}>Growth and Its Limits</Link> for a fishery that falls off such an edge, <Link href="/diff-equations/nonlinear" className={LINK}>Living Systems and Limit Cycles</Link> for loops far from any edge, and <ModuleLink href="/economic-geography/core-and-periphery">Core and Periphery</ModuleLink> for regions that split into rich and poor.
+      </Closing>
     </DiffEquationsPageLayout>
   );
 }

@@ -93,7 +93,7 @@ export default function ChaosPage() {
             </Link>{' '}
             in Fractals and{' '}
             <Link href="/diff-equations/lorenz" className={LINK}>
-              Chaos &amp; the Lorenz Attractor
+              The Lorenz Equations
             </Link>{' '}
             in Differential Equations.
           </p>

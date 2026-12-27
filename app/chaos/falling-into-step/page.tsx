@@ -67,7 +67,7 @@ export default function FallingIntoStepPage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           See also:{' '}
-          <Link href="/chaos/routes-to-chaos" className={LINK}>Roads to Chaos</Link> for two rhythms that lock or fight, <Link href="/chaos/taming-chaos" className={LINK}>Taming Chaos</Link> for chaotic circuits in step, and <ModuleLink href="/diff-equations/phase-portraits">Phase Portraits</ModuleLink> for cycles that draw their neighbours in.
+          <Link href="/chaos/routes-to-chaos" className={LINK}>Roads to Chaos</Link> for two rhythms that lock or fight, <Link href="/chaos/taming-chaos" className={LINK}>Taming Chaos</Link> for chaotic circuits in step, and <ModuleLink href="/diff-equations/nonlinear">Living Systems and Limit Cycles</ModuleLink> for cycles that draw their neighbours in.
         </p>
       </SummaryCard>
     </ChaosPageLayout>

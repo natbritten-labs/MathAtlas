@@ -1,0 +1,9 @@
+You find an empty bucket with a hole in it. When did the last drop run out?
+
+You may know the law of the leak perfectly, and still you cannot say. The bucket has forgotten. In the first demo you choose when it was unplugged, and see many different pasts run into the same empty bucket. Now play the film backwards. An empty bucket may stay empty, or it may begin to fill, at any moment it likes, and all of these obey the same law. The future has forked.
+
+The reason is a square root. Near zero, its graph is infinitely steep, and that is enough to break the promise that one present has one future.
+
+So when can we rely on that promise? The second demo shows the answer at work. Draw any curve you like as a first guess. It will be wrong. Then press the button. The law reads off the slopes along your guess, adds them up, and hands you a better curve. Do it again, and again. If the law is not too steep, every guess in the world is drawn to one and the same curve. This is Émile Picard's recipe, and it proves that the solution exists and that it is the only one. But only for a short stretch of time.
+
+And that is the last surprise. A future can simply end. If something grows in proportion to itself, it grows for ever, but at each moment it is finite. If it grows in proportion to its square, each doubling takes half as long as the one before, and infinitely many doublings fit into a finite time. In nineteen sixty, three scientists fitted a law like this to the numbers of mankind. It became infinite on Friday the thirteenth of November, twenty twenty-six. As you may have noticed, we stopped following it.

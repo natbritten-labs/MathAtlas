@@ -142,8 +142,8 @@ export default function SymmetricMatricesPage() {
             The solution from rest is x(t) = c<sub>1</sub> cos(ω<sub>1</sub>t) v<sub>1</sub> + … + c<sub>n</sub> cos(ω<sub>n</sub>t) v<sub>n</sub>, with each
             c<sub>j</sub> = v<sub>j</sub>·x(0). For this chain everything is known in closed form: ω<sub>j</sub>² = (k/m)(2 − 2 cos(jπ/(n + 1))), and mode j has mass i
             displaced in proportion to sin(ijπ/(n + 1)), a sampled sine wave. As n grows the chain becomes a vibrating string and these become its harmonics. See also{' '}
-            <Link href="/diff-equations" className={LINK}>
-              Differential Equations
+            <Link href="/diff-equations/pushing-back" className={LINK}>
+              Resonance: Towers and Bridges
             </Link>
             .
           </p>

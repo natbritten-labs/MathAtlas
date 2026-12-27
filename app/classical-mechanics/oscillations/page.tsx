@@ -57,7 +57,7 @@ export default function OscillationsPage() {
             same fact in a picture: a point circling at steady angular speed ω has a horizontal position A cos ωt, so
             its shadow is the mass. See also:{' '}
             <Link href="/diff-equations/second-order" className={LINK}>
-              Second-Order &amp; Oscillators
+              Second-Order Equations and Oscillators
             </Link>{' '}
             in Differential Equations.
           </p>
@@ -149,8 +149,8 @@ export default function OscillationsPage() {
             to know the response to all of them. See also:{' '}
             <ModuleLink href="/fourier/fourier-series">Fourier Series</ModuleLink>
             ,{' '}
-            <Link href="/diff-equations/second-order" className={LINK}>
-              Second-Order &amp; Oscillators
+            <Link href="/diff-equations/pushing-back" className={LINK}>
+              Resonance: Towers and Bridges
             </Link>
             .
           </p>

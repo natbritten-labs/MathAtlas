@@ -50,7 +50,7 @@ export default function GeometricFlowsOverview() {
         <Link href="/diff-equations" className="text-cyan-600 dark:text-cyan-400 hover:underline">
           Differential Equations
         </Link>
-        {' '}for the parabolic PDEs governing geometric evolution, and{' '}
+        {' '}for laws of change in time alone, and{' '}
         <ModuleLink href="/topology">Topology</ModuleLink>
         {' '}for the classification of surfaces that flows respect.
       </p>

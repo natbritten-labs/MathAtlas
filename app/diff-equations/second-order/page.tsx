@@ -1,173 +1,70 @@
-'use client';
-
+import React from 'react';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { DiffEquationsPageLayout } from '@/components/DiffEquations/DiffEquationsPageLayout';
-import { DeepDive } from '@/components/shared/DeepDive';
-import { SpringMassDemo } from '@/components/DiffEquations/SecondOrder/SpringMassDemo';
-import { ResonanceDemo } from '@/components/DiffEquations/SecondOrder/ResonanceDemo';
-import { DampingComparisonDemo } from '@/components/DiffEquations/SecondOrder/DampingComparisonDemo';
+import { Closing, Drawer, Fact, Formula, LINK, Opening, Part, Prose } from '@/components/DiffEquations/shared/Part';
+import { DrawnRoadDemo } from '@/components/DiffEquations/Springs/DrawnRoadDemo';
+import { SpringMassDemo } from '@/components/DiffEquations/Springs/SpringMassDemo';
+import { TwoSolutionsDemo } from '@/components/DiffEquations/Springs/TwoSolutionsDemo';
+
+export const metadata: Metadata = {
+  title: 'Second-Order Equations and Oscillators | Differential Equations | MathAtlas',
+  description: 'Drag two roots in the complex plane and feel a spring turn stiff, soft or sticky. Draw a road and drive a car over it, and mix all solutions from two.',
+};
 
 export default function SecondOrderPage() {
   return (
     <DiffEquationsPageLayout slug="second-order">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          The Harmonic Oscillator
-        </h2>
-        <p className="text-foreground/80">
-          One equation, mx&quot; + bx&apos; + kx = 0, describes a bouncing spring, a car
-          suspension, and an electrical circuit. Change three numbers and watch it oscillate,
-          settle, or ring.
-        </p>
-      </section>
+      <Opening title="Second-Order Equations and Oscillators">
+        A guitar string, a car on its springs and a door that closes by itself all obey one short equation. Two numbers decide whether the thing rings, rocks or creeps. Where can you see those numbers?
+      </Opening>
 
-      {/* Demo 1: Spring-Mass System */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Spring-Mass System
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Adjust the mass, spring constant, and damping, and watch the mass bounce while x(t) is
-          plotted beside it. Add damping and see the oscillations shrink, then stop oscillating
-          altogether.
-        </p>
-        <SpringMassDemo />
-        <DeepDive title="Spring-Mass System" accentColor="cyan">
-          <p>
-            The second-order linear ODE is one of the most important equations in all of
-            physics and engineering. The general form for a damped, unforced oscillator is:
-          </p>
-          <div className="bg-secondary rounded-lg px-5 py-3 font-mono text-sky-600 dark:text-sky-400 text-center text-lg">
-            mx&quot; + bx&apos; + kx = 0
-          </div>
-          <p>
-            Here <strong>m</strong> is the mass, <strong>b</strong> is the damping coefficient,
-            and <strong>k</strong> is the spring constant. This equation models everything from
-            car suspensions to electrical circuits (RLC), to the vibration of buildings during
-            earthquakes.
-          </p>
-          <p>
-            Watch a spring-mass system oscillate in real time. The left side shows the
-            physical system, while the right side plots the displacement x(t) as it evolves.
-            Adjust the mass, spring constant, and damping to see how the behavior changes
-            between underdamped (oscillating), critically damped, and overdamped regimes.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The character of the solution depends entirely on the
-            discriminant b&sup2; - 4mk. When negative, the system oscillates (underdamped). When
-            zero, it returns to equilibrium as fast as possible without oscillating (critically
-            damped). When positive, it decays exponentially without oscillation (overdamped).
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="Two Roots Decide" intro="Drag an amber root. Bring the two together on the axis, then push them past the red line." demo={<SpringMassDemo />} minHeight={1150}>
+        <Prose>
+          A force changes the speed, and the speed changes the place. So laws of motion contain a second derivative. For a spring with a damper, try a solution of the form e<sup>st</sup>. The equation turns into a quadratic for s, and its two roots tell the whole story.
+        </Prose>
+        <Formula>x″ + 2a x′ + b x = 0 &nbsp; ⟹ &nbsp; s² + 2a s + b = 0, &nbsp; s = −a ± √(a² − b)</Formula>
+        <Fact name="Three kinds of return">
+          Let a and b be real. If a² &lt; b, every solution is e<sup>−at</sup> times a sine wave of angular frequency √(b − a²). If a² &gt; b, it is a sum of two exponentials. If a² = b, it is e<sup>−at</sup> times (c<sub>1</sub> + c<sub>2</sub>t). All solutions die out exactly if both roots have negative real part, which means a &gt; 0 and b &gt; 0.
+        </Fact>
+        <Prose>
+          A quadratic has roots for every a and b only if complex numbers are allowed. Here they earn their keep: the real part is the fading, the imaginary part is the swinging. Economists found the same roots in models of the business cycle, in <ModuleLink href="/cycles-and-chaos/multiplier-accelerator">The Multiplier and the Accelerator</ModuleLink>.
+        </Prose>
+      </Part>
 
-      {/* Demo 2: Damping Comparison */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Damping Regime Comparison
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Underdamped, critically damped, and overdamped curves are drawn side by side. Move the
-          slider to place your own curve at any damping ratio and compare it with the three
-          reference cases.
-        </p>
-        <DampingComparisonDemo />
-        <DeepDive title="The Characteristic Equation" accentColor="cyan">
-          <p>
-            To solve a second-order linear ODE with constant coefficients, we substitute the
-            trial solution x = e<sup>rt</sup> and obtain the <strong>characteristic equation</strong>:
-          </p>
-          <div className="bg-secondary rounded-lg px-5 py-3 font-mono text-sky-600 dark:text-sky-400 text-center text-lg">
-            mr&sup2; + br + k = 0
-          </div>
-          <p>
-            The roots of this quadratic determine the behavior of the solution:
-          </p>
-          <ul className="space-y-2 ml-4">
-            <li>
-              <strong className="text-green-500">Two complex roots</strong> (b&sup2; &lt; 4mk) &mdash;
-              underdamped oscillation with exponential decay envelope
-            </li>
-            <li>
-              <strong className="text-orange-500">Repeated real root</strong> (b&sup2; = 4mk) &mdash;
-              critically damped, fastest non-oscillatory return to equilibrium
-            </li>
-            <li>
-              <strong className="text-red-500">Two distinct real roots</strong> (b&sup2; &gt; 4mk) &mdash;
-              overdamped, slow exponential decay without oscillation
-            </li>
-          </ul>
-        </DeepDive>
-        <DeepDive title="Damping Regime Comparison" accentColor="cyan">
-          <p>
-            Compare all three damping regimes side by side. The dashed lines show the
-            exponential envelope that bounds the underdamped oscillation. Use the slider to
-            place your own curve at any damping ratio and see how it compares to the reference
-            cases.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Critical damping (&zeta; = 1) is the boundary between
-            oscillation and pure decay. It represents the fastest return to equilibrium without
-            overshooting -- which is why it is used in door closers, car shock absorbers, and
-            analog meter movements.
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="Draw a Road and Drive" intro="Draw bumps, choose a speed, and look for the damper that suits both your back and your tyres." demo={<DrawnRoadDemo />} minHeight={1450}>
+        <Prose>
+          In a car the road pushes. The wheel follows it almost exactly, and the body follows the wheel through a spring and a damper. This makes two equations of second order that act on each other. Without the damper every bump would set off a swing that lasts for blocks. With too strong a damper you would feel each pebble.
+        </Prose>
+        <Fact kind="Rule" name="What a spring lets through">
+          Let a body on a spring and a damper follow a base that moves as a sine wave, and let ω<sub>0</sub> = √(k/m). Once the start has faded, slow movements with ω much smaller than ω<sub>0</sub> are followed almost fully. For ω &gt; √2 ω<sub>0</sub> the body moves less than the base, whatever the damper. For every ω between 0 and √2 ω<sub>0</sub> it moves more, and most of all near ω<sub>0</sub> if the damper is weak.
+        </Fact>
+        <Prose>
+          The same calculation protects cameras, laboratory tables and whole buildings. What happens when the pushes come at just the wrong pace is shown in <Link href="/diff-equations/pushing-back" className={LINK}>Resonance</Link>.
+        </Prose>
+      </Part>
 
-      {/* Demo 3: Resonance */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Resonance Explorer
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Sweep the driving frequency &omega; past the natural frequency and watch the amplitude
-          spike. Lower the damping to make the peak taller and sharper.
-        </p>
-        <ResonanceDemo />
-        <DeepDive title="Forced Oscillations and Resonance" accentColor="cyan">
-          <p>
-            When we apply an external periodic force F&#8320;cos(&omega;t) to the oscillator,
-            the equation becomes:
-          </p>
-          <div className="bg-secondary rounded-lg px-5 py-3 font-mono text-sky-600 dark:text-sky-400 text-center text-lg">
-            x&quot; + 2&zeta;&omega;&#8320;x&apos; + &omega;&#8320;&sup2;x = F&#8320;cos(&omega;t)
-          </div>
-          <p>
-            The steady-state response has an amplitude that depends on the driving
-            frequency &omega;. When &omega; approaches the natural frequency &omega;&#8320; and
-            damping is small, the amplitude grows dramatically -- this is <strong>resonance</strong>.
-            Resonance explains why soldiers break step on bridges, how radio tuners work, and
-            why opera singers can shatter glass.
-          </p>
-        </DeepDive>
-        <DeepDive title="Resonance Explorer" accentColor="cyan">
-          <p>
-            The top plot shows the frequency response curve: the steady-state amplitude as a
-            function of driving frequency. The bottom plot shows the actual displacement over
-            time. Sweep the driving frequency &omega; through the natural frequency to see the
-            dramatic amplitude growth at resonance.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The resonance peak becomes sharper and taller as
-            damping decreases. With zero damping, the amplitude at resonance would be infinite
-            -- in practice, nonlinear effects or material failure intervene first. The quality
-            factor Q = 1/(2&zeta;) measures how sharp the resonance peak is.
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="Two Solutions Know All the Others" intro="Choose any start for the spring. Then switch to the pendulum and try the same recipe." demo={<TwoSolutionsDemo />} minHeight={1000}>
+        <Prose>
+          A solution of second order needs two numbers to begin with, a place and a speed. For a linear law you may add solutions and stretch them, and you get solutions again. So two are enough, if neither is a multiple of the other.
+        </Prose>
+        <Fact name="Superposition">
+          Let p and q be continuous on an interval. The solutions of x″ + p(t) x′ + q(t) x = 0 form a vector space of dimension two. Two solutions u and v span it exactly if uv′ − u′v is not zero at some point of the interval, and then it is zero nowhere.
+        </Fact>
+        <Drawer title="The number uv′ − u′v">
+          <p>It is called the Wronskian, W. From the equation follows W′ = −p(t)W, a law of first order for a single number. Its solution is an exponential times the starting value, so W is either always zero or never zero. For a spring without friction p = 0, and W does not change at all.</p>
+          <p>If a push is added on the other side of the equation, one solution of the full equation plus all mixtures of u and v gives every solution. Exactly one of them fits a given start.</p>
+        </Drawer>
+      </Part>
 
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-sky-50 to-cyan-50 dark:from-sky-900/20 dark:to-cyan-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>Substituting x = e<sup>rt</sup> turns the ODE into a quadratic whose roots set the behavior.</li>
-          <li>The sign of b&sup2; - 4mk decides underdamped, critically damped, or overdamped.</li>
-          <li>Critical damping (&zeta; = 1) is the fastest return to rest without overshoot.</li>
-          <li>Driving near the natural frequency makes the amplitude peak; damping limits the peak.</li>
-        </ul>
-      </section>
+      <Closing points={[
+        'Trying e to the power st turns a differential equation into a quadratic.',
+        'Real parts of the roots are fading or growing, imaginary parts are swinging.',
+        'For a linear law of second order, two solutions give all of them. For a pendulum they do not.',
+      ]}>
+        <ModuleLink href="/waves-and-optics/damping-and-resonance">Damping and Resonance</ModuleLink> for the physics of swings, <ModuleLink href="/classical-mechanics/oscillations">Oscillations</ModuleLink> for coupled ones, <ModuleLink href="/skolem-problem">The Skolem Problem</ModuleLink> for laws of this kind that move in steps, and <Link href="/diff-equations/power-series-solutions" className={LINK}>Power-Series Solutions</Link> for p and q that change with time.
+      </Closing>
     </DiffEquationsPageLayout>
   );
 }

@@ -155,8 +155,8 @@ export default function EigenvectorsPage() {
             having one eigenvalue on its diagonal and 1s just above it. A diagonalisable matrix has only 1 × 1 blocks; the shear is already a single 2 × 2 Jordan
             block. Powers of a Jordan block grow like k·λ<sup>k</sup> rather than λ<sup>k</sup>, which is the mark a missing eigenvector leaves on an orbit.
             The continuous version, x′ = Ax, has the same story with e<sup>λt</sup> in place of λ<sup>k</sup>: see also{' '}
-            <Link href="/diff-equations/phase-portraits" className={LINK}>
-              Differential Equations: phase portraits
+            <Link href="/diff-equations/linear-systems" className={LINK}>
+              Differential Equations: linear systems
             </Link>
             , and, for the perpendicular eigenvectors of symmetric matrices and the vibration modes they describe,{' '}
             <Link href="/linear-algebra/symmetric-matrices" className={LINK}>

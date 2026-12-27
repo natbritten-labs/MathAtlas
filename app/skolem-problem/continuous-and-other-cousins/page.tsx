@@ -49,7 +49,7 @@ export default function ContinuousAndOtherCousinsPage() {
             A function f(t) = Σ Pᵢ(t)·e<sup>λᵢt</sup>, with the λᵢ the roots of an integer polynomial, is an <em>exponential polynomial</em>, and every solution of a linear
             differential equation with constant integer coefficients is one; see{' '}
             <Link href="/diff-equations/second-order" className={LINK}>
-              Second-Order &amp; Oscillators
+              Second-Order Equations and Oscillators
             </Link>{' '}
             for the order-2 case. The continuous Skolem problem asks whether f has a zero for t ≥ 0. The name continuous Skolem–Pisot problem was used by Bell,
             Delvenne, Jungers and Blondel (Theoretical Computer Science, 2010).
