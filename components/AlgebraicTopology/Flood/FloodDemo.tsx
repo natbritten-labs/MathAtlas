@@ -4,7 +4,7 @@ import { useDeferredValue, useMemo, useRef, useState } from 'react';
 import { DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup, ActionButton } from '@/components/shared/DemoControls';
 import { contourPoint, contours, flood, heights, pull } from '@/lib/algebraic-topology/morse';
 import { makeSurface, normalsOf, type Kind } from '@/lib/algebraic-topology/surface';
-import { Callout, disc, INK, Key, LabeledSlider, label, Legend, line, plural, Scene3, SMALL, Stage, useRunning, type Eye, type Shape3 } from '../shared/kit';
+import { Callout, disc, INK, Key, LabeledSlider, label, Legend, line, plural, Scene3, signed, SMALL, Stage, useRunning, type Eye, type Shape3 } from '../shared/kit';
 import { meet, tube, twoTone } from '../shared/draw';
 
 const KINDS: { id: Kind; name: string; reach: number; up: number[] }[] = [
@@ -106,11 +106,11 @@ export function FloodDemo() {
         </Legend>
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={`${betti[0]}, ${betti[1]}, ${betti[2]}`} label="pieces, loops and hollows of the wet part" />
-          <DemoStat value={`${pits} − ${passes} + ${peaks}`} label={`pits − passes + peaks = ${pits - passes + peaks}`} />
+          <DemoStat value={`${pits} − ${passes} + ${peaks}`} label={`pits − passes + peaks = ${signed(pits - passes + peaks)}`} />
           <DemoStat value={`${pits}, ${passes}, ${peaks}`} label={`at least 1, ${2 * g}, 1, because the surface has 1 piece, ${plural(2 * g, 'loop')} and 1 hollow`} />
         </div>
         <Callout>{now ? SAID[now.did[now.did.length - 1]] : 'All dry. Let the water rise.'} Between the coloured points nothing changes at all: the shore only slides.</Callout>
-        <DemoNote>Pull a bump out and you get at least one new peak, and with it a new pass. They come in pairs, so pits − passes + peaks never moves from {2 - 2 * g}. The height here is measured along a slightly tilted direction, so that no two of these points are at one level.</DemoNote>
+        <DemoNote>Pull a bump out far enough and you get a new peak, and with it a new pass. New points come in pairs that cancel, so pits − passes + peaks never moves from {2 - 2 * g}. The height here is measured along a slightly tilted direction, so that no two of these points are at one level.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

@@ -39,6 +39,8 @@ export function SwapBlocksDemo() {
     setShow(false);
   };
   const left = now[0][0] < now[1][0];
+  const over = Math.abs(now[0][0] - now[1][0]) < 2 * HALF;
+  const stuck = on[1] - on[0] < 2 * WIDE + 0.004;
   const side = (w: number, h: number) => Math.min(h - 24, w - 28);
   const paint = (ctx: CanvasRenderingContext2D, x: number, y: number, r: number, k: number) => {
     const n = 9;
@@ -97,7 +99,7 @@ export function SwapBlocksDemo() {
       </Panel>
       <Panel title="One dimension. Try the same">
         <Stage
-          label="A line with two intervals that cannot pass. Arrow keys push f."
+          label="A line with two intervals that cannot pass. Arrow keys push f, with shift they push g."
           height={() => 96}
           draw={(ctx, w) => {
             const [x0, k] = [20, w - 40];
@@ -134,7 +136,8 @@ export function SwapBlocksDemo() {
             const d = e.key === 'ArrowRight' ? 0.03 : e.key === 'ArrowLeft' ? -0.03 : 0;
             if (!d) return;
             e.preventDefault();
-            setOn(([a, b]) => [Math.max(WIDE, Math.min(b - 2 * WIDE, a + d)), b]);
+            const other = e.shiftKey;
+            setOn(([a, b]) => (other ? [a, Math.min(1 - WIDE, Math.max(a + 2 * WIDE, b + d))] : [Math.max(WIDE, Math.min(b - 2 * WIDE, a + d)), b]));
           }}
         />
       </Panel>
@@ -144,8 +147,11 @@ export function SwapBlocksDemo() {
           <ActionButton disabled={glide.moving} onClick={() => { setShow(false); setAt(START); setOn([0.3, 0.7]); }}>Back to the start</ActionButton>
         </div>
         <Legend><Key colour={INK.space}>inside this block the map f</Key><Key colour={INK.hollow}>inside this one the map g</Key><Key colour="#2b2560">everywhere else: the base point</Key></Legend>
-        <DemoStat value={Math.abs(now[0][0] - now[1][0]) < 2 * HALF ? 'one above the other' : left ? 'f, then g' : 'g, then f'} label="the sum in the square, read from left to right" tone="amber" />
-        <Callout>{left ? 'Every position of the blocks is a map from the square, and moving them bends one map into the next. Take f round to the other side of g.' : 'f + g has been bent into g + f, without either map being changed inside its block. So in dimension two and above the order of adding does not matter.'} On the line there is no way round, and groups of loops need not commute.</Callout>
+        <div className="grid grid-cols-2 gap-3">
+          <DemoStat value={over ? 'neither first' : left ? 'f, then g' : 'g, then f'} label={over ? 'in the square: one block is above the other' : 'the sum in the square, read along the bottom edge'} tone="amber" />
+          <DemoStat value="f, then g" label={stuck ? 'on the line: they touch, and there is no way past' : 'on the line, whatever you do'} />
+        </div>
+        <Callout>{over ? 'Half way. The blocks lie above one another, so neither comes first, and this too is a map from the square.' : left ? 'Every position of the blocks is a map from the square, and moving them bends one map into the next. Take f round to the other side of g.' : 'f + g has been bent into g + f, without either map being changed inside its block. So in dimension two and above the order of adding does not matter.'} On the line there is no way round, and groups of loops need not commute.</Callout>
         <DemoNote>The rim of the square goes to the base point, so each square is a map from a sphere. Eduard Čech proposed these groups in 1932, and because they commute they were taken to be nothing new. Witold Hurewicz showed in 1935 how much they hold.</DemoNote>
       </DemoControls>
     </DemoFrame>

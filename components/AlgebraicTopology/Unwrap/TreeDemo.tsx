@@ -22,7 +22,7 @@ export function TreeDemo() {
   const queue = useRef<number[]>([]);
   const walk = (x: number) => {
     setStep(x);
-    setWord((w) => reduceWord([...w, x]).slice(-400));
+    setWord((w) => reduceWord([...w, x]));
     glide.set(0);
     glide.go(1);
   };

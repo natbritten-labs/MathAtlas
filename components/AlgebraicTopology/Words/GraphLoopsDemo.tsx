@@ -88,7 +88,7 @@ export function GraphLoopsDemo() {
             if (v === cursor) disc(ctx, x, y, 14, 'rgba(248, 250, 252, 0.2)');
             disc(ctx, x, y, 9, v === first ? INK.fill : v === here ? INK.loop : v === 0 ? INK.law : seen.has(v) ? '#94a3b8' : '#475569');
           });
-          label(ctx, 'home', at(0)[0], at(0)[1] + 22, INK.dim, 'center');
+          label(ctx, 'home', at(0)[0], at(0)[1] + 28, INK.text, 'center');
         }}
         pointer={{
           start: (x, y, w, h) => {

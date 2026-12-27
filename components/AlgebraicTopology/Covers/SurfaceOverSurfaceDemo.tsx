@@ -67,7 +67,7 @@ export function SurfaceOverSurfaceDemo() {
           <ActionButton onClick={() => setCorner({ n, at: Math.floor(Math.random() * upper.points.length) })}>Another point</ActionButton>
         </div>
         <div className="grid grid-cols-2 gap-3">
-          <DemoStat value={`${signed(e1)} = ${n} × (${signed(e0)})`} label="V − E + F above and below, counted on the two meshes in the picture’s own triangles" />
+          <DemoStat value={`${signed(e1)} = ${n} × (${signed(e0)})`} label="V − E + F above and below, each counted on its own mesh" />
           <DemoStat value={`${n + 1} and 2`} label="handles above and below" tone="cyan" />
         </div>
         <Callout>Each coloured stretch above lies once over the whole surface below. One point below has {n === 1 ? 'one point' : `${n} points`} above it, and {n === 1 ? 'nothing is gained.' : `they move together. Since every corner, edge and triangle below has ${n} copies above, V − E + F is multiplied by ${n}. From 2 − 2g it follows that the surface above has g = ${n} + 1 handles.`}</Callout>

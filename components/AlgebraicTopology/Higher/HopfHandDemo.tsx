@@ -127,8 +127,8 @@ export function HopfHandDemo() {
           <ActionButton onClick={() => setDraw({ path: Array.from({ length: 36 }, (_, i) => pointOf(-0.88 + (1.76 * i) / 35, 0.5 + 1.8 * (i / 35))), closed: false })}>A path from pole to pole</ActionButton>
           <ToggleButton pressed={solid} onPressedChange={setSolid}>Show what lies over the drawing</ToggleButton>
         </div>
-        <LabeledSlider label="Yellow dot: height on the ball" value={two.h1} min={-0.96} max={0.96} step={0.02} onValueChange={(h1) => setTwo({ ...two, h1 })} />
-        <LabeledSlider label="Violet dot: height on the ball" value={two.h2} min={-0.96} max={0.96} step={0.02} onValueChange={(h2) => setTwo({ ...two, h2 })} />
+        <LabeledSlider label="Yellow dot: height on the ball" value={two.h1} min={-0.96} max={0.96} step={0.02} onValueChange={(h1) => setTwo({ ...two, h1 })} displayValue={signed(+two.h1.toFixed(2))} />
+        <LabeledSlider label="Violet dot: height on the ball" value={two.h2} min={-0.96} max={0.96} step={0.02} onValueChange={(h2) => setTwo({ ...two, h2 })} displayValue={signed(+two.h2.toFixed(2))} />
         <Keep name="yellow angle" value={two.a1} min={-7} max={7} onRestore={(a1) => setTwo((t) => ({ ...t, a1 }))} />
         <Keep name="violet angle" value={two.a2} min={-7} max={7} onRestore={(a2) => setTwo((t) => ({ ...t, a2 }))} />
         <Legend>

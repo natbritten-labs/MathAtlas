@@ -129,7 +129,11 @@ export function RobotArmsDemo() {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the place follows from the angles
   }), [body, curve, n, closes, at.alpha, at.beta, at.side, lengths]);
   const near = toCritical(lengths);
-  const reach = Math.max(1.5, lengths[n - 1] / 2 + Math.max(lengths[0], lengths[n - 2]) * 0.95);
+  // Room for every position: the outer joints on their circles, and the middle joint with both arms stretched.
+  const span = lengths[n - 1];
+  const [left, right] = n === 5 ? [lengths[0] + lengths[1], lengths[2] + lengths[3]] : [0, 0];
+  const [p, q] = [Math.min(left, right + span), Math.min(right, left + span)];
+  const reach = Math.max(1.4, span / 2 + Math.max(lengths[0], lengths[n - 2]), Math.sqrt(Math.max(0, (p * p + q * q) / 2 - (span * span) / 4)));
   const base = lengths[n - 1] / 2;
   return (
     <DemoFrame>
@@ -139,7 +143,7 @@ export function RobotArmsDemo() {
             label={`A closed chain of ${n} rods`}
             height={(w) => Math.min(440, Math.max(290, w * 0.92))}
             draw={(ctx, w, h) => {
-              const f = frame2(w, h, reach * 1.12);
+              const f = frame2(w, h, reach * 1.08);
               const S = (p: readonly number[]): [number, number] => [f.X(p[0]), f.Y(p[1])];
               line(ctx, 0, f.Y(0), w, f.Y(0), INK.grid);
               line(ctx, ...S([-base, 0]), ...S([base, 0]), INK.mute, 7);
@@ -159,7 +163,7 @@ export function RobotArmsDemo() {
             }}
             overlay={(w, h) => {
               if (!closes) return null;
-              const f = frame2(w, h, reach * 1.12);
+              const f = frame2(w, h, reach * 1.08);
               const spin = (p: P2, x: number) => (px: number, py: number) => {
                 const q = f.at(px, py);
                 const angle = Math.atan2(q[1], q[0] - x);
@@ -216,7 +220,7 @@ export function RobotArmsDemo() {
         <Callout>
           {!space.generic ? 'A critical case: the chain can be laid out flat along one line. There the space of positions is pinched at a point and is no smooth surface or curve. Change any length a little to get away.'
             : !closes ? 'These rods cannot close up: one is longer than all the others together. The space of positions is empty.'
-              : `The positions form ${nameSpace(space.betti)}.${space.betti[0] === 2 ? ' It is in two pieces, so half of all positions cannot be reached from here without taking the chain apart: they are the mirror images.' : ' It is in one piece, so every position can be reached from every other.'}${space.betti[1] > 2 ? ` It has ${plural(space.betti[1], 'independent loop')}: that many really different ways to move and come back.` : ''}`}
+              : `The positions form ${nameSpace(space.betti)}.${space.betti[0] === 2 ? ' So half of all positions cannot be reached from here without taking the chain apart: they are the mirror images.' : ' It is in one piece, so every position can be reached from every other.'}${space.betti[1] > 2 ? ` There are ${plural(space.betti[1], 'independent loop')}: that many really different ways to move and come back.` : ''}`}
         </Callout>
         <DemoNote>{n === 5 ? 'The two angles at A and B give a place on a torus. For most of them the middle joint has two places, one on each side, which makes two sheets. They join where the middle rods are stretched or folded into a line.' : 'With four rods, one angle is as good as fixed by the other.'} The shape changes only when the lengths pass a critical case. {n === 5 && lengths[1] === lengths[2] ? 'The two middle rods are equal here, so their ends can meet and the middle joint can spin freely. The picture is cut a little there to show how the sheets are joined.' : ''}</DemoNote>
       </DemoControls>

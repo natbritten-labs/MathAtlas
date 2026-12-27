@@ -64,7 +64,7 @@ export function tiling(g: number): Tiling {
 export const letterMotion = (t: Tiling, x: number): Motion => t.across[t.letters.indexOf(x)];
 export const wordMotion = (t: Tiling, w: readonly number[]): Motion => w.reduce((m, x) => after(m, letterMotion(t, x)), STILL);
 
-/** Dehn's algorithm (1911): while the word holds more than half of a relator, replace that part by the shorter rest. */
+/** Dehn's algorithm (1912): while the word holds more than half of a relator, replace that part by the shorter rest. */
 export function dehn(t: Tiling, word: readonly number[]): { steps: { word: number[]; at: number; length: number }[]; trivial: boolean } {
   const n = t.relator.length;
   const twice = [t.relator, t.relator.slice().reverse().map((x) => -x)].map((r) => [...r, ...r]);

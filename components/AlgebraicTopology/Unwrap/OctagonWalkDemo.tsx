@@ -7,11 +7,20 @@ import { after, centre, dehn, letterMotion, move, segment, STILL, tilesNear, til
 import { Callout, disc, INK, Key, label, Legend, LETTER, plural, polyline, Stage, useGlide, wordText } from '../shared/kit';
 
 const NAMES = 'abcdef';
+/** A walk longer than this is replaced by a shorter one to the same tile, so that long wanderings stay quick to check. */
+const LONG = 120;
 interface Walk {
-  /** Every side crossed so far. */
+  /** How many sides have been crossed in all. */
+  crossed: number;
+  /** The sides crossed, or fewer that lead to the same tile. */
   word: number[];
   /** Takes the tile you are in to its place in the picture. */
   view: Motion;
+}
+function keep(t: ReturnType<typeof tiling>, word: number[], crossed: number, view: Motion): Walk {
+  if (word.length <= LONG) return { word, crossed, view };
+  const { steps } = dehn(t, word);
+  return { word: steps[steps.length - 1].word, crossed, view };
 }
 /** Moves a view by a motion of the picture, and if the middle has left the tile, passes to the next one. */
 function step(t: ReturnType<typeof tiling>, w: Walk, by: Motion): Walk {
@@ -29,13 +38,13 @@ function step(t: ReturnType<typeof tiling>, w: Walk, by: Motion): Walk {
     view = after(view, t.across[k]);
     word.push(t.letters[k]);
   }
-  return { word: word.slice(-60), view };
+  return keep(t, word, w.crossed + word.length - w.word.length, view);
 }
 /** Walk over the universal covering of a surface with two or three handles, and let Dehn's rule say if the walk can shrink. */
 export function OctagonWalkDemo() {
   const [g, setG] = useState(2);
   const t = useMemo(() => tiling(g), [g]);
-  const [walk, setWalk] = useState<Walk>(() => ({ word: [1, 2, -1], view: STILL }));
+  const [walk, setWalk] = useState<Walk>(() => ({ word: [1, 2, -1], crossed: 3, view: STILL }));
   const tiles = useMemo(() => {
     const line0 = Array.from({ length: t.sides }, (_, k): C => {
       const a = (2 * Math.PI * k) / t.sides;
@@ -56,8 +65,8 @@ export function OctagonWalkDemo() {
     const start = move(undo(p.from.view), [0, 0]);
     const z = segment(start, move(t.across[p.k], [0, 0]), 200)[Math.round(200 * glide.now)];
     const by = centre(move(p.from.view, z));
-    if (glide.now < 1) return setWalk({ word: p.from.word, view: after(by, p.from.view) });
-    const next: Walk = { word: [...p.from.word, t.letters[p.k]].slice(-60), view: after(after(by, p.from.view), t.across[p.k]) };
+    if (glide.now < 1) return setWalk({ ...p.from, view: after(by, p.from.view) });
+    const next = keep(t, [...p.from.word, t.letters[p.k]], p.from.crossed + 1, after(after(by, p.from.view), t.across[p.k]));
     plan.current = null;
     setWalk(next);
     if (p.rest.length) begin(next, p.rest);
@@ -80,18 +89,18 @@ export function OctagonWalkDemo() {
     plan.current = null;
     glide.set(1);
     setG(n);
-    setWalk({ word: [1, 2, -1], view: STILL });
+    setWalk({ word: [1, 2, -1], crossed: 3, view: STILL });
   };
   const size = (w: number, h: number) => Math.min(w, h) / 2 - 10;
   const run = (letters: number[]) => {
-    const home: Walk = { word: [], view: STILL };
+    const home: Walk = { word: [], crossed: 0, view: STILL };
     setWalk(home);
     begin(home, letters);
   };
   return (
     <DemoFrame>
       <Stage
-        label={`A disc tiled by polygons with ${t.sides} sides. You have crossed ${walk.word.length} sides.`}
+        label={`A disc tiled by polygons with ${t.sides} sides. You have crossed ${walk.crossed} sides.`}
         height={(w) => Math.min(560, Math.max(340, w * 0.7))}
         draw={(ctx, w, h) => {
           const R = size(w, h);
@@ -159,7 +168,7 @@ export function OctagonWalkDemo() {
         <div className="flex flex-wrap gap-2">
           <ActionButton primary disabled={busy} onClick={() => run(t.relator)}>Walk once round a corner</ActionButton>
           <ActionButton disabled={busy} onClick={() => run([1, 2, -1, -2])}>Walk a b a⁻¹ b⁻¹</ActionButton>
-          <ActionButton onClick={() => { plan.current = null; setWalk({ word: [], view: STILL }); }}>Start here</ActionButton>
+          <ActionButton onClick={() => { plan.current = null; setWalk({ word: [], crossed: 0, view: STILL }); }}>Start here</ActionButton>
         </div>
         <Legend>{Array.from({ length: 2 * g }, (_, l) => <Key key={l} colour={LETTER[l]}>{NAMES[l]}</Key>)}<Key colour={INK.loop}>the tiles you came through</Key></Legend>
         <div>
@@ -171,11 +180,11 @@ export function OctagonWalkDemo() {
           </ol>
         </div>
         <div className="grid grid-cols-2 gap-3">
-          <DemoStat value={walk.word.length} label={`sides crossed, ${reduceWord(walk.word).length} once steps back are dropped`} tone="amber" />
+          <DemoStat value={walk.crossed} label={`sides crossed; ${reduceWord(walk.word).length} once steps back are dropped`} tone="amber" />
           <DemoStat value={answer.trivial ? 'yes' : 'no'} label="does the walk end in the tile where it began?" />
         </div>
         <Callout>{answer.trivial ? (walk.word.length ? `You are home. On the surface with ${g} handles this walk is a loop that can be pulled in to a dot.` : 'You are at home. Drag the disc: each side you cross writes a letter.') : `You are ${plural(answer.steps[answer.steps.length - 1].word.length, 'letter')} away after shortening. The word did not vanish, so the walk ended in another tile, and the loop it makes on the surface can never be pulled in.`}</Callout>
-        <DemoNote>All tiles have the same size in the geometry of this disc, {t.sides} of them at each corner. Max Dehn showed in 1911 and 1912 that a word for a loop that can shrink always holds more than half of a turn round some corner, so the rule never gets stuck too early.</DemoNote>
+        <DemoNote>All tiles have the same size in the geometry of this disc, {t.sides} of them at each corner. Max Dehn showed in 1912 that a word for a loop that can shrink always holds more than half of a turn round some corner, so the rule never gets stuck too early.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );
