@@ -24,6 +24,8 @@ export { arrow, arrowKey, BIG, BOLD, chart, clamp, comma, disc, drawGrid, fade, 
 export const INK = BASE;
 export const ROOTS = ['#22d3ee', '#fbbf24', '#f472b6', '#a3e635', '#a78bfa', '#fb923c', '#38bdf8', '#f8fafc', '#fb7185', '#2dd4bf', '#fde047', '#c084fc'] as const;
 export const LETTERS = 'ABCDEFGHIJKL';
+/** A quiet grey that `fade` can thin out. */
+export const MIST = '#94a3b8';
 export type P2 = [number, number];
 export const pt = (z: Complex): P2 => [z.re, z.im];
 /** A root: a disc in its colour with its letter on it. */
@@ -127,6 +129,8 @@ export const pretty = (s: string) => s.replace(/\^(\d+)/g, '^{$1}').replace(/-/g
 export function Examples({ items, onPick, names }: { items: readonly string[]; onPick: (v: string) => void; names?: readonly string[] }) {
   return <div className="flex flex-wrap gap-2">{items.map((p, i) => <ActionButton key={p} onClick={() => onPick(p)}><MathText>{names?.[i] ?? pretty(p)}</MathText></ActionButton>)}</div>;
 }
+/** Text with Unicode scripts, for canvases, labels and titles. */
+export const plainText = plain;
 export const ORDINAL = ['zeroth', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh'];
 /** A round distance between grid lines, whatever the size of the picture. */
 export const gridStep = (reach: number): number => { const p = 10 ** Math.floor(Math.log10(Math.max(1e-6, reach / 2))); const m = reach / 2 / p; return p * (m >= 5 ? 5 : m >= 2 ? 2 : 1); };
