@@ -23,9 +23,9 @@ export default function FieldsAndExtensionsPage() {
         </Prose>
       </DemoSection>
 
-      <DemoSection title="Calculate Exactly" try="Work out 1/(1 + r + r^{2}) with r = ∛2. Then type something of your own." demo={<FieldCalculator />} minHeight={1450}>
+      <DemoSection title="Calculate Exactly" try={<>Work out 1/(1 + r + r<sup>2</sup>) with r = <sup>3</sup>√2. Then type something of your own.</>} demo={<FieldCalculator />} minHeight={1450}>
         <Prose>
-          With ∛2 you need three parts: a + b∛2 + c∛4. The number of parts is the <strong>degree</strong> of the new field over the old one. So ℚ(√2) has degree 2 and ℚ(∛2) has degree 3. Every number of a field of degree n solves an equation of degree at most n with fractions as coefficients: its powers 1, x, x<sup>2</sup>, …, x<sup>n</sup> are n + 1 numbers in a space with n directions, so some combination of them is 0.
+          With <sup>3</sup>√2 you need three parts: a + b·<sup>3</sup>√2 + c·<sup>3</sup>√4. The number of parts is the <strong>degree</strong> of the new field over the old one. So ℚ(√2) has degree 2 and ℚ(<sup>3</sup>√2) has degree 3. Every number of a field of degree n solves an equation of degree at most n with fractions as coefficients: its powers 1, x, x<sup>2</sup>, …, x<sup>n</sup> are n + 1 numbers in a space with n directions, so some combination of them is 0.
         </Prose>
         <Result
           name="on adjoining one number"

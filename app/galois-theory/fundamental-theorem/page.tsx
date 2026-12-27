@@ -28,7 +28,7 @@ export default function FundamentalTheoremPage() {
         </Result>
         <Drawer title="What the theorem needs">
           <p>Three things are used. The extension is <strong>finite</strong>. It is <strong>normal</strong>, so no conjugates are missing. And it is <strong>separable</strong>: conjugates are different from each other. Over the fractions the last one is always true.</p>
-          <p>Leave out normal, and ℚ(∛2) is a counterexample. Its only automorphism moves nothing. So one group stands against two fields, ℚ and ℚ(∛2). For infinite extensions there is a version by Wolfgang Krull from 1928, in which only the subgroups that are closed in a certain topology count.</p>
+          <p>Leave out normal, and ℚ(<sup>3</sup>√2) is a counterexample. Its only automorphism moves nothing. So one group stands against two fields, ℚ and ℚ(<sup>3</sup>√2). For infinite extensions there is a version by Wolfgang Krull from 1928, in which only the subgroups that are closed in a certain topology count.</p>
         </Drawer>
       </DemoSection>
 
@@ -43,7 +43,7 @@ export default function FundamentalTheoremPage() {
 
       <DemoSection title="Fields That Move, Fields That Stay" try="Go through the members of the group for x^{3} − 2. Which field is never moved?" demo={<MovedFields />} minHeight={1250}>
         <Prose>
-          An automorphism can take a smaller field to another one. ℚ(∛2) goes to ℚ(ω∛2). But ℚ(ω) stays where it is, whatever you do. Such a field is normal, and the members of G act on it. Those that act in the same way count as one.
+          An automorphism can take a smaller field to another one. ℚ(<sup>3</sup>√2) goes to ℚ(ω·<sup>3</sup>√2). But ℚ(ω) stays where it is, whatever you do. Such a field is normal, and the members of G act on it. Those that act in the same way count as one.
         </Prose>
         <Result
           name="on normal subgroups"

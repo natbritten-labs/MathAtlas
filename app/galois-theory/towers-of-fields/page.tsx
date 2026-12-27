@@ -11,7 +11,7 @@ export default function TowersOfFieldsPage() {
   return (
     <GaloisTheoryPageLayout slug="towers-of-fields">
       <Opening title="Towers of Fields">
-        Adjoin √2 to the fractions, and then ∛2 to the result. How many parts does a number have now? And is √(5 + 2√6) really a root inside a root, or does it only look like one?
+        Adjoin √2 to the fractions, and then <sup>3</sup>√2 to the result. How many parts does a number have now? And is √(5 + 2√6) really a root inside a root, or does it only look like one?
       </Opening>
 
       <DemoSection title="Floor by Floor" try="Swap two floors. Then add √6 to a tower that has √2 and √3." demo={<TowerBuilder />} minHeight={1300}>
@@ -27,7 +27,7 @@ export default function TowersOfFieldsPage() {
           <p>And in one way only. If a sum of c<sub>ij</sub>a<sub>i</sub>b<sub>j</sub> is 0, collect what belongs to each b<sub>j</sub>. The b<sub>j</sub> are independent over L, so each collected factor is 0. The a<sub>i</sub> are independent over K, so all c<sub>ij</sub> are 0.</p>
         </Result>
         <Prose>
-          This simple rule has teeth. A field of degree 4 cannot contain ∛2, because 3 does not divide 4. No tower of square roots, however tall, ever contains ∛2, since its degree is a power of 2. That is why ruler and compasses cannot double a cube.
+          This simple rule has teeth. A field of degree 4 cannot contain <sup>3</sup>√2, because 3 does not divide 4. No tower of square roots, however tall, ever contains <sup>3</sup>√2, since its degree is a power of 2. That is why ruler and compasses cannot double a cube.
         </Prose>
       </DemoSection>
 
@@ -52,8 +52,8 @@ export default function TowersOfFieldsPage() {
           The colours show more than that. Where the roots untangle, the four conjugates can be moved by two independent swaps of sign. Where they stay nested, they turn in a ring of four, or move like the corners of a square. So the group of the equation already knows whether the roots can be untangled. This is a small example of the whole theory.
         </Prose>
         <Drawer title="Untangling the general case">
-          <p>There is a test like this for deeper nests. Work out the group of the number. The shortest way to write it with roots can be read off from the way the group breaks into pieces. Susan Landau turned this into an algorithm around 1990. It is slow in bad cases, because the group can be large.</p>
-          <p>Ramanujan left many surprising examples, such as ∛(∛2 − 1) = ∛(1/9) − ∛(2/9) + ∛(4/9). Cube both sides if you like exact arithmetic.</p>
+          <p>For deeper nests you can work with the group of the number, since it knows how the field breaks into floors. Susan Landau built an algorithm on this in 1989. It finds a way to write a nested root with less nesting, if there is one, and it may use roots of 1 on the way. It is slow in bad cases, because the group can be large.</p>
+          <p>Ramanujan left many surprising examples, such as <sup>3</sup>√(<sup>3</sup>√2 − 1) = <sup>3</sup>√(1/9) − <sup>3</sup>√(2/9) + <sup>3</sup>√(4/9). Cube both sides if you like exact arithmetic.</p>
         </Drawer>
       </DemoSection>
 

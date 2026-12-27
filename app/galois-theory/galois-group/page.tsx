@@ -35,8 +35,8 @@ export default function GaloisGroupPage() {
           <p>An automorphism keeps the equation h(θ) = 0, so it sends θ to a solution of h. It is fixed by where it sends θ, since every number of N is a polynomial in θ. So there are at most d.</p>
           <p>Now let θ′ be any solution of h. As N is normal, θ′ lies in N. Send g(θ) to g(θ′) for every polynomial g with fractions as coefficients. This makes sense: if two polynomials agree at θ, their difference is divisible by h, so they agree at θ′ too. The map keeps sums and products. It sends nothing but 0 to 0, and it is a map from a space with d directions to itself, so every number is reached. The d solutions of h are different. So there are d automorphisms.</p>
         </Result>
-        <Drawer title="Why ℚ(∛2) has no symmetry at all">
-          <p>An automorphism of ℚ(∛2) must send ∛2 to a solution of x<sup>3</sup> = 2. But ℚ(∛2) lies on the real line, and the other two solutions do not. So ∛2 stays where it is, and with it every other number. The field has degree 3 and only one automorphism.</p>
+        <Drawer title="Why ℚ(³√2) has no symmetry at all">
+          <p>An automorphism of ℚ(<sup>3</sup>√2) must send <sup>3</sup>√2 to a solution of x<sup>3</sup> = 2. But ℚ(<sup>3</sup>√2) lies on the real line, and the other two solutions do not. So <sup>3</sup>√2 stays where it is, and with it every other number. The field has degree 3 and only one automorphism.</p>
           <p>The count fails because the field is not normal. This is why one works in splitting fields. There, no solution is missing.</p>
         </Drawer>
       </DemoSection>

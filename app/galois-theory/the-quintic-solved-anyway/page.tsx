@@ -27,7 +27,7 @@ export default function TheQuinticSolvedAnywayPage() {
           <p>A point in general position has 60 different images under the turns, and all share one value. So these are all the points with that value. For the special points, the value ∞ belongs to the 12 corners, 5 times each, and 0 to the 20 middles of faces, 3 times each. At the 30 middles of edges the value is taken twice. This makes 60 each time.</p>
         </Result>
         <Prose>
-          So to solve Z(p) = Z you need to find a point whose 60 images are known. A quintic without a root formula can be turned into such an equation, and one solution p gives all five x by arithmetic.
+          So to solve Z(p) = Z you need to find a point whose 60 images are known. A quintic without a root formula can be turned into such an equation with a few square roots. Then one solution p gives all five x by arithmetic.
         </Prose>
       </DemoSection>
 
@@ -54,7 +54,7 @@ export default function TheQuinticSolvedAnywayPage() {
         </Result>
         <Drawer title="And degree six and higher?">
           <p>Similar substitutions bring the general sextic down to two free numbers, and the general equation of degree seven to three. Can one do better? David Hilbert expected that degree seven really needs functions of three numbers, and made it the thirteenth problem of his famous list from 1900.</p>
-          <p>For functions that are only continuous, Andrey Kolmogorov and Vladimir Arnold showed in 1957 that two numbers are always enough. For algebraic functions, which Hilbert also asked about, the question is still open.</p>
+          <p>For functions that are only continuous, Andrey Kolmogorov and Vladimir Arnold showed in 1957 that two numbers are always enough. For algebraic functions, which Hilbert also asked about, the question is still open, as of December 2026.</p>
         </Drawer>
       </DemoSection>
 

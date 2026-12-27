@@ -50,7 +50,7 @@ export default function ConstructionsAndCyclotomyPage() {
           Some angles can still be cut, such as 90°. But 60° is not one of them. The number c = cos 20° satisfies 8c<sup>3</sup> − 6c − 1 = 0. This has no solution among the fractions, so c has degree 3, which is not a power of 2.
         </Prose>
         <Drawer title="The other two old problems">
-          <p><strong>Doubling the cube.</strong> The new edge is ∛2 times the old one. As x<sup>3</sup> − 2 does not split over the fractions, the degree is 3. So this is impossible too. Wantzel settled it in the same paper.</p>
+          <p><strong>Doubling the cube.</strong> The new edge is <sup>3</sup>√2 times the old one. As x<sup>3</sup> − 2 does not split over the fractions, the degree is 3. So this is impossible too. Wantzel settled it in the same paper.</p>
           <p><strong>Squaring the circle.</strong> This needs √π. Here no equation with whole coefficients exists at all, as Ferdinand Lindemann proved in 1882. That takes ideas of another kind. <ModuleLink href="/schanuels-conjecture/squaring-the-circle">Squaring the Circle</ModuleLink> tells that story.</p>
         </Drawer>
       </DemoSection>

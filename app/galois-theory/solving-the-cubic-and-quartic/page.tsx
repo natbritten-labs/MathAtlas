@@ -39,7 +39,7 @@ export default function SolvingTheCubicAndQuarticPage() {
           When a cubic has three real solutions, the number under the square root is negative. The formula then leaves the real line, takes a cube root in the complex plane, and comes back. The cube roots u and v are mirror images, so their sum is real. In 1572 Rafael Bombelli did this for x<sup>3</sup> = 15x + 4 and came out at 4.
         </Prose>
         <Drawer title="Can the detour be avoided?">
-          <p>Not with roots. If a cubic with fractions as coefficients has three real solutions and none of them is a fraction, no expression with real roots only gives any of them. The case got the Latin name <em>casus irreducibilis</em>, and the proof belongs to the end of the 19th century.</p>
+          <p>Not with roots. If a cubic with fractions as coefficients has three real solutions and none of them is a fraction, no expression with real roots only gives any of them. The case got the Latin name <em>casus irreducibilis</em>, and Pierre Wantzel published a proof in 1843. Others found it again near the end of the century.</p>
           <p>The idea: a real root of prime degree p that is new brings an extension of degree p. For the cubic to split in the last step, that degree has to be 3. But three real solutions come together: with the square root of the discriminant, which is real here, one of them brings the others. So the last field would contain all cube roots of a number along with one of them, and two of the three are not real.</p>
           <p>With cosines there is no detour. The solutions of x<sup>3</sup> + px + q are then 2√(−p/3) · cos of three angles a third of a turn apart.</p>
         </Drawer>
