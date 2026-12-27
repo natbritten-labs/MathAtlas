@@ -1,126 +1,61 @@
-'use client';
-
+import React from 'react';
+import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { GaloisTheoryPageLayout } from '@/components/GaloisTheory/GaloisTheoryPageLayout';
-import { DeepDive } from '@/components/shared/DeepDive';
-import { RootSplittingAnimator } from '@/components/GaloisTheory/SplittingFields/RootSplittingAnimator';
-import { NormalExtensionVisualizer } from '@/components/GaloisTheory/SplittingFields/NormalExtensionVisualizer';
-import { SplittingFieldComputer } from '@/components/GaloisTheory/SplittingFields/SplittingFieldComputer';
+import { DemoSection, Drawer, LINK, Opening, Prose, Result, Takeaways } from '@/components/GaloisTheory/shared/DemoSection';
+import { RootsFromRoots } from '@/components/GaloisTheory/Splitting/RootsFromRoots';
+import { SplitItUp } from '@/components/GaloisTheory/Splitting/SplitItUp';
+import { ThreeCopies } from '@/components/GaloisTheory/Splitting/ThreeCopies';
 
 export default function SplittingFieldsPage() {
   return (
     <GaloisTheoryPageLayout slug="splitting-fields">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Splitting Fields
-        </h2>
-        <p className="text-foreground/80">
-          Some polynomials only fall apart completely once you add enough roots. The smallest field
-          where that happens is the splitting field, and it is where Galois theory lives.
-        </p>
-      </section>
+      <Opening title="Splitting Fields">
+        Over the fractions x<sup>4</sup> − 2 cannot be taken apart. Let in one of its solutions, and a factor comes off. Go on until only factors of degree one are left. The field you then have is the home of the whole equation.
+      </Opening>
 
-      {/* Demo 1 */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Root Splitting Animator
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a polynomial and press Adjoin First Root, then keep adjoining. Notice that some roots
-          come for free: adjoining one can force others into the field.
-        </p>
-        <RootSplittingAnimator />
-        <DeepDive title="Root Splitting Animator" accentColor="purple">
-          <p>
-          The <strong>splitting field</strong> of a polynomial f(x) over F is the smallest extension
-          of F that contains all the roots of f. It is where Galois theory lives: the splitting field
-          is always a normal extension, meaning that every irreducible polynomial that has one root
-          in the field has <em>all</em> its roots there.
-          </p>
-          <p>
-          Pick a polynomial and watch it factor one root at a time. As each root is adjoined,
-          the field tower grows and the polynomial factorization updates. Notice how some roots
-          &quot;come for free&quot; — adjoining one root may force others into the field automatically.
-          </p>
-          <p>
-            <strong>Key insight:</strong> For x<sup>2</sup> - 2, adjoining √2 gives -√2 for free
-            (it equals -1 times √2). For x<sup>3</sup> - 2, adjoining the real cube root does NOT
-            give the complex roots for free — you need to also adjoin a primitive cube root of
-            unity ω. This is why the splitting field of x<sup>3</sup> - 2 has degree 6, not 3.
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="Break It Up" try="Adjoin roots until every one has a green ring. Then try another order, and other equations." demo={<SplitItUp />} minHeight={1500}>
+        <Prose>
+          The <strong>splitting field</strong> of a polynomial is what you get by adjoining all of its solutions. Sometimes one is enough. For x<sup>4</sup> − 2 the first solution brings its negative along, and a second step of degree 2 brings the other two. For most equations of degree 5 you have to adjoin four solutions, one after the other, in steps of degree 5, 4, 3 and 2.
+        </Prose>
+        <Prose>
+          However you go about it, the degrees multiply to the same number. That is no accident, because the final field is the same. The number has a second meaning: it counts the symmetries in <Link href="/galois-theory/galois-group" className={LINK}>The Galois Group</Link>.
+        </Prose>
+      </DemoSection>
 
-      {/* Demo 2 */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Normal vs Non-Normal Extensions
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Switch between examples and compare filled circles (roots in the field) with hollow ones
-          (conjugates that are missing). A normal extension has no hollow circles.
-        </p>
-        <NormalExtensionVisualizer />
-        <DeepDive title="Normal vs Non-Normal Extensions" accentColor="purple">
-          <p>
-          An extension E/F is <strong>normal</strong> if every irreducible polynomial over F that
-          has one root in E splits completely in E. Equivalently, E contains all conjugates of
-          each of its elements. Splitting fields are always normal; arbitrary extensions need not be.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Q(√2)/Q is normal because x<sup>2</sup> - 2 has both roots
-            (±√2) in Q(√2). But Q(∛2)/Q is NOT normal: x<sup>3</sup> - 2 has only one root
-            (the real cube root) in Q(∛2), while the other two roots ω·∛2 and
-            ω<sup>2</sup>·∛2 are complex and missing.
-          </p>
-          <p>
-            <strong>Galois extensions = normal + separable</strong> — the splitting field of a separable polynomial is always Galois
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="Three Fields or One?" try="Compare x^{3} − 2 with x^{3} − 3x + 1. Show the three fields one by one." demo={<ThreeCopies />} minHeight={1350}>
+        <Prose>
+          A cubic has three solutions, so it gives three fields of degree 3. They are built in the same way, since the solutions cannot be told apart. But are they the same set of numbers? For x<sup>3</sup> − 2 they are not. One field lies on the real line and the other two spread over the plane. For x<sup>3</sup> − 3x + 1 the three fields are one.
+        </Prose>
+        <Result
+          name="on normal extensions"
+          statement={<>Let N be the splitting field of some polynomial with fractions as coefficients. If an unsplittable polynomial h with fractions as coefficients has one solution in N, then it has all of them there.</>}
+        >
+          <p>Let N = ℚ(r<sub>1</sub>, …, r<sub>n</sub>), where the r<sub>i</sub> are all solutions of f. A number β of N is a polynomial expression E(r<sub>1</sub>, …, r<sub>n</sub>) with fractions as coefficients. Shuffle the r<sub>i</sub> in all n! ways, and multiply the factors x − E(shuffled) together.</p>
+          <p>The product does not change when you shuffle the r<sub>i</sub>. So its coefficients are symmetric in them, and are fractions. It is 0 at β. Since h does not split and is 0 at β too, h divides the product. So every solution of h is one of the numbers E(shuffled), and these lie in N.</p>
+        </Result>
+        <Prose>
+          Fields with this property are called <strong>normal</strong>. They are the ones for which Galois theory works best.
+        </Prose>
+      </DemoSection>
 
-      {/* Demo 3 */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Splitting Field Computer
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Select a polynomial and press Begin Splitting to factor it step by step. The end screen
-          shows the splitting field, its degree, a basis, and the roots with lines linking
-          conjugates.
-        </p>
-        <SplittingFieldComputer />
-        <DeepDive title="Splitting Field Computer" accentColor="purple">
-          <p>
-          Select a polynomial and compute its splitting field step by step. The factorization tree
-          shows how the polynomial breaks apart over successive extensions. The final result displays
-          the splitting field, its degree over Q, a basis, and all roots with symmetry lines
-          connecting conjugates.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The degree of the splitting field divides n! (where n is
-            the degree of the polynomial), but is often much smaller. For x<sup>4</sup> - 5x<sup>2</sup> + 6 =
-            (x<sup>2</sup>-2)(x<sup>2</sup>-3), the splitting field Q(√2, √3) has degree 4, not 4! = 24,
-            because the roots are related by simple algebraic identities.
-          </p>
-          <p>
-            <strong>Splitting field</strong> — the smallest field containing all roots of a polynomial; unique up to isomorphism
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="When One Solution Gives the Others" try="Put the yellow point on a root and follow the steps. Then start next to one." demo={<RootsFromRoots />} minHeight={1250}>
+        <Prose>
+          The solutions of x<sup>3</sup> − 3x + 1 have a secret. Square one of them and subtract 2, and you get another. Do it again and you get the third, and then you are back. So one solution gives all of them, by a formula with whole numbers only.
+        </Prose>
+        <Drawer title="Where x squared minus 2 comes from">
+          <p>Put x = z + 1/z. Then x<sup>2</sup> − 2 = z<sup>2</sup> + 1/z<sup>2</sup>. So the step squares z. The solutions of x<sup>3</sup> − 3x + 1 are 2cos 40°, 2cos 80° and 2cos 160°. They belong to z of angle 40°, 80° and 160°, and squaring z doubles the angle. After 160° comes 320°, which has the same cosine as 40°.</p>
+          <p>For a cubic that does not split over the fractions, such a formula exists exactly when the discriminant is the square of a fraction. For x<sup>3</sup> − 3x + 1 the discriminant is 81, and for x<sup>3</sup> − 2 it is −108.</p>
+        </Drawer>
+      </DemoSection>
 
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-purple-50 to-fuchsia-50 dark:from-purple-900/20 dark:to-fuchsia-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li><strong>Splitting field</strong> — the smallest field containing every root of a polynomial</li>
-          <li><strong>Normal extension</strong> — one root in the field means all roots are</li>
-          <li><strong>Free roots</strong> — for quadratics, one root always brings the other</li>
-          <li><strong>Galois = normal + separable</strong></li>
-        </ul>
-      </section>
+      <Takeaways points={[
+        <>The splitting field contains all solutions of an equation, and nothing more than that requires.</>,
+        <>In a splitting field every unsplittable polynomial with fractions as coefficients has all of its solutions or none.</>,
+        <>For some equations one solution gives all the others by a formula. For most it does not.</>,
+      ]}>
+        <Link href="/galois-theory/finding-the-group" className={LINK}>Finding the Group</Link> for the size of the splitting field of any equation, <Link href="/galois-theory/solving-the-cubic-and-quartic" className={LINK}>Solving the Cubic and the Quartic</Link> for the discriminant of a cubic, <ModuleLink href="/rings-and-fields/polynomial-rings">Polynomial Rings</ModuleLink> for polynomials that do not split, and <ModuleLink href="/algebraic-geometry/affine-varieties">Affine Varieties</ModuleLink> for solutions of equations in several unknowns.
+      </Takeaways>
     </GaloisTheoryPageLayout>
   );
 }

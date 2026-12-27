@@ -1,0 +1,9 @@
+Take the equation x to the fifth, minus x, plus a number a, equals zero. For each a there are five solutions, five points in the plane. Move a a little, and each of the points moves a little. Now move a along a loop and bring it back to where it was. The equation is the same as before. So the five points are the same as before. But each single point need not be back at its own place. Some of them have swapped.
+
+In the first demo you can do this with your finger. The places to go round are the special values of a where two solutions meet. Go round one of them, and exactly two solutions trade places. Go round nothing, and nothing happens.
+
+You can record loops and play them one after the other. Then the shuffles combine: first this one, then that one. The order matters. All the shuffles that you can make in this way form a group. For this equation you can reach every one of the hundred and twenty shuffles of five things. For x to the fifth equals a, you only ever get five. The solutions march round in a ring.
+
+If you draw time as height, each solution becomes a thread. The threads wind round each other and form a braid. The braid remembers more than the shuffle does, because it knows which thread went in front.
+
+This is a very physical way to think of the group of an equation. No rules, no algebra, only five points that travel. It works for families of equations, with a coefficient that you can move about. For a single equation with fixed numbers you cannot move anything. There you need another idea, which came from Galois. But the picture to keep in mind is this one: nobody touched the solutions, and still they have changed places.

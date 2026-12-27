@@ -1,0 +1,11 @@
+Think of two numbers. I will not ask what they are, only for their sum and their product. Say the sum is five and the product is six. You can find the numbers: two and three. But you cannot find out which of them you thought of first. The sum and the product do not know.
+
+That is the situation with every equation. Its coefficients are made from the solutions, by adding and multiplying. Swap the solutions as you please, and the coefficients stay exactly the same. The symmetry is hidden inside them.
+
+Joseph-Louis Lagrange made this into a tool. Take any expression in the solutions, and shuffle the letters in every possible way. How many different values do you get? The sum of all letters has one value. The product of the differences has two, and they differ only in sign. With four letters, the first times the second plus the third times the fourth has only three values, though there are twenty-four shuffles. In the first demo you can type an expression and see its values light up.
+
+An expression with a single value can always be written with the coefficients alone. In the second demo a machine does this for you, step by step, and it never gets stuck.
+
+And if there are only a few values, they are the solutions of a smaller equation. So look for an expression with few values. That is how the old formulas for degree three and four work, though their inventors did not see it that way.
+
+In the third demo you walk through a landscape of equations. Along a sharp edge, two solutions melt into one. Walk around that edge and come back, and the solutions may have traded places. The coefficients are the same as before. But something has happened.

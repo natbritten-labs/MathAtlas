@@ -31,7 +31,7 @@ export default function NoFormulaForTheQuinticPage() {
           <p>Along this loop F comes home and the root does not, so F is not that root. Where a loop would pass a value of t at which something under a root sign vanishes, bend it a little to one side. That does not change what it does to the roots, as long as it crosses no meeting point.</p>
         </Result>
         <Drawer title="Who proved what">
-          <p>Paolo Ruffini published a proof in 1799 and improved it several times. It had a gap: he took for granted that the roots inside a formula can themselves be written with the solutions of the equation. Abel, 21 years old, printed a proof at his own cost in 1824, on six pages to save money, and a full version appeared in 1826. He closed that gap.</p>
+          <p>Paolo Ruffini published a proof in 1799 and improved it several times. It had a gap: he took for granted that the roots inside a formula can themselves be written with the solutions of the equation. Abel, in his early twenties, printed a proof at his own cost in 1824, on six pages to save money, and a full version appeared in 1826. He closed that gap.</p>
           <p>Neither says which single equations can be solved. That is what Évariste Galois found around 1830. Arnold’s argument is much younger. It was written up by his pupil V. B. Alekseev as a book of problems, <em>Abel’s Theorem in Problems and Solutions</em>. Askold Khovanskii carried the idea much further.</p>
           <p>The argument allows more than roots. The functions e<sup>x</sup>, sin x and cos x have one value for each x, so adding them to your formula changes nothing. Even the logarithm comes home after a commutator, because whatever x and y add to it is taken off again.</p>
         </Drawer>
@@ -42,7 +42,7 @@ export default function NoFormulaForTheQuinticPage() {
           With two roots a commutator already brings everything home, so one root sign can be enough. With three roots it takes two levels, and Cardano’s formula has a square root inside a cube root. With four roots it takes three levels. With five it never happens. The 60 even orders go on making each other.
         </Prose>
         <Prose>
-          In the language of groups, this strips a group down by taking commutators again and again. If you reach the trivial group, the group is called solvable, and this is where the word comes from. <ModuleLink href="/group-theory/solvability">Solvability</ModuleLink> in Group Theory does it for many groups.
+          In the language of groups, this strips a group down by taking commutators again and again. If you reach the trivial group, the group is called solvable, and this is where the word comes from. <ModuleLink href="/group-theory/building-blocks">Building Blocks</ModuleLink> in Group Theory does it for many groups.
         </Prose>
       </DemoSection>
 

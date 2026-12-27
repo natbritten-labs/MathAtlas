@@ -1,124 +1,68 @@
-'use client';
-
+import React from 'react';
+import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { GaloisTheoryPageLayout } from '@/components/GaloisTheory/GaloisTheoryPageLayout';
-import { DeepDive } from '@/components/shared/DeepDive';
-import { RadicalTowerAnimator } from '@/components/GaloisTheory/Solvability/RadicalTowerAnimator';
-import { DerivedSeriesVisualizer } from '@/components/GaloisTheory/Solvability/DerivedSeriesVisualizer';
-import { CompositionSeriesCompare } from '@/components/GaloisTheory/Solvability/CompositionSeriesCompare';
+import { DemoSection, Drawer, LINK, Opening, Prose, Result, Takeaways } from '@/components/GaloisTheory/shared/DemoSection';
+import { PeelTheQuartic } from '@/components/GaloisTheory/Radicals/PeelTheQuartic';
+import { SolvableQuintic } from '@/components/GaloisTheory/Radicals/SolvableQuintic';
+import { TurnThePeriods } from '@/components/GaloisTheory/Radicals/TurnThePeriods';
 
 export default function SolvabilityPage() {
   return (
     <GaloisTheoryPageLayout slug="solvability">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Solvability &amp; Radicals
-        </h2>
-        <p className="text-foreground/80">
-          Why is there a formula for the quartic but none for the quintic? The answer lies in
-          whether a group can be broken into simple cyclic pieces. Watch S<sub>4</sub> come apart and S<sub>5</sub>{' '}
-          refuse.
-        </p>
-      </section>
+      <Opening title="Solvability and Radicals">
+        At first you know only the coefficients, and any permitted shuffle of the solutions could have happened without your noticing. Each root that you take lets you rule out some of the shuffles. When only one is left, you know the solutions. How far can roots take you?
+      </Opening>
 
-      {/* Demo 1 */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Radical Tower Animator
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a polynomial and press Adjoin Next Root to climb the radical tower. Notice that each
-          step adjoins one nth root and adds one cyclic piece of the group.
-        </p>
-        <RadicalTowerAnimator />
-        <DeepDive title="Radical Tower Animator" accentColor="purple">
-          <p>
-          An equation is <strong>solvable by radicals</strong> if its roots can be expressed using
-          only the four arithmetic operations and nth roots, starting from the coefficients.
-          Galois&apos;s great insight: an equation is solvable by radicals if and only if its
-          Galois group is a <strong>solvable group</strong> — one whose composition factors are
-          all cyclic (abelian).
-          </p>
-          <p>
-          For a solvable polynomial, the solution by radicals corresponds to a tower of field
-          extensions where each step adjoins an nth root. Each cyclic extension in the tower
-          corresponds to one radical extraction. Step through the tower to see the correspondence
-          between group theory and radicals.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Adjoining an nth root creates a cyclic extension of
-            degree dividing n. A solvable group decomposes into cyclic pieces (composition factors),
-            and each piece corresponds to one radical step. The quadratic formula uses one square
-            root (one cyclic step); Cardano&apos;s formula uses a square root inside a cube root
-            (two cyclic steps).
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="Peel a Quartic" try="Take the root signs one by one, and tap a shuffle that has just been struck out." demo={<PeelTheQuartic />} minHeight={1400}>
+        <Prose>
+          With four free solutions there are 24 shuffles. The square root of the discriminant leaves the 12 even ones. A cube root leaves 4. This is the cubic behind the quartic, which solves for the three ways to pair the letters off. Two more square roots leave 2, and then 1.
+        </Prose>
+        <Prose>
+          The chain 24 &gt; 12 &gt; 4 &gt; 2 &gt; 1 has a special shape. Each group is normal in the one before, and each quotient is a ring of prime size: 2, 3, 2, 2. A finite group with such a chain is called <strong>solvable</strong>. The name comes from here.
+        </Prose>
+        <Result
+          name="Galois’s criterion"
+          statement={<>An equation with fractions as coefficients can be solved with roots exactly when its Galois group is solvable. (All solutions are then made of fractions, +, −, ×, ÷ and root signs.)</>}
+          label="The idea of the proof"
+        >
+          <p>First adjoin all roots of 1 that will be needed. This makes the group no larger, and it changes nothing about being solvable, because adjoining roots of 1 has a commutative group.</p>
+          <p><strong>One root is one ring.</strong> Suppose K contains the p-th roots of 1, for a prime p, and L is what you get by adjoining a solution of x<sup>p</sup> = c, not in K. The other solutions are ζα, ζ<sup>2</sup>α, …, so L is normal, and an automorphism is fixed by the power of ζ with which it multiplies α. So the group is a ring of p members.</p>
+          <p><strong>One ring is one root.</strong> Let L over K have a ring of p members as its group, made by σ. Take a number y of L and form Lagrange’s sum λ = y + ζσ(y) + … + ζ<sup>p−1</sup>σ<sup>p−1</sup>(y). Then σ(λ) = ζ<sup>−1</sup>λ, so λ<sup>p</sup> does not move and lies in K. For some y the sum λ is not 0, because different automorphisms are linearly independent. This λ generates L.</p>
+          <p><strong>Together.</strong> By the fundamental theorem, a chain of groups with rings as quotients is the same as a tower of fields with a p-th root at each step. If the solutions lie in a tower of roots, that tower can be made normal by adjoining the conjugate roots too. Its group is then solvable, and so is its quotient, the group of the equation.</p>
+        </Result>
+      </DemoSection>
 
-      {/* Demo 2 */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Derived Series Visualizer
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a group and watch its derived series descend. S<sub>3</sub>, S<sub>4</sub>, and A<sub>4</sub> reach the trivial group;
-          S<sub>5</sub> and A<sub>5</sub> get stuck at A<sub>5</sub>.
-        </p>
-        <DerivedSeriesVisualizer />
-        <DeepDive title="Derived Series Visualizer" accentColor="purple">
-          <p>
-          The <strong>derived series</strong> repeatedly takes commutator subgroups: G &gt; [G,G]
-          &gt; [[G,G],[G,G]] &gt; ... A group is solvable if and only if this series eventually
-          reaches the trivial group. For A<sub>5</sub>, the series gets stuck: [A<sub>5</sub>, A<sub>5</sub>] = A<sub>5</sub> itself, because
-          A<sub>5</sub> is simple and non-abelian.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The commutator [g, h] = ghg<sup>-1</sup>h<sup>-1</sup> measures how
-            far g and h are from commuting. If [G, G] = G, the group is &quot;as non-abelian as
-            possible&quot; — it cannot be built from abelian pieces. A<sub>5</sub> (order 60) is the smallest
-            such group, which is why degree 5 is where insolvability first appears.
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="One Root for a Whole Ring" try="Turn the heaps and watch L jump round. Its fifth power does not move." demo={<TurnThePeriods />} minHeight={1250}>
+        <Prose>
+          The solutions of x<sup>11</sup> = 1 other than 1 can be sorted into five pairs. A symmetry of the field moves each pair to the next, in a ring of five. Lagrange’s sum L turns by a fifth of a circle each time, so its fifth power stands still. Exact arithmetic gives that fifth power in terms of fifth roots of 1. So cos(360°/11) can be written with roots.
+        </Prose>
+        <Prose>
+          The same works for every regular polygon, since its group is commutative, and commutative groups are solvable. Whether <em>square</em> roots are enough is another question, and <Link href="/galois-theory/constructions-and-cyclotomy" className={LINK}>Constructions and Cyclotomy</Link> answers it.
+        </Prose>
+      </DemoSection>
 
-      {/* Demo 3 */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Composition Series: S<sub>4</sub> vs S<sub>5</sub>
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Choose a group for each side and compare their composition series. S<sub>4</sub> breaks into cyclic
-          pieces; S<sub>5</sub> hits A<sub>5</sub>, which cannot be broken further.
-        </p>
-        <CompositionSeriesCompare />
-        <DeepDive title="Composition Series: S₄ vs S₅" accentColor="purple">
-          <p>
-          The <strong>composition series</strong> breaks a group into its simplest building blocks
-          (composition factors). For S<sub>4</sub>, all factors are cyclic — it decomposes into abelian
-          pieces. For S<sub>5</sub>, one factor is A<sub>5</sub>: simple and non-abelian, with no further decomposition
-          possible. This is the obstruction to solvability.
-          </p>
-          <p>
-            <strong>Key insight:</strong> S<sub>4</sub> has composition series S<sub>4</sub> &gt; A<sub>4</sub> &gt; V<sub>4</sub> &gt; Z<sub>2</sub>{' '}
-            &gt; 1, with cyclic quotients of orders 2, 3, 2, 2. S<sub>5</sub> has S<sub>5</sub> &gt; A<sub>5</sub> &gt; 1, and A<sub>5</sub>{' '}
-            (order 60) is simple and non-abelian. Since A<sub>5</sub> cannot be broken into cyclic pieces,
-            S<sub>5</sub> is not solvable — and therefore the general quintic cannot be solved by radicals.
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="A Quintic That Gives In" try="Stop the arms at each root. Then type x^{5} − x − 1 and see what happens." demo={<SolvableQuintic />} minHeight={1450}>
+        <Prose>
+          Some quintics can be solved with roots after all, and not only x<sup>5</sup> = 2. For a quintic that does not split, the solvable groups are those with 5, 10 or 20 members. In each of them the solutions stand in a ring of five that the whole group respects. So Lagrange’s sums L<sub>1</sub>, …, L<sub>4</sub> have fifth powers that solve a quartic with fractions as coefficients.
+        </Prose>
+        <Drawer title="Galois’s own test for prime degree">
+          <p>In his memoir of 1831 Galois gives a test without the word group. Take an equation of prime degree that does not split. It can be solved with roots exactly when any two of its solutions give all the others by arithmetic.</p>
+          <p>In terms of groups: only the identity leaves two solutions in place. For x<sup>5</sup> = 2, two solutions give their quotient, a fifth root of 1, and so the rest. A quintic with exactly three real solutions fails the test. The mirror image keeps the three real ones and swaps the other two, so two real solutions cannot give all the others.</p>
+        </Drawer>
+        <Drawer title="What unsolvable does not mean">
+          <p>It does not mean that there are no solutions, or that they cannot be found. Every quintic has five complex solutions, and a few steps of Newton’s method give them to any accuracy. It means that no finite expression with arithmetic and root signs is equal to them.</p>
+          <p>It is also a statement about roots in particular. Allow one more function, and every quintic gives in: see <Link href="/galois-theory/the-quintic-solved-anyway" className={LINK}>The Quintic, Solved Anyway</Link>.</p>
+        </Drawer>
+      </DemoSection>
 
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-purple-50 to-fuchsia-50 dark:from-purple-900/20 dark:to-fuchsia-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li><strong>Solvable by radicals &#8596; solvable Galois group</strong></li>
-          <li><strong>Composition series</strong> — solvable means every factor is cyclic</li>
-          <li><strong>Derived series</strong> — a direct test for solvability</li>
-          <li><strong>A<sub>5</sub> is the obstruction</strong> — so the general quintic has no formula</li>
-        </ul>
-      </section>
+      <Takeaways points={[
+        <>Taking a p-th root cuts the group down by a normal step of prime size p.</>,
+        <>An equation can be solved with roots exactly when its group can be cut down to nothing in such steps.</>,
+        <>All groups of shuffles of up to four letters allow this. Among five letters it fails for the 60 even shuffles and for all 120.</>,
+      ]}>
+        <Link href="/galois-theory/no-formula-for-the-quintic" className={LINK}>No Formula for the Quintic</Link> for the case where it fails, <ModuleLink href="/group-theory/building-blocks">Building Blocks</ModuleLink> for chains of normal subgroups, <ModuleLink href="/group-theory/homomorphisms">Homomorphisms</ModuleLink> for S<sub>4</sub> and its three pairings, and <ModuleLink href="/simple-groups/what-are-simple-groups">What Are Simple Groups?</ModuleLink> for the pieces that cannot be cut.
+      </Takeaways>
     </GaloisTheoryPageLayout>
   );
 }

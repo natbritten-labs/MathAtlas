@@ -1,124 +1,62 @@
-'use client';
-
+import React from 'react';
+import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { GaloisTheoryPageLayout } from '@/components/GaloisTheory/GaloisTheoryPageLayout';
-import { DeepDive } from '@/components/shared/DeepDive';
-import { AutomorphismAnimator } from '@/components/GaloisTheory/GaloisGroup/AutomorphismAnimator';
-import { CayleyTableBuilder } from '@/components/GaloisTheory/GaloisGroup/CayleyTableBuilder';
-import { PermutationGroupDemo } from '@/components/GaloisTheory/GaloisGroup/PermutationGroupDemo';
+import { DemoSection, Drawer, LINK, Opening, Prose, Result, Takeaways } from '@/components/GaloisTheory/shared/DemoSection';
+import { GroupTable } from '@/components/GaloisTheory/Group/GroupTable';
+import { MovingField } from '@/components/GaloisTheory/Group/MovingField';
+import { RespectTheRules } from '@/components/GaloisTheory/Group/RespectTheRules';
 
 export default function GaloisGroupPage() {
   return (
     <GaloisTheoryPageLayout slug="galois-group">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          The Galois Group
-        </h2>
-        <p className="text-foreground/80">
-          The roots of a polynomial can be shuffled in ways that no equation with rational
-          coefficients can detect. Those shuffles form a group, and its shape decides whether the
-          equation can be solved.
-        </p>
-      </section>
+      <Opening title="The Galois Group">
+        The solutions of an equation satisfy rules. In x<sup>4</sup> = 2, for example, two of them always add up to 0. Now let the solutions trade places. Some shuffles break a rule. Those that break none are the symmetries of the equation, and they form a group.
+      </Opening>
 
-      {/* Demo 1: Automorphism Animator */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Automorphisms in Action
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Choose an extension, then click an automorphism to watch the roots move to their new
-          positions. Notice each root only ever lands on a conjugate root.
-        </p>
-        <AutomorphismAnimator />
-        <DeepDive title="Automorphisms in Action" accentColor="purple">
-          <p>
-          The <strong>Galois group</strong> of a field extension E/F consists of all automorphisms
-          of E that fix F pointwise. These are symmetries that shuffle roots of polynomials while
-          respecting all arithmetic relations. The structure of this group — whether it is abelian,
-          solvable, or simple — controls which equations can be solved by radicals.
-          </p>
-          <p>
-          Roots of a polynomial sit in the complex plane. Each automorphism of the splitting field
-          permutes these roots — but not arbitrarily. Automorphisms must send each root to a
-          <strong> conjugate root</strong> (one that satisfies the same minimal polynomial).
-          Click the buttons below to watch roots animate to their new positions.
-          </p>
-          <p>
-            <strong>Key insight:</strong> An automorphism is completely determined by where it sends
-            the generators of the extension. For Q(√2, √3)/Q, every automorphism is
-            determined by the choice of sign for √2 and √3 independently, giving
-            2 x 2 = 4 automorphisms — the Klein 4-group.
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="Which Shuffles Keep the Rules?" try="Swap two neighbours in x^{4} − 2. Then find a shuffle that breaks nothing." demo={<RespectTheRules />} minHeight={1250}>
+        <Prose>
+          A rule here is any equation between the solutions with fractions as coefficients, such as A + C = 0 or AB = CD. A shuffle belongs to the <strong>Galois group</strong> if every true rule is still true afterwards. For x<sup>4</sup> − 2 only 8 of the 24 shuffles do that. They are the symmetries of the square.
+        </Prose>
+        <Prose>
+          For most equations there are no rules apart from the ones that hold for any numbers with these coefficients. Then every shuffle is allowed. The more special an equation is, the more rules it has, and the smaller its group.
+        </Prose>
+      </DemoSection>
 
-      {/* Demo 2: Cayley Table */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Cayley Multiplication Table
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a group and click cells to compose two automorphisms (column first, then row), or
-          press Reveal All. Compare V<sub>4</sub>, whose table is symmetric, with S<sub>3</sub>, whose table is not.
-        </p>
-        <CayleyTableBuilder />
-        <DeepDive title="Cayley Multiplication Table" accentColor="purple">
-          <p>
-          The Cayley table encodes the complete multiplication structure of a group. Click cells
-          to compose two automorphisms: first apply the column element, then the row element.
-          Color patterns in the completed table reveal subgroups, generators, and whether the group
-          is abelian (symmetric table) or not.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Compare V<sub>4</sub> (abelian — table is symmetric) with S<sub>3</sub>{' '}
-            (non-abelian — table is asymmetric). The S<sub>3</sub> table shows that rs ≠ sr, which is
-            exactly why the Galois group of x<sup>3</sup> - 2 is &quot;harder&quot; than that of x<sup>2</sup> - 2 or x<sup>4</sup> - 1.
-            Non-commutativity is what ultimately connects to insolvability by radicals.
-          </p>
-          <p>
-            <strong>Group structure controls solvability</strong> — abelian groups give solvable-by-radicals; non-abelian simple groups do not
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="The Whole Field Moves" try="Choose another automorphism, and compare the two pictures. Then type your own x and y." demo={<MovingField />} minHeight={1350}>
+        <Prose>
+          Once you know where the solutions go, you know where every number made from them goes. So a permitted shuffle moves the whole splitting field. It keeps each sum and each product, and it leaves the fractions alone. Such a map is called an <strong>automorphism</strong>. Points that are close to each other may be thrown far apart, because arithmetic knows nothing of distance.
+        </Prose>
+        <Result
+          name="on the size of the group"
+          statement={<>The splitting field N of a polynomial with fractions as coefficients has exactly as many automorphisms as its degree over ℚ.</>}
+        >
+          <p>By the theorem on a single generator, N = ℚ(θ) for some number θ. Let h be its lowest equation, of degree d. Then N has degree d over ℚ.</p>
+          <p>An automorphism keeps the equation h(θ) = 0, so it sends θ to a solution of h. It is fixed by where it sends θ, since every number of N is a polynomial in θ. So there are at most d.</p>
+          <p>Now let θ′ be any solution of h. As N is normal, θ′ lies in N. Send g(θ) to g(θ′) for every polynomial g with fractions as coefficients. This makes sense: if two polynomials agree at θ, their difference is divisible by h, so they agree at θ′ too. The map keeps sums and products. It sends nothing but 0 to 0, and it is a map from a space with d directions to itself, so every number is reached. The d solutions of h are different. So there are d automorphisms.</p>
+        </Result>
+        <Drawer title="Why ℚ(∛2) has no symmetry at all">
+          <p>An automorphism of ℚ(∛2) must send ∛2 to a solution of x<sup>3</sup> = 2. But ℚ(∛2) lies on the real line, and the other two solutions do not. So ∛2 stays where it is, and with it every other number. The field has degree 3 and only one automorphism.</p>
+          <p>The count fails because the field is not normal. This is why one works in splitting fields. There, no solution is missing.</p>
+        </Drawer>
+      </DemoSection>
 
-      {/* Demo 3: Permutation Group */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Embedding in the Symmetric Group
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Choose an example and click each automorphism to see it as a permutation of the roots.
-          Notice how few of the possible permutations are allowed.
-        </p>
-        <PermutationGroupDemo />
-        <DeepDive title="Embedding in the Symmetric Group" accentColor="purple">
-          <p>
-          Every Galois group acts on the roots as permutations, giving an embedding Gal(E/F)
-          ≤ S<sub>n</sub> where n is the number of roots. This embedding may or may not be surjective:
-          the Galois group could be the full symmetric group or a proper subgroup.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Algebraic relations between roots constrain which
-            permutations are valid automorphisms. For x<sup>4</sup> - 5x<sup>2</sup> + 6 = (x<sup>2</sup>-2)(x<sup>2</sup>-3), the
-            Galois group is V<sub>4</sub> inside S<sub>4</sub> (only 4 of the 24 permutations), because an automorphism
-            sending √2 to √3 would violate the relation (√2)<sup>2</sup> = 2 ≠ 3 = (√3)<sup>2</sup>.
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="One After the Other" try="Pick two members and read off what they do together. Then pick them the other way round." demo={<GroupTable />} minHeight={1250}>
+        <Prose>
+          Do one permitted shuffle and then another. No rule is broken, so the result is permitted again. You can also undo a shuffle. So the permitted shuffles form a group, and it has a table like any other. Products are read from left to right in this module: “first f, then g”.
+        </Prose>
+        <Prose>
+          For x<sup>3</sup> − 2 the group is that of all six shuffles, and the order matters. For the 7-gon the order never matters. That difference decides which formulas exist.
+        </Prose>
+      </DemoSection>
 
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-purple-50 to-fuchsia-50 dark:from-purple-900/20 dark:to-fuchsia-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li><strong>Automorphisms permute roots</strong> — but only among conjugates</li>
-          <li><strong>Cayley table</strong> — symmetric exactly when the group is abelian</li>
-          <li><strong>Gal(E/F) ≤ S<sub>n</sub></strong> — often a proper subgroup</li>
-          <li><strong>Group structure controls solvability</strong></li>
-        </ul>
-      </section>
+      <Takeaways points={[
+        <>The Galois group of an equation consists of the shuffles of its solutions that keep every rule with fractions true.</>,
+        <>Each of them moves the whole splitting field and keeps + and ×.</>,
+        <>A splitting field has as many automorphisms as its degree.</>,
+      ]}>
+        <Link href="/galois-theory/swapping-the-roots" className={LINK}>Swapping the Roots</Link> for the same groups made by loops, <Link href="/galois-theory/finding-the-group" className={LINK}>Finding the Group</Link> for any equation you type, <ModuleLink href="/group-theory/symmetry-and-shape">Symmetry and Shape</ModuleLink> for the square, and <ModuleLink href="/group-theory/multiplication-tables">Multiplication Tables</ModuleLink> for tables of groups.
+      </Takeaways>
     </GaloisTheoryPageLayout>
   );
 }

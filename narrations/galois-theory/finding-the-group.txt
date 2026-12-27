@@ -1,0 +1,9 @@
+Here is an equation: x to the fifth, minus five x, plus twelve, equals zero. What is its Galois group? It looks as harmless as any other. But it hides a surprise: its five solutions behave like the corners of a pentagon, with only ten permitted shuffles out of a hundred and twenty.
+
+How can one find that out? The first way is a proof. Start with all the shuffles. For each smaller group there is an expression that only its members leave alone. Put in the solutions and look at the value. If it is a fraction, the group is inside. If it is not, the group is not. So you climb down from one group to the next, until nothing smaller fits. In the first demo you can type any equation up to degree five and follow the way down.
+
+The second way is detective work. Look at the equation modulo a prime number. There it breaks into pieces. The sizes of these pieces tell you about one member of the group: how it cuts the solutions into rings. Another prime shows another member. After a few primes you have a list of clues, and every suspect that cannot explain them is off the list. In the second demo the suspects drop out one by one.
+
+With many primes, you even see how often each kind of clue turns up. Nikolai Chebotarev proved that in the long run these shares agree exactly with the shares in the group. So the prime numbers, which seem so wild, are painting a portrait.
+
+The third demo is a map. Every little square is an equation of degree five. Nearly all of them have the full group. Here and there, very rarely, you find a special one. If you picked an equation at random, you could be almost certain that no formula with roots will solve it.

@@ -147,7 +147,3 @@ export function getNextGaloisTheoryPage(slug: string): GaloisTheoryPageInfo | un
   }
   return undefined;
 }
-
-export function getTotalGaloisTheoryDemos(): number {
-  return GALOIS_THEORY_PAGES.reduce((sum, page) => sum + page.demoCount, 0);
-}
