@@ -95,8 +95,8 @@ export interface Solution {
   refused: number;
   end: 'done' | 'too many steps' | 'grew without bound';
 }
-/** Goes from t0 to t1 (either way) with steps chosen so that the estimated error of each stays below `tol`, relative for large values. */
-export function adaptive(f: Rhs, t0: number, y0: ArrayLike<number>, t1: number, { tol = 1e-8, first, longest = Infinity, most = 20000, bound = 1e8 }: { tol?: number; first?: number; longest?: number; most?: number; bound?: number } = {}): Solution {
+/** Goes from t0 to t1 (either way) with steps chosen so that the estimated error of each stays below `tol`, relative for large values. Ends early at the first step where `until` holds. */
+export function adaptive(f: Rhs, t0: number, y0: ArrayLike<number>, t1: number, { tol = 1e-8, first, longest = Infinity, most = 20000, bound = 1e8, until }: { tol?: number; first?: number; longest?: number; most?: number; bound?: number; until?: (y: Float64Array) => boolean } = {}): Solution {
   const s: Solution = { t: [t0], y: [Float64Array.from(y0)], calls: 1, refused: 0, end: 'done' };
   const way = Math.sign(t1 - t0) || 1;
   let t = t0;
@@ -131,6 +131,7 @@ export function adaptive(f: Rhs, t0: number, y0: ArrayLike<number>, t1: number, 
     s.t.push(t);
     s.y.push(y);
     if (y.some((v) => Math.abs(v) > bound)) return { ...s, end: 'grew without bound' };
+    if (until?.(y)) return s;
     h *= Math.min(5, Math.max(0.2, 0.9 * Math.max(err, 1e-10) ** -0.2));
   }
   return s;

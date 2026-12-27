@@ -18,7 +18,7 @@ export function flight(speed: number, angle: number, air: Air, floor = 0): { pat
     o[1] = y[3];
     o[2] = -d * u;
     o[3] = -G - d * v;
-  }, 0, [0, 0, speed * Math.cos(angle), speed * Math.sin(angle)], 60, { tol: 1e-8, longest: 0.08 });
+  }, 0, [0, 0, speed * Math.cos(angle), speed * Math.sin(angle)], 60, { tol: 1e-8, longest: 0.08, until: (y) => y[1] < floor && y[3] < 0 });
   const path: [number, number][] = [[0, 0]];
   for (let i = 1; i < s.t.length; i++) {
     const [a, b] = [s.y[i - 1], s.y[i]];

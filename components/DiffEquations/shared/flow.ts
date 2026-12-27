@@ -11,6 +11,8 @@ interface Frame {
   bottom: number;
 }
 const TINTS = ['rgba(96, 128, 196, 0.75)', 'rgba(84, 160, 220, 0.85)', 'rgba(120, 214, 240, 0.95)'];
+/** The first trails are drawn with fewer, longer steps. */
+const [WARM, LONG] = [15, 3];
 /**
  * Thousands of specks carried by a law in the plane, each with a fading trail. The trails live on a layer of their own that fades a little with every picture.
  * Fast places are slowed down somewhat, so that slow ones can still be seen to move; directions are exact.
@@ -23,6 +25,8 @@ export class Flow {
   private random = lottery(7);
   private key = '';
   private pace = 1;
+  /** Long steps still to be drawn before the trails have their full length. */
+  private owed = 0;
   /** Clean the layer before the next picture. */
   private stale = true;
   constructor(private n: number, private tints: readonly string[] = TINTS) {
@@ -35,13 +39,20 @@ export class Flow {
     this.y[i] = box.y0 + this.random() * (box.y1 - box.y0);
     this.age[i] = 40 + 160 * this.random();
   }
-  /** Say what is being shown; a new key starts afresh with full trails. */
+  /** The law has changed but the window has not, so the specks can go on from where they are. */
+  private turned = false;
+  private place = '';
+  /** Say what is being shown. A new window starts afresh with full trails; a new law in the same window takes over the specks. */
   show(key: string, law: Law2, box: Box) {
     if (key === this.key) return;
     this.key = key;
-    this.stale = true;
+    const place = `${box.x0},${box.x1},${box.y0},${box.y1}`;
+    if (place !== this.place) {
+      this.place = place;
+      this.stale = true;
+      for (let i = 0; i < this.n; i++) this.born(i, box);
+    } else this.turned = true;
     const speeds: number[] = [];
-    for (let i = 0; i < this.n; i++) this.born(i, box);
     for (let i = 0; i < Math.min(300, this.n); i++) {
       const [f, g] = law(this.x[i], this.y[i]);
       const v = Math.hypot(f / (box.x1 - box.x0), g / (box.y1 - box.y0));
@@ -64,17 +75,23 @@ export class Flow {
     }
     const g = this.layer.getContext('2d');
     if (!g) return;
-    if (this.stale) {
+    // A picture that stands still has no time to turn into the new one, so it is drawn afresh.
+    if (this.stale || (this.turned && !moving)) {
       g.clearRect(0, 0, w, h);
       this.stale = false;
-      for (let i = 0; i < 45; i++) this.advance(g, c, k, law, box);
+      this.owed = WARM;
+    }
+    this.turned = false;
+    if (this.owed > 0) {
+      // Full trails take a while to draw. A moving picture spreads the work, a still one has to do it now.
+      for (let i = moving ? Math.min(3, this.owed) : this.owed; i > 0; i--, this.owed--) this.advance(g, c, k, law, box, LONG);
     } else if (moving) this.advance(g, c, k, law, box);
     ctx.drawImage(this.layer, c.left, c.top, c.right - c.left, c.bottom - c.top);
   }
-  private advance(g: CanvasRenderingContext2D, c: Frame, k: number, law: Law2, box: Box) {
+  private advance(g: CanvasRenderingContext2D, c: Frame, k: number, law: Law2, box: Box, long = 1) {
     const [W, H] = [box.x1 - box.x0, box.y1 - box.y0];
     g.globalCompositeOperation = 'destination-out';
-    g.fillStyle = 'rgba(0, 0, 0, 0.055)';
+    g.fillStyle = `rgba(0, 0, 0, ${1 - 0.945 ** long})`;
     g.fillRect(0, 0, g.canvas.width, g.canvas.height);
     g.globalCompositeOperation = 'source-over';
     g.lineWidth = 1.15 * k;
@@ -83,15 +100,15 @@ export class Flow {
       const [x, y] = [this.x[i], this.y[i]];
       const [f, q] = law(x, y);
       const v = Math.hypot(f / W, q / H) * this.pace;
-      if (!Number.isFinite(v) || --this.age[i] < 0) {
+      if (!Number.isFinite(v) || (this.age[i] -= long) < 0) {
         this.born(i, box);
         continue;
       }
-      const s = this.pace / (1 + v / 0.007);
+      const s = (long * this.pace) / (1 + v / 0.007);
       const [mf, mq] = law(x + (s / 2) * f, y + (s / 2) * q);
       const [u, z] = Number.isFinite(mf + mq) ? [x + s * mf, y + s * mq] : [x + s * f, y + s * q];
       const far = Math.hypot((u - x) / W, (z - y) / H);
-      if (!(far < 0.05) || u < box.x0 || u > box.x1 || z < box.y0 || z > box.y1) {
+      if (!(far < 0.05 * long) || u < box.x0 || u > box.x1 || z < box.y0 || z > box.y1) {
         this.born(i, box);
         continue;
       }
