@@ -96,9 +96,9 @@ export const wordPath = (word: readonly { k: number; back: boolean }[], loops: r
 
 /**
  * A commutator nested `depth` deep that still moves roots, or null if there is none. For each depth it keeps one
- * recipe for every permutation that can be reached, so nothing is missed.
+ * recipe for every permutation that can be reached, so nothing is missed. With `moved` that root has to move.
  */
-export function stubborn(depth: number, basic: readonly Perm[]): Nest | null {
+export function stubborn(depth: number, basic: readonly Perm[], moved?: number): Nest | null {
   let level = new Map<string, { p: number[]; nest: Nest }>();
   // Depth 0: all products of basic loops would do, but single loops and their inverses are enough to start.
   basic.forEach((p, k) => { level.set(p.join(), { p: p.slice(), nest: { k } }); });
@@ -113,7 +113,7 @@ export function stubborn(depth: number, basic: readonly Perm[]): Nest | null {
     level = next;
     if (!level.size) return null;
   }
-  return [...level.values()][0]?.nest ?? null;
+  return [...level.values()].find((x) => moved === undefined || x.p[moved] !== moved)?.nest ?? null;
 }
 /** The permutations that some product of commutators nested `depth` deep can cause: the derived series of the group. */
 export function reachable(depth: number, basic: readonly Perm[]): number[][] {
