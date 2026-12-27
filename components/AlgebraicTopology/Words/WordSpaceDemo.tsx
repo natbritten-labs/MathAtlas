@@ -156,7 +156,7 @@ export function WordSpaceDemo() {
           {same && PRESETS.find((p) => p.id === id)!.note}{' '}
           {group.index !== null ? (group.index === 1 ? 'Only one class is left: every loop here can be shrunk.' : `Every loop is one of ${group.index} up to bending.`) : infinite ? 'There is no end to the group, because even with the order of letters forgotten something infinite is left.' : `The search was stopped after ${LIMIT.toLocaleString('en-US')} classes. It may be that the group is infinite, or that it needs a longer search. The program cannot tell which, and no program can in general.`}
         </Callout>
-        <DemoNote>Write a b a^-1 b^-1, or use capitals for inverses: a b A B. {plural(words.length, 'disc')} now. The classes are found by Todd and Coxeter’s method of 1936. That there is no method for all cases was proved by Pyotr Novikov in 1955 and William Boone in the years after.</DemoNote>
+        <DemoNote>Write <code>a b a^-1 b^-1</code>, or use capitals for inverses: a b A B. {plural(words.length, 'disc')} now. The classes are found by Todd and Coxeter’s method of 1936. That there is no method for all cases was proved by Pyotr Novikov in 1955 and William Boone in the years after.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );
