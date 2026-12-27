@@ -111,7 +111,7 @@ export function symmetries(facets: readonly (readonly number[])[]): number[][] {
 }
 
 export type Table = readonly [number, number, number, number];
-export const times = (m: Table, n: Table): Table => [m[0] * n[0] + m[1] * n[2], m[0] * n[1] + m[1] * n[3], m[2] * n[0] + m[3] * n[2], m[2] * n[1] + m[3] * n[3]];
+const times = (m: Table, n: Table): Table => [m[0] * n[0] + m[1] * n[2], m[0] * n[1] + m[1] * n[3], m[2] * n[0] + m[3] * n[2], m[2] * n[1] + m[3] * n[3]];
 export const power = (m: Table, k: number): Table => (k <= 1 ? m : times(m, power(m, k - 1)));
 /** The map of the torus given by a table of whole numbers and a shift. Its Lefschetz number is 1 − trace + determinant. */
 export const torusNumber = (m: Table): number => 1 - (m[0] + m[3]) + (m[0] * m[3] - m[1] * m[2]);

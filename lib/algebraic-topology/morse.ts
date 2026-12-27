@@ -5,7 +5,7 @@ import type { Surface } from './surface';
  * Morse theory for a height given at the corners of a triangulated closed surface and straight in between.
  * Corners with the same height are told apart by their number, as if tilted by a hair.
  */
-export type CriticalKind = 'pit' | 'pass' | 'peak';
+type CriticalKind = 'pit' | 'pass' | 'peak';
 export interface Critical {
   corner: number;
   kind: CriticalKind;

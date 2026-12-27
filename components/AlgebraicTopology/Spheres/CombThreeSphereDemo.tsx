@@ -48,7 +48,7 @@ export function CombThreeSphereDemo() {
   return (
     <DemoFrame>
       <div ref={box}>
-        <Scene3 shape={shape} reach={2.1} label={mode === 'one' ? 'Circles that fill the three-dimensional sphere, with an arrow on each' : 'Three arrows at right angles at every point'} height={(w) => Math.min(440, Math.max(300, w * 0.56))} />
+        <Scene3 shape={shape} reach={2.4} label={mode === 'one' ? 'Circles that fill the three-dimensional sphere, with an arrow on each' : 'Three arrows at right angles at every point'} height={(w) => Math.min(440, Math.max(300, w * 0.56))} />
       </div>
       <Panel title="Independent directions a sphere can be combed in, by dimension. Purple: as many as it has dimensions">
         <Stage

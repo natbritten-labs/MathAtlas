@@ -7,13 +7,8 @@ import { combine, homology, loopClasses, orderOf, type AbelianGroup, type ChainC
  * the dimension. Gluing a wall identifies cells; `canon` picks one name for each and says whether the chosen one
  * points the other way.
  */
-export const ROOMS = {
-  plain: 'A plain room',
-  doughnut: 'Walk out, walk in',
-  mirror: 'Mirror room',
-  antipodal: 'Opposite points glued',
-} as const;
-export type RoomKind = keyof typeof ROOMS;
+/** Plain walls, opposite walls glued straight, one pair glued through a mirror, or all glued to the opposite point. */
+export type RoomKind = 'plain' | 'doughnut' | 'mirror' | 'antipodal';
 export type Cell = readonly [number, number, number];
 export interface Room {
   n: number;
@@ -49,7 +44,7 @@ export function canon({ n, kind }: Room, c: Cell): { cell: Cell; sign: 1 | -1 } 
   return { cell: [x, y, z], sign };
 }
 /** The cells on the rim of a cell, with signs. */
-export function rim(room: Room, c: Cell): [Cell, number][] {
+function rim(room: Room, c: Cell): [Cell, number][] {
   const out: [Cell, number][] = [];
   let turn = 1;
   for (let i = 0; i < 3; i++) {
@@ -132,11 +127,11 @@ export function cut(room: Room, shape: Shape, cells: readonly Cell[], tidy = tru
   return out;
 }
 
-export interface ShapeComplex extends ChainComplex {
+interface ShapeComplex extends ChainComplex {
   cells: Cell[][];
   at: Map<number, number>[];
 }
-export function shapeComplex(room: Room, shape: Shape): ShapeComplex {
+function shapeComplex(room: Room, shape: Shape): ShapeComplex {
   const cells: Cell[][] = [[], [], [], []];
   const at: Map<number, number>[] = cells.map(() => new Map());
   for (const k of shape) {
@@ -248,7 +243,7 @@ export function shortestLoops(c: ChainComplex, classes: LoopClasses): Loop[] {
  * Closed surfaces round the hollows: independent modulo 2, no smaller by adding the rim of a single block.
  * Reduces the boundary matrix of the tiles, then keeps the cycles that no set of blocks fills.
  */
-export function hollows(c: ChainComplex): Set<number>[] {
+function hollows(c: ChainComplex): Set<number>[] {
   const d2 = c.d[2] ?? [];
   const reduce = (cols: Set<number>[], track: Set<number>[] | null) => {
     const byLow = new Map<number, number>();

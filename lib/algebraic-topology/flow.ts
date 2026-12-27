@@ -2,7 +2,7 @@ import type { ChainComplex, Column } from './algebra';
 import { criticalPoints, type Critical } from './morse';
 import type { Surface } from './surface';
 
-export interface FlowLine {
+interface FlowLine {
   pass: number;
   end: number;
   walk: number[];

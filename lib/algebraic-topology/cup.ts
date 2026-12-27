@@ -48,7 +48,7 @@ export function crossingRule(g: GluedGrid, which: 'across' | 'up'): Rule {
   return rule;
 }
 /** What a rule gives round each triangle; a cocycle gives zero everywhere, or zero modulo m. */
-export const roundTriangles = (c: Simplicial, r: Rule): number[] => c.d[2].map((col: Column) => [...col].reduce((s, [e, v]) => s + v * r[e], 0));
+const roundTriangles = (c: Simplicial, r: Rule): number[] => c.d[2].map((col: Column) => [...col].reduce((s, [e, v]) => s + v * r[e], 0));
 export const isCocycle = (c: Simplicial, r: Rule, m = 0): boolean => roundTriangles(c, r).every((v) => (m ? v % m === 0 : v === 0));
 /** Adds k times the change of a function that is 1 at one corner and 0 elsewhere. */
 export const shiftAt = (c: Simplicial, r: Rule, corner: number, k: number): Rule => r.map((v, e) => {

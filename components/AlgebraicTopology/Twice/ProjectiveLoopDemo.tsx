@@ -143,7 +143,7 @@ export function ProjectiveLoopDemo() {
         </Legend>
         <div className="grid grid-cols-2 gap-3">
           <DemoStat value={done ? '0' : `${fmt(length / Math.PI)} π`} label="length of the loop, on a ball of radius 1" tone="amber" />
-          <DemoStat value={odd ? 'opposite points' : 'the same point'} label="where the path on the ball starts and ends" />
+          <DemoStat value={odd ? 'opposite' : 'same'} label="the points where the path on the ball starts and ends" />
         </div>
         <Callout>
           {done ? `Gone. A loop run ${TURNS[k - 1]} lifts to a path on the ball that closes, and on a ball every closed path shrinks away.`

@@ -47,7 +47,7 @@ export const indicesOf = (c: Combed, angle: ArrayLike<number>): number[] => c.s.
 /** What the indices of any hair on this surface must add up to: the bending of all faces together, in full turns. */
 export const totalBend = (c: Combed): number => Math.round(c.bend.reduce((a, b) => a + b, 0) / (2 * Math.PI)) + 0;
 export const vectorAt = (c: Combed, v: number, angle: number): number[] => add(scale(c.frames[v][0], Math.cos(angle)), scale(c.frames[v][1], Math.sin(angle)));
-export function angleOf(c: Combed, v: number, w: Vec): number {
+function angleOf(c: Combed, v: number, w: Vec): number {
   return Math.atan2(dot(w, c.frames[v][1]), dot(w, c.frames[v][0]));
 }
 /** Hair that follows a flow in space as well as it can. */

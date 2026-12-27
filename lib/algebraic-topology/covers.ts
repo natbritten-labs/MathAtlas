@@ -8,11 +8,6 @@ export interface Cover {
   sheets: number;
   perms: number[][];
 }
-export const inversePerm = (p: Perm): number[] => {
-  const q = new Array<number>(p.length);
-  p.forEach((v, i) => (q[v] = i));
-  return q;
-};
 /** Where a word takes a sheet. */
 export function follow(c: Cover, word: Word, sheet: number): number {
   let s = sheet;
@@ -56,7 +51,7 @@ export function pieces(c: Cover): number[] {
 }
 export const isConnected = (c: Cover): boolean => pieces(c).every((p) => p === 0);
 /** Whether the wiring respects the discs glued along the relators, so that they lift. */
-export const respects = (c: Cover, relators: readonly Word[]): boolean => relators.every((r) => permOf(c, r).every((s, i) => s === i));
+const respects = (c: Cover, relators: readonly Word[]): boolean => relators.every((r) => permOf(c, r).every((s, i) => s === i));
 
 /** The moves of a connected cover over itself: permutations of the sheets that commute with every letter. */
 export function deckMoves(c: Cover): number[][] {

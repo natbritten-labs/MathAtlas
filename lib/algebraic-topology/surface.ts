@@ -87,7 +87,7 @@ type Field3 = (x: number, y: number, z: number) => number;
  * through (the method of surface nets), then the corners are evened out along the surface.
  * With `wrap` the first coordinate is periodic.
  */
-export function net(f: Field3, lo: Vec, hi: Vec, counts: readonly number[], { wrap = false, smooth = 6, place = (x: number, y: number, z: number): number[] => [x, y, z] } = {}): Surface {
+function net(f: Field3, lo: Vec, hi: Vec, counts: readonly number[], { wrap = false, smooth = 6, place = (x: number, y: number, z: number): number[] => [x, y, z] } = {}): Surface {
   const [nx, ny, nz] = counts;
   const step = lo.map((v, i) => (hi[i] - v) / counts[i]);
   const X = (i: number, k: number) => lo[k] + i * step[k];

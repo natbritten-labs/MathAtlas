@@ -53,7 +53,7 @@ export function flooding(p: Picture, touching: boolean): { pieces: number; holes
   return { pieces: count(1, touching), holes: count(0, !touching) - 1 };
 }
 /** Vertices minus edges plus faces of the union of closed cells where a count reaches a level. */
-export function eulerAbove(count: ArrayLike<number>, w: number, h: number, level: number): number {
+function eulerAbove(count: ArrayLike<number>, w: number, h: number, level: number): number {
   const on = (x: number, y: number) => x >= 0 && y >= 0 && x < w && y < h && count[y * w + x] >= level;
   let s = 0;
   for (let y = 0; y <= h; y++) for (let x = 0; x <= w; x++) {
@@ -74,9 +74,4 @@ export function eulerIntegral(count: ArrayLike<number>, w: number, h: number): {
   const top = Array.from(count).reduce((a, b) => Math.max(a, b), 0);
   const layers = Array.from({ length: top }, (_, i) => eulerAbove(count, w, h, i + 1));
   return { layers, total: layers.reduce((a, b) => a + b, 0) };
-}
-
-/** The number of regions a drawing on the ball leaves, by flooding, with the paper's rim taken as part of one region. */
-export function groundPieces(p: Picture): number {
-  return flooding(p, true).holes + 1;
 }

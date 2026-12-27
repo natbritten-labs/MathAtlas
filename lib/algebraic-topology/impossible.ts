@@ -5,7 +5,7 @@
  */
 export type Step = 0 | 1 | 2 | 3 | 4 | 5;
 /** Steps 0–2 go along +x, +y, +z and 3–5 back again. */
-export const MOVES: readonly (readonly [number, number, number])[] = [[1, 0, 0], [0, 1, 0], [0, 0, 1], [-1, 0, 0], [0, -1, 0], [0, 0, -1]];
+const MOVES: readonly (readonly [number, number, number])[] = [[1, 0, 0], [0, 1, 0], [0, 0, 1], [-1, 0, 0], [0, -1, 0], [0, 0, -1]];
 export function cubesOf(steps: readonly Step[]): [number, number, number][] {
   const out: [number, number, number][] = [[0, 0, 0]];
   for (const s of steps) {

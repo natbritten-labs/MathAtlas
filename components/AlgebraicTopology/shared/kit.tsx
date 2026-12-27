@@ -1,6 +1,6 @@
 'use client';
 
-export { arrow, Callout, chart, clamp, disc, fmt, frame2, Grip, Keep, KeepPoint, Key, label, LabeledSlider, Legend, line, Pair, Panel, PlayButtons, plural, polygon, polyline, SMALL, Stage, tag, useGlide, useRunning, useSimLoop, useSlices, type Frame2 } from '@/components/ConvexityAndPolytopes/shared/kit';
+export { arrow, Callout, disc, fmt, frame2, Grip, Keep, Key, label, LabeledSlider, Legend, line, Pair, Panel, plural, polyline, SMALL, Stage, tag, useGlide, useRunning, useSimLoop } from '@/components/ConvexityAndPolytopes/shared/kit';
 export { Scene3, type Eye, type Hit, type Shape3 } from '@/components/ConvexityAndPolytopes/shared/Scene3';
 
 /**

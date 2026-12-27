@@ -78,9 +78,6 @@ export function meet(eye: Eye, s: Pick<Surface, 'points' | 'faces'>, x: number, 
   const far = (v: number) => Math.hypot(...sub(s.points[v], at));
   return { at, face, corner: s.faces[face].reduce((a, b) => (far(b) < far(a) ? b : a)) };
 }
-/** Lifts a point a little off the surface, so that lines drawn along it are not swallowed. */
-export const lifted = (s: Pick<Surface, 'points' | 'normals'>, v: number, by = 0.012): number[] => s.points[v].map((x, i) => x + by * s.normals[v][i]);
-
 /** The surface in two colours, cut cleanly along the curve where a value passes a level. */
 export function twoTone(s: Pick<Surface, 'points' | 'faces' | 'normals'>, h: ArrayLike<number>, level: number, under: string, above: string, alpha: readonly [number, number] = [1, 1]): Face3[] {
   const out: Face3[] = [];
