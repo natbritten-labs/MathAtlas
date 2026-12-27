@@ -95,7 +95,7 @@ export function NearSightedCountersDemo() {
           <Key colour={INK.mute}>large dots, where two squares only touch, count double</Key>
         </Legend>
         <div className="grid grid-cols-2 gap-3">
-          <DemoStat value={`(${tally.plus} − ${tally.minus}) ÷ 4 = ${signed(total)}`} label="from the counters, who see four squares each" tone="amber" />
+          <DemoStat value={`${signed(tally.plus - tally.minus)} ÷ 4 = ${signed(total)}`} label={`from the counters, who see four squares each: ${tally.plus} plus and ${tally.minus} minus quarters`} tone="amber" />
           <DemoStat value={`${pieces} − ${holes} = ${signed(pieces - holes)}`} label="pieces − holes, found by walking through the whole picture" />
         </div>
         <Callout>{total === pieces - holes ? `The two numbers agree, and they always do. Nobody among the counters knows how many pieces there are, or how many holes. Together they know the difference.` : 'The two numbers should agree here.'}</Callout>

@@ -11,7 +11,7 @@ const all = Object.fromEntries(kinds.map((k) => [k, makeSurface(k)])) as Record<
 
 describe('surfaces', () => {
   it.each(kinds)('%s is closed, with the right number of handles', (k) => {
-    for (const size of [0.1, 0.14, 0.16]) {
+    for (const size of [0.1, 0.13, 0.15, 0.155, 0.17, ...(k === 'triple' ? [] : [0.22])]) {
       const s = makeSurface(k, size);
       expect(isClosedSurface(s)).toBe(true);
       expect(eulerCount(s)).toBe(2 - 2 * KINDS[k]);

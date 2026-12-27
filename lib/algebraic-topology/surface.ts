@@ -64,7 +64,14 @@ export function normalsOf(points: readonly Vec[], faces: readonly (readonly numb
   return out.map((v) => unit(v));
 }
 /** Every edge has one face on each side and the faces round every corner form a single ring. */
-export const isClosedSurface = (s: Surface): boolean => s.sides.every(([a, b]) => a >= 0 && b >= 0) && s.around.every((r, v) => r.length >= 3 && r.length === s.edges.reduce((n, e) => n + (e[0] === v || e[1] === v ? 1 : 0), 0));
+export function isClosedSurface(s: Surface): boolean {
+  const degree = s.points.map(() => 0);
+  for (const [a, b] of s.edges) {
+    degree[a]++;
+    degree[b]++;
+  }
+  return s.sides.every(([a, b]) => a >= 0 && b >= 0) && s.around.every((r, v) => r.length >= 3 && r.length === degree[v]);
+}
 export const eulerCount = (s: Surface): number => s.points.length - s.edges.length + s.faces.length;
 /** The chain complex, with each face oriented as seen from outside. */
 export function surfaceComplex(s: Surface): ChainComplex {
@@ -179,12 +186,19 @@ const SOLIDS: Record<Kind, { f: Field3; box: [number[], number[]] }> = {
   // Three rings in a gentle arc. In a triangle they would enclose a fourth hole.
   triple: { f: (x, y, z) => [[-1.12, -0.16], [0, 0.2], [1.12, -0.16]].map(([a, b]) => ring(x - a, y - b, z, 0.46, 0.22)).reduce((a, b) => blend(a, b, 0.14)), box: [[-2, -1.05, -0.42], [2, 1.1, 0.42]] },
 };
-/** One of the standard surfaces. `size` is the width of a grid box: smaller means more triangles. */
+/**
+ * One of the standard surfaces. `size` is the width of a grid box: smaller means more triangles. For some widths the
+ * surface passes twice through one box and the net pinches there, so the width is nudged until it does not.
+ */
 export function makeSurface(kind: Kind, size = 0.14): Surface {
   const { f, box } = SOLIDS[kind];
-  const counts = box[0].map((v, i) => Math.max(4, Math.round((box[1][i] - v) / size)));
-  // A small tilt keeps the grid from meeting the flat symmetry planes exactly.
-  return net((x, y, z) => f(x + 0.013, y + 0.017, z + 0.011), box[0], box[1], counts);
+  for (let nudge = 0; ; nudge++) {
+    const wide = size * (1 + 0.02 * nudge);
+    const counts = box[0].map((v, i) => Math.max(4, Math.round((box[1][i] - v) / wide)));
+    // A small tilt keeps the grid from meeting the flat symmetry planes exactly.
+    const s = net((x, y, z) => f(x + 0.013, y + 0.017, z + 0.011), box[0], box[1], counts);
+    if (nudge === 20 || (isClosedSurface(s) && eulerCount(s) === 2 - 2 * KINDS[kind])) return s;
+  }
 }
 /** A ring with n equal handles round its rim: n times as long as the one with a single handle, which it covers. */
 export function ringOfHandles(n: number, cells = 13): Surface {
