@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
 import { Scene3, type Shape3 } from '@/components/ConvexityAndPolytopes/shared/Scene3';
-import { Callout, INK, Key, LabeledSlider, Legend, Row, Rows, useSimLoop } from '../shared/kit';
+import { Callout, Key, LabeledSlider, Legend, Row, Rows, useSimLoop } from '../shared/kit';
 
 const DEPTH: Record<string, number> = { '2': 5, '3': 3, '5': 2 };
 const FIRST: Record<string, number[]> = { '2': [1, 1, 0, 1, 0], '3': [2, 1, 0], '5': [2, 1] };

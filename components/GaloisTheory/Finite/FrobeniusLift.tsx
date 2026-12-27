@@ -7,7 +7,7 @@ import { totient } from '@/lib/galois/periods';
 import { cyclotomic } from '@/lib/galois/fields';
 import { num } from '@/lib/galois/exact';
 import { gcd } from '@/lib/group-theory/perm';
-import { arrow, BOLD, Callout, disc, fade, INK, Key, label, LabeledSlider, Legend, onRing, Pair, Panel, polyline, ring, ROOTS, Row, Rows, SMALL, Stage, type P2 } from '../shared/kit';
+import { arrow, BOLD, Callout, disc, fade, INK, Key, label, LabeledSlider, Legend, Pair, Panel, polyline, ring, ROOTS, Row, Rows, SMALL, Stage, type P2 } from '../shared/kit';
 import { polyText } from './wheel';
 
 const NS = [5, 7, 8, 9, 12, 15, 16, 20, 21, 24];

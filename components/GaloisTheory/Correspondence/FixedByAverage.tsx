@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
-import { abs, sub, type Complex } from '@/lib/complex/arithmetic';
+import { abs, type Complex } from '@/lib/complex/arithmetic';
 import { lettersOf, readElt } from '@/lib/galois/elements';
 import { act, average, correspondence, galoisField, type FieldId } from '@/lib/galois/fields';
 import { clamp, Callout, cnum, disc, drawGrid, fade, glow, gridStep, INK, Key, label, LabeledSlider, Legend, line, makeView, Pair, Panel, Row, Rows, stamp, Stage, TextField } from '../shared/kit';

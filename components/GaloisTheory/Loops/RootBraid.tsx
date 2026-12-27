@@ -5,7 +5,7 @@ import { ActionButton, DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/
 import { Scene3, type Shape3 } from '@/components/ConvexityAndPolytopes/shared/Scene3';
 import { isIdentity } from '@/lib/group-theory/perm';
 import { arrival, family, follow, wordPath } from '@/lib/galois/monodromy';
-import { Callout, INK, Key, LabeledSlider, Legend, permText, PlayButtons, ROOTS, TextField, useRunning, useSimLoop } from '../shared/kit';
+import { Callout, Key, LabeledSlider, Legend, permText, PlayButtons, ROOTS, TextField, useRunning, useSimLoop } from '../shared/kit';
 
 const LAST = 12;
 const read = (text: string, letters: number): { word: { k: number; back: boolean }[] } | { error: string } => {

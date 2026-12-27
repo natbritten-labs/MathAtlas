@@ -7,7 +7,7 @@ import { act, conjugateBy, correspondence, galoisField, type FieldId } from '@/l
 import { quotient } from '@/lib/group-theory/finite';
 import { describe } from '@/lib/group-theory/catalogue';
 import { bend, Callout, drawGrid, fade, INK, Key, LabeledSlider, Legend, makeView, Pair, Panel, permText, PlayButtons, Row, Rows, Stage, useRunning, useSimLoop, type P2 } from '../shared/kit';
-import { cloud, drawLattice, kindOf, nearest, nodeAt } from './parts';
+import { cloud, drawLattice, nearest, nodeAt } from './parts';
 
 const FIELDS: { value: FieldId; label: string }[] = [{ value: 's3', label: 'x^{3} − 2' }, { value: 'd4', label: 'x^{4} − 2' }, { value: 'f20', label: 'x^{5} − 2' }, { value: 'q8', label: 'Dedekind’s field' }, { value: 'z24', label: '24-gon' }];
 export function MovedFields() {

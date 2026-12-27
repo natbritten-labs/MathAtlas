@@ -6,7 +6,7 @@ import { abs, sub, type Complex } from '@/lib/complex/arithmetic';
 import { plain, rat, showP, showR, type Rat } from '@/lib/galois/exact';
 import { findGroup, typeShares, type Finding } from '@/lib/galois/finder';
 import { cycles, cycleType, isIdentity } from '@/lib/group-theory/perm';
-import { bead, BOLD, Callout, clamp, drawGrid, drawPerm, Examples, fade, gridStep, INK, Key, label, LabeledSlider, Legend, makeView, Pair, Panel, permText, PlayButtons, ring, ROOTS, roundRect, Row, Rows, Stage, useRunning, usePoly, useSimLoop, type P2 } from '../shared/kit';
+import { bead, BOLD, Callout, drawGrid, drawPerm, Examples, fade, gridStep, INK, Key, label, LabeledSlider, Legend, makeView, Pair, Panel, permText, PlayButtons, ring, ROOTS, roundRect, Row, Rows, Stage, useRunning, usePoly, useSimLoop, type P2 } from '../shared/kit';
 
 const PRESETS = ['x^5 - 5x + 12', 'x^5 - x - 1', 'x^5 + 20x + 16', 'x^5 + 15x + 12', 'x^5 + x^4 - 4x^3 - 3x^2 + 3x + 1', 'x^4 + 1', 'x^4 + 8x + 12', 'x^3 - 3x + 1', '(x^2 - 2)(x^3 - 2)'];
 const check = (p: Rat[]) => { const g = findGroup(p); return 'error' in g ? g.error : null; };
