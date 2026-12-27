@@ -1,0 +1,9 @@
+Take the fractions and bring in the square root of two. That is one storey. Now bring in the square root of three as well. That is a second storey, standing on the first. Each one doubles the number of fractions that you need to describe a number. Two times two is four. So a number in the upper field takes four fractions.
+
+This is the general rule. The degrees of the storeys multiply. It sounds harmless, but it can prove that things are impossible. A tower made of square roots has a height of two, or four, or eight, or sixteen. A field of degree three can never sit inside such a tower, because three does not divide any power of two. That one sentence settles a problem of the ancient Greeks: you cannot double a cube with ruler and compasses.
+
+In the first demo you can build such towers yourself. Watch out for a storey that adds nothing. If the square root of two and the square root of three are there already, the square root of six is not new.
+
+The second demo shows something surprising. You brought in two numbers, but one would have been enough. Take the square root of two plus the square root of three. From this single number you can get back both of them, by adding and multiplying alone. It is always possible to find one number that holds everything. Almost any mixture will do. Only a few are unlucky.
+
+And then there are roots inside roots. The square root of three plus two square roots of two looks as if it needed two storeys. But it is just one plus the square root of two. Square it and see. How can you know whether an expression can be untangled in this way? In the third demo you type one in, and the machine looks at its shadows. They give the answer away.

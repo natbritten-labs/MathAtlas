@@ -687,6 +687,7 @@ const PRONUNCIATIONS = [
   ['\\bMenger', 'Meng-er'],
   ['\\bGalois', 'Gal-wah'],
   ['\\bÉvariste', 'Ay-vah-reest'],
+  ['\\bPierre Wantzel\\b', 'Pyair vahnt-ZEL'],
   ['\\bEvariste', 'Ay-vah-reest'],
   ['\\bAbel\\b', 'Ah-bel'],
   ['\\bJacobi', 'Yah-koh-bee'],

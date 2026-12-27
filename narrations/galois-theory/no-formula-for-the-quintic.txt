@@ -1,0 +1,9 @@
+Let us play a game. You invent a formula for equations of degree five. It may contain the coefficients, plus and minus, times and divided by, and as many root signs as you like. I will try to prove you wrong, without any calculation.
+
+I take a coefficient and lead it round a loop. Two of the solutions trade places. If your formula has no root sign in it, it comes back to the same value. But the solution has moved to another place. So your formula cannot be right.
+
+You put in a root. Now your formula can change as well, when the loop winds round zero under the root sign. Good. But I have an answer. I take two loops, go along the first, then the second, then back along the first and back along the second. Whatever the first loop did to your root, the way back undoes it. Your root returns to its old value. And the solutions? With five of them, I can choose the loops so that they are still shuffled.
+
+So you put roots inside roots. And I put loops inside loops. For degree three you win this game after two storeys, and for degree four after three. Then all my nested loops do nothing. But with five solutions, I never run out. Three solutions going round in a ring can always be made from two other such rings. In the second demo you can watch it happen, at any depth. This argument is by Vladimir Arnold.
+
+It shows that no single formula works for all equations. But maybe each equation has a formula of its own? No. The third demo takes one equation, x to the fifth, minus x, minus one, and two prime numbers. Modulo the first, a ring of five appears. Modulo the second, a ring of two and one of three. Together they force the full group. So the solutions are there, five points in the plane, as real as any others. But no finite string of root signs will ever write them down.

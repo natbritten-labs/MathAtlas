@@ -171,16 +171,16 @@ export const MATH_MODULES = [
   {
     id: 'galois-theory',
     title: 'Galois Theory',
-    description: 'From polynomial roots to the unsolvable quintic',
+    description: 'The hidden symmetry of equations, and why the quintic has no formula',
     longDescription:
-      'Journey through one of mathematics\' most beautiful theories. Learn why there\'s no formula for the quintic equation, explore the Galois correspondence, and discover real-world applications in cryptography, error correction, and signal processing.',
+      'Lead a coefficient round a loop and watch the solutions of an equation trade places. Type an equation and get its group with a proof, touch a subgroup and see its field light up, invent a formula for the quintic and catch it out, then solve the quintic after all with an icosahedron.',
     accentColor: 'purple',
     features: [
-      'Historical timeline from Babylon to Galois',
-      'Automorphism animator and Cayley table builder',
-      'Dual lattice explorer for the Fundamental Theorem',
-      'Composition series: S4 vs S5 solvability',
-      'Ruler-compass simulator and cyclotomic visualizer',
+      'Loops, braids and Arnold’s game against every root formula',
+      'The Galois group of any equation up to degree five, with a proof',
+      'Subgroups and fields side by side, answering each other',
+      'The 17-gon drawn and explained, and the 7-gon folded',
+      'Trees that grow into polynomials, and an icosahedron that solves quintics',
     ],
     pages: GALOIS_THEORY_PAGES,
   },

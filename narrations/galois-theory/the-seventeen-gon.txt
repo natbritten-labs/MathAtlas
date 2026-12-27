@@ -1,0 +1,9 @@
+It is the thirtieth of March, seventeen ninety-six. In Brunswick, a young man of eighteen has not yet got out of bed. He is thinking about the corners of a polygon with seventeen sides. And suddenly he sees it. It can be drawn with ruler and compasses. Nobody had found a new polygon like that since the ancient Greeks. Carl Friedrich Gauss had not been sure whether to study languages or mathematics. Now he was.
+
+Here is his idea. Leave out the first corner. Sixteen are left. Number them, and put them in a special order: start with one and keep multiplying by three, always taking the remainder when you divide by seventeen. One, three, nine, ten, thirteen, and so on. After sixteen steps you have been everywhere, and you are back at one.
+
+Now give them out to two heaps by turns, as if you were dealing cards. Add up each heap. You do not get a complicated number. The two sums solve a quadratic equation, and only the square root of seventeen appears. Then deal out each heap again, and again, and again. Eight, four, two, one. Each time there is one more square root. After four of them, you hold a single corner. In the first demo you can deal the heaps and see the numbers come out.
+
+The second demo draws the polygon, with a short construction from eighteen ninety-three. You can follow every circle.
+
+And the polygon with seven sides? There the heaps cannot all be halved. One step has size three. Ruler and compasses give up here. But a sheet of paper does not. Make a crease that brings two points onto two lines at the same moment. That single fold solves a cubic equation. In the third demo you move the crease yourself, and the seven corners appear. Margherita Beloch found this in nineteen thirty-six.
