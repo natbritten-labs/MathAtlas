@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useRef, useState } from 'react';
-import { makeTower, response, shake, swings } from '@/lib/diff-equations/shake';
+import { makeTower, response, shake, swings, type Tower } from '@/lib/diff-equations/shake';
 import { ActionButton, BOLD, Callout, chart, clamp, DemoControls, DemoFrame, DemoNote, DemoStat, fmt, ground, INK, Key, label, LabeledSlider, Legend, line, pieces, PlayButtons, Row, SMALL, Stage, Stats, useRunning, useSimLoop, type Points } from '../shared/kit';
 
 const H = 1 / 240;
@@ -11,6 +11,8 @@ const LIMIT = 0.05;
 /** Acceleration of the ground at its strongest, in m/s². */
 const PUSH = 1;
 const SHOW = 22;
+/** Seconds of shaking before the first picture. */
+const WARM = 3;
 const TOP = 6;
 interface Quake {
   s: Float64Array;
@@ -22,6 +24,25 @@ interface Quake {
   worst: number;
 }
 const still = (n: number): Quake => ({ s: new Float64Array(2 * n), t: 0, phase: 0, gone: -1, since: 0, worst: 0 });
+const drift = (s: Float64Array, i: number) => Math.abs(s[i] - (i ? s[i - 1] : 0));
+/** One short step of the shaking; a storey that is bent too far fails. */
+function jolt(q: Quake, tower: Tower, hertz: number) {
+  const w = 2 * Math.PI * hertz;
+  const from = q.phase;
+  q.s = shake(tower, q.s, (u) => PUSH * Math.sin(from + w * (u - q.t)), q.t, H);
+  q.phase = (q.phase + w * H) % (2 * Math.PI);
+  q.t += H;
+  for (let i = 0; i < q.s.length / 2 && q.gone < 0; i++) {
+    q.worst = Math.max(q.worst * (1 - 0.15 * H), drift(q.s, i));
+    if (drift(q.s, i) > LIMIT) q.gone = i;
+  }
+}
+/** The first view: the shaking has gone on for a few seconds and the swing is building up. */
+const begun = (tower: Tower, hertz: number): Quake => {
+  const q = still(tower.masses.length);
+  while (q.t < WARM) jolt(q, tower, hertz);
+  return q;
+};
 /** A tower built by the reader, on ground that shakes at a rhythm the reader chooses. */
 export function BringItDownDemo() {
   const box = useRef<HTMLDivElement>(null);
@@ -36,7 +57,7 @@ export function BringItDownDemo() {
   const tower = useMemo(() => makeTower(masses, masses.map((_, i) => (i ? 260 : 260 * soft)), 0.02), [masses, soft]);
   const modes = useMemo(() => swings(tower).map((m) => m.w / (2 * Math.PI)), [tower]);
   const quake = useRef<Quake | null>(null);
-  quake.current ??= still(n);
+  quake.current ??= begun(tower, hertz);
   if (quake.current.s.length !== 2 * n) quake.current = still(n);
   const q = quake.current;
   const curve = useMemo((): Points => Array.from({ length: 420 }, (_, i) => {
@@ -46,26 +67,14 @@ export function BringItDownDemo() {
     const drift = Math.max(...x.map((v, k) => Math.hypot(v[0] - (k ? x[k - 1][0] : 0), v[1] - (k ? x[k - 1][1] : 0))));
     return [f, (100 * drift * PUSH) / (w * w)];
   }), [tower]);
-  const drift = (s: Float64Array, i: number) => Math.abs(s[i] - (i ? s[i - 1] : 0));
   useSimLoop((dt) => {
     pieces(rest, dt, H, () => {
       if (q.gone >= 0) {
         q.since += H;
         return;
       }
-      const w = 2 * Math.PI * hertz;
-      const from = q.phase;
-      q.s = shake(tower, q.s, (u) => PUSH * Math.sin(from + w * (u - q.t)), q.t, H);
-      q.phase = (q.phase + w * H) % (2 * Math.PI);
-      q.t += H;
-      for (let i = 0; i < n; i++) {
-        q.worst = Math.max(q.worst * (1 - 0.15 * H), drift(q.s, i));
-        if (drift(q.s, i) > LIMIT) {
-          q.gone = i;
-          setSweep(false);
-          break;
-        }
-      }
+      jolt(q, tower, hertz);
+      if (q.gone >= 0) setSweep(false);
     }, 24);
     if (sweep && q.gone < 0) setHertz((f) => (f + dt * 0.07 > TOP ? 0.3 : f + dt * 0.07));
     tick((v) => (v + 1) % 1e6);

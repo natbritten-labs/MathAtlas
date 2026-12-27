@@ -100,7 +100,7 @@ export function OrderMattersDemo() {
           <OptionGroup aria-label="Law A" options={(Object.keys(MOVES) as Name[]).map((k) => ({ value: k, label: `A: ${MOVES[k].name}` }))} value={one} onValueChange={setOne} />
           <OptionGroup aria-label="Law B" options={(Object.keys(MOVES) as Name[]).map((k) => ({ value: k, label: `B: ${MOVES[k].name}` }))} value={two} onValueChange={setTwo} />
         </div>
-        <LabeledSlider label="Cut the unit of time into this many slices, and take turns in each" value={n} min={1} max={64} step={1} onValueChange={setN} />
+        <LabeledSlider label="Slices of time, with turns in each" value={n} min={1} max={64} step={1} onValueChange={setN} />
         <Stats>
           <DemoStat value={same ? '0' : sci(miss, 2)} label="turns against both at once" />
           <DemoStat value={same ? '0' : sci(off(cut, other), 2)} label="A first against B first" />

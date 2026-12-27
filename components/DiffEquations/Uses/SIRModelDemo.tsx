@@ -43,6 +43,7 @@ export function SIRModelDemo() {
   const all = finalSize(R0, 1 - immune / 100);
   const least = Math.max(0, 1 - immune / 100 - 1 / R0);
   const top = Math.max(20, Math.ceil(Math.max(peak, compare ? Math.max(...free.i) : 0) * 5 + 0.15) * 20);
+  const idle = plan.every((v) => v > 0.97);
   const back = run.i[DAYS] > 1e-6 && ends > had(run) + 0.03;
   return (
     <DemoFrame>
@@ -88,7 +89,7 @@ export function SIRModelDemo() {
           <Key colour={INK.path}>with your measures</Key>
           {compare && <Key colour={INK.other} dashed>without any</Key>}
           <Key colour={INK.warn} dashed>what hospitals can bear</Key>
-          <Key colour={INK.good} dashed>limits: contact at which it stops growing at first; fewest infected</Key>
+          <Key colour={INK.good} dashed>limits of contact, and of infections</Key>
         </Legend>
         <Row>
           {PLANS.map((p) => <ActionButton key={p.name} onClick={() => setPlan(sample((x) => p.f(x * DAYS), N))}>{p.name}</ActionButton>)}
@@ -108,6 +109,8 @@ export function SIRModelDemo() {
         <Callout>
           {immune / 100 >= herd(R0)
             ? `With ${immune} per cent immune, one case infects fewer than one other, and the epidemic dies out without any other measure. For this disease the threshold is ${fmt(100 * herd(R0), 0)} per cent.`
+            : idle
+              ? `No measures: ${fmt(100 * peak, peak < 0.1 ? 1 : 0)} per cent of everyone are infectious at the worst moment, and ${fmt(100 * ends, 0)} per cent have had it in the end. That is more than the ${fmt(100 * herd(R0), 0)} per cent at which it stops growing, because an epidemic at its peak does not stop at once. Draw a brake.`
             : ends < 0.02
               ? 'So far you have held it down to almost nothing. But nearly everyone can still catch it: in this model only a vaccine, or keeping this up until the last case is gone, makes the calm last.'
               : back

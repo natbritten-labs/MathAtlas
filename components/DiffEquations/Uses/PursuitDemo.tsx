@@ -2,14 +2,21 @@
 
 import { useMemo, useRef, useState } from 'react';
 import { chaseStep, hareRun } from '@/lib/diff-equations/orbits';
-import { ActionButton, BOLD, Callout, clamp, DemoControls, DemoFrame, DemoNote, DemoStat, disc, fmt, INK, Key, label, LabeledSlider, Legend, line, OptionGroup, pieces, PlayButtons, polyline, Row, Stage, Stats, useRunning, useSimLoop } from '../shared/kit';
+import { ActionButton, BOLD, Callout, clamp, DemoControls, DemoFrame, DemoNote, DemoStat, disc, fmt, INK, Key, label, LabeledSlider, Legend, line, OptionGroup, pieces, PlayButtons, polyline, Row, SMALL, Stage, Stats, useRunning, useSimLoop } from '../shared/kit';
 
 const [WIDE, TALL] = [10, 6];
 const H = 1 / 120;
 const SPEED = 2;
 type P = [number, number];
 type Mode = 'you' | 'line' | 'ring';
+/** Distance of the hare from each dog at the start, when the hare runs straight up the field. */
+const GAP = 3.5;
+/** How far the hare gets before a dog that runs straight to the meeting point is there. */
+const straight = (k: number) => (k < 1 ? (GAP * k) / Math.sqrt(1 - k * k) : Infinity);
 interface Hunt {
+  /** The second dog, which works out where to meet the hare; and when it got there. */
+  wise: P;
+  met: number | null;
   dogs: P[];
   hare: P;
   want: P;
@@ -21,9 +28,9 @@ interface Hunt {
 }
 const ring = (n: number): P[] => Array.from({ length: n }, (_, i) => [WIDE / 2 + 2.6 * Math.cos((2 * Math.PI * (i + 0.5)) / n + Math.PI / 2), TALL / 2 + 2.6 * Math.sin((2 * Math.PI * (i + 0.5)) / n + Math.PI / 2)]);
 const fresh = (mode: Mode, n: number): Hunt => {
-  const dogs: P[] = mode === 'ring' ? ring(n) : mode === 'line' ? [[0.7, 0.8]] : [[1, 1]];
-  const hare: P = mode === 'line' ? [4.2, 0.8] : [6.5, 4];
-  return { dogs, hare, want: hare, t: 0, ran: 0, trails: dogs.map((d) => [d]), track: [hare], caught: false };
+  const dogs: P[] = mode === 'ring' ? ring(n) : mode === 'line' ? [[WIDE / 2 - GAP, 0.5]] : [[1, 1]];
+  const hare: P = mode === 'line' ? [WIDE / 2, 0.5] : [6.5, 4];
+  return { wise: [WIDE / 2 + GAP, 0.5], met: null, dogs, hare, want: hare, t: 0, ran: 0, trails: dogs.map((d) => [d]), track: [hare], caught: false };
 };
 function move(q: Hunt, mode: Mode, k: number) {
   if (q.caught) return;
@@ -34,7 +41,14 @@ function move(q: Hunt, mode: Mode, k: number) {
     q.caught = Math.hypot(q.dogs[0][0] - q.dogs[1][0], q.dogs[0][1] - q.dogs[1][1]) < 0.03;
   } else {
     const before = q.hare;
-    if (mode === 'line') q.hare = [q.hare[0], q.hare[1] + k * SPEED * H];
+    if (mode === 'line') {
+      q.hare = [q.hare[0], q.hare[1] + k * SPEED * H];
+      if (q.met === null) {
+        // Without a meeting point to aim at, the second dog can only chase as well.
+        q.wise = chaseStep(q.wise, k < 1 ? [WIDE / 2, 0.5 + straight(k)] : q.hare, SPEED, H);
+        if (k < 1 && q.ran >= straight(k)) q.met = q.t;
+      }
+    }
     else {
       const next = chaseStep(q.hare, q.want, k * SPEED, H);
       q.hare = [clamp(next[0], 0.1, WIDE - 0.1), clamp(next[1], 0.1, TALL - 0.1)];
@@ -82,11 +96,11 @@ export function PursuitDemo() {
   const size = useRef<[number, number]>([360, 216]);
   const spot = (x: number, y: number): P => [clamp(x / scale.current, 0.1, WIDE - 0.1), clamp((size.current[1] - y) / scale.current, 0.1, TALL - 0.1)];
   // Bouguer's formula: how far the hare gets, and the whole curve of the dog.
-  const reach = hareRun(3.5, k);
+  const reach = hareRun(GAP, k);
   const curve = useMemo((): P[] => Array.from({ length: 121 }, (_, i) => {
     const s = 1 - (i / 120) * 0.9999; // distance still to cover, as a share of the first
     const y = k === 1 ? 0.5 * ((s * s - 1) / 2 - Math.log(s)) : 0.5 * ((s ** (1 + k) - 1) / (1 + k) - (s ** (1 - k) - 1) / (1 - k)) ;
-    return [0.7 + 3.5 * (1 - s), 0.8 + 3.5 * y];
+    return [WIDE / 2 - GAP * s, 0.5 + GAP * y];
   }), [k]);
   const lap = 2.6 * 2 * Math.sin(Math.PI / n);
   const meet = lap / (1 - Math.cos((2 * Math.PI) / n));
@@ -121,7 +135,17 @@ export function PursuitDemo() {
             ctx.fillRect(0, 0, w, h);
             if (mode === 'line') {
               polyline(ctx, curve.map(at), INK.exact, 1.6, [6, 5]);
-              if (reach < 8) line(ctx, at([3.95, 0])[0], at([0, 0.8 + reach])[1], at([4.45, 0])[0], at([0, 0.8 + reach])[1], INK.exact, 2);
+              const post = (y: number, name: string, colour: string) => {
+                if (0.5 + y > TALL) return;
+                const [x, py] = at([WIDE / 2, 0.5 + y]);
+                line(ctx, x - 14, py, x + 14, py, colour, 2);
+                label(ctx, name, x + 20, py, colour, 'left', SMALL);
+              };
+              post(reach, 'the chaser is there', INK.path);
+              post(straight(k), 'the planner is there', INK.other);
+              const [a, b] = [at([WIDE / 2 + GAP, 0.5]), at(q.wise)];
+              line(ctx, a[0], a[1], b[0], b[1], INK.other, 2.4);
+              disc(ctx, b[0], b[1], 6.5, INK.other);
             }
             if (mode !== 'ring') polyline(ctx, q.track.map(at), INK.start, 2);
             q.trails.forEach((s, i) => polyline(ctx, s.map(at), mode === 'ring' ? tint[i] : INK.path, 2.4));
@@ -142,7 +166,8 @@ export function PursuitDemo() {
         {mode !== 'ring' && (
           <Legend>
             <Key colour={INK.start}>hare</Key>
-            <Key colour={INK.path}>dog</Key>
+            <Key colour={INK.path}>{mode === 'line' ? 'dog that runs at the hare' : 'dog'}</Key>
+            {mode === 'line' && <Key colour={INK.other}>dog that plans ahead</Key>}
             {mode === 'line' && <Key colour={INK.exact} dashed>Bouguer’s formula</Key>}
           </Legend>
         )}
@@ -157,7 +182,8 @@ export function PursuitDemo() {
         </PlayButtons>
         <Row>
           <Stats>
-            {mode === 'line' && <DemoStat value={Number.isFinite(reach) ? fmt(reach, 2) : 'for ever'} label="the hare gets this far, by the formula" />}
+            {mode === 'line' && <DemoStat value={Number.isFinite(reach) ? fmt(reach, 2) : 'for ever'} label="the hare gets this far before the chaser has it, by the formula" />}
+            {mode === 'line' && <DemoStat value={k < 1 ? fmt(straight(k), 2) : 'for ever'} label="this far before the planner has it" />}
             {mode !== 'ring' && <DemoStat value={fmt(q.ran, 2)} label="run by the hare so far" />}
             {mode === 'you' && <DemoStat value={`${fmt(Math.max(best, q.caught ? q.t : 0), 1)} s`} label="your longest escape" />}
             {mode === 'ring' && <DemoStat value={fmt(meet, 2)} label="each dog runs this far, by the formula" />}
@@ -169,9 +195,9 @@ export function PursuitDemo() {
             ? `Every dog runs at the next one, so the figure keeps its shape while it turns and shrinks. The paths are spirals that wind round the middle infinitely often, and yet each is only ${fmt(meet, 2)} long${n === 4 ? ', exactly one side of the square' : ''}.`
             : mode === 'line'
               ? k < 1
-                ? `The dog always runs straight at the hare and so ends up behind it. It covers ${fmt(1 / k, 2)} times the distance of the hare and catches it after the hare has run ${fmt(reach, 2)}. A dog that ran to where the hare will be would do better.`
+                ? `The dog always runs straight at the hare and so ends up behind it. It covers ${fmt(1 / k, 2)} times the distance of the hare and catches it after the hare has run ${fmt(reach, 2)}. The other dog is no faster. It runs straight to the place where the two can meet, and has the hare after ${fmt(straight(k), 2)}.`
                 : k === 1
-                  ? 'At equal speeds the dog falls in behind the hare and never catches it. The gap shrinks to half of what it was at first, and no further.'
+                  ? 'At equal speeds the dog falls in behind the hare and never catches it. The gap shrinks towards half of what it was at first. There is no place to meet, so planning ahead does not help either.'
                   : 'The hare is faster. The gap closes a little at first and then opens for good.'
               : k >= 1
                 ? 'You are at least as fast as the dog. As long as you do not run into a corner, it cannot catch you.'

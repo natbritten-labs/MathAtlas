@@ -83,7 +83,7 @@ export function TwoSolutionsDemo() {
         <ActionButton onClick={() => setMix([0.2, 0.15])}>A tiny swing</ActionButton>
         <Stats>
           <DemoStat value={`${fmt(c1, 1)}u ${c2 < 0 ? '−' : '+'} ${fmt(Math.abs(c2), 1)}v`} label="the mixture" />
-          <DemoStat value={law === 'spring' ? '0' : fmt(off, 3)} label="largest gap to the true solution" alarming={law === 'pendulum' && off > 0.2} />
+          <DemoStat value={fmt(off, 3)} label="largest gap to the true solution" alarming={law === 'pendulum' && off > 0.2} />
         </Stats>
         <Callout>
           {law === 'spring'

@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { escapeSpeed, JUPITER, jupiterAt, orbitEnergy, speedOf, voyage } from '@/lib/diff-equations/orbits';
 import { ActionButton, BOLD, Callout, chart, clamp, DemoControls, DemoFrame, DemoNote, DemoStat, disc, fmt, INK, Key, label, LabeledSlider, Legend, line, Pair, Panel, PlayButtons, polyline, Row, SMALL, Stage, Stats, trace, useRunning, useSimLoop, type Points } from '../shared/kit';
 
@@ -39,10 +39,31 @@ export function OrbitMechanicsDemo() {
     return [(run.y[i][0] - x) / JUPITER.size, (run.y[i][1] - y) / JUPITER.size];
   });
   const gain = speedOf(at(v.run, Math.min(end, v.when + 0.25))) - speedOf(at(alone.run, Math.min(end, v.when + 0.25)));
-  // Tries many days in turn and stops at the next one with a close, fast, safe flyby.
+  // Tries many days in turn and keeps the one with the fastest safe flyby. The work is cut into short pieces, so that the page stays alive.
+  const [looking, setLooking] = useState<number | null>(null);
+  const job = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(job.current), []);
+  const stop = () => {
+    clearTimeout(job.current);
+    setLooking(null);
+  };
   const search = () => {
+    const work = hunt();
+    const go = () => {
+      const until = performance.now() + 12;
+      let step = work.next();
+      while (!step.done && performance.now() < until) step = work.next();
+      if (step.done) return setLooking(null);
+      setLooking(step.value);
+      job.current = setTimeout(go, 0);
+    };
+    clearTimeout(job.current);
+    go();
+  };
+  function* hunt(): Generator<number, void> {
     let best: [number, number] | null = null;
     for (let k = 1; k <= 720; k++) {
+      yield Math.floor(k / 7.6);
       const d = (day + found * 0.25 + k * 0.5) % 360;
       const r = voyage(speed, tilt * DEG, d * DEG, YEARS, undefined, 1e-6);
       if (r.crashed || r.near > 150) continue;
@@ -53,6 +74,7 @@ export function OrbitMechanicsDemo() {
     // Then closer steps round the best of them.
     let [d0, e0] = best;
     for (let k = -20; k <= 20; k++) {
+      yield 97;
       const d = best[0] + k * 0.05;
       const r = voyage(speed, tilt * DEG, d * DEG, YEARS, undefined, 1e-6);
       if (r.crashed || r.near < 2) continue;
@@ -63,8 +85,9 @@ export function OrbitMechanicsDemo() {
     setFound(found + 1);
     setT(0);
     setRunning(true);
-  };
+  }
   const set = (f: () => void) => {
+    stop();
     f();
     setT(end);
   };
@@ -116,7 +139,8 @@ export function OrbitMechanicsDemo() {
                 polyline(ctx, near.map(([x, y]) => [X(x), Y(y)] as [number, number]), INK.path, 2.6);
                 disc(ctx, X(0), Y(0), Math.max(2.5, u), INK.other);
                 const [px, py] = [(craft[0] - J[0]) / JUPITER.size, (craft[1] - J[1]) / JUPITER.size];
-                disc(ctx, clamp(X(px), 6, w - 6), clamp(Y(py), 6, h - 6), 4, INK.path);
+                if (Math.hypot(px, py) < 1.5 * wide) disc(ctx, X(px), Y(py), 4, INK.path);
+                else label(ctx, now < v.when ? 'The craft is still far away' : 'The craft is far away by now', 12, 16, INK.dim, 'left', SMALL);
                 line(ctx, 14, h - 16, 14 + (wide / 4) * u, h - 16, INK.exact, 2);
                 label(ctx, `${fmt(wide / 4, 0)} radii of Jupiter`, 14, h - 28, INK.dim, 'left', SMALL);
                 const heading = Math.atan2(J[1], J[0]) + Math.PI / 2;
@@ -147,12 +171,12 @@ export function OrbitMechanicsDemo() {
           <Key colour={INK.other} dot>Jupiter</Key>
           <Key colour={INK.warn} dashed>speed needed to leave the Sun</Key>
         </Legend>
-        <LabeledSlider label="Where Jupiter stands at launch: the day you choose" value={day} min={0} max={360} step={0.05} displayValue={`${fmt(day, 2)}°`} onValueChange={(d) => set(() => setDay(d))} />
-        <LabeledSlider label="Speed at launch (the Earth moves at 29.8 km/s)" value={speed} min={36} max={43} step={0.1} displayValue={`${fmt(speed, 1)} km/s`} onValueChange={(d) => set(() => setSpeed(d))} />
+        <LabeledSlider label="Launch day: where Jupiter stands" value={day} min={0} max={360} step={0.05} displayValue={`${fmt(day, 2)}°`} onValueChange={(d) => set(() => setDay(d))} />
+        <LabeledSlider label="Speed at launch" value={speed} min={36} max={43} step={0.1} displayValue={`${fmt(speed, 1)} km/s`} onValueChange={(d) => set(() => setSpeed(d))} />
         <LabeledSlider label="Aim outwards" value={tilt} min={-10} max={25} step={0.5} displayValue={`${fmt(tilt, 1)}°`} onValueChange={(d) => set(() => setTilt(d))} />
         <PlayButtons running={running && t < end} onToggle={() => { if (t >= end) setT(0); setRunning(t >= end || !running); }}>
-          <ActionButton primary onClick={search}>Find a good day</ActionButton>
-          <ActionButton onClick={() => { setSpeed(FIRST.speed); setTilt(FIRST.tilt); setDay(FIRST.day); setT(0); setRunning(true); }}>First flight</ActionButton>
+          <ActionButton primary disabled={looking !== null} onClick={search}>{looking === null ? 'Find a good day' : `Trying days, ${looking}%`}</ActionButton>
+          <ActionButton onClick={() => { stop(); setSpeed(FIRST.speed); setTilt(FIRST.tilt); setDay(FIRST.day); setT(0); setRunning(true); }}>First flight</ActionButton>
         </PlayButtons>
         <Row>
           <Stats>
@@ -173,7 +197,7 @@ export function OrbitMechanicsDemo() {
                   ? `A close pass that ${gain > 0 ? 'speeds the craft up, but not enough to leave' : 'slows it down: it went by in front of Jupiter, and the planet held it back'}. The outcome turns on tiny changes of the day.`
                   : 'Jupiter was somewhere else when the craft crossed its path, so the two hardly noticed each other. Move the day, or let the computer look for one.'}
         </Callout>
-        <DemoNote>Newton’s law of gravitation for the Sun and Jupiter, with Jupiter on a circle and all in one plane, solved with steps that shrink near the planet. The launch leaves out the pull of the Earth. Mariner 10 first used one planet to reach another, in 1974.</DemoNote>
+        <DemoNote>Newton’s law of gravitation for the Sun and Jupiter, with Jupiter on a circle and all in one plane, solved with steps that shrink near the planet. The launch leaves out the pull of the Earth, which itself moves at 29.8 km/s. Mariner 10 first used one planet to reach another, in 1974.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

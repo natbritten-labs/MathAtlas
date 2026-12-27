@@ -123,7 +123,7 @@ export function OrbitYearsDemo() {
           <Key colour={INK.exact} dashed>true orbit</Key>
         </Legend>
         <LabeledSlider label="Times a solver may ask for the Sun’s pull in one year" value={asks} min={60} max={480} step={20} onValueChange={setAsks} />
-        <LabeledSlider label="How stretched the orbit is (eccentricity)" value={e} min={0} max={0.6} step={0.05} displayValue={fmt(e, 2)} onValueChange={setE} />
+        <LabeledSlider label="Eccentricity of the orbit" value={e} min={0} max={0.6} step={0.05} displayValue={fmt(e, 2)} onValueChange={setE} />
         <PlayButtons running={running && !over} onToggle={() => { if (over) world.current = { key, w: fresh(e, asks, 0) }; setRunning(over || !running); }} onReset={() => { world.current = { key, w: fresh(e, asks, 0) }; tick((v) => v + 1); }} />
         <Stats>
           <DemoStat value={fmt(w.t, 0)} label={`years, of ${YEARS}`} />

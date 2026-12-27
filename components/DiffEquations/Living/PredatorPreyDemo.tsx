@@ -140,12 +140,12 @@ export function PredatorPreyDemo() {
           <ActionButton onClick={() => change(() => (s.x = Math.max(0.15, s.x / 2)), 'rabbit')}>Shoot half the rabbits</ActionButton>
           <OptionGroup aria-label="Second picture" options={[{ value: 'time', label: 'Through time' }, { value: 'fiume', label: 'Real fish, 1914–1923' }]} value={view} onValueChange={setView} />
         </Row>
-        <LabeledSlider label="Steady hunting: share of both kinds taken per unit of time" value={hunt} min={0} max={0.6} step={0.02} displayValue={fmt(hunt, 2)} onValueChange={(v) => { setHunt(v); setSaid(null); }} />
+        <LabeledSlider label="Steady hunting, as a share of both" value={hunt} min={0} max={0.6} step={0.02} displayValue={fmt(hunt, 2)} onValueChange={(v) => { setHunt(v); setSaid(null); }} />
         <PlayButtons running={running} onToggle={() => setRunning(!running)} onReset={() => { state.current = start(); setHunt(0); setSaid(null); tick((v) => v + 1); }} />
         <Stats>
           <DemoStat value={`${fmt(middle[0], 1)} thousand`} label="rabbits, averaged over a round" />
           <DemoStat value={`${fmt(middle[1], 1)} thousand`} label="foxes, averaged over a round" />
-          <DemoStat value={`${fmt(1000 * least, least < 0.1 ? 0 : 0)}`} label="fewest animals of one kind on this loop" alarming={least < 0.1} />
+          <DemoStat value={fmt(1000 * least, 0)} label="fewest animals of one kind on this loop" alarming={least < 0.1} />
           <DemoStat value={`${fmt(top, 1)} thousand`} label="most rabbits on this loop" />
         </Stats>
         <Callout>
@@ -159,7 +159,7 @@ export function PredatorPreyDemo() {
                   ? `Hunters now take the same share of both kinds. The result: on average there are more rabbits (${fmt(middle[0], 1)} instead of ${fmt(huntRest(HUNT)[0], 1)} thousand) and fewer foxes (${fmt(middle[1], 1)} instead of ${fmt(huntRest(HUNT)[1], 1)}). This is Volterra’s paradox. It is also why spraying insects can end with more of the pest.`
                   : 'Many rabbits feed many foxes, many foxes leave few rabbits, and then the foxes starve. The path closes exactly, whatever the start. Shoot some foxes at a time when there are many rabbits and watch how far the loop swings out.'}
         </Callout>
-        <DemoNote>x′ = x(1 − h − y/2), y′ = y(x/4 − 3/4 − h), with h for hunting. The loops close because x/4 − (3/4 + h) ln x + y/2 − (1 − h) ln y stays the same. Shares at Fiume after D’Ancona; other things changed in the war years as well.</DemoNote>
+        <DemoNote>x′ = x(1 − h − y/2), y′ = y(x/4 − 3/4 − h), with h for hunting, the share taken per unit of time. The loops close because x/4 − (3/4 + h) ln x + y/2 − (1 − h) ln y stays the same. Shares at Fiume after D’Ancona; other things changed in the war years as well.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

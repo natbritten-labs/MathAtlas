@@ -4,7 +4,7 @@ import { useMemo, useRef, useState } from 'react';
 import { kapitzaHertz, pivotHolds, pivotStep, type Pivot } from '@/lib/diff-equations/balance';
 import { ActionButton, BOLD, Callout, chart, clamp, DemoControls, DemoFrame, DemoNote, DemoStat, disc, fmt, Grip, INK, Key, label, LabeledSlider, layout, Legend, line, Pair, Panel, paste, picture, PlayButtons, Stage, Stats, ToggleButton, trace, useRunning, useSimLoop, type Axes } from '../shared/kit';
 
-const [NX, NY] = [90, 60];
+const [NX, NY] = [72, 48];
 const [FAST, HIGH] = [40, 10];
 const LOSS = 0.8;
 const MAP: Axes = { x: [0, FAST], y: [0, HIGH], xTicks: [0, 10, 20, 30, 40], yTicks: [0, 2, 4, 6, 8, 10], xName: 'shakes per second', yName: 'height of the shaking, cm up and down', left: 30, bottom: 36 };
@@ -21,6 +21,11 @@ export function KapitzaDemo() {
   const p: Pivot = { l: l / 100, a: a / 100, hertz, loss: LOSS };
   const { holds } = pivotHolds(p);
   const needed = kapitzaHertz(p.l, p.a);
+  // The slowest shaking on the map that holds at this height.
+  const from = useMemo(() => {
+    for (let f = 0.5; f <= FAST; f += 0.5) if (pivotHolds({ l: l / 100, a: a / 100, hertz: f, loss: LOSS }).holds) return f;
+    return null;
+  }, [l, a]);
   const map = useMemo(() => picture(NX, NY, (d) => {
     for (let j = 0; j < NY; j++)
       for (let i = 0; i < NX; i++) {
@@ -100,7 +105,7 @@ export function KapitzaDemo() {
           <Key colour={INK.start} dot>your setting</Key>
         </Legend>
         <LabeledSlider label="Shakes per second" value={hertz} min={0} max={FAST} step={0.5} displayValue={fmt(hertz, 1)} onValueChange={setHertz} />
-        <LabeledSlider label="Height of the shaking, up and down from the middle" value={a} min={0} max={HIGH} step={0.1} displayValue={`${fmt(a, 1)} cm`} onValueChange={setA} />
+        <LabeledSlider label="Height of the shaking" value={a} min={0} max={HIGH} step={0.1} displayValue={`${fmt(a, 1)} cm`} onValueChange={setA} />
         <LabeledSlider label="Length of the pendulum" value={l} min={10} max={40} step={1} displayValue={`${l} cm`} onValueChange={(v) => { setL(v); stand(0.5); }} />
         <PlayButtons running={running} onToggle={() => setRunning(!running)}>
           <ActionButton onClick={() => stand(0.5)}>Stand it up, leaning</ActionButton>
@@ -113,9 +118,9 @@ export function KapitzaDemo() {
         <Callout>
           {holds
             ? `At this setting the upright position is stable. Nobody watches the pendulum and nobody corrects it: the shaking is the same whatever it does. ${upright ? 'It has righted itself, or is on the way.' : 'It is hanging down just now, which is stable as well. Stand it up.'}`
-            : a / l > 0.4 && hertz > needed
-              ? 'Too much of a good thing. The shaking is so high, compared with the length, that the pendulum is thrown over in step with it. The green region has an upper edge too.'
-              : `Too slow or too small. The upright pendulum falls${upright ? ', though it may take a moment to leave' : ''}. For this height of shaking you need about ${a > 0 ? fmt(needed, 0) : 'infinitely many'} shakes a second.`}
+            : from !== null && hertz > from
+              ? 'Too much of a good thing. At this height slower shaking would hold, but this one throws the pendulum over in step with it. The green region has an upper edge too.'
+              : `Too slow or too small. The upright pendulum falls${upright ? ', though it may take a moment to leave' : ''}. ${from !== null ? `At this height it takes about ${fmt(from, 0)} shakes a second.` : `At this height no speed on the map is enough.`}`}
         </Callout>
         <DemoNote>θ″ = (g − aω² cos ωt) sin θ / l − {LOSS} θ′. The map is worked out from the equation for small leans: over one shake both multipliers must be smaller than 1. At normal speed a screen shows too few pictures to catch every shake, hence the blur.</DemoNote>
       </DemoControls>

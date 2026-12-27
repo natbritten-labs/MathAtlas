@@ -86,7 +86,7 @@ export function DialTheNoteDemo() {
           <Key colour={INK.warn} dot>misses the far end</Key>
           <Key colour={INK.good} dot>notes that fit</Key>
         </Legend>
-        <LabeledSlider label="Dial: pitch, with 1 for the ground tone of an even string" value={dial} min={0.2} max={5} step={0.002} displayValue={`${fmt(dial, 2)} (${fmt(BASE * dial, 0)} Hz)`} onValueChange={setDial} />
+        <LabeledSlider label="Dial: pitch of the note" value={dial} min={0.2} max={5} step={0.002} displayValue={`${fmt(dial, 2)} (${fmt(BASE * dial, 0)} Hz)`} onValueChange={setDial} />
         <Row>
           {own.slice(0, 4).map((v, k) => <ActionButton key={k} onClick={() => setDial(clamp(v, 0.2, 5))} disabled={v > 5}>Note {k + 1}</ActionButton>)}
           {SHAPES.map((s) => <ActionButton key={s.name} onClick={() => setRho(sample(s.f, N))}>{s.name}</ActionButton>)}
@@ -102,7 +102,7 @@ export function DialTheNoteDemo() {
             ? `This is note ${near.k + 1}. The far end comes out at zero, so the string can be tied down there. Between its ends it crosses the middle line ${near.k === 0 ? 'nowhere' : near.k === 1 ? 'once' : `${near.k} times`}, and that is so for every string, however you draw it.`
             : `The string starts at zero on one end and obeys its law, but at this pitch the other end misses. Turn the dial. ${dial < own[0] ? 'You are below the lowest note.' : `You are ${dial > own[4] ? 'above note 5' : `between notes ${own.filter((v) => v < dial).length} and ${own.filter((v) => v < dial).length + 1}`}.`}`}
         </Callout>
-        <DemoNote>y″ = −λ ρ(x) y with y = 0 at both ends. The pitch goes with the square root of λ. The string is shot from one end, just like a throw, and the dial plays the part of the angle.</DemoNote>
+        <DemoNote>y″ = −λ ρ(x) y with y = 0 at both ends. The pitch goes with the square root of λ, and the dial shows 1 at the lowest note of an even string. The string is shot from one end, just like a throw, and the dial plays the part of the angle.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

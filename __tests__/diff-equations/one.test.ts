@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { bestCatch, CENSUS, curve1, emptyAfter, escapeTime, fallDistance, fallSpeed, fitLogistic, gap, harvestRests, leak, logistic, picard, powerLaw, remaining, remainingSteady, separate, stillPoints, YEAST } from '@/lib/diff-equations/one';
-import { abs, criticalCrowd, denHartog, drive, freeMotion, makeTower, pushed, response, settleTime, shake, swayGrowth, swings, withDamper } from '@/lib/diff-equations/shake';
+import { abs, bestBall, criticalCrowd, denHartog, drive, freeMotion, makeTower, pushed, response, settleTime, shake, swayGrowth, swings, withDamper, worstSway } from '@/lib/diff-equations/shake';
 import { adaptive } from '@/lib/diff-equations/solve';
 
 describe('laws for one number', () => {
@@ -80,6 +80,19 @@ describe('laws for one number', () => {
   });
 });
 describe('things that shake', () => {
+  it('drives the whole road even at walking pace', () => {
+    const ride = drive(new Float64Array(301), 0.2, 10 / 3.6, 20000, 1500);
+    expect((ride.road.length - 1) * ride.dt * (10 / 3.6)).toBeGreaterThan(59.9);
+  });
+  it('finds a setting of the ball at least as good as Den Hartog’s, and a true minimum', () => {
+    for (const mu of [0.002, 0.01, 0.05]) {
+      const best = bestBall(mu, 0.01);
+      const d = denHartog(mu);
+      expect(best.peak).toBeLessThanOrEqual(worstSway(mu, d.tune, d.share, 0.01));
+      expect(best.peak).toBeGreaterThan(0.97 * worstSway(mu, d.tune, d.share, 0.01));
+      for (const [a, b] of [[0.005, 0], [-0.005, 0], [0, 0.01], [0, -0.01]]) expect(worstSway(mu, best.tune + a, best.share + b, 0.01)).toBeGreaterThan(best.peak);
+    }
+  });
   it('free motion matches the solver on both sides of critical damping', () => {
     for (const a of [0, 0.3, 1, 1.0000001, 2.5, -0.2]) {
       const s = adaptive((_t, y, o) => { o[0] = y[1]; o[1] = -2 * a * y[1] - y[0]; }, 0, [1, -0.4], 5, { tol: 1e-11 }).y.at(-1)!;

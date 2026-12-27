@@ -136,7 +136,7 @@ export function GeneSwitchDemo() {
           <ActionButton primary onClick={() => { c0.b = c0.t + PULSE; c0.a = -1; setRunning(true); }}>Pulse for red</ActionButton>
         </Row>
         <LabeledSlider label="Strength of both genes" value={a} min={1} max={8} step={0.1} displayValue={fmt(a, 1)} onValueChange={setA} />
-        <LabeledSlider label="Teamwork: how sharply a protein blocks the other gene" value={n} min={1} max={4} step={0.1} displayValue={fmt(n, 1)} onValueChange={setN} />
+        <LabeledSlider label="Teamwork: how sharply a protein blocks" value={n} min={1} max={4} step={0.1} displayValue={fmt(n, 1)} onValueChange={setN} />
         <PlayButtons running={running} onToggle={() => setRunning(!running)} onReset={() => { cell.current = fresh(); setA(4); setN(2.5); tick((v) => v + 1); }} />
         <Stats>
           <DemoStat value={fmt(c0.x, 2)} label="green protein now" />
@@ -150,7 +150,7 @@ export function GeneSwitchDemo() {
               ? `Two curves, three crossings: two states that last and a saddle between them. The cell now glows ${on} and will stay so. It remembers the last pulse although nothing of the chemical is left.`
               : 'Now the two curves cross only once. Whatever you do to the cell, it comes back to the same mixture. To remember, it needs stronger genes or sharper blocking.'}
         </Callout>
-        <DemoNote>x′ = a/(1 + yⁿ) − x, y′ = a/(1 + xⁿ) − y. Timothy Gardner, Charles Cantor and James Collins built such a switch into E. coli bacteria in 2000. A chemical flipped it one way and a chemical or warmth the other way.</DemoNote>
+        <DemoNote>x′ = a/(1 + y<sup>n</sup>) − x, y′ = a/(1 + x<sup>n</sup>) − y. Timothy Gardner, Charles Cantor and James Collins built such a switch into E. coli bacteria in 2000. A chemical flipped it one way and a chemical or warmth the other way.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

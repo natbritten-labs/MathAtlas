@@ -106,7 +106,7 @@ export function StiffnessDemo() {
         </Stats>
         <Callout>
           {wild
-            ? `One step multiplies an error by ${fmt(factor, 2)}, so errors grow and flip from side to side. The true solution is smooth and dull, and still ${m.name} needs at least ${need} steps, only to stay calm.`
+            ? `One step multiplies an error by ${fmt(factor, 2)}, so errors grow${factor < 0 ? ' and flip from side to side' : ' from step to step'}. The true solution is smooth and dull, and still ${m.name} needs at least ${need} steps, only to stay calm.`
             : m.implicit
               ? id === 'back'
                 ? `Backward Euler looks at the rate at the end of the step, so it has to solve an equation each time. In return it stays calm with any step. ${n < 25 ? `Here it gets by with ${n} steps.` : 'Try only 12 steps.'}`
@@ -114,7 +114,7 @@ export function StiffnessDemo() {
                   ? `The trapezoid rule never blows up, but here each step flips an error over and keeps ${fmt(-100 * factor, 0)} per cent of it. The fast part dies slowly, with a wobble that is not in the true solution.`
                   : 'The trapezoid rule is calm and more exact than backward Euler. Take few steps and a large k to find its weakness.'
               : factor < 0
-                ? `Calm, but only just: each step flips an error and keeps ${fmt(-100 * factor, 0)} per cent of it. The step is ruled by the fast pull and not by the slow curve that you want to follow. That is what stiff means.`
+                ? `${factor < -0.6 ? 'Calm, but only just: each' : 'Calm, but not smooth: each'} step flips an error and keeps ${fmt(-100 * factor, 0)} per cent of it. The step is ruled by the fast pull and not by the slow curve that you want to follow. That is what stiff means.`
                 : 'The steps are short enough for the fast pull, and the solver is calm. Raise k, or take fewer steps, and watch the dot leave the green region.'}
         </Callout>
         <DemoNote>y′ = −k(y − cos t), y(0) = 1.8. On this equation the difference between two runs of the same solver is multiplied by one fixed number at each step. Chemistry, circuits and weather models are full of such equations. The name was used by Charles Curtiss and Joseph Hirschfelder in 1952.</DemoNote>

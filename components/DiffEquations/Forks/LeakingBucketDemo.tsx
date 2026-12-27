@@ -85,7 +85,7 @@ export function LeakingBucketDemo() {
           <Key colour={INK.other}>other pasts</Key>
         </Legend>
         <OptionGroup aria-label="How the water gets out" options={[{ value: 'hole', label: 'An open hole' }, { value: 'plug', label: 'A plug that seeps' }]} value={way} onValueChange={setWay} />
-        <LabeledSlider label="The bucket was unplugged, 20 cm full, this long ago" value={ago} min={0} max={BACK} step={0.5} displayValue={`${fmt(ago, 1)} min`} onValueChange={(v) => { setAgo(v); setTime(0); setRunning(false); }} />
+        <LabeledSlider label="Unplugged, 20 cm full, this long ago" value={ago} min={0} max={BACK} step={0.5} displayValue={`${fmt(ago, 1)} min`} onValueChange={(v) => { setAgo(v); setTime(0); setRunning(false); }} />
         <LabeledSlider label="Radius of the hole" value={hole} min={2} max={5} step={0.5} displayValue={`${fmt(hole, 1)} mm`} onValueChange={setHole} />
         <PlayButtons running={running} onToggle={() => { if (!running && time >= 0) setTime(-BACK); setRunning(!running); }} onReset={() => { setTime(0); setRunning(false); }} resetLabel="Back to now" />
         <Stats>

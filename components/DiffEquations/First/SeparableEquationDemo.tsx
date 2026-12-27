@@ -143,7 +143,7 @@ export function SeparableEquationDemo() {
                 ? s.end === 'upright'
                   ? `At x ≈ ${fmt(here, 2)} the area in y is used up: g changes sign at y ≈ ${fmt(y, 2)}. There the solution stands upright and cannot go on as a function of x.`
                   : `Beyond x ≈ ${fmt(here, 2)} the solution leaves the picture. To see whether it becomes infinite, ask if the area under g up to infinity is finite.`
-                : `Go along x, and the amber area changes to ${fmt(area, 2)}. Now move y until the cyan area is the same. That gives y = ${fmt(y, 2)}, one point of the solution. No area may go to waste.`}
+                : `Go along x, and the amber area changes to ${fmt(area, 2)}. Now move y until the cyan area is the same. That gives y = ${fmt(y, 2)}, one point of the solution.`}
         </Callout>
         <DemoNote>The equation is y′ = ({fText}) / ({gText}). Areas below the axis count as negative, and so do areas swept backwards. Areas are added up from thin strips. Type * for times and ^ for powers.</DemoNote>
       </DemoControls>

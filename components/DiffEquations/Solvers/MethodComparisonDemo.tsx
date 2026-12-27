@@ -130,7 +130,7 @@ export function MethodComparisonDemo() {
                   : 'The push has sharp corners. There the higher orders lose their promise, and their lines run flatter and less evenly.'
             }`}
         </Callout>
-        <DemoNote>A question means: one evaluation of the rate of change. Solvers with fixed steps use as many equal steps as the number allows. Below about 10⁻¹³ the rounding of the computer’s own numbers takes over.</DemoNote>
+        <DemoNote>A question means: one evaluation of the rate of change. Solvers with fixed steps use as many equal steps as the number allows. Below about 10<sup>−13</sup> the rounding of the computer’s own numbers takes over.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

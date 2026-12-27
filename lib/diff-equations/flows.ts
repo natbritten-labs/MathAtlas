@@ -93,7 +93,7 @@ export function epidemic(R0: number, sick: number, contact: (day: number) => num
   }
   return out;
 }
-/** Share that has had it when an epidemic without measures is over: the root of z = 1 − s₀ e^{−R₀ z}. */
+/** Share that has had it when an epidemic without measures is over: the root of z = s₀(1 − e^{−R₀ z}) above zero, where s₀ could catch it at first. */
 export function finalSize(R0: number, s0 = 1): number {
   if (R0 * s0 <= 1 + 1e-9) return 0;
   return bisect((z) => 1 - s0 * Math.exp(-R0 * z) - z - (1 - s0), 1e-9, 1);

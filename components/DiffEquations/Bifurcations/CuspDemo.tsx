@@ -56,6 +56,14 @@ const FENCE = Array.from({ length: 81 }, (_, i) => {
   const b = B1 * s * s;
   return [Math.sign(s) * edge(b), b] as const;
 });
+const KEPT = 420;
+const line3 = new Float32Array(3 * KEPT);
+/** The trail as a line that always has the same number of points, so that the scene can keep one buffer for it. */
+function thread(trail: readonly number[], here: readonly [number, number, number]): Float32Array {
+  const n = trail.length / 3;
+  for (let i = 0; i < KEPT; i++) for (let k = 0; k < 3; k++) line3[3 * i + k] = n ? trail[3 * Math.min(i, n - 1) + k] : here[k];
+  return line3;
+}
 type Tour = 'edge' | 'round' | null;
 /** A folded surface of rest points over two settings: smooth walks can end in a jump, and the way back is another way. */
 export function CuspDemo() {
@@ -68,7 +76,8 @@ export function CuspDemo() {
   const clock = useRef(0);
   const s = useRef({ x: -1, trail: [] as number[], jumps: 0, last: 0 });
   const { model, colours } = useMemo(sheet, []);
-  const painted = useRef(false);
+  const painted = useRef(0);
+  const [drawn, setDrawn] = useState(false);
   const now = useRef({ a, b });
   now.current = { a, b };
   useSimLoop((dt) => {
@@ -90,7 +99,7 @@ export function CuspDemo() {
       me.last = 0.8;
     }
     if (dt > 0) me.trail.push(...place(p, q, me.x));
-    if (me.trail.length > 3 * 420) me.trail.splice(0, 3);
+    if (me.trail.length > 3 * KEPT) me.trail.splice(0, 3);
     tick((v) => (v + 1) % 1e6);
   }, running, box);
   const x = s.current.x;
@@ -121,15 +130,18 @@ export function CuspDemo() {
           view={[-1.2, 0.42]}
           knobSize={0.075}
           move={(_p, c) => {
-            if (!painted.current || c[0] !== colours[0]) c.set(colours);
-            painted.current = true;
+            if (c[0] !== colours[0]) c.set(colours);
+            // The second call means that a first picture is on the screen.
+            if (++painted.current === 2) setDrawn(true);
           }}
           knobs={() => [place(now.current.a, now.current.b, s.current.x)]}
           threads={() => [
             { points: ring, colour: INK.exact },
-            ...(s.current.trail.length > 6 ? [{ points: s.current.trail, colour: INK.start }] : []),
+            { points: thread(s.current.trail, place(now.current.a, now.current.b, s.current.x)), colour: INK.start },
           ]}
-        />
+        >
+          {!drawn && <p className="pointer-events-none absolute inset-0 flex items-center justify-center p-6 text-center text-sm text-slate-300">Drawing the folded surface. The two pictures below show the same thing.</p>}
+        </Surface3D>
         <Pair>
           <Panel title="The two settings. Drag the point">
             <Stage

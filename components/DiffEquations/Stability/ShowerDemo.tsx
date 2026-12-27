@@ -167,7 +167,7 @@ export function ShowerDemo() {
         </Legend>
         <OptionGroup aria-label="Who turns the tap" options={[{ value: 'rule', label: 'A rule turns the tap' }, { value: 'you', label: 'You turn it' }]} value={who} onValueChange={(v) => { setWho(v); setHand(Math.round(tap)); }} />
         {who === 'rule' ? (
-          <LabeledSlider label="Eagerness k: how fast the tap is turned for each degree" value={k} min={0.05} max={1.5} step={0.01} displayValue={`${fmt(k, 2)}/s`} onValueChange={setK} />
+          <LabeledSlider label="Eagerness k of the rule" value={k} min={0.05} max={1.5} step={0.01} displayValue={`${fmt(k, 2)}/s`} onValueChange={setK} />
         ) : (
           <LabeledSlider label="Your tap" value={hand} min={COLD} max={HOT} step={1} displayValue={`${hand} °C`} onValueChange={setHand} />
         )}
@@ -175,7 +175,7 @@ export function ShowerDemo() {
         <PlayButtons running={running} onToggle={() => setRunning(!running)} />
         <Row>
           <ActionButton primary onClick={() => { for (let i = 1; i <= 1 / H; i++) p[p.length - i] = clamp(p[p.length - i] - 15, COLD - GOAL, HOT - GOAL); tick((v) => v + 1); }}>A gush of cold water</ActionButton>
-          <ActionButton onClick={() => { setWho('rule'); setK(Number((1 / Math.E / delay).toFixed(2))); }}>As fast as possible without swinging</ActionButton>
+          <ActionButton onClick={() => { setWho('rule'); setK(Math.min(1.5, Math.floor(100 / Math.E / delay) / 100)); }}>As fast as possible without swinging</ActionButton>
         </Row>
         <Stats>
           <DemoStat value={`${fmt(worst, 1)} °C`} label="largest error at your skin in the last 10 s" />
@@ -191,7 +191,7 @@ export function ShowerDemo() {
                 ? `It overshoots and swings, but each swing is smaller. The error shrinks to a tenth in about ${fmt(Math.log(10) / -fade, 0)} seconds. A less eager rule would not swing at all.`
                 : 'Calm: this rule brings the water to the right warmth without swinging. The delay is still there, but the tap moves slowly enough for the news to arrive.'}
         </Callout>
-        <DemoNote>e′(t) = −k·e(t − τ), where e is how much too warm the water is and τ is the delay. The tap stops at {COLD} and at {HOT} °C.</DemoNote>
+        <DemoNote>e′(t) = −k·e(t − τ), where e is how much too warm the water is and τ is the delay. The eagerness k is how fast the tap is turned for each degree. The tap stops at {COLD} and at {HOT} °C.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

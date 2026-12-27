@@ -20,11 +20,13 @@ interface World {
   lost: number[];
 }
 /** Extinction is settled once either kind is gone. */
+const perDot = (unit: number) => Math.max(2, unit / 5);
 const gone = (h: Herd) => !h.rabbits || !h.foxes;
 const fresh = (unit: number, seed: number): World => {
   const [x, y] = [huntRest(HUNT)[0] * 1.5, huntRest(HUNT)[1]];
   const w: World = { herds: Array.from({ length: FIELDS }, () => ({ rabbits: Math.round(x * unit), foxes: Math.round(y * unit), time: 0 })), t: 0, x, y, log: [[0, x, y, x, y]], random: lottery(seed), lost: [] };
-  while (w.t < 14) advance(w, unit, 0.05);
+  // Large fields cost more to follow, so they start with a shorter past.
+  while (w.t < Math.min(14, 280 / unit)) advance(w, unit, 0.05);
   return w;
 };
 function advance(w: World, unit: number, dt: number) {
@@ -62,7 +64,7 @@ export function IndividualsDemo() {
     <DemoFrame>
       <div ref={box}>
         <Pair>
-          <Panel title={`${FIELDS} fields, all started alike. One dot for every ${unit > 40 ? `${unit / 20} animals` : 'animal or two'}`}>
+          <Panel title={`${FIELDS} fields, all started alike. One dot for every ${perDot(unit)} animals`}>
             <Stage
               label={`${FIELDS} fields, ${lost} of which have lost one of the two kinds`}
               height={(cw) => clamp(cw * 0.78, 270, 340)}
@@ -76,7 +78,7 @@ export function IndividualsDemo() {
                   const dead = gone(g);
                   ctx.fillStyle = dead ? 'rgba(251, 113, 133, 0.2)' : 'rgba(74, 222, 128, 0.10)';
                   ctx.fillRect(x + 1.5, y + 1.5, fw - 3, fh - 3);
-                  const per = Math.max(2, unit / 5);
+                  const per = perDot(unit);
                   const [r, f] = [Math.min(60, Math.ceil(g.rabbits / per)), Math.min(60, Math.ceil(g.foxes / per))];
                   for (let k = 0; k < r; k++) disc(ctx, x + 5 + place() * (fw - 10), y + 5 + place() * (fh - 10), 1.5, INK.start);
                   for (let k = 0; k < f; k++) disc(ctx, x + 5 + place() * (fw - 10), y + 5 + place() * (fh - 10), 1.7, INK.other);

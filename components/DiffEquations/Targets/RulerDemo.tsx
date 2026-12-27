@@ -73,7 +73,7 @@ export function RulerDemo() {
           <Key colour={INK.good}>straight and safe</Key>
           <Key colour={INK.warn} dashed>straight but ready to jump</Key>
         </Legend>
-        <LabeledSlider label="Load" value={load} min={0} max={10} step={0.01} displayValue={`${fmt(load, 2)} × Euler’s = ${fmt(load * newton, 1)} N`} onValueChange={setLoad} />
+        <LabeledSlider label={`Load, now ${fmt(load, 2)} times Euler’s`} value={load} min={0} max={10} step={0.01} displayValue={`${fmt(load * newton, 1)} N`} onValueChange={setLoad} />
         <OptionGroup aria-label="Shape shown" options={[{ value: '0', label: 'Straight' }, { value: '1', label: 'One arch' }, { value: '2', label: 'Two arches' }, { value: '3', label: 'Three arches' }]} value={shape} onValueChange={setShape} />
         <LabeledSlider label="Length of the ruler" value={length} min={10} max={100} step={1} displayValue={`${length} cm`} onValueChange={setLength} />
         <Stats>

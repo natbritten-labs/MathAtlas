@@ -27,7 +27,7 @@ export function DrawnRoadDemo() {
   const ride = useMemo(() => drive(road, DX, speed / 3.6, stiff * 1000, damp * 1000), [road, speed, stiff, damp]);
   const n = ride.road.length;
   const last = (n - 1) * ride.dt;
-  // Slowed down so that the eye can follow: the whole road takes about eight seconds.
+  // Slowed down if need be, so that the eye can follow: the whole road takes at least six seconds.
   useSimLoop((dt) => setAt((v) => (v >= 1 ? 0 : Math.min(1, v + dt / Math.max(6, last)))), running, box);
   const i = Math.min(n - 1, Math.floor(at * (n - 1)));
   const x = (i / (n - 1)) * LENGTH;
@@ -151,7 +151,7 @@ export function DrawnRoadDemo() {
                 ? 'The damper is so strong that it passes every small bump on to you. Too much of it is as uncomfortable as too little.'
                 : `The car hangs on its spring at ${fmt(hertz, 1)} swings a second. Slow waves of the road lift it with them. Fast ones are swallowed by the wheel. The damper decides how soon a swing is over.`}
         </Callout>
-        <DemoNote>One quarter of a car: 300 kg of body, 40 kg of wheel, a tyre of 180 kN/m that can push but not pull. These are common textbook values. The film runs slower than the real drive.</DemoNote>
+        <DemoNote>One quarter of a car: 300 kg of body, 40 kg of wheel, a tyre of 180 kN/m that can push but not pull. These are common textbook values. The film takes at least six seconds for the road, so a fast drive is slowed down.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

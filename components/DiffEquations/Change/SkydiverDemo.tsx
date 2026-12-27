@@ -156,7 +156,7 @@ export function SkydiverDemo() {
           <ActionButton primary disabled={open || done} onClick={() => setPull(t)}>Pull the parachute</ActionButton>
           <ActionButton onClick={again}>Jump again</ActionButton>
         </PlayButtons>
-        <LabeledSlider label="Top speed of the body in free fall (flat: about 55 m/s, head down: about 80 m/s)" value={limit} min={45} max={90} step={1} displayValue={`${limit} m/s`} onValueChange={(s) => { setLimit(s); setPull(null); setNow(11); }} />
+        <LabeledSlider label="Top speed of the body in free fall" value={limit} min={45} max={90} step={1} displayValue={`${limit} m/s`} onValueChange={(s) => { setLimit(s); setPull(null); setNow(11); }} />
         <Stats>
           <DemoStat value={`${fmt(v, 1)} m/s`} label="speed now" />
           <DemoStat value={`${fmt(y, 0)} m`} label="height" />
@@ -172,7 +172,7 @@ export function SkydiverDemo() {
                 ? `Drag has caught up with weight, so the speed stays near ${limit} m/s although nothing has stopped pulling. Pull the parachute: the same law, with one number changed, picks a new speed.`
                 : `Still speeding up, but by less and less. The law says how fast the speed changes at each moment, and from that alone the whole curve follows. It is heading for ${limit} m/s.`}
         </Callout>
-        <DemoNote>v′ = g(1 − (v/V)²), with V the speed at which drag equals weight. The canopy takes {OPENING} seconds to open fully. The picture leaves out that air is thinner higher up. Under the open canopy time runs faster. If you do nothing, an automatic device opens at {AUTO} m.</DemoNote>
+        <DemoNote>v′ = g(1 − (v/V)²), with V the speed at which drag equals weight, about 55 m/s lying flat and about 80 m/s head down. The canopy takes {OPENING} seconds to open fully. The picture leaves out that air is thinner higher up. Under the open canopy time runs faster. If you do nothing, an automatic device opens at {AUTO} m.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

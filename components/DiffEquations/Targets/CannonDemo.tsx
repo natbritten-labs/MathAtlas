@@ -110,13 +110,15 @@ export function CannonDemo() {
           <DemoStat value={String(found.length)} label="angles that hit exactly" />
         </Stats>
         <Callout>
-          {found.length === 0
+          {found.length === 0 && hit
+            ? 'No angle reaches the target exactly, but this throw lands within half a metre of it. Move the target a little further away, and no throw will come near.'
+            : found.length === 0
             ? 'No angle reaches this target. A problem with a condition at the far end can have no answer at all, although every throw taken by itself is perfectly determined.'
             : hit
               ? `A hit. ${found.length > 1 ? `There are ${found.length} angles that do it, a flat one and a steep one${found.length > 2 ? ', and more' : ''}. The law and the target together do not settle which.` : 'Here it is the only angle that does it.'}`
               : `The law tells you where each throw ends, not how to throw. So you try, look at the miss and correct. ${drag > 0 ? 'With drag and wind no simple formula for the angle exists, and a computer does the same as you.' : 'Without drag, the flight is a parabola.'}`}
         </Callout>
-        <DemoNote>Drag grows with the square of the speed through the air. For a tennis ball it is roughly 0.013 per metre. The button draws a straight line through the last two misses to find the next angle.</DemoNote>
+        <DemoNote>Drag grows with the square of the speed through the air. For a tennis ball it is roughly 0.02 per metre. The button draws a straight line through the last two misses to find the next angle.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

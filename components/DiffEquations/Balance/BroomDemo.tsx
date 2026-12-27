@@ -198,7 +198,9 @@ export function BroomDemo() {
         <Callout>
           {mode === 'hand'
             ? `Move the cart under the way the broom is falling. ${L < 0.8 ? 'A short broom falls so fast that your hand is late. Try a longer one: it is easier, not harder.' : L > 1.7 ? 'A long broom falls slowly and gives you time to answer.' : 'A small lean grows e-fold in about a quarter of a second, which is close to a human reaction time. Try a much shorter and a much longer broom.'}`
-            : worst >= 0
+            : Math.abs(worst) < 1e-6
+              ? 'An eigenvalue lies exactly on the line, so a small lean does not fade. In theory the broom goes on swaying, and in practice this rule has no margin at all. Drag the amber point into the green half.'
+            : worst > 0
               ? 'At least one eigenvalue lies in the red half, so some small lean grows and the balance is lost sooner or later. Drag the amber point back over the line.'
               : delayTight > 0.3
                 ? `All four eigenvalues are in the green half, but they were worked out for a rule that sees at once. This one sees ${late} milliseconds late, while a lean grows e-fold in ${fmt(1000 / falls, 0)}. ${w0.fallen ? 'It has lost the broom.' : 'Watch whether it can keep up.'}`

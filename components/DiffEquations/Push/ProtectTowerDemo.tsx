@@ -1,7 +1,7 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import { denHartog, pushed } from '@/lib/diff-equations/shake';
+import { useMemo, useRef, useState } from 'react';
+import { bestBall, denHartog, pushed, worstSway } from '@/lib/diff-equations/shake';
 import { ActionButton, BOLD, Callout, chart, clamp, DemoControls, DemoFrame, DemoNote, DemoStat, disc, fmt, ground, INK, Key, label, LabeledSlider, Legend, line, Pair, Panel, pieces, PlayButtons, Stage, Stats, ToggleButton, trace, useRunning, useSimLoop } from '../shared/kit';
 
 const OWN = 0.01;
@@ -24,7 +24,8 @@ export function ProtectTowerDemo() {
   const m = mu / 100;
   const z = share / 100;
   const amp = (f: number) => (locked ? pushed(f, 0, 1, 0, OWN) : pushed(f, m, tune, z, OWN));
-  const best = denHartog(m);
+  const hartog = denHartog(m);
+  const best = useMemo(() => bestBall(m, OWN), [m]);
   const step = () => {
     const q = s.current;
     // Time in units of the tower's own swing; the push is scaled so that a still push would move it by 1.
@@ -54,7 +55,7 @@ export function ProtectTowerDemo() {
   if (!s.current.t) for (let i = 0; i < 2400; i++) step();
   const now = amp(beat);
   const bare = pushed(beat, 0, 1, 0, OWN);
-  const peak = Math.max(...trace(amp, 0.7, 1.3, 300).map((p) => p[1]));
+  const peak = locked ? worstSway(0, 1, 0, OWN) : worstSway(m, tune, z, OWN);
   // A still push of the same strength moves the top by 2 cm in this picture.
   const cm = (v: number) => 2 * v;
   const good = peak < best.peak * 1.08;
@@ -119,12 +120,12 @@ export function ProtectTowerDemo() {
           <Key colour={INK.good} dashed>lowest peak possible with this ball</Key>
           <Key colour={INK.other}>rhythm of the wind</Key>
         </Legend>
-        <LabeledSlider label="Rhythm of the gusts, against the tower’s own" value={beat} min={0.7} max={1.3} step={0.01} displayValue={fmt(beat, 2)} onValueChange={setBeat} />
-        <LabeledSlider label="Mass of the ball, against the swaying mass of the tower" value={mu} min={0.2} max={5} step={0.1} displayValue={`${fmt(mu, 1)}%`} onValueChange={setMu} />
-        <LabeledSlider label="Rhythm of the ball, against the tower’s own" value={tune} min={0.8} max={1.2} step={0.005} displayValue={fmt(tune, 3)} onValueChange={setTune} />
+        <LabeledSlider label="Rhythm of the gusts ÷ the tower’s own" value={beat} min={0.7} max={1.3} step={0.01} displayValue={fmt(beat, 2)} onValueChange={setBeat} />
+        <LabeledSlider label="Mass of the ball ÷ mass of the tower" value={mu} min={0.2} max={5} step={0.1} displayValue={`${fmt(mu, 1)}%`} onValueChange={setMu} />
+        <LabeledSlider label="Rhythm of the ball ÷ the tower’s own" value={tune} min={0.8} max={1.2} step={0.005} displayValue={fmt(tune, 3)} onValueChange={setTune} />
         <LabeledSlider label="Damping of the ball" value={share} min={0} max={30} step={0.5} displayValue={`${fmt(share, 1)}%`} onValueChange={setShare} />
         <PlayButtons running={running} onToggle={() => setRunning(!running)}>
-          <ActionButton primary onClick={() => { setLocked(false); setTune(Math.round(best.tune * 200) / 200); setShare(Math.round(best.share * 200) / 2); }}>Den Hartog’s setting</ActionButton>
+          <ActionButton primary onClick={() => { setLocked(false); setTune(Math.round(hartog.tune * 200) / 200); setShare(Math.round(hartog.share * 200) / 2); }}>Den Hartog’s setting</ActionButton>
           <ToggleButton pressed={locked} onPressedChange={setLocked} aria-label="Lock the ball">Lock the ball</ToggleButton>
         </PlayButtons>
         <Stats>
@@ -143,7 +144,7 @@ export function ProtectTowerDemo() {
                   ? 'At this rhythm the ball makes things worse. A second swing brings a second resonance with it.'
                   : `The worst sway is still ${fmt(cm(peak), 0)} centimetres, and ${fmt(cm(best.peak), 0)} is possible with this ball. Its rhythm must be a little below the tower’s, and its damping neither weak nor strong.`}
         </Callout>
-        <DemoNote>The tower has 1 per cent damping of its own and swings once in 6.8 seconds; the film runs {FAST} times as fast. Den Hartog’s setting is best for a tower without any damping, which this one nearly is.</DemoNote>
+        <DemoNote>The mass of the ball is compared with the mass that takes part in the sway. The tower has 1 per cent damping of its own and swings once in 6.8 seconds; the film runs {FAST} times as fast. Den Hartog’s setting is best for a tower without any damping, which this one nearly is.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

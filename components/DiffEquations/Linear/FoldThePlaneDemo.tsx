@@ -135,7 +135,9 @@ export function FoldThePlaneDemo() {
         <Legend>
           <Key colour={INK.start} dashed>the fish at time 0</Key>
           <Key colour={INK.path}>the fish now</Key>
-          {lines.length ? <><Key colour={INK.good} dashed>shrinks along this line</Key><Key colour={INK.warn} dashed>grows along this one</Key></> : null}
+          {lines.some((q) => q[2] < 0) && <Key colour={INK.good} dashed>shrinks along this line</Key>}
+          {lines.some((q) => q[2] > 0) && <Key colour={INK.warn} dashed>grows along this line</Key>}
+          {lines.some((q) => q[2] === 0) && <Key colour={INK.exact} dashed>stands still along this line</Key>}
         </Legend>
         <Row>{PRESETS.map((p) => <ActionButton key={p.name} onClick={() => setM(p.m)}>{p.name}</ActionButton>)}</Row>
         <Sliders>
@@ -152,7 +154,9 @@ export function FoldThePlaneDemo() {
           {n.kind === 'centre'
             ? 'Exactly on the border between spirals in and spirals out. Every path closes, and the area never changes. The smallest change of the trace destroys this.'
             : n.kind === 'degenerate'
-              ? 'The determinant is zero, so at least one eigenvalue is zero too: along some line nothing moves at all. A small change turns this into a saddle or into a node.'
+              ? m.every((v) => v === 0)
+                ? 'All four numbers are zero, and nothing moves at all.'
+                : `The determinant is zero, so at least one eigenvalue is zero too: along some line nothing moves at all. ${stir ? 'A small change turns this into a saddle or into a node.' : 'The trace is zero as well. This is the corner of the map where all regions meet, so a small change can turn it into any of them.'}`
               : n.border
                 ? 'On the parabola, the two eigenvalues are the same. Here nodes turn into spirals.'
                 : n.kind === 'saddle'

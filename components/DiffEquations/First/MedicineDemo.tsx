@@ -7,7 +7,10 @@ import { ActionButton, Callout, chart, clamp, DemoControls, DemoFrame, DemoNote,
 type Mode = 'coffee' | 'alcohol' | 'pill';
 const CUP = 95;
 const BED = 23;
-const clock = (t: number) => `${String(Math.floor(t + 1e-6) % 24).padStart(2, '0')}:${String(Math.round((t % 1) * 60) % 60).padStart(2, '0')}`;
+const clock = (t: number) => {
+  const minutes = Math.round(t * 60);
+  return `${String(Math.floor(minutes / 60) % 24).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
+};
 const quarter = (t: number) => Math.round(t * 4) / 4;
 /** What the body clears: a fixed share each hour, or a fixed amount. */
 export function MedicineDemo() {
@@ -47,6 +50,15 @@ export function MedicineDemo() {
   const first = Math.min(...times);
   const bed = level(BED);
   const zero = mode === 'alcohol' ? (() => { let t = Math.max(...times); while (level(t) > 0 && t < 200) t += 0.05; return t; })() : 0;
+  // What leaves the body in each stretch: hour by hour, or from one pill to the next.
+  const wide = pill ? every : 1;
+  const cleared = Array.from({ length: Math.floor((range[1] - range[0]) / wide) }, (_, i) => {
+    const [a, b] = [range[0] + i * wide, range[0] + (i + 1) * wide];
+    const taken = doses.filter((d) => d.at > a + 1e-6 && d.at <= b + 1e-6).reduce((s, d) => s + d.mg, 0);
+    return [a, Math.max(0, level(a) + taken - level(b))] as const;
+  });
+  const tall = pill ? 120 : Math.max(20, 1.15 * Math.max(...cleared.map((q) => q[1])));
+  const mark = pill ? 50 : tall > 60 ? 25 : 10;
   const put = (i: number, t: number) => setTimes(times.map((q, k) => (k === i ? clamp(quarter(t), range[0], range[1] - 1) : q)));
   return (
     <DemoFrame>
@@ -83,9 +95,19 @@ export function MedicineDemo() {
           return times.map((t, i) => <Grip key={i} x={p.X(t)} y={p.bottom} colour={INK.start} name={`${mode === 'coffee' ? 'Cup' : 'Drink'} ${i + 1}`} value={clock(t)} onMove={(x) => put(i, p.atX(x))} onNudge={(x) => put(i, t + 0.25 * x)} />);
         }}
       />
+      <Stage
+        label={pill ? 'Amount cleared between one pill and the next' : 'Amount cleared in each hour'}
+        height={() => 150}
+        draw={(ctx, w, h) => {
+          const c = chart(ctx, w, h, { x: range, y: [0, tall], xTicks: hours, xText: () => '', yTicks: Array.from({ length: 12 }, (_, i) => i * mark).filter((v) => v <= tall), yName: pill ? 'cleared from one pill to the next, mg' : `cleared in each hour, ${unit}`, left: 40, bottom: 14 });
+          for (const [a, v] of cleared) c.bar(a + 0.12 * wide, a + 0.88 * wide, v, 'rgba(192, 132, 252, 0.7)');
+          if (pill) c.level(100, INK.start, [6, 5]);
+        }}
+      />
       <DemoControls>
         <Legend>
           <Key colour={INK.path}>in the body</Key>
+          <Key colour={INK.other}>cleared</Key>
           <Key colour={INK.start}>{pill ? 'pills of 100 mg' : mode === 'coffee' ? 'cups of coffee, 95 mg each' : 'drinks, each adding 25'}</Key>
           <Key colour={pill ? INK.exact : INK.wall} dashed>{pill ? 'where it settles, by the formula' : mode === 'coffee' ? '23:00' : '08:00'}</Key>
         </Legend>
@@ -127,10 +149,10 @@ export function MedicineDemo() {
           {pill
             ? every > 4 * pillHalf
               ? 'The pills are so far apart that each is nearly gone before the next. Nothing builds up, and most of the time there is little in the body.'
-              : `Each pill adds 100 mg, and between pills a fixed share is lost. The level climbs until one interval removes exactly one pill. That happens between ${fmt(dip, 0)} and ${fmt(peak, 0)} mg, whatever was there at first.${forgot ? ' The gap left by the forgotten pill fades with the same half-life.' : ''}`
+              : `Each pill adds 100 mg, and between pills a fixed share is lost. The level climbs, and the violet bars with it, until one interval removes exactly one pill. That happens between ${fmt(dip, 0)} and ${fmt(peak, 0)} mg, whatever was there at first.${forgot ? ' The gap left by the forgotten pill fades with the same half-life.' : ''}`
             : mode === 'coffee'
-              ? `The body clears a fixed share each hour, so the curve bends. ${times.length} ${times.length === 1 ? 'cup leaves' : 'cups leave'} ${fmt(bed, 0)} mg at 23:00. Twice as much coffee would not take twice as long to clear, only one half-life of ${fmt(half, 1)} hours more.`
-              : `The body clears a fixed amount each hour, because the enzymes work at full speed. So the way down is a straight line, and each further drink adds ${fmt(25 / rate, 1)} hours. ${first >= 17 && zero > 32 ? 'At eight in the morning there is still some left.' : 'Coffee, sleep or a shower do not change the slope.'}`}
+              ? `The body clears a fixed share each hour: much when there is much, as the violet bars show. So the curve bends. ${times.length} ${times.length === 1 ? 'cup leaves' : 'cups leave'} ${fmt(bed, 0)} mg at 23:00. Twice as much coffee would not take twice as long to clear, only one half-life of ${fmt(half, 1)} hours more.`
+              : `The body clears a fixed amount each hour, because the enzymes work at full speed: the violet bars are all the same height until little is left. So the way down is a straight line, and each further drink adds ${fmt(25 / rate, 1)} hours. ${first >= 17 && zero > 32 ? 'At eight in the morning there is still some left.' : 'Coffee, sleep or a shower do not change the slope.'}`}
         </Callout>
         <DemoNote>A sketch with every dose taken up at once, not medical advice and no guide to when you may drive. Caffeine: half-life about 5 hours, range 1.5 to 9.5 (US National Academies). Alcohol: typically 15 to 20 mg per 100 mL and hour. How much one drink adds depends on the drink and the body.</DemoNote>
       </DemoControls>

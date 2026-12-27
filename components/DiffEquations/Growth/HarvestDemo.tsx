@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { bestCatch, harvestRests } from '@/lib/diff-equations/one';
+import type { Kind } from '@/lib/diff-equations/plane';
 import { ActionButton, Callout, chart, clamp, DemoControls, DemoFrame, DemoNote, DemoStat, fmt, INK, Key, LabeledSlider, Legend, OptionGroup, Pair, Panel, pieces, PlayButtons, restMark, Stage, Stats, trace, useRunning, useSimLoop, type Points } from '../shared/kit';
 
 const [R, K] = [0.5, 100];
@@ -47,10 +48,12 @@ export function HarvestDemo() {
     tick((v) => (v + 1) % 1e6);
   }, running, box);
   const top = bestCatch(R, K);
-  const homes: [number, boolean][] = rule === 'amount' ? harvestRests(R, K, amount).map((n, i, a) => [n, i === a.length - 1] as [number, boolean]) : [[Math.max(0, K * (1 - share / 100 / R)), true]];
+  // At the largest catch the two points of rest are one, which holds from above and gives way below.
+  const edge = rule === 'amount' && Math.abs(amount - top) < 1e-9;
+  const homes: [number, Kind][] = rule === 'amount' ? harvestRests(R, K, amount).map((n, i, a) => [n, edge ? 'degenerate' : i === a.length - 1 ? 'sink' : 'source'] as [number, Kind]) : [[Math.max(0, K * (1 - share / 100 / R)), 'sink']];
   const net = R * l.n * (1 - l.n / K) - take(rule, amount, share, l.n);
   const dead = l.n === 0;
-  const low = rule === 'amount' && homes.length === 2 ? homes[0][0] : null;
+  const low = rule === 'amount' && (homes.length === 2 || edge) ? homes[0][0] : null;
   const settled = Math.abs(net) < 0.05;
   return (
     <DemoFrame>
@@ -64,7 +67,7 @@ export function HarvestDemo() {
                 const c = chart(ctx, w, h, { x: [0, 105], y: [0, 20], xTicks: [0, 25, 50, 75, 100], yTicks: [0, 5, 10, 15, 20], xName: 'fish in the lake, tonnes', yName: 'tonnes a year', left: 30, bottom: 36 });
                 c.curve(trace((n) => R * n * (1 - n / K), 0, 100, 200), INK.good, 2.6);
                 c.curve(rule === 'amount' ? [[0, amount], [105, amount]] : [[0, 0], [105, 1.05 * share]], INK.start, 2.6);
-                c.inside(() => homes.forEach(([n, ok]) => restMark(ctx, c.X(n), c.Y(R * n * (1 - n / K)), ok ? 'sink' : 'source', 6)));
+                c.inside(() => homes.forEach(([n, kind]) => restMark(ctx, c.X(n), c.Y(R * n * (1 - n / K)), kind, 6)));
                 c.upright(l.n, INK.path, [], 1.6);
                 c.dot(l.n, R * l.n * (1 - l.n / K), INK.path, 5.5);
               }}
@@ -111,12 +114,14 @@ export function HarvestDemo() {
             ? 'There are no fish left, and none will come back by themselves. Lowering the catch now helps nobody. Reset the lake.'
             : rule === 'share'
               ? share / 100 >= R
-                ? 'You take a larger share than the fish can replace even in an empty lake. The stock shrinks towards nothing.'
+                ? 'You take at least as large a share as the fish can replace even in a nearly empty lake. The stock shrinks towards nothing.'
                 : `Take a fixed share, and the catch shrinks when the fish do. There is one point of rest, at ${fmt(homes[0][0], 0)} tonnes, and it draws every stock back to it. A bad winter does no lasting harm. The yearly catch there is ${fmt((share / 100) * homes[0][0], 1)} tonnes.`
               : amount > top + 1e-9
-                ? `The catch lies above the green curve everywhere. The two points of rest have met and vanished, and the stock falls whatever its size. For a while near ${K / 2} tonnes this is so slow that everything seems in order.`
+                ? `The catch lies above the green curve everywhere. The two points of rest have met and vanished, and the stock falls whatever its size.${amount < 14 && l.n > 30 ? ` Near ${K / 2} tonnes this is so slow for a while that everything seems in order.` : ''}`
                 : low !== null && l.n < low
-                  ? `The stock is below the point of no return at ${fmt(low, 0)} tonnes. With this catch it will die out, although the same catch was safe before. Fish less, and soon.`
+                  ? `The stock is below the point of no return at ${fmt(low, 0)} tonnes. With this catch it will die out, although a larger stock would survive the same catch. Fish less, and soon.`
+                  : edge
+                    ? `Exactly at the limit the two points of rest are one, at ${fmt(low!, 0)} tonnes. A larger stock sinks towards it, ever more slowly. Below it every stock dies out. One bad winter is enough.`
                   : settled
                     ? `Steady at ${fmt(l.n, 0)} tonnes with ${fmt(amount, 1)} tonnes caught a year. It looks safe. Raise the catch a little at a time, up to ${fmt(top, 1)} and beyond, or send a bad winter when you are near the edge.`
                     : `The stock is on its way to ${fmt(homes.at(-1)![0], 0)} tonnes, where the two curves cross.${low !== null && low > 0 ? ` The other crossing, at ${fmt(low, 0)}, is the point of no return.` : ''}`}

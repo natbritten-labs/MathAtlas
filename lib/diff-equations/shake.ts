@@ -46,7 +46,7 @@ export interface Ride {
 export function drive(road: ArrayLike<number>, dx: number, speed: number, spring: number, damper: number): Ride {
   const length = (road.length - 1) * dx;
   const dt = 1 / 240;
-  const n = Math.min(4000, Math.ceil(length / speed / dt));
+  const n = Math.min(6000, Math.ceil(length / speed / dt));
   const inner = 6;
   const h = dt / inner;
   const at = (x: number) => {
@@ -196,6 +196,27 @@ export function shake(t: Tower, s: Float64Array, ground: (time: number) => numbe
   const c = f(go(b, dt / 2), time + dt / 2);
   const d = f(go(c, dt), time + dt);
   return s.map((v, i) => v + (dt / 6) * (a[i] + 2 * b[i] + 2 * c[i] + d[i]));
+}
+/** The largest sway over all rhythms near the tower's own. */
+export function worstSway(mu: number, tune: number, share: number, own: number): number {
+  let top = 0;
+  for (let i = 0; i <= 300; i++) top = Math.max(top, pushed(0.7 + 0.002 * i, mu, tune, share, own));
+  return top;
+}
+/** The lowest worst sway that a ball of this mass can reach if the tower has damping of its own, found by search from Den Hartog's setting. */
+export function bestBall(mu: number, own: number): { tune: number; share: number; peak: number } {
+  let { tune, share } = denHartog(mu);
+  let peak = worstSway(mu, tune, share, own);
+  for (let step = 0.02; step > 1e-4; ) {
+    const tries = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]].map(([a, b]) => {
+      const [p, q] = [tune + a * step, Math.max(0, share + b * step)];
+      return { p, q, peak: worstSway(mu, p, q, own) };
+    });
+    const won = tries.reduce((a, b) => (b.peak < a.peak ? b : a));
+    if (won.peak < peak - 1e-9) ({ p: tune, q: share, peak } = won);
+    else step /= 2;
+  }
+  return { tune, share, peak };
 }
 /** Den Hartog's tuning for a damper of mass ratio μ on an undamped mass that is pushed by a force: ratio of frequencies, share of critical damping, and the largest response in units of the still one. */
 export const denHartog = (mu: number) => ({ tune: 1 / (1 + mu), share: Math.sqrt((3 * mu) / (8 * (1 + mu))), peak: Math.sqrt(1 + 2 / mu) });

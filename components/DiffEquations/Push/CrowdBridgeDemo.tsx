@@ -51,10 +51,8 @@ export function CrowdBridgeDemo() {
     const time = Math.min(dt, 0.1) * SPEED;
     grow(b, n, extra, time);
     b.phase = (b.phase + dt * 2 * Math.PI * 0.9) % (2 * Math.PI);
-    if (filling) setN((v) => {
-      if (v >= MOST) setFilling(false);
-      return Math.min(MOST, v + dt * 5);
-    });
+    if (filling && n >= MOST) setFilling(false);
+    else if (filling) setN((v) => Math.min(MOST, v + dt * 5));
     tick((v) => (v + 1) % 1e6);
   }, running, box);
   const people = Math.round(n);
@@ -108,7 +106,7 @@ export function CrowdBridgeDemo() {
           <Key colour={INK.other} dashed>as many as the damping can bear</Key>
         </Legend>
         <LabeledSlider label="People walking on this span" value={people} min={0} max={MOST} step={1} onValueChange={(v) => { setFilling(false); setN(v); }} />
-        <LabeledSlider label="Extra dampers, in multiples of the bridge’s own damping" value={dampers} min={0} max={10} step={0.5} displayValue={`+${fmt(dampers, 1)}×`} onValueChange={setDampers} />
+        <LabeledSlider label="Extra dampers, × the bridge’s own" value={dampers} min={0} max={10} step={0.5} displayValue={`+${fmt(dampers, 1)}×`} onValueChange={setDampers} />
         <PlayButtons running={running} onToggle={() => setRunning(!running)}>
           <ActionButton primary onClick={() => { setN(150); b.a = 1; setFilling(true); setRunning(true); }}>Let people arrive one by one</ActionButton>
           <ActionButton onClick={() => { setFilling(false); setN(100); b.a = 1; }}>Clear the bridge to 100</ActionButton>
@@ -120,6 +118,8 @@ export function CrowdBridgeDemo() {
         <Callout>
           {rate > 0
             ? `${people} people are more than the damping can take. Each walker, trying not to fall over, pushes a little in the direction in which the bridge is moving anyway. The sway ${b.a > 45 ? 'has grown until people stop to hold on, and that is all that limits it here' : 'grows out of the smallest unrest, slowly at first and then fast'}.`
+            : b.a > 10
+              ? `Now the damping wins: ${people} people push less than it takes away, and the sway is dying out.${limit - people < 25 ? ' But so near the limit that takes long.' : ''}`
             : limit - people < 25
               ? `Quiet, but only just. With ${Math.ceil(limit) - people} more ${Math.ceil(limit) - people === 1 ? 'person' : 'people'} the total damping would fall below zero. Nothing you can see gives a warning.`
               : `Below ${Math.ceil(limit)} people the bridge’s own damping wins, and every sway dies away. ${dampers > 0 ? 'The extra dampers have moved the limit far up. That is how the real bridge was repaired.' : 'Twice as many people do not make twice the sway: they make hardly any, until there are too many.'}`}
