@@ -129,7 +129,7 @@ export default function ChaoticMarketsPage() {
             The theoretical idea flourished instead. In 1997 Brock and Hommes showed in “A Rational Route to Randomness” that
             chaos can arise when producers switch between cheap, naive forecasts and costly sophisticated ones according to
             which has recently paid off. Markets full of people learning from each other can generate their own turbulence.
-            See also: <ModuleLink href="/diff-equations/lorenz">The Lorenz System</ModuleLink>.
+            See also: <ModuleLink href="/diff-equations/lorenz">The Lorenz Equations</ModuleLink>.
           </p>
         </DeepDive>
       </section>

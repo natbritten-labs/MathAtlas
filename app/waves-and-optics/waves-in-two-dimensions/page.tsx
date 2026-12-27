@@ -116,7 +116,7 @@ export default function TwoDimensionsPage() {
           <Link href="/waves-and-optics/interference" className={LINK}>
             Interference
           </Link>{' '}
-          for two sources at once, <ModuleLink href="/diff-equations">Differential Equations</ModuleLink> for solving equations on a grid, and <ModuleLink href="/fluids">Fluid Dynamics</ModuleLink> for what
+          for two sources at once, <ModuleLink href="/partial-differential-equations/teaching-a-computer">Teaching a Computer</ModuleLink> for solving equations on a grid, and <ModuleLink href="/fluids">Fluid Dynamics</ModuleLink> for what
           real water does.
         </p>
       </SummaryCard>

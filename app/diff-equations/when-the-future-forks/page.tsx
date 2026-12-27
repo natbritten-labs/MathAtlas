@@ -24,7 +24,7 @@ export default function WhenTheFutureForksPage() {
         <Prose>
           Evangelista Torricelli found that water leaves a hole at a speed that grows with the square root of the depth. As the level drops, the flow weakens, but not quickly enough. The level reaches zero after a finite time and then stays there. Many different pasts run into the same present.
         </Prose>
-        <Formula>h′ = −k√h, &nbsp; with solution &nbsp; h(t) = (√h₀ − kt/2)² &nbsp; until it is empty</Formula>
+        <Formula>h′ = −k√h, &nbsp; with solution &nbsp; h(t) = (√h<sub>0</sub> − kt/2)² &nbsp; until it is empty</Formula>
         <Prose>
           Run the film backwards and it becomes a fork. An empty bucket obeys the reversed law by staying empty, and also by filling up from any moment it likes. The trouble sits at h = 0, where the graph of √h is infinitely steep. Through a seeping plug the flow is in proportion to h itself, and nothing of the kind can happen.
         </Prose>
@@ -35,10 +35,10 @@ export default function WhenTheFutureForksPage() {
           Émile Picard’s recipe of 1890 turns a wrong curve into a better one. Read off the slopes that the law would give along the guess, add them up from the start, and use the result as the next guess. If the law is not too steep in y, each round shrinks every mistake, and all guesses are drawn to one curve.
         </Prose>
         <Fact name="Picard and Lindelöf">
-          Let f be continuous near (t₀, y₀), and suppose there is a number L with |f(t, y) − f(t, z)| ≤ L|y − z| for all points there. Then y′ = f(t, y) with y(t₀) = y₀ has exactly one solution on some interval around t₀.
+          Let f be continuous near (t<sub>0</sub>, y<sub>0</sub>), and suppose there is a number L with |f(t, y) − f(t, z)| ≤ L|y − z| for all points there. Then y′ = f(t, y) with y(t<sub>0</sub>) = y<sub>0</sub> has exactly one solution on some interval around t<sub>0</sub>.
         </Fact>
         <Fact name="Peano">
-          If f is only continuous near (t₀, y₀), there is still at least one solution on some interval around t₀. There may be more than one.
+          If f is only continuous near (t<sub>0</sub>, y<sub>0</sub>), there is still at least one solution on some interval around t<sub>0</sub>. There may be more than one.
         </Fact>
         <Prose>
           Both theorems promise a short stretch and no more. The condition with L is named after Rudolf Lipschitz. The law y′ = 2√|y| breaks it at zero, where no L is large enough, and that is just where its solutions fork.
@@ -57,7 +57,7 @@ export default function WhenTheFutureForksPage() {
         <Prose>
           The law y′ = y² could not be smoother, and its solutions still run out of future. Growth in proportion to y gives an exponential, which is finite at every moment. Growth in proportion to y² doubles in half the time after each doubling, and the doublings all fit into a finite time.
         </Prose>
-        <Formula>y′ = y<sup>p</sup>, &nbsp; y(0) = y₀ &gt; 0, &nbsp; p &gt; 1: &nbsp; infinity at time y₀<sup>1−p</sup> / (p − 1)</Formula>
+        <Formula>y′ = y<sup>p</sup>, &nbsp; y(0) = y<sub>0</sub> &gt; 0, &nbsp; p &gt; 1: &nbsp; infinity at time y<sub>0</sub><sup>1−p</sup> / (p − 1)</Formula>
         <Prose>
           In 1960 three scientists in Illinois fitted such a law to the numbers of mankind and found that they would become infinite on Friday, 13 November 2026. The paper was half a joke and wholly a warning about extrapolation. Whether a law blows up can also be the deepest question about it. For the <ModuleLink href="/navier-stokes/burgers-and-blow-up">equations of fluids</ModuleLink> in three dimensions, it is one of the great problems.
         </Prose>

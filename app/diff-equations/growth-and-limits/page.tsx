@@ -24,7 +24,7 @@ export default function GrowthAndLimitsPage() {
         <Prose>
           At first each cell divides as if it were alone, and growth is exponential. Then food and space run short. The simplest way to say so is to let the rate per head fall in a straight line, down to zero at a limit K. Pierre-François Verhulst proposed this in 1838, and the solution is known as the logistic curve.
         </Prose>
-        <Formula>y′ = r y (1 − y/K) &nbsp; ⟹ &nbsp; y(t) = K / (1 + (K/y₀ − 1) e<sup>−rt</sup>)</Formula>
+        <Formula>y′ = r y (1 − y/K) &nbsp; ⟹ &nbsp; y(t) = K / (1 + (K/y<sub>0</sub> − 1) e<sup>−rt</sup>)</Formula>
         <Fact name="The logistic law">
           Let r, K &gt; 0 and 0 &lt; y<sub>0</sub> &lt; K. Then y rises for all time and tends to K without reaching it. Growth is fastest at the moment when y = K/2.
         </Fact>

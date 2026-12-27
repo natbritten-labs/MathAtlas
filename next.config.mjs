@@ -141,6 +141,25 @@ const nextConfig = {
         ['random-networks--erdos-renyi-generator', 'random-graphs--one-edge-at-a-time'],
         ['random-networks--network-properties', 'real-networks--close-the-airports'],
       ].map(([from, to]) => ({ source: `/embed/graph-theory--${from}`, destination: `/embed/graph-theory--${to}`, permanent: true })),
+      // Differential Equations demos that were replaced when the module was rebuilt.
+      ...[
+        ['applications--rlc-circuit-demo', 'diff-equations--kicks-and-responses--tap-and-draw-demo'],
+        ['applications--double-pendulum-demo', 'chaos--the-double-pendulum--million-pendulums-demo'],
+        ['bifurcations--saddle-node-bifurcation-demo', 'diff-equations--bifurcations--paint-the-rests-demo'],
+        ['bifurcations--pitchfork-bifurcation-demo', 'diff-equations--bifurcations--cusp-demo'],
+        ['first-order--direction-field-demo', 'diff-equations--the-law-of-change--type-any-law-demo'],
+        ['first-order--exponential-growth-demo', 'diff-equations--growth-and-limits--fit-growth-demo'],
+        ['lorenz--lorenz-attractor-demo', 'diff-equations--lorenz--convection-demo'],
+        ['lorenz--sensitive-dependence-demo', 'diff-equations--lorenz--which-way-demo'],
+        ['lorenz--logistic-map-demo', 'fractals--bifurcation--bifurcation-diagram'],
+        ['nonlinear--pendulum-phase-demo', 'waves-and-optics--oscillations--pendulum-portrait-demo'],
+        ['numerical--euler-method-demo', 'diff-equations--numerical--method-comparison-demo'],
+        ['phase-portraits--nullcline-demo', 'diff-equations--phase-portraits--phase-portrait-demo'],
+        ['phase-portraits--linear-system-classifier', 'diff-equations--linear-systems--fold-the-plane-demo'],
+        ['second-order--damping-comparison-demo', 'diff-equations--second-order--spring-mass-demo'],
+        ['second-order--resonance-demo', 'diff-equations--pushing-back--bring-it-down-demo'],
+        ['stability--stability-explorer-demo', 'diff-equations--stability--linearization-demo'],
+      ].map(([from, to]) => ({ source: `/embed/diff-equations--${from}`, destination: `/embed/${to}`, permanent: true })),
       // Machine Learning's Bayesian inference lesson was folded into its generalisation lesson.
       { source: '/machine-learning/bayesian-inference', destination: '/machine-learning/overfitting-and-generalisation', permanent: true },
       // Relativity's black hole lesson is now the Black Holes module; its other demos moved between lessons.

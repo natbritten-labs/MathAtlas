@@ -170,7 +170,7 @@ export default function HeatEquationPage() {
           <Link href="/fourier/fourier-series" className={LINK}>
             Fourier Series
           </Link>{' '}
-          for computing the coefficients, <ModuleLink href="/diff-equations">Differential Equations</ModuleLink> for more partial differential equations,{' '}
+          for computing the coefficients, <ModuleLink href="/partial-differential-equations">Partial Differential Equations</ModuleLink> for more laws of this kind,{' '}
           <ModuleLink href="/thermodynamics/random-motion">Random Motion</ModuleLink> for heat as the spreading of random walkers, and{' '}
           <ModuleLink href="/linear-algebra/orthogonality">Orthogonality</ModuleLink> for why the modes can be found one at a time.
         </p>

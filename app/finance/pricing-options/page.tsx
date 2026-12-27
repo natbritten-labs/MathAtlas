@@ -94,7 +94,7 @@ export default function PricingPage() {
           </p>
           <p>
             A change of variables turns this into the heat equation, with time running back from the last day. The corner in the payoff is like a sharp edge in temperature, and the curve above it is that edge smoothed out.{' '}
-            <ModuleLink href="/diff-equations">Differential Equations</ModuleLink> covers equations of this family.
+            <ModuleLink href="/partial-differential-equations">Partial Differential Equations</ModuleLink> covers equations of this family.
           </p>
         </DeepDive>
       </DemoSection>

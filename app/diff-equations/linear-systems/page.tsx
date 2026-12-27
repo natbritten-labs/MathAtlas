@@ -53,7 +53,7 @@ export default function LinearSystemsPage() {
           Six tanks make a system with six unknowns, and its matrix is a drawing of the pipes. Each eigenvector is a pattern of salt that keeps its shape and only fades, at the rate given by its eigenvalue. Every start is a mixture of these patterns. After a while only the slowest one is left.
         </Prose>
         <Fact name="Solutions as sums of patterns">
-          If the n × n matrix A has n linearly independent eigenvectors v<sub>1</sub>, …, v<sub>n</sub> with eigenvalues λ<sub>1</sub>, …, λ<sub>n</sub>, then every solution of z′ = Az is c<sub>1</sub>e<sup>λ₁t</sup>v<sub>1</sub> + … + c<sub>n</sub>e<sup>λₙt</sup>v<sub>n</sub>. A real symmetric matrix always has such eigenvectors.
+          If the n × n matrix A has n linearly independent eigenvectors v<sub>1</sub>, …, v<sub>n</sub> with eigenvalues λ<sub>1</sub>, …, λ<sub>n</sub>, then every solution of z′ = Az is c<sub>1</sub>e<sup>λ<sub>1</sub>t</sup>v<sub>1</sub> + … + c<sub>n</sub>e<sup>λₙt</sup>v<sub>n</sub>. A real symmetric matrix always has such eigenvectors.
         </Fact>
         <Prose>
           The slowest rate measures how well the network is joined up. The same number tells how fast a rumour, a fever or a computer’s workload spreads evenly over a network, and <ModuleLink href="/graph-theory">Graph Theory</ModuleLink> uses it to find bottlenecks.

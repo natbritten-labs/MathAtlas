@@ -135,8 +135,8 @@ export default function ChangeOfBasisPage() {
             stretches, so the direction with the largest |λ| wins: any starting vector’s other components shrink relative to it by the factor |λ<sub>2</sub>/λ
             <sub>1</sub>|<sup>k</sup>. That is the thinning ellipse, the idea behind power iteration, and the reason linear systems of differential equations are
             solved through eigenvectors (see also{' '}
-            <Link href="/diff-equations/phase-portraits" className={LINK}>
-              Differential Equations: phase portraits
+            <Link href="/diff-equations/linear-systems" className={LINK}>
+              Differential Equations: linear systems
             </Link>
             ).
           </p>

@@ -24,7 +24,7 @@ export default function FirstOrderPage() {
         <Prose>
           If the rate of change is a function of x divided by a function of y, the two can be sorted: everything with y to one side, everything with x to the other. What remains is a balance. The area swept under g on the way from the starting value to y always equals the area under f from 0 to x.
         </Prose>
-        <Formula>g(y) y′ = f(x) &nbsp; ⟹ &nbsp; ∫<sub>y₀</sub><sup>y</sup> g(u) du = ∫<sub>0</sub><sup>x</sup> f(s) ds</Formula>
+        <Formula>g(y) y′ = f(x) &nbsp; ⟹ &nbsp; ∫<sub>y<sub>0</sub></sub><sup>y</sup> g(u) du = ∫<sub>0</sub><sup>x</sup> f(s) ds</Formula>
         <Fact name="Separation of variables">
           Let f and g be continuous near 0 and near y<sub>0</sub>, with g(y<sub>0</sub>) ≠ 0. Then g(y) y′ = f(x) with y(0) = y<sub>0</sub> has exactly one solution near x = 0, and it is given by the balance of areas. The solution can end where g reaches 0.
         </Fact>
@@ -37,8 +37,8 @@ export default function FirstOrderPage() {
         <Prose>
           The body removes most substances in proportion to what is there. A fixed share goes each hour, so the amount halves again and again after equal times. Alcohol is different. Already a drink or so keeps the enzymes fully busy, and a fixed amount goes each hour.
         </Prose>
-        <Formula>y′ = −ky &nbsp; ⟹ &nbsp; y = y₀ e<sup>−kt</sup>, half-life (ln 2)/k</Formula>
-        <Formula>y′ = −c &nbsp; ⟹ &nbsp; y = y₀ − ct, down to 0</Formula>
+        <Formula>y′ = −ky &nbsp; ⟹ &nbsp; y = y<sub>0</sub> e<sup>−kt</sup>, half-life (ln 2)/k</Formula>
+        <Formula>y′ = −c &nbsp; ⟹ &nbsp; y = y<sub>0</sub> − ct, down to 0</Formula>
         <Fact name="Linear equations of first order">
           Let p and q be continuous on an interval that contains 0. Then y′ + p(t) y = q(t) with y(0) = y<sub>0</sub> has exactly one solution on that whole interval: y(t) = e<sup>−P(t)</sup>(y<sub>0</sub> + ∫<sub>0</sub><sup>t</sup> e<sup>P(s)</sup> q(s) ds), where P(t) = ∫<sub>0</sub><sup>t</sup> p(s) ds.
         </Fact>

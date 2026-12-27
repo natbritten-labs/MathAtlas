@@ -162,7 +162,7 @@ export function FoldThePlaneDemo() {
                     : `Complex eigenvalues: the law turns the plane by ${fmt(Math.abs(n.roots[0][1]), 2)} radians per unit of time on average, while distances ${n.trace < 0 ? 'shrink' : 'grow'} like e to the ${fmt(n.trace / 2, 2)} t.`}
           {stir && n.kind !== 'centre' ? ` Areas ${stir < 0 ? 'shrink' : 'grow'} at the rate given by the trace.` : ''}
         </Callout>
-        <DemoNote>The fish now is e^(tA) applied to the fish at time 0. Near a border of the map the point jumps on to it, so that you can visit the special cases.</DemoNote>
+        <DemoNote>The fish now is e<sup>tA</sup> applied to the fish at time 0. Near a border of the map the point jumps on to it, so that you can visit the special cases.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

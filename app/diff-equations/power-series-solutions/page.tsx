@@ -22,7 +22,7 @@ export default function PowerSeriesSolutionsPage() {
 
       <Part title="How Far Does a Series Reach?" intro="Add terms and watch the sum follow the solution. Then move the start and see what stops it." demo={<SeriesReachDemo />} minHeight={1100}>
         <Prose>
-          Write the unknown as y = c₀ + c₁x + c₂x² + … and put it into the equation. Powers of the same order must cancel, and this gives each coefficient from the ones before it. The start fixes the first two. The rest is routine work.
+          Write the unknown as y = c<sub>0</sub> + c<sub>1</sub>x + c<sub>2</sub>x² + … and put it into the equation. Powers of the same order must cancel, and this gives each coefficient from the ones before it. The start fixes the first two. The rest is routine work.
         </Prose>
         <Formula>y″ = x y &nbsp; ⟹ &nbsp; (n + 2)(n + 1) c<sub>n+2</sub> = c<sub>n−1</sub></Formula>
         <Fact name="Fuchs’s theorem at an ordinary point">
@@ -49,9 +49,9 @@ export default function PowerSeriesSolutionsPage() {
         <Prose>
           In a guitar string the tension is the same everywhere, and its shapes are sines. In a hanging chain each link carries what hangs below it, so the tension falls to zero at the free end. Daniel Bernoulli studied its swings in the 1730s and found the function that now bears the name of Friedrich Bessel.
         </Prose>
-        <Formula>(x y′)′ + (ω²/g) y = 0 &nbsp; ⟹ &nbsp; y(x) = J₀(2ω√(x/g))</Formula>
+        <Formula>(x y′)′ + (ω²/g) y = 0 &nbsp; ⟹ &nbsp; y(x) = J<sub>0</sub>(2ω√(x/g))</Formula>
         <Fact name="The swings of a chain">
-          For small sideways swings of a uniform chain of length L that hangs from a fixed point, the frequencies are ω<sub>k</sub> = (j<sub>k</sub>/2)√(g/L), where j<sub>1</sub> = 2.4048…, j<sub>2</sub> = 5.5201…, … are the zeros of J₀. The k-th shape has k − 1 places that stand still between its ends.
+          For small sideways swings of a uniform chain of length L that hangs from a fixed point, the frequencies are ω<sub>k</sub> = (j<sub>k</sub>/2)√(g/L), where j<sub>1</sub> = 2.4048…, j<sub>2</sub> = 5.5201…, … are the zeros of J<sub>0</sub>. The k-th shape has k − 1 places that stand still between its ends.
         </Fact>
         <Drawer title="A start where the equation breaks down">
           <p>At the free end, x = 0, the factor of y″ is zero. Still there is a solution given by a power series: 1 − z + z²/4 − z³/36 + …, with z = ω²x/g. The other solutions contain a logarithm and run off to infinity at the free end, so nature has no use for them here.</p>

@@ -156,7 +156,7 @@ export function HiddenTonesDemo() {
               ? `The trial tone turns almost in step with something in the recording, so the sum piles up to ${fmt(size, 2)}. The closer you come, the larger it gets.`
               : 'The recording and the trial tone run out of step, and most of the sum cancels. Move along the border and look for places where it lights up.'}
         </Callout>
-        <DemoNote>F(s) = ∫ f(t) e^(−st) dt over all t from 0 on, with s = a + ib. The amber curve shows the real part of the product. The map gives the size of F on a logarithmic scale.</DemoNote>
+        <DemoNote>F(s) = ∫ f(t) e<sup>−st</sup> dt over all t from 0 on, with s = a + ib. The amber curve shows the real part of the product. The map gives the size of F on a logarithmic scale.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

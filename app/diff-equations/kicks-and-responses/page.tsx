@@ -37,7 +37,7 @@ export default function KicksAndResponsesPage() {
         <Prose>
           Try a push e<sup>st</sup> on a linear machine. The answer is the same e<sup>st</sup>, times a number H(s). This transfer function is a fraction of two polynomials. Where the bottom is zero, H has a pole: the machine can keep going there with no push at all. Those are its own tones.
         </Prose>
-        <Formula>H(s) = c (s − z₁)(s − z₂)… / ((s − p₁)(s − p₂)…) &nbsp;&nbsp; h(t) = Σ r<sub>k</sub> e<sup>p<sub>k</sub>t</sup></Formula>
+        <Formula>H(s) = c (s − z<sub>1</sub>)(s − z<sub>2</sub>)… / ((s − p<sub>1</sub>)(s − p<sub>2</sub>)…) &nbsp;&nbsp; h(t) = Σ r<sub>k</sub> e<sup>p<sub>k</sub>t</sup></Formula>
         <Fact name="Where the poles must be">
           Let H be a fraction of two polynomials without common factor, with more poles than zeros and all poles different. Then the answer to a tap is a sum of terms r<sub>k</sub>e<sup>p<sub>k</sub>t</sup>, with one non-zero r<sub>k</sub> for each pole. It dies out exactly if every pole has negative real part.
         </Fact>

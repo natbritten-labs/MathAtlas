@@ -31,7 +31,7 @@ export default function PhasePortraitsPage() {
           Let x′ = F(x) with F continuously differentiable. Through each point of the plane runs exactly one path. Two paths either have no point in common or are the same.
         </Fact>
         <Prose>
-          At a saddle two paths run in, and all their neighbours are turned away to one side or the other. Together those two paths form the watershed. A forest, a lake or a fire that has <ModuleLink href="/partial-differential-equations/fires-and-fronts">two places to settle</ModuleLink> has such a border too.
+          At a saddle two paths run in, and all their neighbours are turned away to one side or the other. Together those two paths form the watershed. A forest, a lake or a fire that has <ModuleLink href="/partial-differential-equations/fires-fronts-and-pulses">two places to settle</ModuleLink> has such a border too.
         </Prose>
       </Part>
 

@@ -204,7 +204,7 @@ export function BroomDemo() {
                 ? `All four eigenvalues are in the green half, but they were worked out for a rule that sees at once. This one sees ${late} milliseconds late, while a lean grows e-fold in ${fmt(1000 / falls, 0)}. ${w0.fallen ? 'It has lost the broom.' : 'Watch whether it can keep up.'}`
                 : `All four eigenvalues lie in the green half: every small lean fades, the slowest part by a factor e in ${fmt(-1 / worst, 1)} seconds. ${pole[1] > 2.5 ? 'The large imaginary part makes the broom sway on its way back.' : pole[0] > -0.6 ? 'So close to the line it takes its time.' : 'Knock it and watch.'}`}
         </Callout>
-        <DemoNote>Full equations of an even rod of 0.2 kg hinged on a cart of 1 kg, without friction. The rule is push = −(k₁·place + k₂·speed + k₃·lean + k₄·rate of lean), with the four numbers worked out from the eigenvalues. The push is limited to {FORCE} N and the track to {2 * TRACK} m, so a very hard knock can beat any rule.</DemoNote>
+        <DemoNote>Full equations of an even rod of 0.2 kg hinged on a cart of 1 kg, without friction. The rule is push = −(k<sub>1</sub>·place + k<sub>2</sub>·speed + k<sub>3</sub>·lean + k<sub>4</sub>·rate of lean), with the four numbers worked out from the eigenvalues. The push is limited to {FORCE} N and the track to {2 * TRACK} m, so a very hard knock can beat any rule.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

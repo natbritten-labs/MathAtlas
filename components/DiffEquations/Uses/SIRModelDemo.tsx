@@ -94,7 +94,7 @@ export function SIRModelDemo() {
           {PLANS.map((p) => <ActionButton key={p.name} onClick={() => setPlan(sample((x) => p.f(x * DAYS), N))}>{p.name}</ActionButton>)}
           <ToggleButton pressed={compare} onPressedChange={setCompare} aria-label="Compare with no measures">Compare with no measures</ToggleButton>
         </Row>
-        <LabeledSlider label="R₀: people infected by one case when nobody is immune" aria-label="Basic reproduction number" value={R0} min={1.1} max={18} step={0.1} displayValue={fmt(R0, 1)} onValueChange={setR0} />
+        <LabeledSlider label="People infected by one case when nobody is immune" aria-label="Basic reproduction number" value={R0} min={1.1} max={18} step={0.1} displayValue={fmt(R0, 1)} onValueChange={setR0} />
         <LabeledSlider label="Days for which a case is infectious" value={sick} min={2} max={15} step={1} onValueChange={setSick} />
         <LabeledSlider label="Immune beforehand, by vaccination" value={immune} min={0} max={98} step={1} displayValue={`${immune}%`} onValueChange={setImmune} />
         <LabeledSlider label="What hospitals can bear at the same time" value={bed} min={1} max={30} step={1} displayValue={`${bed}%`} onValueChange={setBed} />
@@ -116,7 +116,7 @@ export function SIRModelDemo() {
                   ? `In the end ${fmt(100 * ends, 0)} per cent have had it, about as many as without any measures. ${100 * peak > bed ? 'Move the brake: it matters when you use it.' : 'Your measures lowered the peak and spread the cases out in time, which can be worth a great deal.'}`
                   : `In the end ${fmt(100 * ends, 0)} per cent have had it, instead of ${fmt(100 * all, 0)} without measures. With measures that end one day, no plan can do better than ${fmt(100 * least, 0)} per cent. The best ones let the epidemic arrive just at that limit and not overshoot it.`}
         </Callout>
-        <DemoNote>A model, not advice. Kermack and McKendrick’s equations of 1927 treat everyone alike, know no ages, households or places, assume lasting immunity and no new variants. R₀ of measles is usually given as 12 to 18, though studies find a wider range.</DemoNote>
+        <DemoNote>A model, not advice. Kermack and McKendrick’s equations of 1927 treat everyone alike, know no ages, households or places, assume lasting immunity and no new variants. R<sub>0</sub> of measles is usually given as 12 to 18, though studies find a wider range.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

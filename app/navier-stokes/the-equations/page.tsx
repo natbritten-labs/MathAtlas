@@ -36,7 +36,7 @@ export default function TheEquationsPage() {
         <Formula>∂u/∂t = −(u·∇)u − ∇p + νΔu + f, &nbsp;&nbsp; ∇·u = 0</Formula>
         <Prose>
           Advection, (u·∇)u, says that the fluid carries its own velocity with it. It is the only nonlinear term, and all the difficulty is there. Viscosity, νΔu, evens
-          out differences between neighbours, as in the <ModuleLink href="/diff-equations">heat equation</ModuleLink>. The constant ν is the kinematic viscosity: about one
+          out differences between neighbours, as in the <ModuleLink href="/partial-differential-equations/heat">heat equation</ModuleLink>. The constant ν is the kinematic viscosity: about one
           millionth of a square metre per second for water.
         </Prose>
       </DemoSection>

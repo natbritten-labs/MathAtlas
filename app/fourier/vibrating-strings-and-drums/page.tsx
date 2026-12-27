@@ -188,7 +188,7 @@ export default function VibratingStringsAndDrumsPage() {
             Waves
           </Link>{' '}
           for standing waves and beats, <ModuleLink href="/classical-mechanics/oscillations">Oscillations</ModuleLink> for a single vibrating mass,{' '}
-          <ModuleLink href="/diff-equations">Differential Equations</ModuleLink> for separation of variables, and{' '}
+          <ModuleLink href="/partial-differential-equations/separating-variables">Separating Variables</ModuleLink> for the method on other shapes, and{' '}
           <ModuleLink href="/linear-algebra/eigenvectors">Eigenvectors</ModuleLink> for the eigenvalue problem a drum solves.
         </p>
       </SummaryCard>

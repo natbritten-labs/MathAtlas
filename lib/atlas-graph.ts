@@ -81,6 +81,7 @@ export const ATLAS_EDGES: readonly AtlasEdge[] = [
   { source: 'diff-equations', target: 'real-analysis' },
   { source: 'diff-equations', target: 'linear-algebra' },
   { source: 'diff-equations', target: 'fourier' },
+  { source: 'diff-equations', target: 'classical-mechanics' },
   { source: 'differential-geometry', target: 'linear-algebra' },
   { source: 'differential-geometry', target: 'topology' },
   { source: 'differential-geometry', target: 'relativity' },

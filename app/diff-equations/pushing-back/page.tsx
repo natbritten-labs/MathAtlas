@@ -24,9 +24,9 @@ export default function PushingBackPage() {
         <Prose>
           Each storey is a spring, each floor a mass, and Newton’s law joins them into a system. When the ground moves in a steady rhythm, the tower ends up moving in the same rhythm. How far it moves depends on how close that rhythm is to one of its own.
         </Prose>
-        <Formula>x″ + 2ζω₀ x′ + ω₀² x = F cos ωt &nbsp; ⟹ &nbsp; size in the end = F / √((ω₀² − ω²)² + 4ζ²ω₀²ω²)</Formula>
+        <Formula>x″ + 2ζω<sub>0</sub> x′ + ω<sub>0</sub>² x = F cos ωt &nbsp; ⟹ &nbsp; size in the end = F / √((ω<sub>0</sub>² − ω²)² + 4ζ²ω<sub>0</sub>²ω²)</Formula>
         <Prose>
-          With little damping ζ, the size at ω = ω₀ is about 1/(2ζ) times what a still push of the same strength would do. For two per cent of damping that is a factor of 25. A tower of n floors has n such rhythms, and at each of them it bends in a different shape. A soft ground floor gathers most of the bend in one place. Many buildings have collapsed in that way in earthquakes.
+          With little damping ζ, the size at ω = ω<sub>0</sub> is about 1/(2ζ) times what a still push of the same strength would do. For two per cent of damping that is a factor of 25. A tower of n floors has n such rhythms, and at each of them it bends in a different shape. A soft ground floor gathers most of the bend in one place. Many buildings have collapsed in that way in earthquakes.
         </Prose>
         <Fact name="Steady swings">
           Let M and K be symmetric and positive definite, and let C be symmetric and positive definite too. Then the system Mx″ + Cx′ + Kx = F cos ωt has exactly one solution with period 2π/ω, and every other solution approaches it as time goes on.

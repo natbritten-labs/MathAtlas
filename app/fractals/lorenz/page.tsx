@@ -82,7 +82,7 @@ export default function LorenzPage() {
           <li>Computed orbits stop being the true ones after a while. The attractor itself was proved to exist by Tucker.</li>
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
-          See also: <ModuleLink href="/diff-equations/lorenz">The Lorenz System</ModuleLink> for the equations themselves, <ModuleLink href="/classical-mechanics/chaos">Chaos</ModuleLink> in a double pendulum, <ModuleLink href="/chaos/forecasting-the-weather">Fifty Tomorrows</ModuleLink> for what it means for weather forecasts, and <LessonLink slug="attractors">Strange Attractors</LessonLink> for its relatives.
+          See also: <ModuleLink href="/diff-equations/lorenz">The Lorenz Equations</ModuleLink> for where the equations come from and for Tucker’s proof, <ModuleLink href="/classical-mechanics/chaos">Chaos</ModuleLink> in a double pendulum, <ModuleLink href="/chaos/forecasting-the-weather">Fifty Tomorrows</ModuleLink> for what it means for weather forecasts, and <LessonLink slug="attractors">Strange Attractors</LessonLink> for its relatives.
         </p>
       </SummaryCard>
     </FractalsPageLayout>

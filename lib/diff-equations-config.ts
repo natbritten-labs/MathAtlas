@@ -154,7 +154,3 @@ export function getNextDiffEquationsPage(slug: string): DiffEquationsPageInfo | 
   }
   return undefined;
 }
-
-export function getTotalDiffEquationsDemos(): number {
-  return DIFF_EQUATIONS_PAGES.reduce((sum, page) => sum + page.demoCount, 0);
-}

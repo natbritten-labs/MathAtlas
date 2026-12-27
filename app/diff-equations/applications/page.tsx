@@ -24,12 +24,12 @@ export default function ApplicationsPage() {
         <Prose>
           Sort everyone into three groups: those who can still catch the disease, those who are infectious, and those who have had it. New cases need a meeting of the first two. William Kermack and Anderson McKendrick published these equations in 1927.
         </Prose>
-        <Formula>S′ = −βSI, &nbsp; I′ = βSI − γI, &nbsp; R′ = γI, &nbsp; R₀ = β/γ</Formula>
+        <Formula>S′ = −βSI, &nbsp; I′ = βSI − γI, &nbsp; R′ = γI, &nbsp; R<sub>0</sub> = β/γ</Formula>
         <Fact name="Threshold and final size">
-          Let S, I and R be shares of the population, with constant β, γ &gt; 0. I grows exactly as long as R₀S &gt; 1. In an outbreak that starts with S close to 1 and very few cases, the share S<sub>∞</sub> that is never infected solves ln S<sub>∞</sub> = −R₀(1 − S<sub>∞</sub>). It is always above 0.
+          Let S, I and R be shares of the population, with constant β, γ &gt; 0. I grows exactly as long as R<sub>0</sub>S &gt; 1. In an outbreak that starts with S close to 1 and very few cases, the share S<sub>∞</sub> that is never infected solves ln S<sub>∞</sub> = −R<sub>0</sub>(1 − S<sub>∞</sub>). It is always above 0.
         </Fact>
         <Prose>
-          Growth stops once a share of 1 − 1/R₀ is immune. But an epidemic without brakes runs past that point, because so many are infectious at that moment. This is why a brake can lower the final number as well as the peak, and why its timing matters. A brake that is hard and early only postpones the wave unless a vaccine arrives meanwhile.
+          Growth stops once a share of 1 − 1/R<sub>0</sub> is immune. But an epidemic without brakes runs past that point, because so many are infectious at that moment. This is why a brake can lower the final number as well as the peak, and why its timing matters. A brake that is hard and early only postpones the wave unless a vaccine arrives meanwhile.
         </Prose>
         <Drawer title="What the model leaves out">
           <p>It mixes everyone evenly, like molecules in a gas. Real people live in households, meet the same faces and differ a great deal in how many others they infect. Immunity can fade and germs change. People also react to the news, so contact is not a curve that somebody draws. Models used for decisions include such things, and still come with wide margins.</p>

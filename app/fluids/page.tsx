@@ -36,7 +36,7 @@ export default function FluidsOverview() {
         <Link href="/diff-equations" className="text-cyan-600 dark:text-cyan-400 hover:underline">
           Differential Equations
         </Link>
-        {' '}for the Navier-Stokes equations as a PDE system,{' '}
+        {' '}for following a path step by step through a flow,{' '}
         <Link href="/fourier" className="text-purple-600 dark:text-purple-400 hover:underline">
           Fourier Analysis
         </Link>
