@@ -129,7 +129,7 @@ export function HangingChainDemo() {
           {mode === 'own'
             ? 'Give the top a quick jerk. The bump runs down slower and slower, because the chain is slack near its free end, and the tip cracks like a whip.'
             : hit
-              ? `You are shaking at the ${['first', 'second', 'third', 'fourth'][near.k]} of the chain’s own swings. The hand hardly moves, and the free end swings wide. ${near.k ? `The chain crosses the middle line at ${near.k === 1 ? 'one place' : `${near.k} places`} that hardly move at all.` : 'The whole chain moves as one.'}`
+              ? `You are shaking at the ${['first', 'second', 'third', 'fourth'][near.k]} of the chain’s own swings. The hand hardly moves, and the free end swings wide. ${near.k ? `The chain crosses the middle line at ${near.k === 1 ? 'one place that hardly moves' : `${near.k} places that hardly move`} at all.` : 'The whole chain moves as one.'}`
               : 'Between two of its own rhythms the chain follows the hand and does not build up much. Look at the graph: the amber line must stand on a white dot, a zero of Bessel’s function.'}
         </Callout>
         <DemoNote>Small swings, solved from the law of the chain step by step on {CELLS} links with a little friction. The hand moves 2 cm. The swings themselves are J<sub>0</sub>(2ω√(x/g)), and at the top this must be zero.</DemoNote>

@@ -108,7 +108,7 @@ export function CrowdBridgeDemo() {
           <Key colour={INK.other} dashed>as many as the damping can bear</Key>
         </Legend>
         <LabeledSlider label="People walking on this span" value={people} min={0} max={MOST} step={1} onValueChange={(v) => { setFilling(false); setN(v); }} />
-        <LabeledSlider label="Extra dampers, in multiples of the bridge’s own damping" value={dampers} min={0} max={10} step={0.5} displayValue={`+ ${fmt(dampers, 1)} ×`} onValueChange={setDampers} />
+        <LabeledSlider label="Extra dampers, in multiples of the bridge’s own damping" value={dampers} min={0} max={10} step={0.5} displayValue={`+${fmt(dampers, 1)}×`} onValueChange={setDampers} />
         <PlayButtons running={running} onToggle={() => setRunning(!running)}>
           <ActionButton primary onClick={() => { setN(150); b.a = 1; setFilling(true); setRunning(true); }}>Let people arrive one by one</ActionButton>
           <ActionButton onClick={() => { setFilling(false); setN(100); b.a = 1; }}>Clear the bridge to 100</ActionButton>
