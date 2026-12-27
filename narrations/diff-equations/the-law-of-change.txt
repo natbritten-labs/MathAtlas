@@ -1,0 +1,9 @@
+Here is a question that has kept people busy for more than three hundred years. If you know how something changes at this moment, do you know its whole future?
+
+Most laws of nature do not say where things will be. They say how things change, given how they are now. That is a differential equation, and on this page you can type one yourself.
+
+The first demo is a field of thousands of specks. At every place the law gives an arrow, so far in this direction, at this speed, and each speck simply follows the arrow under its feet. Tap anywhere, and a bright path starts from there. Green points are places of rest that draw their neighbours in. Red ones send them away. Change one sign in the formula, and the whole picture turns into something else.
+
+Then take a jump from an aeroplane. Gravity adds the same speed every second. The air takes some of it back, and it takes four times as much when you are twice as fast. So the speed grows, and grows more slowly, and settles at about fifty-five metres a second, long before you pull anything. Now pull the parachute. The law stays the same, but its place of rest is suddenly a tenth of what it was.
+
+In the last demo there is no formula to read. The page shows many small strokes, and you draw a curve that runs along them everywhere. An ordinary equation asks for a number. This one asks for a whole curve, and it checks your curve at every point. Watch what happens if you miss by a hair. For some laws, nothing much. For others, that hair decides whether you end up far above or far below.
