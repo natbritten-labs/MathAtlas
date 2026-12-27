@@ -200,7 +200,7 @@ export function zeroLines(f: (x: number, y: number) => number, box: Box, nx: num
 }
 
 export type Fate = 'rests' | 'loops' | 'joins a loop' | 'leaves' | 'moves on';
-/** What has become of a path: at rest, back where it began, gone round and round the same way, out of the box, or none of these yet. Judged from equal steps of time. */
+/** What has become of a path: at rest, back where it began, gone round and round the same way, out of the box, or none of these yet. Judged from the shape of the path alone. */
 export function fateOf(path: readonly (readonly [number, number])[], box: Box): Fate {
   const n = path.length;
   if (n < 20) return 'moves on';

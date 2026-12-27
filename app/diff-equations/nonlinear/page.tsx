@@ -1,176 +1,88 @@
-'use client';
-
+import React from 'react';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { DiffEquationsPageLayout } from '@/components/DiffEquations/DiffEquationsPageLayout';
-import { DeepDive } from '@/components/shared/DeepDive';
-import { PredatorPreyDemo } from '@/components/DiffEquations/Nonlinear/PredatorPreyDemo';
-import { VanDerPolDemo } from '@/components/DiffEquations/Nonlinear/VanDerPolDemo';
-import { PendulumPhaseDemo } from '@/components/DiffEquations/Nonlinear/PendulumPhaseDemo';
+import { Closing, Drawer, Fact, Formula, LINK, Opening, Part, Prose } from '@/components/DiffEquations/shared/Part';
+import { FenceDemo } from '@/components/DiffEquations/Living/FenceDemo';
+import { IndividualsDemo } from '@/components/DiffEquations/Living/IndividualsDemo';
+import { PredatorPreyDemo } from '@/components/DiffEquations/Living/PredatorPreyDemo';
+import { VanDerPolDemo } from '@/components/DiffEquations/Living/VanDerPolDemo';
 
-export default function NonlinearSystemsPage() {
+export const metadata: Metadata = {
+  title: 'Living Systems and Limit Cycles | Differential Equations | MathAtlas',
+  description: 'Hunt foxes and rabbits and meet Volterra’s paradox, count animals one by one until they die out, fence in a flow to prove that it must go round, and kick a heartbeat.',
+};
+
+export default function NonlinearPage() {
   return (
     <DiffEquationsPageLayout slug="nonlinear">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Nonlinear Systems
-        </h2>
-        <p className="text-foreground/80">
-          Most real systems are nonlinear, and they can do things linear ones never can: settle
-          onto a single rhythm from any start, or swing over the top.
-        </p>
-      </section>
+      <Opening title="Living Systems and Limit Cycles">
+        Foxes eat rabbits, and then there are too few rabbits. Hearts beat, and yeast can pulse with chemicals for hours. Why do living things so often go round and round, and which of these rhythms survive a disturbance?
+      </Opening>
 
-      {/* Demo 1: Predator-Prey */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Lotka-Volterra Predator-Prey Model
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Click the phase portrait to pick starting populations and press Play. Every start
-          gives a closed loop, but the size of the loop depends on where you click.
-        </p>
-        <PredatorPreyDemo />
-        <DeepDive title="Lotka-Volterra Predator-Prey Model" accentColor="cyan">
-          <p>
-            Most real-world differential equations are <strong>nonlinear</strong>. Unlike linear
-            systems, nonlinear systems can exhibit dramatically different behavior: closed orbits
-            that are not ellipses, <strong>limit cycles</strong> that attract or repel nearby
-            trajectories, and sensitive dependence on parameters. In this section, we explore
-            three classic nonlinear systems that reveal the richness of nonlinear dynamics.
-          </p>
-          <p>
-            A central result is the <strong className="text-sky-600 dark:text-sky-400">
-            Poincare-Bendixson theorem</strong>: in two-dimensional autonomous systems, the only
-            possible long-term behaviors are convergence to an equilibrium, convergence to a
-            limit cycle, or escape to infinity. There is no chaos in the plane -- that requires
-            at least three dimensions.
-          </p>
-          <p>
-            The Lotka-Volterra equations model the interaction between prey (x) and predators (y).
-            Prey grow exponentially in the absence of predators, while predators decline without
-            prey. Their interaction creates <strong>closed orbits</strong> in the phase plane --
-            perpetual oscillations where prey and predator populations rise and fall in a delayed cycle.
-          </p>
-          <div className="bg-gray-100 dark:bg-gray-800/50 rounded-lg p-3 font-mono text-sm text-sky-700 dark:text-sky-300">
-            dx/dt = alpha · x - beta · x · y &nbsp;&nbsp;(prey growth minus predation)<br />
-            dy/dt = delta · x · y - gamma · y &nbsp;&nbsp;(predator growth minus death)
-          </div>
-          <p>
-            <strong>Key insight:</strong> This is a <strong>conservative system</strong> -- it
-            has a conserved quantity (the Lotka-Volterra integral), so trajectories form closed
-            orbits. The equilibrium point at (gamma/delta, alpha/beta) is a center, not a
-            spiral. Energy is neither added nor dissipated, so oscillations persist forever
-            without damping or growing. Click different starting points to see orbits of
-            different amplitudes.
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="Foxes and Rabbits" intro="Shoot half the foxes at a moment of your choice. Then hunt both kinds steadily and look at the averages." demo={<PredatorPreyDemo />} minHeight={1150}>
+        <Prose>
+          Alone, rabbits multiply and foxes starve. When they meet, foxes gain and rabbits lose. Alfred Lotka wrote down such equations in 1920 and Vito Volterra, on his own, in 1926. Neither number ever settles. The path goes round the point of rest and closes.
+        </Prose>
+        <Formula>x′ = x(a − by), &nbsp; y′ = y(cx − d)</Formula>
+        <Fact name="Closed loops, steady averages">
+          Let a, b, c, d &gt; 0. The quantity cx − d ln x + by − a ln y is constant along every solution with x, y &gt; 0. Each such solution other than the point of rest (d/c, a/b) is a closed loop round it, and the averages of x and y over one round are exactly d/c and a/b.
+        </Fact>
+        <Prose>
+          If hunting takes a share h of both kinds, a becomes a − h and d becomes d + h. As long as h &lt; a, the average number of prey goes up and that of predators goes down. A solver that draws spirals here has made an error: the loops of this model close.
+        </Prose>
+        <Drawer title="Why the averages do not care">
+          <p>Divide the first equation by x. This gives (ln x)′ = a − by. Over one round ln x returns to its first value, so its total change is 0. Then the average of a − by is 0 too, and the average of y is a/b. The second equation gives the average of x in the same way.</p>
+          <p>The well-known records of lynx and hare pelts from Canada are often shown beside this model. They are a poor test of it. They count furs that were traded, not animals, and were put together from different regions and sources. In some stretches the hares even seem to follow the lynx.</p>
+        </Drawer>
+      </Part>
 
-      {/* Demo 2: Van der Pol */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Van der Pol Oscillator
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Press Play and watch trajectories from inside and outside spiral onto the same loop,
-          the limit cycle. Raise mu to turn smooth swings into sudden jumps.
-        </p>
-        <VanDerPolDemo />
-        <DeepDive title="Van der Pol Oscillator" accentColor="cyan">
-          <p>
-            The Van der Pol oscillator is a <strong>dissipative system</strong> with a
-            remarkable property: it has a <strong className="text-sky-600 dark:text-sky-400">
-            stable limit cycle</strong>. Trajectories starting inside the limit cycle spiral
-            outward, and trajectories starting outside spiral inward -- all converging to the
-            same periodic orbit. The parameter mu controls the strength of the nonlinear damping.
-          </p>
-          <div className="bg-gray-100 dark:bg-gray-800/50 rounded-lg p-3 font-mono text-sm text-sky-700 dark:text-sky-300">
-            x&apos;&apos; - μ(1 - x<sup>2</sup>)x&apos; + x = 0<br />
-            System form: dx/dt = y, &nbsp; dy/dt = μ(1 - x<sup>2</sup>)y - x
-          </div>
-          <p>
-            <strong>Key insight:</strong> For small mu, oscillations are nearly sinusoidal.
-            As mu increases, the system exhibits <strong>relaxation oscillations</strong> --
-            long periods of slow change punctuated by rapid jumps. The limit cycle exists for
-            all mu &gt; 0 and is guaranteed by the Poincare-Bendixson theorem: the origin is
-            an unstable equilibrium, and trajectories are bounded, so they must converge to a
-            periodic orbit.
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="One Animal at a Time" intro="The same rates, but whole animals and real luck. Watch which fields go dark, and then change their size." demo={<IndividualsDemo />} minHeight={1250}>
+        <Prose>
+          An equation allows a thousandth of a fox, which can recover and found a new people. A field does not. When births and deaths happen one at a time and by chance, numbers wander from loop to loop until one kind is gone. The equation describes the average of very large numbers well for a limited time.
+        </Prose>
+        <Fact name="Large numbers follow the equation">
+          Let the size of the field grow while births, deaths and meetings per area stay the same, and let the first densities tend to those of the equation. Then over any fixed length of time the random densities tend to its solution (Thomas Kurtz, 1970). Over unlimited time this says nothing: on every finite field in this model the foxes or the rabbits die out for certain.
+        </Fact>
+      </Part>
 
-      {/* Demo 3: Nonlinear Pendulum */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Nonlinear Pendulum Phase Portrait
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Click the phase portrait to pick a starting state, then press Play. Small pushes swing
-          it back and forth; big ones send it over the top. The separatrix is the dividing line.
-        </p>
-        <PendulumPhaseDemo />
-        <DeepDive title="Nonlinear Pendulum Phase Portrait" accentColor="cyan">
-          <p>
-            The simple pendulum is one of the most important nonlinear systems. Its phase
-            portrait reveals three qualitatively different types of motion:
-            <strong> libration</strong> (back-and-forth swinging),
-            <strong> rotation</strong> (going over the top), and the
-            <strong className="text-sky-600 dark:text-sky-400"> separatrix</strong> -- the
-            critical energy level that divides the two regimes.
-          </p>
-          <div className="bg-gray-100 dark:bg-gray-800/50 rounded-lg p-3 font-mono text-sm text-sky-700 dark:text-sky-300">
-            θ&apos;&apos; + (g/L) sin(θ) = 0<br />
-            System form: dθ/dt = ω, &nbsp; dω/dt = -(g/L) sin(θ)
-          </div>
-          <p>
-            <strong>Key insight:</strong> The pendulum is a <strong>conservative
-            system</strong> (Hamiltonian), so its phase portrait consists of level curves of
-            the energy function E = (1/2)ω<sup>2</sup> - (g/L)cos(θ). The saddle points at
-            θ = ±π correspond to the unstable upright equilibrium. The separatrix
-            connects these saddle points and represents the trajectory where the pendulum
-            just barely reaches the top with zero velocity.
-          </p>
-        </DeepDive>
-        <DeepDive title="Conservative vs. Dissipative Systems" accentColor="cyan">
-          <div className="grid md:grid-cols-2 gap-4">
-            <div className="bg-sky-50 dark:bg-sky-900/15 rounded-lg p-4 border border-sky-200 dark:border-sky-800/40">
-              <h3 className="font-semibold text-sky-700 dark:text-sky-400 mb-2">
-                Conservative Systems
-              </h3>
-              <ul className="space-y-1 text-sm">
-                <li>Preserve a conserved quantity (energy, integral of motion)</li>
-                <li>Phase portraits show closed orbits (not limit cycles)</li>
-                <li>Orbits depend on initial conditions -- different ICs give different orbits</li>
-                <li>Examples: pendulum, Lotka-Volterra, Hamiltonian systems</li>
-              </ul>
-            </div>
-            <div className="bg-primary/10 rounded-lg p-4 border border-primary/30">
-              <h3 className="font-semibold text-module mb-2">
-                Dissipative Systems
-              </h3>
-              <ul className="space-y-1 text-sm">
-                <li>Energy is added or removed by nonlinear mechanisms</li>
-                <li>Can have limit cycles -- isolated periodic orbits that attract neighbors</li>
-                <li>Long-term behavior is independent of initial conditions (within basin)</li>
-                <li>Examples: Van der Pol, biological oscillators, electronic circuits</li>
-              </ul>
-            </div>
-          </div>
-        </DeepDive>
-      </section>
+      <Part title="Build a Fence" intro="Drag the posts until every arrow on the fence points in. Then you have proved something." demo={<FenceDemo />} minHeight={1050}>
+        <Prose>
+          How can one be sure that a system goes round for ever if nobody can solve it? In the plane there is a trick. Two paths cannot cross, so a path that is locked in has little freedom. If it cannot get out and has nowhere to stop, it must wind onto a loop.
+        </Prose>
+        <Fact name="Poincaré–Bendixson theorem">
+          Let x′ = F(x) be a law in the plane with F continuously differentiable. If a solution stays for all later times in a closed and bounded region that contains no point of rest, then it is a closed loop or spirals towards one.
+        </Fact>
+        <Prose>
+          The point of rest inside your fence has to be cut out with a tiny second fence. That works if it drives all neighbours away. In space the theorem fails, because paths can pass over and under each other. There you find <Link href="/diff-equations/lorenz" className={LINK}>the Lorenz equations</Link>.
+        </Prose>
+        <Drawer title="How many loops can there be?">
+          <p>David Hilbert asked in 1900 how many isolated loops a law can have if x′ and y′ are polynomials of degree n. It is the second half of his sixteenth problem. For degree 2, examples with four loops have been known since around 1980. Yulij Ilyashenko and Jean Écalle showed around 1991 that each single polynomial law has finitely many. Both proofs are very long, and in 2024 Melvin Yeung described a gap in one of them.</p>
+          <p>Whether one bound works for all laws of the same degree has been open since then. Two claims appeared in the autumn of 2026. A manuscript released by OpenAI on 6 October claims a bound for every degree. A project published by Alex Gerko claims, with a proof in the language Lean, that four is the exact answer for degree 2. The Palomar registry ran that Lean proof again in December. As of 26 December 2026 neither has been refereed, and we list both as claimed.</p>
+        </Drawer>
+      </Part>
 
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-sky-50 to-cyan-50 dark:from-sky-900/20 dark:to-cyan-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>Limit cycles are isolated periodic orbits that only nonlinear systems can have.</li>
-          <li>Poincar&eacute;-Bendixson: in the plane there is no chaos; that needs three dimensions.</li>
-          <li>Conservative systems give families of closed orbits; dissipative ones can attract to one.</li>
-          <li>A separatrix divides the phase plane into regions of different behavior.</li>
-        </ul>
-      </section>
+      <Part title="A Heart That Keeps Its Beat" intro="Kick it at different moments. Its size and rhythm come back. What does not?" demo={<VanDerPolDemo />} minHeight={1100}>
+        <Prose>
+          The loops of foxes and rabbits are fragile: every push moves the animals to another one for good. A heartbeat needs something better, a single loop that draws all others in. It is called a limit cycle. Van der Pol’s equation has friction that is negative for small swings and positive for large ones, so small swings grow and large ones shrink.
+        </Prose>
+        <Fact name="One loop for all">
+          For every μ &gt; 0 the equation x″ − μ(1 − x²)x′ + x = 0 has exactly one closed loop, and every other solution except x = 0 tends to it. This is a case of a theorem of Alfred Liénard (1928).
+        </Fact>
+        <Prose>
+          After a kick, only the timing is different. How much it shifts depends on the moment of the kick. That is how light resets your inner clock, and how fireflies and pacemaker cells come <ModuleLink href="/chaos/falling-into-step">into step</ModuleLink>.
+        </Prose>
+      </Part>
+
+      <Closing points={[
+        'Lotka and Volterra’s loops close, and their averages do not depend on the start.',
+        'With single animals and chance, one of the two kinds dies out in the end.',
+        'In the plane, a path that can neither leave nor rest must wind onto a loop.',
+        'A limit cycle forgets a kick, except for the timing.',
+      ]}>
+        <Link href="/diff-equations/phase-portraits" className={LINK}>Phase Portraits</Link> for species that compete, <Link href="/diff-equations/bifurcations" className={LINK}>Bifurcations</Link> for how a loop is born, <ModuleLink href="/chaos">Chaos</ModuleLink> for what three unknowns can do, and <ModuleLink href="/cycles-and-chaos">Cycles and Chaos</ModuleLink> for the same loops in economies.
+      </Closing>
     </DiffEquationsPageLayout>
   );
 }
