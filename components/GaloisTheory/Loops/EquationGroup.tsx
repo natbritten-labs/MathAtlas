@@ -7,7 +7,7 @@ import { num, showP, type Rat } from '@/lib/galois/exact';
 import { groupName } from '@/lib/galois/finder';
 import { cover, follow, type Cover } from '@/lib/galois/monodromy';
 import { compose, cycleType, isIdentity } from '@/lib/group-theory/perm';
-import { Callout, Examples, INK, Key, Legend, makeView, ORDINAL, Pair, Panel, permText, ROOTS, Row, Rows, Stage, usePoly, type P2 } from '../shared/kit';
+import { Callout, Examples, gridStep, INK, Key, Legend, makeView, ORDINAL, Pair, Panel, permText, ROOTS, Row, Rows, Stage, usePoly, type P2 } from '../shared/kit';
 import { drawPath, drawRoots } from './pictures';
 import { useLoops, type Closed } from './useLoops';
 
@@ -38,7 +38,7 @@ export function EquationGroup() {
   const idle = live.path.length < 2 && ghost;
   const total = c.perms.reduce<readonly number[]>((a, b) => compose(a, b), c.start.map((_, i) => i));
   const solvable = order !== 60 && order !== 120;
-  const step = reach > 30 ? 20 : reach > 8 ? 5 : reach > 2 ? 1 : 0.5;
+  const step = gridStep(reach);
   return (
     <DemoFrame>
       <div ref={box}>
@@ -47,7 +47,7 @@ export function EquationGroup() {
             <Stage height={(w) => Math.min(360, w)} label={`The plane of t with ${c.critical.length} crosses`} draw={(ctx, w, h) => drawPath(ctx, makeView(w, h, reach, mid.re, mid.im), { path: live.path.length > 1 ? live.path : all, home: c.base, meetings: c.critical, step })} />
           </Panel>
           <Panel title="The solutions x">
-            <Stage height={(w) => Math.min(360, w)} label={`${n} solutions of ${showP(poly.p)} = t`} draw={(ctx, w, h) => drawRoots(ctx, makeView(w, h, wide, centre.re, centre.im), { ...(idle || { roots: live.roots, trails: live.trails }), start: c.start, step: wide > 6 ? 5 : 1 })} />
+            <Stage height={(w) => Math.min(360, w)} label={`${n} solutions of ${showP(poly.p)} = t`} draw={(ctx, w, h) => drawRoots(ctx, makeView(w, h, wide, centre.re, centre.im), { ...(idle || { roots: live.roots, trails: live.trails }), start: c.start, step: gridStep(wide) })} />
           </Panel>
         </Pair>
       </div>

@@ -128,3 +128,5 @@ export function Examples({ items, onPick, names }: { items: readonly string[]; o
   return <div className="flex flex-wrap gap-2">{items.map((p, i) => <ActionButton key={p} onClick={() => onPick(p)}><MathText>{names?.[i] ?? pretty(p)}</MathText></ActionButton>)}</div>;
 }
 export const ORDINAL = ['zeroth', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh'];
+/** A round distance between grid lines, whatever the size of the picture. */
+export const gridStep = (reach: number): number => { const p = 10 ** Math.floor(Math.log10(Math.max(1e-6, reach / 2))); const m = reach / 2 / p; return p * (m >= 5 ? 5 : m >= 2 ? 2 : 1); };
