@@ -2,9 +2,12 @@ import * as THREE from 'three';
 import { apply, cross, multiply, straighten, sub, turnAbout, unit, type Vec } from '@/lib/polytopes/vec';
 import { disposeObject3D } from '@/components/shared/disposeThree';
 
-/** What a scene is made of. Faces are flat loops, seen from both sides. `id` names a thing for taps and drags. */
+/**
+ * What a scene is made of. Faces are flat loops, seen from both sides. `id` names a thing for taps and drags.
+ * A face that is part of a curved surface can bring a normal, and a colour, for each of its corners.
+ */
 export interface Shape3 {
-  faces?: { loop: readonly Vec[]; colour: string; alpha?: number; id?: number }[];
+  faces?: { loop: readonly Vec[]; colour: string; alpha?: number; id?: number; normals?: readonly Vec[]; colours?: readonly string[] }[];
   rods?: { from: Vec; to: Vec; colour: string; r?: number; id?: number }[];
   balls?: { at: Vec; colour: string; r?: number; id?: number }[];
   labels?: { at: Vec; text: string; colour?: string }[];
@@ -121,7 +124,7 @@ export function paint(ctx: CanvasRenderingContext2D, eye: Eye, s: Shape3) {
     const n = unit(cross(sub(turned[1], turned[0]), sub(turned[2], turned[0])));
     const facing = n[2] < 0 ? -1 : 1;
     const lit = 0.42 + 0.62 * Math.max(0, facing * (n[0] * LIGHT[0] + n[1] * LIGHT[1] + n[2] * LIGHT[2]));
-    const [r, g, b] = rgb(f.colour).map((c) => Math.round(Math.min(255, c * lit)));
+    const [r, g, b] = rgb(f.colours?.[0] ?? f.colour).map((c) => Math.round(Math.min(255, c * lit)));
     items.push({
       z: p.reduce((t, q) => t + q[2], 0) / p.length,
       draw: () => {
@@ -262,9 +265,11 @@ export class Card {
       const alpha = f.alpha ?? 1;
       c.set(f.colour);
       const part = { pos: [] as number[], nor: [] as number[], col: [] as number[] };
-      for (let i = 1; i + 1 < f.loop.length; i++) for (const p of [f.loop[0], f.loop[i], f.loop[i + 1]]) {
+      for (let i = 1; i + 1 < f.loop.length; i++) for (const j of [0, i, i + 1]) {
+        const [p, m] = [f.loop[j], f.normals?.[j] ?? n];
+        if (f.colours) c.set(f.colours[j]);
         part.pos.push(p[0], p[1], p[2]);
-        part.nor.push(n[0], n[1], n[2]);
+        part.nor.push(m[0], m[1], m[2]);
         part.col.push(c.r, c.g, c.b, alpha);
       }
       (alpha >= 0.99 ? solid : this.glassData).push(part);

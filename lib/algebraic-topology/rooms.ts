@@ -334,7 +334,13 @@ const floor = (n: number, z: number, keep: (x: number, y: number) => boolean = (
 /** The room size every ready-made shape is drawn for. */
 export const SIZE = 6;
 export const READY: { id: string; name: string; room: RoomKind; cells: Cell[] }[] = [
-  { id: 'arch', name: 'Two tunnels and a cellar', room: 'plain', cells: box(6, (x, y, z) => x > 0 && y > 0 && z > 0 && x < 6 && !(z === 4 && y === 3 && x < 6 && x > 0) && !(x === 3 && z === 4) && !(x === 3 && y === 3 && z === 2)).filter((c) => c[2] < 12) },
+  // No floor, a door in front, two windows, and above the ceiling an attic with no way in.
+  { id: 'house', name: 'House with a sealed attic', room: 'plain', cells: box(6, (x, y, z) => {
+    if (x > 4 || y > 4) return false;
+    const wall = x % 4 === 0 || y % 4 === 0;
+    if (z === 3 || z === 5) return true;
+    return wall && !(y === 4 && x === 2 && z < 2) && !(x % 4 === 0 && y === 2 && z === 1);
+  }) },
   { id: 'doughnut', name: 'Doughnut', room: 'plain', cells: box(6, (x, y, z) => (z === 2 || z === 3) && x > 0 && x < 6 && y > 0 && y < 6 && Math.max(Math.abs(x - 3), Math.abs(y - 3)) > 0 && !(x === 3 && y === 3)) },
   { id: 'shell', name: 'Hollow box of tiles', room: 'plain', cells: ((): Cell[] => {
     const out: Cell[] = [];

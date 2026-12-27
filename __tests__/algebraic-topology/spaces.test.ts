@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { allCovers, cyclesOf, deckMoves, follow, isRegular, loopsUpstairs, permOf, reduceWord, subgroupCount, swapWires } from '@/lib/algebraic-topology/covers';
 import { flatten, framing, hopfMap, linking, over } from '@/lib/algebraic-topology/hopf';
@@ -222,5 +223,13 @@ describe('chains of rods', () => {
     expect(Math.abs(timesRound(path))).toBeCloseTo(0.5, 6);
     expect(norm(sub(cartPlace(c(1, 0.001), c(1, 0.8)), cartPlace(c(0, 0.001), c(1, 0.8))))).toBeLessThan(0.01);
     expect(norm(sub(cartPlace(c(1, 0.8), c(1, 0.001)), cartPlace(c(1, 0.8), c(2, 0.001))))).toBeLessThan(0.01);
+  });
+});
+
+describe('the opening position of the robot arm', () => {
+  it('is one that the rods can reach', () => {
+    const source = readFileSync('components/AlgebraicTopology/Uses/RobotArmsDemo.tsx', 'utf8');
+    const [, a, b] = source.match(/alpha: ([\d.]+), beta: ([\d.]+), side: 1/)!;
+    expect(room([1, 1, 1, 1, 1], Number(a), Number(b))).toBeGreaterThan(0.01);
   });
 });

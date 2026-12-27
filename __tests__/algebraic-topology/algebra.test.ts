@@ -125,9 +125,10 @@ describe('rooms', () => {
     expect(g('klein')).toEqual(['ℤ', 'ℤ ⊕ ℤ/2', '0', '0']);
     expect(g('projective')).toEqual(['ℤ', 'ℤ/2', '0', '0']);
     expect(g('whole')).toEqual(['ℤ', 'ℤ² ⊕ ℤ/2', 'ℤ ⊕ ℤ/2', '0']);
-    const [a, b, c, d] = g('arch');
+    const [a, b, c, d] = g('house');
     expect([a, c, d]).toEqual(['ℤ', 'ℤ', '0']);
-    expect(b).toBe('ℤ³');
+    // The door reaches the open ground, so with the two windows there are three ways in: two loops.
+    expect(b).toBe('ℤ²');
   });
   it('whole rooms are the closed spaces they should be', () => {
     const all: Cell[] = [];
