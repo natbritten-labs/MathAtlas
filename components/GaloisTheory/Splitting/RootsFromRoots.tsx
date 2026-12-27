@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo, useState } from 'react';
 import { DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
-import { deg, num, plain, showP, type Rat } from '@/lib/galois/exact';
+import { deg, plain, showP, type Rat } from '@/lib/galois/exact';
 import { findGroup, type Finding } from '@/lib/galois/finder';
 import { cycles } from '@/lib/group-theory/perm';
 import { bead, Callout, clamp, cnum, Examples, fade, fmt, Grip, INK, Key, label, Legend, line, makeView, drawGrid, gridStep, polyline, ROOTS, Row, Rows, Stage, usePoly, type P2 } from '../shared/kit';
@@ -14,7 +14,11 @@ const check = (p: Rat[]) => {
   const g = findGroup(p);
   if ('error' in g) return g.error;
   if (g.factors.length > 1 || g.degree < deg(p)) return 'This one splits over the fractions. Use a polynomial that does not.';
-  return g.roots.some((r) => Math.abs(r.im) > 1e-9) ? 'For this picture all solutions have to be real. This equation has complex ones.' : null;
+  if (g.roots.some((r) => Math.abs(r.im) > 1e-9)) return 'For this picture all solutions have to be real. This equation has complex ones.';
+  // A formula that the group allows but that is not found must not be reported as missing.
+  const first = g.roots.reduce((b, r, i) => (r.re < g.roots[b].re ? i : b), 0);
+  const allowed = (b: number) => g.perms.every((q) => q[first] !== first || q[b] === b);
+  return g.roots.some((_, b) => allowed(b) && !rootFromRoot(p, g.roots, g.perms, first, b)) ? 'Those coefficients are too large for the formula to be worked out here.' : null;
 };
 const N = 'ABCDE';
 export function RootsFromRoots() {
@@ -70,7 +74,7 @@ export function RootsFromRoots() {
           <Row name="The group">{g.name}, with {g.order} members{g.order === n ? '. As many as there are roots, so each root gives all the others' : ''}</Row>
           {h ? <Row name="You start at" tone={near >= 0 ? 'good' : undefined}>{near >= 0 ? `the root ${N[near]}. The steps go round and come back` : `${fmt(start, 3)}, which is not a root. Drag the yellow point onto a root`}</Row> : null}
         </Rows>
-        <DemoNote>Go up to the curve, then across to the slanted line, and repeat. {h && num(h[h.length - 1]) === 1 && deg(h) === 2 ? 'The formula is found exactly, from where the group sends the roots, and checked by putting it into the equation.' : 'Formulas are found exactly and checked by putting them into the equation.'} First root: A ≈ {cnum(g.roots[order[0]], 4)}.</DemoNote>
+        <DemoNote>Go up to the curve, then across to the slanted line, and repeat. Formulas are found exactly and checked by putting them into the equation. First root: A ≈ {cnum(g.roots[order[0]], 4)}.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

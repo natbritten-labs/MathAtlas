@@ -5,7 +5,7 @@ import { DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/sha
 import { abs, type Complex } from '@/lib/complex/arithmetic';
 import { lettersOf, readElt } from '@/lib/galois/elements';
 import { act, average, correspondence, galoisField, type FieldId } from '@/lib/galois/fields';
-import { clamp, Callout, cnum, disc, drawGrid, fade, glow, gridStep, INK, Key, label, LabeledSlider, Legend, line, makeView, Pair, Panel, Row, Rows, stamp, Stage, TextField } from '../shared/kit';
+import { clamp, Callout, indexed, plainText, cnum, disc, drawGrid, fade, glow, gridStep, INK, Key, label, LabeledSlider, Legend, line, makeView, Pair, Panel, Row, Rows, stamp, Stage, TextField } from '../shared/kit';
 import { drawLattice, kindOf, nearest } from './parts';
 
 const FIELDS: { value: FieldId; label: string }[] = [{ value: 's3', label: 'x^{3} − 2' }, { value: 'd4', label: 'x^{4} − 2' }, { value: 'z7', label: '7-gon' }, { value: 'z15', label: '15-gon' }, { value: 'v', label: '√2 and √3' }];
@@ -56,7 +56,7 @@ export function FixedByAverage() {
       </Legend>
       <DemoControls>
         <OptionGroup aria-label="Field" value={id} onValueChange={load} options={FIELDS} />
-        <TextField label={`A number of ${F.name.replace(/\^\{(\d+)\}/g, '^$1')}, with ${means}`} value={text} onChange={(v) => { setText(v); if ('e' in readElt(v, t, letters)) setGood(v); }} problem={'error' in read ? read.error : null} mono max={60} />
+        <TextField label={plainText(indexed(`A number of ${F.name}, with ${means}`))} value={text} onChange={(v) => { setText(v); if ('e' in readElt(v, t, letters)) setGood(v); }} problem={'error' in read ? read.error : null} mono max={60} />
         <LabeledSlider label="Pull the images together" value={pull} displayValue={`${Math.round(pull * 100)}%`} min={0} max={1} step={0.05} onValueChange={(v) => setPull(clamp(v, 0, 1))} />
         <Callout>
           The {H.length === 1 ? 'only member sends' : `${H.length} members send`} x to {apart === 1 ? 'itself' : `${apart} different numbers`}. {apart === 1 ? <>So x lies in {L.fields[sel].name} already, and the average is x.</> : <>Any member only shuffles these images, so <strong>their average cannot move</strong>. It is {t.show(mean)}, a number of {L.fields[sel].name}.</>}

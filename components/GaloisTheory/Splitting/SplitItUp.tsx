@@ -50,8 +50,14 @@ export function SplitItUp() {
         </Panel>
         <Panel title="The tower that you are building">
           <Stage height={(w) => Math.min(400, w)} label={`Degrees ${levels.slice(1).map((l) => l.degree).join(' times ')}`} draw={(ctx, w, h) => {
-            const top = Math.max(levels.length, 4);
-            const H = Math.min(74, (h - 20) / top);
+            // One more floor is outlined for as long as something is left to adjoin.
+            const top = levels.length + (done ? 0 : 1);
+            const H = Math.min(130, (h - 20) / top);
+            if (!done) {
+              const y = h - 10 - top * H;
+              ctx.save(); ctx.setLineDash([5, 5]); ctx.strokeStyle = fade(INK.one, 0.5); ctx.lineWidth = 1.4; ctx.strokeRect(10, y + 3, w - 20, H - 6); ctx.restore();
+              label(ctx, 'adjoin a root out of a rope', w / 2, y + H / 2, INK.dim, 'center');
+            }
             levels.forEach((l, i) => {
               const y = h - 10 - (i + 1) * H;
               ctx.fillStyle = fade(l.order === 1 ? INK.good : INK.one, 0.16 + 0.06 * i);

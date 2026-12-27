@@ -7,7 +7,7 @@ import { lettersOf, readElt } from '@/lib/galois/elements';
 import { act, galoisField, type FieldId } from '@/lib/galois/fields';
 import { rat } from '@/lib/galois/exact';
 import type { Elt } from '@/lib/galois/tower';
-import { BOLD, Callout, cnum, disc, drawGrid, fillArea, INK, Key, label, LabeledSlider, Legend, line, makeView, Pair, Panel, Row, Rows, Stage, TextField, type View } from '../shared/kit';
+import { BOLD, Callout, cnum, disc, drawGrid, fillArea, indexed, INK, Key, label, LabeledSlider, Legend, line, makeView, Pair, Panel, rooted, Row, Rows, Stage, TextField, type View } from '../shared/kit';
 
 const FIELDS: { value: FieldId; label: string }[] = [{ value: 's3', label: 'ℚ(ω, ∛2)' }, { value: 'd4', label: 'ℚ(i, ∜2)' }, { value: 'z5', label: 'ℚ(ζ), 5-gon' }, { value: 'v', label: 'ℚ(√2, √3)' }, { value: 'c3', label: 'x^{3} − 3x + 1' }];
 const FIRST: Record<string, [string, string]> = { s3: ['1 + r', 'w'], d4: ['r', '1 + i'], z5: ['1 + z', 'z^2'], v: ['r', 's - 1'], c3: ['a', 'a^2 - 1'] };
@@ -71,9 +71,9 @@ export function MovingField() {
         <Key dot colour="#94a3b8">dust: other numbers, in the same colour before and after</Key>
       </Legend>
       <DemoControls>
-        <OptionGroup aria-label="Field" value={id} onValueChange={(v) => { setId(v); setXs(FIRST[v]); setGood(FIRST[v]); setG(v === 's3' ? 3 : 1); }} options={FIELDS} />
+        <OptionGroup aria-label="Field" value={id} onValueChange={(v) => { setId(v); setXs(FIRST[v]); setGood(FIRST[v]); setG(v === 's3' ? 3 : 1); }} options={FIELDS.map((f) => ({ ...f, label: rooted(f.label) }))} />
         <div className="grid gap-3 sm:grid-cols-2">
-          {[0, 1].map((k) => { const r = reads[k]; return <TextField key={k} label={`${'xy'[k]}, with ${means}`} value={xs[k]} onChange={(v) => set(k, v)} problem={'error' in r ? r.error : null} mono max={60} />; })}
+          {[0, 1].map((k) => { const r = reads[k]; return <TextField key={k} label={`${'xy'[k]}, with ${indexed(means)}`} value={xs[k]} onChange={(v) => set(k, v)} problem={'error' in r ? r.error : null} mono max={60} />; })}
         </div>
         <LabeledSlider label="Automorphism" value={g + 1} displayValue={`${g + 1} of ${n}`} min={1} max={n} onValueChange={(v) => setG(v - 1)} />
         <Callout><strong>{images}.</strong> {g === 0 ? 'This one moves nothing.' : <>The dust flies apart, yet every sum still closes its parallelogram{sumOk && mulOk ? ', and every product goes to the product' : ''}.</>}</Callout>

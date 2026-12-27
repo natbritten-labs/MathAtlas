@@ -6,7 +6,7 @@ import { abs, add, scale } from '@/lib/complex/arithmetic';
 import { deg, nullspace, plain, rat, showP, showR, type Rat } from '@/lib/galois/exact';
 import { act, galoisField, sameElt, type FieldId } from '@/lib/galois/fields';
 import type { Elt } from '@/lib/galois/tower';
-import { Callout, clamp, disc, drawGrid, fade, gridStep, INK, Key, label, LabeledSlider, Legend, line, makeView, MIST, PlayButtons, ring, ROOTS, Row, Rows, SMALL, Stage, tags, useRunning, useSimLoop } from '../shared/kit';
+import { Callout, clamp, disc, drawGrid, fade, gridStep, INK, Key, label, LabeledSlider, Legend, line, makeView, MIST, PlayButtons, ring, rooted, ROOTS, Row, Rows, SMALL, Stage, tags, useRunning, useSimLoop } from '../shared/kit';
 
 const CHOICES: { value: FieldId; label: string; a: string; b: string }[] = [
   { value: 'v', label: '√2 and √3', a: '√2', b: '√3' }, { value: 's3', label: '∛2 and ω', a: '∛2', b: 'ω' }, { value: 'd4', label: '∜2 and i', a: '∜2', b: 'i' }, { value: 'z15', label: '√5 and ω', a: '√5', b: 'ω' },
@@ -81,12 +81,12 @@ export function OneNumberForAll() {
         }} />
       </div>
       <Legend>
-        <Key dot colour={ROOTS[0]}>the images of {C.a} + t{C.b}, one colour for each image of {C.a}</Key>
+        <Key dot colour={ROOTS[0]}>{rooted(`the images of ${C.a} + t${C.b}, one colour for each image of ${C.a}`)}</Key>
         <Key colour={MIST}>small rings: their places at t = 0</Key>
         <Key colour={INK.bad}>images that coincide</Key>
       </Legend>
       <DemoControls>
-        <OptionGroup aria-label="Two numbers" value={id} onValueChange={(v) => { setId(v); set(4); }} options={CHOICES.map(({ value, label: l }) => ({ value, label: l }))} />
+        <OptionGroup aria-label="Two numbers" value={id} onValueChange={(v) => { setId(v); set(4); }} options={CHOICES.map(({ value, label: l }) => ({ value, label: rooted(l) }))} />
         <LabeledSlider label="t" value={clamp(quarter, -12, 12)} displayValue={shown} min={-12} max={12} onValueChange={(v) => { setRunning(false); set(v); }} />
         <PlayButtons running={running} onToggle={() => { if (running) set(Math.round(live.current)); setRunning(!running); }} />
         <Callout>

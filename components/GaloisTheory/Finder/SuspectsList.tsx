@@ -89,7 +89,7 @@ export function SuspectsList() {
             : <><strong>{left.length} suspects are left</strong>, and {best.name} fits the shares best. {best.name === truth.name ? '' : 'More primes may change that. '}Primes can rule a suspect out for good, but a smaller group inside a larger one is never proved by shares alone.</>}
         </Callout>
         <p className="text-xs text-muted-foreground">
-          The exact method in the finder above says {typeset(truth.name)}. Left out here: primes that divide the discriminant or the first coefficient. The largest cycle type of the group has rings of {cycleType(truth.perms.reduce((a, b) => (cycleType(b)[0] > cycleType(a)[0] ? b : a))).join(' + ')}.
+          The exact method with resolvents says {typeset(truth.name)}. Left out here: primes that divide the discriminant or the first coefficient. The largest cycle type of the group has rings of {cycleType(truth.perms.reduce((a, b) => (cycleType(b)[0] > cycleType(a)[0] ? b : a))).join(' + ')}.
         </p>
       </DemoControls>
     </DemoFrame>

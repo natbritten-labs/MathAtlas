@@ -6,7 +6,8 @@ import { isFermatPolygon, primeFactors, totient } from '@/lib/galois/periods';
 import { Callout, clamp, disc, fade, INK, Key, label, LabeledSlider, Legend, Pair, Panel, polyline, ring, Row, Rows, SMALL, Stage, type P2 } from '../shared/kit';
 
 const LAST = 400;
-const COLS = 20;
+/** As many columns as leave room for three figures in a cell. */
+const colsAt = (w: number) => (w >= 600 ? 20 : w >= 420 ? 16 : 14);
 const isTwo = (v: number) => (v & (v - 1)) === 0;
 /** A prime that spoils the polygon, with the reason. */
 export function obstacle(n: number): { q: number; twice: boolean } | null {
@@ -27,7 +28,7 @@ export function PolygonVerdict() {
   const words = [...new Set(fs)].map((q) => { const k = fs.filter((x) => x === q).length; return k > 1 ? `${q}^{${k}}` : String(q); }).join(' · ');
   const count = useMemo(() => Array.from({ length: LAST - 2 }, (_, i) => i + 3).filter(isFermatPolygon).length, []);
   const go = (v: number) => { const k = clamp(v, 3, LAST); setN(k); setPage(k > 200 ? '1' : '0'); };
-  const frame = (w: number, h: number) => ({ c: Math.min(w / COLS, (h - 4) / 10), left: (w - COLS * Math.min(w / COLS, (h - 4) / 10)) / 2 });
+  const frame = (w: number) => ({ cols: colsAt(w), c: w / colsAt(w), rows: Math.ceil(200 / colsAt(w)) });
   return (
     <DemoFrame>
       <Pair>
@@ -46,15 +47,15 @@ export function PolygonVerdict() {
           }} />
         </Panel>
         <Panel title={`Every polygon from ${Math.max(3, from)} to ${from + 199} sides. Tap one`}>
-          <Stage height={(w) => w / 2 + 4} label={`A table of the numbers ${from} to ${from + 199}, lit where ruler and compasses can draw the polygon`} pointer={{ start: (x, y, w, h) => { const pick = (px: number, py: number) => { const f = frame(w, h); const i = clamp(Math.floor((px - f.left) / f.c), 0, COLS - 1); const j = clamp(Math.floor(py / f.c), 0, 9); setN(clamp(from + j * COLS + i, 3, LAST)); }; pick(x, y); return pick; }, move: (x, y, pick: (a: number, b: number) => void) => pick(x, y) }} draw={(ctx, w, h) => {
-            const f = frame(w, h);
+          <Stage height={(w) => frame(w).c * frame(w).rows + 4} label={`A table of the numbers ${from} to ${from + 199}, lit where ruler and compasses can draw the polygon`} pointer={{ start: (x, y, w) => { const pick = (px: number, py: number) => { const f = frame(w); const i = clamp(Math.floor(px / f.c), 0, f.cols - 1); const j = clamp(Math.floor(py / f.c), 0, f.rows - 1); setN(clamp(from + j * f.cols + i, 3, from + 199)); }; pick(x, y); return pick; }, move: (x, y, pick: (a: number, b: number) => void) => pick(x, y) }} draw={(ctx, w) => {
+            const f = frame(w);
             for (let i = 0; i < 200; i++) {
               const v = from + i;
-              const [x, y] = [f.left + (i % COLS) * f.c, 2 + Math.floor(i / COLS) * f.c];
+              const [x, y] = [(i % f.cols) * f.c, 2 + Math.floor(i / f.cols) * f.c];
               const yes = v > 2 && isFermatPolygon(v);
               ctx.fillStyle = v < 3 ? 'transparent' : yes ? fade(INK.good, 0.9) : fade('#94a3b8', 0.13);
               ctx.fillRect(x + 1, y + 1, f.c - 2, f.c - 2);
-              if (yes && f.c > 17 && (v < 100 || f.c > 20)) label(ctx, String(v), x + f.c / 2, y + f.c / 2, '#0a0a1a', 'center', f.c > 24 ? SMALL : '600 10px ui-sans-serif, system-ui, sans-serif');
+              if (yes) label(ctx, String(v), x + f.c / 2, y + f.c / 2, '#0a0a1a', 'center', f.c > 24 ? SMALL : '600 10px ui-sans-serif, system-ui, sans-serif');
               if (v === n) { ctx.strokeStyle = INK.out; ctx.lineWidth = 2.5; ctx.strokeRect(x, y, f.c, f.c); }
             }
           }} />

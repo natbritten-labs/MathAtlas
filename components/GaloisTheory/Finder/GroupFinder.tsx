@@ -3,10 +3,10 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { DemoControls, DemoFrame, DemoNote } from '@/components/shared/DemoControls';
 import { abs, sub, type Complex } from '@/lib/complex/arithmetic';
-import { plain, rat, showP, showR, type Rat } from '@/lib/galois/exact';
+import { deg, plain, rat, showP, showR, type Rat } from '@/lib/galois/exact';
 import { findGroup, typeShares, type Finding } from '@/lib/galois/finder';
 import { cycles, cycleType, isIdentity } from '@/lib/group-theory/perm';
-import { bead, BOLD, Callout, drawGrid, drawPerm, Examples, fade, gridStep, INK, Key, label, LabeledSlider, Legend, makeView, Pair, Panel, permText, PlayButtons, ring, ROOTS, roundRect, Row, Rows, Stage, useRunning, usePoly, useSimLoop, type P2 } from '../shared/kit';
+import { arrow, bead, BOLD, Callout, disc, drawGrid, drawPerm, Examples, fade, gridStep, INK, Key, label, LabeledSlider, Legend, makeView, Pair, Panel, permText, PlayButtons, ring, ROOTS, roundRect, Row, Rows, SMALL, Stage, useRunning, usePoly, useSimLoop, type P2 } from '../shared/kit';
 
 const PRESETS = ['x^5 - 5x + 12', 'x^5 - x - 1', 'x^5 + 20x + 16', 'x^5 + 15x + 12', 'x^5 + x^4 - 4x^3 - 3x^2 + 3x + 1', 'x^4 + 1', 'x^4 + 8x + 12', 'x^3 - 3x + 1', '(x^2 - 2)(x^3 - 2)'];
 const check = (p: Rat[]) => { const g = findGroup(p); return 'error' in g ? g.error : null; };
@@ -38,8 +38,8 @@ export function GroupFinder() {
   const far = 1.3 * Math.max(0.3, ...g.roots.map((z) => abs(sub(z, mid))));
   const solvable = g.order !== 60 && g.order !== 120;
   const lines = g.steps.length + 1;
-  const rowH = 46;
   const shares = typeShares(g.perms);
+  const repeated = g.degree < deg(poly.p);
   return (
     <DemoFrame>
       <div ref={box}>
@@ -54,7 +54,9 @@ export function GroupFinder() {
             }} />
           </Panel>
           <Panel title="The way down from every order to the group">
-            <Stage height={(w) => Math.min(380, Math.max(w, lines * rowH + 40))} label={`From ${g.steps[0]?.from ?? g.name} down to ${g.name}`} draw={(ctx, w) => {
+            <Stage height={(w) => Math.min(380, w)} label={`From ${g.steps[0]?.from ?? g.name} down to ${g.name}`} draw={(ctx, w, h) => {
+              const same = g.steps.length > 0 && g.steps[g.steps.length - 1].from === g.name;
+              const rowH = Math.min(92, (h - 34) / Math.max(1, lines - Number(same)));
               const boxAt = (text: string, x: number, y: number, wide: number, colour: string, solid: boolean) => {
                 roundRect(ctx, x, y - 14, wide, 28, 7);
                 ctx.fillStyle = solid ? fade(colour, 0.25) : 'rgba(10, 10, 26, 0.6)';
@@ -66,15 +68,25 @@ export function GroupFinder() {
               };
               const gap = Math.min(74, (w - 16) / 5);
               const wide = gap - 8;
+              // One dot for every shuffle that is still possible.
+              const dots = (count: number, x: number, y: number) => {
+                const deep = Math.max(3, Math.floor(Math.min(rowH - 16, 64) / 7));
+                if (x + 7 * Math.ceil(count / deep) > w - 4) return;
+                for (let q = 0; q < count; q++) disc(ctx, x + 7 * Math.floor(q / deep), y - 11 + 7 * (q % deep), 2.2, fade(INK.two, 0.85));
+              };
               g.steps.forEach((s, i) => {
-                const y = 26 + i * rowH;
+                dots(s.order, 16 + gap * (Math.min(4, s.trials.length) + 1), 22 + i * rowH);
+                const y = 22 + i * rowH;
+                const size = rowH > 52;
+                if (i + 1 < lines - Number(same)) arrow(ctx, 8 + wide / 2, y + (size ? 36 : 16), 8 + wide / 2, y + rowH - 17, INK.good, 2, 7);
+                if (size) label(ctx, `${s.order} members`, 8 + wide / 2, y + 25, INK.dim, 'center', SMALL);
                 boxAt(`${s.from}`, 8, y, wide, INK.two, true);
                 s.trials.slice(0, 4).forEach((t, j) => boxAt(`${t.hit === null ? '✗' : '✓'} ${t.name}`, 8 + gap * (j + 1), y, wide, t.hit === null ? INK.bad : INK.good, false));
               });
-              const y = 26 + g.steps.length * rowH;
+              const y = 22 + g.steps.length * rowH;
               const wideName = Math.min(w - 16, Math.max(wide, 9 * plain(g.name).length + 24));
-              if (g.steps.length === 0 || g.steps[g.steps.length - 1].from !== g.name) boxAt(g.name, 8, y, wideName, INK.two, true);
-              label(ctx, 'each row: a group, and the smaller ones tried', 10, Math.min(y + (g.steps.length && g.steps[g.steps.length - 1].from === g.name ? 0 : 36), 366), INK.dim, 'left');
+              if (!same) { boxAt(g.name, 8, y, wideName, INK.two, true); dots(g.order, 24 + wideName, y); }
+              label(ctx, 'each row: a group, the smaller ones tried, a dot for each shuffle left', 10, h - 11, INK.dim, 'left', SMALL);
             }} />
           </Panel>
         </Pair>
@@ -88,14 +100,14 @@ export function GroupFinder() {
         {poly.field('A polynomial up to degree 5, with whole numbers or fractions')}
         <Examples items={PRESETS} onPick={(v) => { poly.set(v); setK(1); }} />
         <Callout>
-          The group is <strong>{g.name}</strong>{g.order > 1 ? `, with ${g.order} members` : ''}. {g.factors.length > 1 ? `The polynomial splits over the fractions into ${g.factors.map((f) => (f.length > 2 ? `(${showP(f)})` : `(${showP(f)})`)).join('')}, and no member carries a root from one piece to another. ` : g.degree > 1 ? 'The polynomial does not split over the fractions, so every root can be carried to every other. ' : ''}
+          The group is <strong>{g.name}</strong>{g.order > 1 ? `, with ${g.order} members` : ''}. {repeated ? 'Some roots are repeated, and each is shown once. ' : ''}{g.factors.length > 1 ? `${repeated ? 'What is left' : 'The polynomial'} splits over the fractions into ${g.factors.map((f) => `(${showP(f)})`).join('')}, and no member carries a root from one piece to another. ` : g.degree > 1 ? `${repeated ? `Without repeats the polynomial is ${showP(g.factors[0])}, which does not split over the fractions` : 'The polynomial does not split over the fractions'}, so every root can be carried to every other. ` : ''}
           {solvable ? 'The group is solvable, so the roots can be written with root signs.' : <>The group is not solvable, so <strong>no root of {g.factors.length > 1 ? 'the large piece' : 'this equation'} can be written with root signs</strong>.</>}
         </Callout>
         <LabeledSlider label="Member of the group" value={at + 1} displayValue={`${at + 1} of ${members.length}: ${permText(p)}`} min={1} max={Math.max(2, members.length)} onValueChange={(v) => { setRunning(false); setK(Math.min(v, members.length) - 1); }} aria-label="Member of the group" />
         {members.length > 1 ? <PlayButtons running={running} onToggle={() => setRunning(!running)} /> : null}
         <Rows>
           <Row name="Cycle types">{shares.map((s) => `${s.type}: ${s.count}`).join(', ')}</Row>
-          <Row name="Discriminant">{cut(showR(g.discriminant))}</Row>
+          <Row name={repeated ? 'Discriminant without repeats' : 'Discriminant'}>{cut(showR(g.discriminant))}</Row>
           {g.steps.flatMap((s, i) => s.trials.map((t, j) => (
             <Row key={`${i}.${j}`} name={`Inside ${t.name}?`} tone={t.hit === null ? 'bad' : 'good'}>
               {t.kind === 'square'

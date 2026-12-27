@@ -7,7 +7,7 @@ import { polyRoots } from '@/lib/complex/polynomial';
 import { readElt } from '@/lib/galois/elements';
 import { deg, num, plain, showP, showR } from '@/lib/galois/exact';
 import type { Elt } from '@/lib/galois/tower';
-import { Callout, cnum, disc, drawGrid, Examples, fade, glow, gridStep, INK, Key, label, Legend, line, makeView, Pair, Panel, ring, Row, Rows, SMALL, Stage, TextField } from '../shared/kit';
+import { Callout, indexed, cnum, disc, drawGrid, Examples, fade, glow, gridStep, INK, Key, label, Legend, line, makeView, Pair, Panel, ring, rooted, Row, Rows, SMALL, Stage, TextField } from '../shared/kit';
 import { WORLDS } from './worlds';
 
 export function FieldCalculator() {
@@ -66,8 +66,8 @@ export function FieldCalculator() {
         <Key dot colour={INK.exact}>its powers, from 1 on</Key>
       </Legend>
       <DemoControls>
-        <OptionGroup aria-label="Field" value={id} onValueChange={(v) => { setId(v); change(WORLDS[v].tries[0], WORLDS[v]); }} options={Object.entries(WORLDS).map(([value, w]) => ({ value, label: w.label }))} />
-        <TextField label={`A number of this field. ${plain(W.means)}`} value={text} onChange={change} problem={'error' in read ? read.error : null} mono max={60} />
+        <OptionGroup aria-label="Field" value={id} onValueChange={(v) => { setId(v); change(WORLDS[v].tries[0], WORLDS[v]); }} options={Object.entries(WORLDS).map(([value, w]) => ({ value, label: rooted(w.label) }))} />
+        <TextField label={`A number of this field. ${plain(indexed(W.means))}`} value={text} onChange={change} problem={'error' in read ? read.error : null} mono max={60} />
         <Examples items={W.tries} onPick={change} />
         <Callout><strong>{good.replace(/-/g, '−')} = {t.show(x)}.</strong> That is exact. In decimals it is {cnum(work.at, 6)}.</Callout>
         <Rows>

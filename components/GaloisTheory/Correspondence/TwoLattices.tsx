@@ -6,7 +6,7 @@ import { abs } from '@/lib/complex/arithmetic';
 import { showP } from '@/lib/galois/exact';
 import { correspondence, galoisField, type FieldId } from '@/lib/galois/fields';
 import { generate } from '@/lib/group-theory/finite';
-import { arrowKey, bead, bend, Callout, drawGrid, fade, INK, Key, label, LabeledSlider, Legend, makeView, Pair, Panel, permText, ring, ROOTS, Row, Rows, SMALL, Stage, type P2 } from '../shared/kit';
+import { arrowKey, bead, bend, Callout, drawGrid, fade, INK, Key, label, LabeledSlider, Legend, makeView, Pair, Panel, permText, ring, rooted, ROOTS, Row, Rows, SMALL, Stage, type P2 } from '../shared/kit';
 import { CHOICES, drawLattice, kindOf, nearest, nodeAt } from './parts';
 
 export function TwoLattices() {
@@ -15,7 +15,7 @@ export function TwoLattices() {
   const L = useMemo(() => correspondence(F), [F]);
   const [sel, setSel] = useState(3);
   const [other, setOther] = useState<number | null>(null);
-  const [member, setMember] = useState(1);
+  const [member, setMember] = useState(2);
   const i = Math.min(sel, L.subgroups.length - 1);
   const H = L.subgroups[i];
   const E = L.fields[i];
@@ -23,7 +23,7 @@ export function TwoLattices() {
   const fieldNames = L.fields.map((f) => f.name);
   const normal = L.families[L.family[i]].length === 1;
   const n = F.group.n;
-  const pick = (k: number | null) => { if (k !== null) { setSel(k); setMember(1); } };
+  const pick = (k: number | null) => { if (k !== null) { setSel(k); setMember(2); } };
   const meet = other === null ? null : (() => {
     const K = L.subgroups[Math.min(other, L.subgroups.length - 1)];
     const find = (list: readonly number[]) => L.subgroups.findIndex((S) => S.length === list.length && S.every((g) => list.includes(g)));
@@ -74,7 +74,7 @@ export function TwoLattices() {
         <Key colour={INK.good}>green ring: a root that stays</Key>
       </Legend>
       <DemoControls>
-        <OptionGroup aria-label="Field" value={id} onValueChange={(v) => { setId(v); setSel(v === 'c3' ? 1 : v === 'v' ? 1 : 2); setOther(null); setMember(1); }} options={CHOICES} />
+        <OptionGroup aria-label="Field" value={id} onValueChange={(v) => { setId(v); setSel(v === 'c3' ? 1 : v === 'v' ? 1 : 2); setOther(null); setMember(2); }} options={CHOICES} />
         <Callout>
           <strong>{H.length === 1 ? 'The identity alone' : H.length === n ? 'The whole group' : `A subgroup with ${H.length} members`}</strong> keeps exactly the numbers of <strong>{E.name}</strong>. {H.length} × {E.degree} = {n}: members times degree. {H.length === n || H.length === 1 ? '' : normal ? 'The subgroup is normal, and the field holds all roots of its polynomial.' : `The subgroup is not normal. It has ${L.families[L.family[i]].length - 1} ${L.families[L.family[i]].length === 2 ? 'twin' : 'twins'}, and so has the field.`}
         </Callout>
@@ -88,7 +88,7 @@ export function TwoLattices() {
           <Row name="Subfield">{E.name}, degree {E.degree} over ℚ{E.degree > 1 ? <>, made by a root of {showP(E.minimal)}</> : ''}</Row>
           {meet && other !== null ? <Row name="The held pair">{L.fields[Math.min(other, L.fields.length - 1)].name}. In both fields: {L.fields[meet.join].name}, kept by the group that the two subgroups generate. Both fields together: {L.fields[meet.both].name}, kept by the {L.subgroups[meet.both].length === 1 ? 'one member' : `${L.subgroups[meet.both].length} members`} that the two subgroups share.</Row> : null}
         </Rows>
-        <DemoNote>The field is {F.name}. Every subgroup of its group is in the first picture and every subfield in the second, worked out exactly. Tap either one, or use the arrow keys.</DemoNote>
+        <DemoNote>The field is {rooted(F.name)}. Every subgroup of its group is in the first picture and every subfield in the second, worked out exactly. Tap either one, or use the arrow keys.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );
