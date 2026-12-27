@@ -171,16 +171,16 @@ export const MATH_MODULES = [
   {
     id: 'galois-theory',
     title: 'Galois Theory',
-    description: 'From polynomial roots to the unsolvable quintic',
+    description: 'The hidden symmetry of equations, and why the quintic has no formula',
     longDescription:
-      'Journey through one of mathematics\' most beautiful theories. Learn why there\'s no formula for the quintic equation, explore the Galois correspondence, and discover real-world applications in cryptography, error correction, and signal processing.',
+      'Lead a coefficient round a loop and watch the solutions of an equation trade places. Type an equation and get its group with a proof, touch a subgroup and see its field light up, invent a formula for the quintic and catch it out, then solve the quintic after all with an icosahedron.',
     accentColor: 'purple',
     features: [
-      'Historical timeline from Babylon to Galois',
-      'Automorphism animator and Cayley table builder',
-      'Dual lattice explorer for the Fundamental Theorem',
-      'Composition series: S4 vs S5 solvability',
-      'Ruler-compass simulator and cyclotomic visualizer',
+      'Loops, braids and Arnold’s game against every root formula',
+      'The Galois group of any equation up to degree five, with a proof',
+      'Subgroups and fields side by side, answering each other',
+      'The 17-gon drawn and explained, and the 7-gon folded',
+      'Trees that grow into polynomials, and an icosahedron that solves quintics',
     ],
     pages: GALOIS_THEORY_PAGES,
   },
@@ -959,18 +959,18 @@ export const MATH_MODULES = [
   {
     id: 'algebraic-topology',
     title: 'Algebraic Topology',
-    description: 'Homology, cohomology, and the algebra of holes',
+    description: 'How arithmetic sees holes, from loops and coverings to homology and the homotopy groups of spheres',
     longDescription:
-      'Turn geometric questions into algebraic ones. Build simplicial complexes, compute homology to detect holes, '
-      + 'explore cohomology rings and cup products, unwrap covering spaces, and visualize the Hopf fibration. '
-      + 'From the boundary operator to persistent homology, experience the machinery that connects topology and algebra.',
+      'Carve any shape and have its holes found by whole-number arithmetic, twisted ones included. Wire up covering spaces, saw surfaces apart '
+      + 'and add up their holes again, comb the hair on a ball and see why it fails, flood a landscape you made yourself, and hold the Hopf map in your hands. '
+      + 'Then use it all to find two opposite places with the same weather, share a necklace and steer a robot.',
     accentColor: 'rose',
     features: [
-      'Interactive simplicial complex builder with 3D toggle',
-      'Boundary operator and ∂² = 0 annihilation animation',
-      'Cycle vs boundary explorer on triangulated surfaces',
-      'Covering space unwrapper with path lifting',
-      'Hopf fibration rainbow fiber visualization',
+      'A hole finder that computes homology over the whole numbers for any shape you carve',
+      'A machine for covering spaces: wire the sheets and watch loops become shuffles',
+      'Hair to comb on a ball, a torus and a two-handled surface, with every bald spot counted',
+      'Hopf’s map and its relatives: draw on a ball and see what lies over it',
+      'The known homotopy groups of spheres as a skyline to explore',
     ],
     pages: ALGEBRAIC_TOPOLOGY_PAGES,
   },

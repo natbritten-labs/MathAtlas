@@ -1,0 +1,11 @@
+No formula with root signs solves every equation of degree five. That is a theorem, and nobody will ever get round it. But listen to the small print: with root signs. What if we allow something else?
+
+The obstacle was a group with sixty members, the even shuffles of five things. Now pick up an icosahedron, the solid with twenty triangles. In how many ways can you turn it so that it looks the same? Sixty. Is that an accident? Paint its thirty edges in five colours, so that the edges of each colour point in three directions at right angles. Every turn shuffles the five colours, and you get exactly the sixty even shuffles. The solid and the equation have the same symmetry.
+
+Felix Klein turned this into a solution. A point on the solid has sixty places it can be turned to. There is a function that has the same value at all sixty. Given the value, find the point. That is one equation, always the same, and from its solution come the five solutions of the quintic. In the first demo you lead that value round a loop. The point wanders over the solid, and the five solutions trade places.
+
+There is also a more modest way. A fifth root is the solution of x to the fifth equals a. Let us allow one more kind of root, the solution of w to the fifth, plus w, plus a, equals zero. It is called the Bring radical. That one new function is enough for every quintic, as you can see in the second demo.
+
+But a quintic has five coefficients. How can one number be enough? In the third demo a clever change of the unknown makes three of the terms disappear. It takes only square roots and a cube root to find it. Two terms are left, and then a change of scale leaves one free number.
+
+So impossible never meant hopeless. It meant that we needed a new tool.

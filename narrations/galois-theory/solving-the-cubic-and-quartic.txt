@@ -1,0 +1,11 @@
+Here is a way to solve an equation of degree three that you could have invented yourself.
+
+You are looking for three numbers. You know their sum, so you know their average. Now put the three on a wheel. Turn the second one by a third of a full circle, and the third one by two thirds, and add them up. Call the result L. What happens to L when the three numbers move one place on? It turns by a third of a circle, and nothing else changes. So the cube of L does not change at all.
+
+That is the trick. L has six different values, but its cube has only two. Two values mean a quadratic equation, and you know how to solve that. Take a cube root and you have L. From L and the average, you get the three solutions. In the first demo you can drag the points and watch L turn.
+
+Then there is a strange thing. If all three solutions are ordinary real numbers, the formula leads through square roots of negative numbers. The imaginary parts cancel at the end. For centuries people tried to avoid this detour. It cannot be avoided with real roots alone. But there is another way: hang the three solutions on a circle, as in the second demo, and read them off as cosines.
+
+For degree four, think of pairs. Four people can be split into two pairs in exactly three ways. So there is something with only three values, and it solves an equation of degree three. This is the cubic behind the quartic. Solve it, take square roots, and the four solutions fall out.
+
+Try the same for five letters, and you are in for a disappointment. Lagrange found an expression with six values, and that makes the equation harder, not easier. He suspected that something was wrong. He was right.

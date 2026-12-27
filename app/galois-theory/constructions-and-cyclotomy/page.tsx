@@ -1,130 +1,67 @@
-'use client';
-
+import React from 'react';
+import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { GaloisTheoryPageLayout } from '@/components/GaloisTheory/GaloisTheoryPageLayout';
-import { DeepDive } from '@/components/shared/DeepDive';
-import { RulerCompassSimulator } from '@/components/GaloisTheory/ConstructionsAndCyclotomy/RulerCompassSimulator';
-import { CyclotomicRootVisualizer } from '@/components/GaloisTheory/ConstructionsAndCyclotomy/CyclotomicRootVisualizer';
-import { ConstructiblePolygonDemo } from '@/components/GaloisTheory/ConstructionsAndCyclotomy/ConstructiblePolygonDemo';
+import { DemoSection, Drawer, LINK, Opening, Prose, Result, Takeaways } from '@/components/GaloisTheory/shared/DemoSection';
+import { CutTheAngle } from '@/components/GaloisTheory/Cyclotomy/CutTheAngle';
+import { PolygonVerdict } from '@/components/GaloisTheory/Cyclotomy/PolygonVerdict';
+import { TurnTheStar } from '@/components/GaloisTheory/Cyclotomy/TurnTheStar';
 
 export default function ConstructionsAndCyclotomyPage() {
   return (
     <GaloisTheoryPageLayout slug="constructions-and-cyclotomy">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Constructions &amp; Cyclotomy
-        </h2>
-        <p className="text-foreground/80">
-          Why can a ruler and compass build a regular 17-gon but not trisect an angle? Galois theory
-          answers questions the ancient Greeks could not.
-        </p>
-      </section>
+      <Opening title="Constructions and Cyclotomy">
+        With a ruler and compasses you can draw a triangle, a square and a pentagon with equal sides. The regular 7-gon was sought for two thousand years. Is it only that nobody was clever enough? The symmetries of the corners know the answer, and for every number of sides at once.
+      </Opening>
 
-      {/* Demo 1 */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Ruler &amp; Compass Simulator
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Draw lines and circles, then press Find Intersections to make new points. Try the
-          challenges: build √2 and a regular pentagon, then see where trisecting 60 degrees
-          gets stuck.
-        </p>
-        <RulerCompassSimulator />
-        <DeepDive title="Ruler &amp; Compass Simulator" accentColor="purple">
-          <p>
-          Classical ruler-and-compass constructions are one of the oldest problems in mathematics.
-          Galois theory reveals the deep algebraic structure beneath: a length is constructible if
-          and only if it lies in a tower of quadratic extensions of Q — so its minimal polynomial
-          must have degree a power of 2. This explains why trisecting
-          an angle or doubling a cube is impossible, and why Gauss could construct the regular 17-gon.
-          </p>
-          <p>
-          Use classical tools — straight lines and circles — to construct new points from
-          intersections. Each intersection gives coordinates in a field extension of the previous
-          one, with degree at most 2 (since circles are degree-2 curves). Try the challenges to
-          see what is and is not constructible.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Each ruler-compass step extends the coordinate field by
-            at most degree 2 (intersecting a circle with a line or another circle). So every
-            constructible number lives in an extension of degree 2<sup>k</sup> over Q. This is why you
-            cannot trisect 60 degrees: cos(20 degrees) satisfies a cubic with no rational roots,
-            and 3 does not divide any power of 2.
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="Which Polygons Can Be Drawn?" try="Tap a dark number and read what is in the way. Then find the next lit one after 100." demo={<PolygonVerdict />} minHeight={1400}>
+        <Prose>
+          Lines and circles have equations of degree 1 and 2. So each new point where two of them meet costs at most a square root. A length can be constructed exactly when a chain of square roots leads to it from the fractions. Each root doubles the degree or leaves it alone. So the degree of a length that can be constructed is a power of 2.
+        </Prose>
+        <Result
+          name="the theorem on regular polygons"
+          statement={<>The regular polygon with n sides can be drawn with ruler and compasses exactly when n is a power of 2 (at least 4), or a power of 2 (1 included) times different primes of the form 2<sup>m</sup> + 1.</>}
+        >
+          <p>To draw the polygon is to construct ζ, the first corner after 1 on the unit circle. The field ℚ(ζ) has degree φ(n), which counts the numbers from 1 to n that have no factor in common with n. A drawer further down proves this.</p>
+          <p><strong>If it can be drawn</strong>, φ(n) is a power of 2. Now φ(n) is the product of q<sup>e−1</sup>(q − 1) over the prime powers q<sup>e</sup> in n. For an odd q this is a power of 2 only if e = 1 and q − 1 is a power of 2.</p>
+          <p><strong>If n has this form</strong>, φ(n) is a power of 2. The Galois group is commutative with that many members. Such a group has a chain of subgroups in which each has half the members of the one before. By the fundamental theorem there is a tower of fields from ℚ to ℚ(ζ) with every step of degree 2, that is, a square root. So ζ can be constructed.</p>
+        </Result>
+        <Prose>
+          Gauss proved the second half and printed it in 1801. He warned that the other polygons are impossible, but gave no proof. The first published one is by Pierre Wantzel, from 1837. Only five suitable odd primes are known: 3, 5, 17, 257 and 65537.
+        </Prose>
+      </DemoSection>
 
-      {/* Demo 2 */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Cyclotomic Roots Visualizer
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick n to see the nth roots of unity on the circle, then choose an automorphism to watch
-          the roots permute.
-        </p>
-        <CyclotomicRootVisualizer />
-        <DeepDive title="Cyclotomic Roots Visualizer" accentColor="purple">
-          <p>
-          <strong>Cyclotomic fields</strong> — the fields generated by roots of unity — provide
-          the bridge. Their Galois groups are the unit groups (Z/nZ)*, which are always abelian
-          and often have power-of-2 structure.
-          </p>
-          <p>
-          The nth roots of unity are equally spaced on the unit circle. Their minimal polynomial
-          is the <strong>cyclotomic polynomial</strong>, and the Galois group Gal(Q(ζ<sub>n</sub>)/Q) is
-          isomorphic to (Z/nZ)*, the multiplicative group of integers mod n. Select an automorphism
-          to watch the roots permute.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The automorphism σ<sub>k</sub> sends ζ<sub>n</sub> to ζ<sub>n</sub><sup>k</sup>.
-            Since (Z/nZ)* is always abelian, every cyclotomic extension is an abelian Galois
-            extension. This is why cyclotomic fields are so well-behaved — the Kronecker-Weber
-            theorem says that every abelian extension of Q is contained in some cyclotomic field.
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="Turn the Star" try="Multiply all corners by 5, and then by 5 again. Then take 7 corners and multiply by 3 until all are home." demo={<TurnTheStar />} minHeight={1300}>
+        <Prose>
+          “Cyclotomy” means dividing the circle. A symmetry of the field ℚ(ζ) sends ζ to another corner ζ<sup>a</sup>, and so every corner ζ<sup>j</sup> to ζ<sup>aj</sup>. Here a must have no factor in common with n, or corners would fall together. Two symmetries in a row multiply their numbers a. So the group is the multiplication table of the clock with n hours, taken over those a.
+        </Prose>
+        <Drawer title="Why every such a is allowed">
+          <p>Let f be the lowest equation of ζ. It has whole coefficients, and x<sup>n</sup> − 1 = f·h. Let p be a prime that does not divide n. We show that ζ<sup>p</sup> solves f too.</p>
+          <p>If it does not, it solves h. So ζ solves h(x<sup>p</sup>), and f divides h(x<sup>p</sup>). Modulo p this is h(x)<sup>p</sup>. So f and h have a factor in common modulo p, and x<sup>n</sup> − 1 has a repeated factor there. But a repeated factor would also divide nx<sup>n−1</sup>, and it does not, as p does not divide n.</p>
+          <p>Every a without a common factor with n is a product of such primes. So all ζ<sup>a</sup> solve f, and f has degree φ(n).</p>
+        </Drawer>
+      </DemoSection>
 
-      {/* Demo 3 */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Constructible Polygon Gallery
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Click any polygon to see its analysis. Solid outlines are constructible and dashed ones
-          are not; find Gauss&apos;s 17-gon.
-        </p>
-        <ConstructiblePolygonDemo />
-        <DeepDive title="Constructible Polygon Gallery" accentColor="purple">
-          <p>
-          A regular n-gon is constructible by ruler and compass if and only if n = 2<sup>k</sup> · p<sub>1</sub> · p<sub>2</sub>{' '}
-          · ... · p<sub>m</sub>, where the p<sub>i</sub> are distinct <strong>Fermat primes</strong> (primes of the form
-          2<sup>2ʲ</sup> + 1). The known Fermat primes are 3, 5, 17, 257, and 65537. Click any polygon
-          to see the analysis.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The constructibility criterion comes from the Galois
-            group of Q(ζ<sub>n</sub>)/Q. A regular n-gon is constructible iff φ(n) is a power of 2,
-            which happens exactly when n has the Fermat-prime factorization above. Gauss&apos;s
-            construction of the 17-gon (1796) was a triumph — he showed that φ(17) = 16 = 2<sup>4</sup>,
-            so the construction requires exactly 4 square-root steps.
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="Cut an Angle in Three" try="Take the angle once round the circle, and follow its third part. Then divide by 4 instead." demo={<CutTheAngle />} minHeight={1250}>
+        <Prose>
+          Three angles have the same triple, a third of the circle apart. Carry the angle once round, and its third parts move on in a ring of three. No square root moves in rings of three. So there is no general way to cut an angle in three with ruler and compasses.
+        </Prose>
+        <Prose>
+          Some angles can still be cut, such as 90°. But 60° is not one of them. The number c = cos 20° satisfies 8c<sup>3</sup> − 6c − 1 = 0. This has no solution among the fractions, so c has degree 3, which is not a power of 2.
+        </Prose>
+        <Drawer title="The other two old problems">
+          <p><strong>Doubling the cube.</strong> The new edge is <sup>3</sup>√2 times the old one. As x<sup>3</sup> − 2 does not split over the fractions, the degree is 3. So this is impossible too. Wantzel settled it in the same paper.</p>
+          <p><strong>Squaring the circle.</strong> This needs √π. Here no equation with whole coefficients exists at all, as Ferdinand Lindemann proved in 1882. That takes ideas of another kind. <ModuleLink href="/schanuels-conjecture/squaring-the-circle">Squaring the Circle</ModuleLink> tells that story.</p>
+        </Drawer>
+      </DemoSection>
 
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-purple-50 to-fuchsia-50 dark:from-purple-900/20 dark:to-fuchsia-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li><strong>Constructible numbers</strong> — live in extensions of degree 2<sup>k</sup> over Q</li>
-          <li><strong>Cyclotomic fields</strong> — Galois group (Z/nZ)*, always abelian</li>
-          <li><strong>Constructible n-gons</strong> — n is a power of 2 times distinct Fermat primes</li>
-          <li><strong>Gauss&apos;s 17-gon</strong> — number theory, geometry, and group theory in one</li>
-        </ul>
-      </section>
+      <Takeaways points={[
+        <>Ruler and compasses give square roots and nothing more, so they reach only degrees that are powers of 2.</>,
+        <>The symmetries of the n-gon’s corners, seen as numbers, are the multipliers a with no factor in common with n.</>,
+        <>The 7-gon, the trisection of 60° and the doubled cube fail for one reason: a 3 in the degree.</>,
+      ]}>
+        <Link href="/galois-theory/the-seventeen-gon" className={LINK}>The Seventeen-gon</Link> for the famous case that works, <ModuleLink href="/geometry/constructions">Constructions</ModuleLink> for drawing with ruler and compasses, <ModuleLink href="/number-systems/algebraic-and-transcendental">Algebraic and Transcendental</ModuleLink> for degrees of numbers, and <ModuleLink href="/number-theory/modular-arithmetic">Modular Arithmetic</ModuleLink> for clocks.
+      </Takeaways>
     </GaloisTheoryPageLayout>
   );
 }

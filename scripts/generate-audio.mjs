@@ -364,6 +364,15 @@ const PRONUNCIATIONS = [
   ['\\bFreudenthal\\b', 'Froy-den-tahl'],
   ['\\bHedberg\\b', 'Hed-berg'],
   ['\\bvan Kampen\\b', 'van Kahm-pen'],
+  // Algebraic Topology names
+  ['\\bYuliy Baryshnikov\\b', 'YOO-lee buh-RISH-nih-kof'],
+  ['\\bGhrist\\b', 'GRIST'],
+  ['\\bEgbert\\b', 'EG-bert'],
+  ['\\bLeopold Vietoris\\b', 'LAY-oh-polt Vee-toh-ris'],
+  ['\\bWalther Mayer\\b', 'VAHL-ter MY-er'],
+  ['\\bLev Pontryagin\\b', 'LEV pon-TRYAH-ghin'],
+  ['\\bGeorges Reeb\\b', 'zhorzh RABE'],
+  ['\\bKarol Borsuk\\b', 'KAH-rol BOR-sook'],
   ['\\bConway\\b', 'Con-way'],
   // String theory terms
   ['\\bCalabi[-–]Yau\\b', 'Kah-lah-bee Yow'],
@@ -678,6 +687,7 @@ const PRONUNCIATIONS = [
   ['\\bMenger', 'Meng-er'],
   ['\\bGalois', 'Gal-wah'],
   ['\\bÉvariste', 'Ay-vah-reest'],
+  ['\\bPierre Wantzel\\b', 'Pyair vahnt-ZEL'],
   ['\\bEvariste', 'Ay-vah-reest'],
   ['\\bAbel\\b', 'Ah-bel'],
   ['\\bJacobi', 'Yah-koh-bee'],

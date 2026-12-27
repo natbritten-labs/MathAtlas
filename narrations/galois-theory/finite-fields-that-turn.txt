@@ -1,0 +1,11 @@
+Imagine a world with only sixteen numbers. You can add and multiply them, and you can divide by any of them except zero. Such worlds exist whenever the number of their members is a power of a prime. They are inside every scratched disc that still plays, and in every square barcode that you scan with your phone.
+
+What are the symmetries of such a world? You need a map that keeps sums and products. For products there is an easy one: raise everything to some power. But for sums this usually fails. You learned at school that a plus b, squared, is not a squared plus b squared. There is a middle term, two a b.
+
+But in a world where two is the same as zero, the middle term is gone. There, squaring keeps sums! In a world where three is zero, cubing does. And so on for every prime. This map is named after Ferdinand Georg Frobenius.
+
+In the first demo the numbers of such a world stand in a circle, and the map joins them in rings. Take a number and square it again and again. In the world with sixteen members you are back after four steps at the latest. And these are all the symmetries there are: one map, repeated. It is the simplest kind of group, a ring.
+
+The second demo shows the smaller worlds inside the larger ones. The fundamental theorem works here too. For each divisor of the length of the ring there is exactly one smaller world, and no others.
+
+And the third demo builds a bridge to ordinary numbers. Take the corners of a regular polygon, and join each one to its power with exponent p. You see rings. Then take the same equation modulo p. It breaks into pieces, one for each ring. So every prime number leaves a turn behind, in the symmetry group of every equation. Number theory has been listening to these turns ever since.

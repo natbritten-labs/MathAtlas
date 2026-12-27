@@ -1,121 +1,64 @@
-'use client';
-
+import React from 'react';
+import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { GaloisTheoryPageLayout } from '@/components/GaloisTheory/GaloisTheoryPageLayout';
-import { DeepDive } from '@/components/shared/DeepDive';
-import { FieldArithmeticPlayground } from '@/components/GaloisTheory/FieldsAndExtensions/FieldArithmeticPlayground';
-import { ExtensionTowerBuilder } from '@/components/GaloisTheory/FieldsAndExtensions/ExtensionTowerBuilder';
-import { MinimalPolynomialFinder } from '@/components/GaloisTheory/FieldsAndExtensions/MinimalPolynomialFinder';
+import { DemoSection, LINK, Opening, Prose, Result, Takeaways } from '@/components/GaloisTheory/shared/DemoSection';
+import { AdjoinARoot } from '@/components/GaloisTheory/Fields/AdjoinARoot';
+import { FieldCalculator } from '@/components/GaloisTheory/Fields/FieldCalculator';
+import { ShadowsOfANumber } from '@/components/GaloisTheory/Fields/ShadowsOfANumber';
 
 export default function FieldsAndExtensionsPage() {
   return (
     <GaloisTheoryPageLayout slug="fields-and-extensions">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Fields &amp; Extensions
-        </h2>
-        <p className="text-foreground/80">
-          Start with the rational numbers, add one new number such as the square root of 2, and you
-          get a bigger number system. Do arithmetic in these extensions, then stack them into
-          towers.
-        </p>
-      </section>
+      <Opening title="Fields and Extensions">
+        Start with the fractions. You can add, subtract, multiply and divide, and you never leave them. Now let in one new number, √2. Which others have to come in with it, so that you can still do all four?
+      </Opening>
 
-      {/* Demo 1 */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Field Arithmetic Playground
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick d, enter two elements a + b·√d, and try x + y, x · y, and x<sup>-1</sup>. Multiply (1 +
-          √2)(1 - √2) and watch the irrational parts cancel.
-        </p>
-        <FieldArithmeticPlayground />
-        <DeepDive title="Field Arithmetic Playground" accentColor="purple">
-          <p>
-          A <strong>field extension</strong> is built by starting with a base field (like the
-          rationals Q) and adjoining new elements — typically roots of polynomials. The resulting
-          larger field inherits all the arithmetic of Q, plus the new element and everything you
-          can build from it. Understanding these extensions is the foundation of Galois theory.
-          </p>
-          <p>
-          Elements of Q(√d) look like a + b·√d. Addition is straightforward.
-          Multiplication uses the key relation: √d · √d = d. Try multiplying
-          (1 + √2)(1 - √2) to see how the irrational parts cancel.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The relation (√d)<sup>2</sup> = d is exactly the minimal
-            polynomial x<sup>2</sup> - d = 0 at work. Every element of Q(√d) can be written uniquely
-            as a + b·√d, making {'{'}1, √d{'}'} a basis for Q(√d) as a vector space
-            over Q. The dimension of this vector space is the <strong>degree</strong> of the extension.
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="One New Number" try="Drag A and B, and multiply them. Then multiply everything by 3 + 2√2." demo={<AdjoinARoot />} minHeight={1150}>
+        <Prose>
+          With √2 come all numbers a + b√2, where a and b are fractions. That is already enough. Products stay in, because √2 · √2 is 2. Quotients stay in too, because 1/(a + b√2) is (a − b√2)/(a<sup>2</sup> − 2b<sup>2</sup>), and a<sup>2</sup> − 2b<sup>2</sup> is not 0 unless a and b are.
+        </Prose>
+        <Prose>
+          A set of numbers in which you can add, subtract, multiply and divide by anything but 0 is called a <strong>field</strong>. The fractions are the field ℚ. The new one is written ℚ(√2), said “Q with root two adjoined”. Each of its numbers has a twin, with −√2 in place of √2. The picture uses the number and its twin as two coordinates.
+        </Prose>
+      </DemoSection>
 
-      {/* Demo 2 */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Extension Tower Builder
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Press the Adjoin buttons to stack extensions on top of Q, and use Undo to back up. Notice
-          that the total degree multiplies at each step rather than adding.
-        </p>
-        <ExtensionTowerBuilder />
-        <DeepDive title="Extension Tower Builder" accentColor="purple">
-          <p>
-          Build a tower of field extensions by successively adjoining elements. The <strong>tower
-          law</strong> says that degrees multiply: [E:F] = [E:K] * [K:F]. Watch the total degree
-          grow as each new element is adjoined.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Adjoining √2 to Q gives degree 2. Adjoining √3
-            on top gives another factor of 2 (since √3 is not in Q(√2)), for total
-            degree 4. But adjoining √6 on top of Q(√2, √3) gives degree 1 — it
-            is already there as √2 · √3. This is why the tower law is multiplicative,
-            not additive.
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="Calculate Exactly" try={<>Work out 1/(1 + r + r<sup>2</sup>) with r = <sup>3</sup>√2. Then type something of your own.</>} demo={<FieldCalculator />} minHeight={1450}>
+        <Prose>
+          With <sup>3</sup>√2 you need three parts: a + b·<sup>3</sup>√2 + c·<sup>3</sup>√4. The number of parts is the <strong>degree</strong> of the new field over the old one. So ℚ(√2) has degree 2 and ℚ(<sup>3</sup>√2) has degree 3. Every number of a field of degree n solves an equation of degree at most n with fractions as coefficients: its powers 1, x, x<sup>2</sup>, …, x<sup>n</sup> are n + 1 numbers in a space with n directions, so some combination of them is 0.
+        </Prose>
+        <Result
+          name="on adjoining one number"
+          statement={<>Let α solve an equation f(x) = 0 with fractions as coefficients, where f has degree n and does not split over the fractions. Then the numbers c<sub>0</sub> + c<sub>1</sub>α + … + c<sub>n−1</sub>α<sup>n−1</sup> with fractions c<sub>i</sub> form a field, and each of its numbers can be written so in one way only.</>}
+        >
+          <p><strong>Products stay in.</strong> The equation f(α) = 0 expresses α<sup>n</sup> by lower powers. Use it until no power above n − 1 is left.</p>
+          <p><strong>One way only.</strong> If two such sums were equal, their difference would be a polynomial g of degree below n with g(α) = 0. If g is not 0, take the greatest common divisor of f and g. It has fractions as coefficients and is 0 at α, so it is not constant. It divides f and has lower degree. But f does not split.</p>
+          <p><strong>Quotients stay in.</strong> Let g(α) be such a sum, not all of its coefficients 0. As before, f and g have no common factor. Euclid’s algorithm for polynomials then gives s and t with s·f + t·g = 1. Put in α: t(α)·g(α) = 1.</p>
+        </Result>
+      </DemoSection>
 
-      {/* Demo 3 */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Minimal Polynomial Finder
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Choose an element to see its minimal polynomial and its conjugates plotted. Notice that
-          the number of conjugates matches the degree of the polynomial.
-        </p>
-        <MinimalPolynomialFinder />
-        <DeepDive title="Minimal Polynomial Finder" accentColor="purple">
-          <p>
-          Every algebraic number has a unique <strong>minimal polynomial</strong> over Q: the
-          lowest-degree monic polynomial with rational coefficients that it satisfies. The degree
-          of this polynomial equals the degree of the field extension. Its other roots are the
-          <strong> conjugates</strong> of the original element.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The conjugates of √2 + √3 are ±√2 ± √3
-            (four values), giving a minimal polynomial of degree 4. This is because any automorphism
-            of Q(√2, √3)/Q can independently flip the signs of √2 and √3,
-            producing four distinct conjugates.
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="Solutions That Cannot Be Told Apart" try="Make an expression that is 0 for one solution and not for another. Then try r^{3} − 9r." demo={<ShadowsOfANumber />} minHeight={1400}>
+        <Prose>
+          The equation x<sup>3</sup> = 2 has three solutions, one real and two complex. To the eye they are different. But arithmetic with fractions cannot tell them apart: whatever polynomial equation with fractions holds for one of them holds for all three.
+        </Prose>
+        <Result
+          name="solutions of one equation are alike"
+          statement={<>Let f be a polynomial with fractions as coefficients that does not split. If g also has fractions as coefficients and is 0 at one solution of f, then it is 0 at all of them.</>}
+        >
+          <p>The greatest common divisor of f and g has fractions as coefficients, since Euclid’s algorithm only adds, multiplies and divides. It is 0 at the common solution, so it is not constant. As f does not split, the common divisor is f itself, up to a constant factor. So f divides g.</p>
+        </Result>
+        <Prose>
+          Solutions of the same unsplittable equation are called <strong>conjugate</strong>. That they are alike is where symmetry enters. If you replace one of them by another throughout, everything you had proved by arithmetic stays true.
+        </Prose>
+      </DemoSection>
 
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-purple-50 to-fuchsia-50 dark:from-purple-900/20 dark:to-fuchsia-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li><strong>Field extensions</strong> — adjoin a root and get a vector space over the base field</li>
-          <li><strong>Tower law</strong> — degrees multiply: [E:F] = [E:K][K:F]</li>
-          <li><strong>Minimal polynomial</strong> — its degree equals the degree of the extension</li>
-          <li><strong>Conjugates</strong> — its other roots, which automorphisms swap among</li>
-        </ul>
-      </section>
+      <Takeaways points={[
+        <>Adjoining a number means letting in just enough others to keep all four operations.</>,
+        <>The degree counts how many parts each number of the new field has.</>,
+        <>Arithmetic with fractions cannot tell the solutions of an unsplittable equation apart.</>,
+      ]}>
+        <Link href="/galois-theory/towers-of-fields" className={LINK}>Towers of Fields</Link> for one extension on top of another, <Link href="/galois-theory/galois-group" className={LINK}>The Galois Group</Link> for the symmetry in full, <ModuleLink href="/rings-and-fields/quotient-rings">Quotient Rings</ModuleLink> for making a root out of nothing, <ModuleLink href="/number-theory/gaussian-integers">Gaussian Integers</ModuleLink> for prime numbers among the a + bi, and <ModuleLink href="/number-theory/continued-fractions">Continued Fractions</ModuleLink> for numbers such as 3 + 2√2.
+      </Takeaways>
     </GaloisTheoryPageLayout>
   );
 }
