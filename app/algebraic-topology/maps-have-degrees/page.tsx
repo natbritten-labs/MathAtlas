@@ -46,7 +46,7 @@ export default function MapsHaveDegreesPage() {
           <p>The identity has degree 1. The map <em>x</em> ↦ −<em>x</em> changes the sign of <em>n</em> + 1 coordinates, and each change is a mirror, of degree −1. So its degree is (−1)<sup>n+1</sup>. For the two to agree, <em>n</em> must be odd.</p>
           <p>If <em>n</em> is odd, there is an even number of coordinates. Take them in pairs and let <em>v</em>(<em>x</em>) = (−x<sub>2</sub>, x<sub>1</sub>, −x<sub>4</sub>, x<sub>3</sub>, …). This is at right angles to <em>x</em> and never zero.</p>
         </TheoremProof>
-        <DeepDive title="Degree decides everything, for spheres" accentColor="rose">
+        <DeepDive title="Degree decides everything" accentColor="rose">
           <p>Heinz Hopf proved that two maps from S<sup>n</sup> to S<sup>n</sup> can be bent into each other exactly when their degrees agree. So these maps, up to bending, are the whole numbers. For <em>n</em> = 1 the degree is the <ModuleLink href="/topology/winding-numbers">winding number</ModuleLink>.</p>
           <p>Degrees multiply when maps are done one after another. The map <em>z</em> ↦ <em>z</em><sup>d</sup> on the sphere of complex numbers with ∞ has degree <em>d</em>, and so has every polynomial of degree <em>d</em>. A map that misses a point has degree 0. So a polynomial of degree <em>d</em> ≥ 1 hits every point, 0 among them, and that is the fundamental theorem of algebra.</p>
           <p>The same definition works for maps between any two closed, connected, oriented manifolds of the same dimension.</p>

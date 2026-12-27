@@ -65,7 +65,7 @@ export default function CohomologyPage() {
         <Prose>
           If it carries no more than that, why bother? Because rules can be multiplied, and sums of cells can’t. What this adds is the topic of <Link href="/algebraic-topology/products-and-duality" className={LINK}>Products and Duality</Link>.
         </Prose>
-        <DeepDive title="The universal coefficient theorem" accentColor="rose">
+        <DeepDive title="Universal coefficients" accentColor="rose">
           <p>For any space X and any abelian group G of coefficients there is an exact sequence 0 → Ext(H<sub>k−1</sub>(X), G) → H<sup>k</sup>(X; G) → Hom(H<sub>k</sub>(X), G) → 0. The map on the right evaluates a rule on cycles. The sequence splits, though not in a natural way. For G = ℤ and finitely generated homology, Hom sees only the free part and Ext(ℤ/<em>p</em>, ℤ) = ℤ/<em>p</em>, and this gives the formula above.</p>
           <p>For a finite complex this can be read off the reduced matrix. Where ∂ sends a cell <em>D</em> to <em>d</em> times <em>a</em>, δ sends the rule “1 on <em>a</em>” to <em>d</em> times the rule “1 on <em>D</em>”. In homology the ℤ/<em>d</em> is attached to <em>a</em>, in cohomology to <em>D</em>, one dimension higher.</p>
         </DeepDive>

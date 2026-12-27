@@ -50,7 +50,7 @@ export default function CoveringSpacesPage() {
           <p>A <em>deck transformation</em> is a map of the covering to itself that leaves every point above the same point below. If the covering is connected, such a map is known once we know where one point goes. The group of all of them is N(H)/H, where N(H) is the group of elements that carry H into itself by conjugation. If H is a normal subgroup, all floors look alike, the covering is called <em>regular</em>, and the moves form the group π<sub>1</sub>(X)/H.</p>
           <p>Anyone who has met field extensions will recognise the pattern: subgroups against intermediate fields, normal subgroups against normal extensions. In Alexander Grothendieck’s hands the two became one theory. See <ModuleLink href="/galois-theory">Galois Theory</ModuleLink> for the other half.</p>
         </DeepDive>
-        <DeepDive title="Subgroups of free groups are free" accentColor="rose">
+        <DeepDive title="Subgroups of free groups" accentColor="rose">
           <p>Here is a theorem of algebra that coverings prove in three lines. A free group on <em>r</em> letters is the group of a bunch of <em>r</em> circles. A subgroup belongs to a covering of that bunch. A covering of a network is a network, and the group of a network is free.</p>
           <p>The count comes free of charge. A covering with <em>n</em> sheets has <em>n</em> dots and <em>nr</em> edges, so the subgroup needs <em>nr</em> − <em>n</em> + 1 letters. A subgroup of index 3 in the free group on two letters needs four. Subgroups can need more letters than the group they lie in.</p>
         </DeepDive>

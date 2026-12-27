@@ -32,11 +32,11 @@ export default function HomotopyGroupsOfSpheresPage() {
         <Prose>
           This is a theorem of Hans Freudenthal from 1937. Jean-Pierre Serre showed in the early 1950s that nearly all of these groups are finite. The infinite ones are π<sub>n</sub>(S<sup>n</sup>) and, for even <em>n</em>, π<sub>2n−1</sub>(S<sup>n</sup>), and no others.
         </Prose>
-        <DeepDive title="What is known, as of 26 December 2026" accentColor="rose">
+        <DeepDive title="Known by 26 December 2026" accentColor="rose">
           <p>The tables rest on more than seventy years of work: Hiroshi Toda’s book of 1962 for the first dimensions, Douglas Ravenel’s for the primes 3 and 5, and for the prime 2 the computer-assisted work of Daniel Isaksen, Guozhen Wang and Zhouli Xu, published in 2023, which reaches about stem 90. For unstable groups, Jake Baer described automated proofs that bound the orders of their 2-parts through the unstable 50-stem in a preprint of September 2026.</p>
           <p><em>Proved.</em> In 2009 Michael Hill, Michael Hopkins and Douglas Ravenel announced that framed manifolds of Kervaire invariant one exist at most in dimensions 2, 6, 14, 30, 62 and 126. The proof was published in 2016. The first five were known to occur.</p>
           <p><em>Claimed, in a preprint.</em> For dimension 126, Weinan Lin, Guozhen Wang and Zhouli Xu gave a proof in December 2024 that such a manifold exists, with large computer calculations. Later work uses it. We found no record of its publication in a journal.</p>
-          <p><em>Refuted, in a preprint.</em> Ravenel’s telescope conjecture of the late 1970s would have made a large part of the groups computable. Robert Burklund, Jeremy Hahn, Ishan Levy and Tomer Schlank presented counterexamples in 2023, for which they received a Clay Research Award. So there is more in the stable stems than hoped.</p>
+          <p><em>Refuted, in a preprint.</em> Ravenel’s telescope conjecture of the late 1970s would have made a large part of the groups computable. Robert Burklund, Jeremy Hahn, Ishan Levy and Tomer Schlank presented counterexamples in 2023, for which they received a Clay Research Award in 2026. So there is more in the stable stems than hoped.</p>
           <p><em>Checked by computer.</em> A preprint of August 2026 by Daniel Carranza, Chunyi Liu, Emily Riehl and Egbert Rijke reports that a language model wrote a complete formal proof of π<sub>3</sub>(S<sup>2</sup>) = ℤ in the proof assistant Agda, which Agda then checked.</p>
         </DeepDive>
       </DemoSection>
@@ -58,7 +58,7 @@ export default function HomotopyGroupsOfSpheresPage() {
         <Prose>
           The tall towers come from rotations. A family of rotations of space, one for each point of a sphere, can be turned into a map of spheres. What arises like that is called the image of J, and John Frank Adams worked out its size. On the way he answered another old question: in how many independent directions can a sphere be combed at once?
         </Prose>
-        <DeepDive title="Vector fields and Adams’ number" accentColor="rose">
+        <DeepDive title="Vector fields on spheres" accentColor="rose">
           <p>Write <em>n</em> + 1 = 2<sup>4a+b</sup> · <em>c</em>, where <em>c</em> is odd and <em>b</em> is 0, 1, 2 or 3. Then S<sup>n</sup> has exactly 2<sup>b</sup> + 8<em>a</em> − 1 fields of tangent vectors that are independent at every point. That at least so many exist follows from algebra by Johann Radon and Adolf Hurwitz, in work of the early 1920s. That there are no more is the theorem of Adams of 1962.</p>
           <p>For <em>n</em> = 1, 3, 7 the number is <em>n</em>. Unit complex numbers, quaternions and octonions give the fields by multiplication. That only dimensions 1, 2, 4 and 8 have a multiplication without divisors of zero was settled a few years earlier, by Michel Kervaire and, independently, by Raoul Bott and John Milnor, in 1958. See <ModuleLink href="/number-systems/why-it-stops-at-eight">Why It Stops at Eight</ModuleLink>.</p>
           <p>The towers in stems 3, 7, 11, 15, … have a cyclic part whose order is the denominator of B<sub>2m</sub>/4<em>m</em>, for the stem 4<em>m</em> − 1, where B<sub>2m</sub> is a Bernoulli number. For <em>m</em> = 1, 2, 3 this gives 24, 240 and 504.</p>

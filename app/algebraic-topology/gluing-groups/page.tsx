@@ -41,7 +41,7 @@ export default function GluingGroupsPage() {
         <Prose>
           Every list of letters and words gives a space in this way, so every group that can be written with finitely many letters and rules is the group of loops of some space. That has a striking consequence. No program can decide for all such lists whether every loop can be shrunk, because no program can decide it for the groups. This demo therefore has to say “stopped” sometimes.
         </Prose>
-        <DeepDive title="Why nobody can write the perfect program" accentColor="rose">
+        <DeepDive title="Why no program is perfect" accentColor="rose">
           <p>A list of letters and words is called a presentation. Pyotr Novikov in 1955 and William Boone soon after proved that there are fixed presentations for which no algorithm can tell which words are trivial. Sergei Adian and Michael Rabin then showed that no algorithm can take any presentation and say whether the group is trivial at all.</p>
           <p>Since every presentation is the group of a space made from circles and discs, there is no algorithm that decides whether such a space is simply connected. In dimension four and above one can build closed manifolds with any given presentation, so these can’t be sorted by an algorithm either. For surfaces, and by the work after Perelman also for closed three-dimensional manifolds, it can be done.</p>
           <p>Forgetting the order of the letters gives a much weaker group that can always be computed. It is H<sub>1</sub>, as explained in <Link href="/algebraic-topology/homology" className={LINK}>Homology</Link>.</p>
@@ -59,7 +59,7 @@ export default function GluingGroupsPage() {
         <Prose>
           The demand that the overlap is in one piece is needed. A circle is the union of two open arcs, each with no loops, and yet it has a loop. The overlap of the arcs is in two pieces.
         </Prose>
-        <DeepDive title="Different numbers of handles, different groups" accentColor="rose">
+        <DeepDive title="Handles change the group" accentColor="rose">
           <p>The surface with <em>g</em> handles has 2<em>g</em> letters and one rule, in which every letter occurs once with each sign. Forget the order of letters, and the rule says nothing at all. What is left is ℤ<sup>2g</sup>. So surfaces with different numbers of handles have different groups, and none can be bent into another.</p>
           <p>For a disc glued to any space along a loop <em>w</em>, take U to be the space with a collar in the disc and V to be the inside of the disc. The overlap is a ring, its loop is <em>w</em> in U and trivial in V, and the theorem gives: the group of U with the rule <em>w</em> = 1. Balls of dimension three and above are glued along spheres with no loops of their own, so they leave π<sub>1</sub> alone.</p>
           <p>The theorem is due to Herbert Seifert and to Egbert van Kampen, whose paper appeared in 1933. For the complement of a knot it gives the rules read off at the crossings, as in <ModuleLink href="/knot-theory/the-knot-group">The Knot Group</ModuleLink>.</p>

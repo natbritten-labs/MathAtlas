@@ -52,7 +52,7 @@ export default function TheUniversalCoverPage() {
         <Prose>
           Is a given loop on the surface one that can be shrunk? Walk it up here and see whether you are home. Max Dehn found in 1912 that you need not even look at the map. If a word comes back to its tile, then somewhere in it there are more than half of the letters of a walk round a corner. Replace them by the shorter rest and go on. If the word can’t be shortened like that and is not empty, the loop is not trivial.
         </Prose>
-        <DeepDive title="Only three universal coverings of surfaces" accentColor="rose">
+        <DeepDive title="Only three universal covers" accentColor="rose">
           <p>Every closed surface is covered by the sphere, the plane or the hyperbolic plane, according to the sign of its Euler characteristic. The sphere covers itself and the projective plane. The flat plane covers the torus and the Klein bottle. All others belong to the hyperbolic plane, which as a topological space is an ordinary plane.</p>
           <p>So for every closed surface except the first two, the universal covering is a plane, and it can be shrunk to a point. All that topology knows about such a surface up to homotopy is then contained in its group of loops. Spaces like this are called <em>aspherical</em>. What spheres in a space have to do with it is explained in <Link href="/algebraic-topology/higher-homotopy" className={LINK}>Higher Homotopy</Link>.</p>
           <p>Dehn’s method works because of the angle count in the hyperbolic tiling, and Mikhail Gromov turned this round in 1987: groups in which such a shortening rule works are the hyperbolic groups. See <ModuleLink href="/hyperbolic-geometry/hyperbolic-groups">Hyperbolic Groups</ModuleLink>.</p>

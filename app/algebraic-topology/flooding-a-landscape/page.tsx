@@ -54,7 +54,7 @@ export default function FloodingALandscapePage() {
           Shrink every curve at every height to a point. The surface collapses to a network, its <em>Reeb graph</em>. It has an end for each pit and peak, and a fork for each pass. For a closed surface with two sides, the number of independent loops in it is exactly the number of handles.
         </Prose>
         <Formula>passes − pits − peaks + 2 = 2<em>g</em>, and the skeleton has <em>g</em> loops</Formula>
-        <DeepDive title="Counting the loops, and a theorem of Reeb" accentColor="rose">
+        <DeepDive title="Loops, and a theorem of Reeb" accentColor="rose">
           <p>On such a surface each pass of a height in general position is a fork of three arcs, and each pit or peak is an end of one. So the network has <em>c</em> = c<sub>0</sub> + c<sub>1</sub> + c<sub>2</sub> points and (c<sub>0</sub> + 3c<sub>1</sub> + c<sub>2</sub>)/2 arcs. Being connected, it has arcs − points + 1 = (c<sub>1</sub> − c<sub>0</sub> − c<sub>2</sub>)/2 + 1 loops. The bracket is −χ = 2<em>g</em> − 2, so the number of loops is <em>g</em>. On surfaces with one side this fails, because a level curve may pass a critical point without splitting.</p>
           <p>Georges Reeb also proved that a closed manifold with a height that has just two critical points is homeomorphic to a sphere. In 1956 John Milnor used this to recognise manifolds of dimension seven as spheres, although calculus on them is different from calculus on the ordinary sphere.</p>
         </DeepDive>

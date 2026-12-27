@@ -59,7 +59,7 @@ export default function CutAndComputePage() {
         <Prose>
           Draw a closed curve that doesn’t cross itself, and the page falls into an inside and an outside. Everybody believes it, and few can prove it. For a scribble with crossings, the number of regions is one more than the number of independent loops in the drawing. It does not matter where the loops lie.
         </Prose>
-        <DeepDive title="What a space looks like from outside" accentColor="rose">
+        <DeepDive title="A space seen from outside" accentColor="rose">
           <p>Let K be a closed subset of S<sup>n</sup>, not empty, not everything, and not too wild (locally contractible is enough). J. W. Alexander found around 1915 to 1922 that the homology of the rest is fixed by K alone. With one dimension of H<sub>0</sub> taken off on both sides, H<sub>i</sub>(S<sup>n</sup> ∖ K) is the cohomology H<sup>n−i−1</sup>(K).</p>
           <p>For a scribble K on the sphere, <em>n</em> = 2 and <em>i</em> = 0: the number of regions minus one is the rank of H<sup>1</sup>(K). For a circle that is 1. With a more careful cohomology theory the theorem holds for every closed K, and so <ModuleLink href="/topology/the-jordan-curve-theorem">Jordan’s curve theorem</ModuleLink> is true for the wildest curves.</p>
           <p>For a knot in S<sup>3</sup> it says that the space outside has H<sub>1</sub> = ℤ, for every knot. Homology can’t tell one knot from another. The <Link href="/algebraic-topology/gluing-groups" className={LINK}>group of loops</Link> can do much more.</p>
