@@ -7,7 +7,7 @@ import { Callout, HUES, INK, Key, LabeledSlider, Legend, Scene3, signed, type Sh
 import { tube } from '../shared/draw';
 
 const RIBBONS: Ribbon[] = [
-  { at: [-0.62, 0, 0], axis: [0, 0, 1], r: 0.62, twists: 1 },
+  { at: [-0.62, 0, 0], axis: [0, 0, 1], r: 0.62, twists: -1 },
   { at: [0.62, 0, 0], axis: [0, 1, 0], r: 0.62, twists: 0 },
 ];
 /** The distance between the middles at which the two rings pass through each other is the sum of their radii. */
@@ -15,7 +15,7 @@ const TOUCH = 1.24;
 const word = (n: number) => (Math.abs(n) === 1 ? 'turn' : 'turns');
 /** Pontryagin's dictionary: maps to a sphere are framed loops, and their class is read from twists and links. */
 export function RibbonLoopsDemo() {
-  const [twists, setTwists] = useState<[number, number]>([1, 0]);
+  const [twists, setTwists] = useState<[number, number]>([-1, 0]);
   const [gap, setGap] = useState(0.78);
   const [count, setCount] = useState<1 | 2>(2);
   const [space, setSpace] = useState<'three' | 'more'>('three');
@@ -54,7 +54,7 @@ export function RibbonLoopsDemo() {
           {space === 'three' ? (total === 0 ? 'The number is 0. A film with this rim can carry the marked edges along, so the map can be pulled in to a point.' : `No film joins these ribbons to nothing while carrying the marked edge along. The map they stand for has Hopf invariant ${signed(total)}.${total === 1 || total === -1 ? ' It is the Hopf map, up to a mirror.' : ''}`)
             : value ? 'With one more dimension the ribbons slip through each other and two full twists can be undone, as with a belt. An odd one is left, and nothing removes it.' : 'With one more dimension linked ribbons come apart and twists cancel in pairs. Nothing is left here: the map can be pulled in to a point.'}
         </Callout>
-        <DemoNote>For a map to a sphere, take all points that land on one ordinary point, and beside them all that land next to it. In this case that gives closed loops with a second edge: ribbons. Lev Pontryagin showed in 1938 that the map can be bent into another exactly when a film leads from its ribbons to those of the other. Passing the rings through each other changes the number by 2.</DemoNote>
+        <DemoNote>For a map to a sphere, take all points that land on one ordinary point, and beside them all that land next to it. In this case that gives closed loops with a second edge: ribbons. A twist to the right counts +1, and two linked rings count twice, once for each. Lev Pontryagin showed in 1938 that the map can be bent into another exactly when a film leads from its ribbons to those of the other. Passing the rings through each other changes the number by 2.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

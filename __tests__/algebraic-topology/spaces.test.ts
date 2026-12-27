@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { allCovers, cyclesOf, deckMoves, follow, isRegular, loopsUpstairs, permOf, reduceWord, subgroupCount, swapWires } from '@/lib/algebraic-topology/covers';
-import { flatten, framing, hopfMap, linking, over } from '@/lib/algebraic-topology/hopf';
+import { flatten, framing, hopfMap, linking, over, ribbonEdge, type Ribbon } from '@/lib/algebraic-topology/hopf';
 import { arms, cartPlace, elbow, nameSpace, placeOnShell, room, shapeCurve, shapeSpace, shapeSurface, timesRound, type Cart } from '@/lib/algebraic-topology/linkage';
 import { after, dehn, isStill, move, segment, tilesNear, tiling, undo, wordMotion } from '@/lib/algebraic-topology/octagon';
 import { eulerCount, isClosedSurface } from '@/lib/algebraic-topology/surface';
@@ -126,7 +126,12 @@ describe('Hopf maps', () => {
   });
   it('ribbons: twists and links add up', () => {
     const one = (twists: number, x = 0) => ({ at: [x, 0, 0], axis: [0, 0, 1], r: 0.5, twists });
-    expect(Math.abs(framing([one(1)]))).toBe(1);
+    // A turn to the right counts +1, by the same rule of signs as the crossings of two loops.
+    for (const t of [-3, -1, 1, 2]) expect(framing([one(t)])).toBe(t);
+    const pair: Ribbon[] = [{ at: [-0.39, 0, 0], axis: [0, 0, 1], r: 0.62, twists: 2 }, { at: [0.39, 0, 0], axis: [0, 1, 0], r: 0.62, twists: -3 }];
+    const link = linking(ribbonEdge(pair[0], 0), ribbonEdge(pair[1], 0));
+    expect(Math.abs(link)).toBe(1);
+    expect(framing(pair)).toBe(2 - 3 + 2 * link);
     expect(framing([one(3), one(-2, 3)])).toBe(framing([one(1)]));
     const linked = [one(0), { at: [0.5, 0, 0], axis: [0, 1, 0], r: 0.5, twists: 0 }];
     expect(Math.abs(framing(linked))).toBe(2);

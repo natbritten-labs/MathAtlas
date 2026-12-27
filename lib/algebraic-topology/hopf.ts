@@ -64,7 +64,7 @@ export function linking(a: readonly Vec[], b: readonly Vec[]): number {
   return sum;
 }
 
-/** A round loop in space with a ribbon that makes `twists` full turns about it. */
+/** A round loop in space with a ribbon that makes `twists` full turns about it, right-handed for a positive number. */
 export interface Ribbon {
   at: number[];
   /** Direction perpendicular to the plane of the loop. */
@@ -82,7 +82,7 @@ export function ribbonEdge(b: Ribbon, width: number, steps = 96): number[][] {
   return Array.from({ length: steps }, (_, i) => {
     const t = (2 * Math.PI * i) / steps;
     const out = u.map((v, k) => Math.cos(t) * v + Math.sin(t) * w[k]);
-    const f = b.twists * t;
+    const f = -b.twists * t;
     return b.at.map((v, k) => v + b.r * out[k] + width * (Math.cos(f) * out[k] + Math.sin(f) * n[k]));
   });
 }
