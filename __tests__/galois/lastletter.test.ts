@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { firstPairing, LETTER_PRIMES, letterOrder, linked, moveOf, MOVES, movePairing, pairUp, shapes, squareRoot, squares } from '@/lib/galois/lastletter';
+import { firstPairing, LETTER_PRIMES, letterOrder, moveOf, MOVES, movePairing, pairUp, shapes, squareRoot, squares } from '@/lib/galois/lastletter';
 
 /** Every way of pairing up n signs. */
 function* pairings(n: number): Generator<number[]> {

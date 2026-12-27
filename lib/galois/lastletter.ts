@@ -6,7 +6,7 @@ export const LETTER_PRIMES = [5, 7, 11, 13, 17] as const;
 /** partner[x] is the sign that x is paired with. */
 export type Pairing = readonly number[];
 
-export const inverse = (x: number, p: number): number => { for (let y = 1; y < p; y++) if ((x * y) % p === 1) return y; return 0; };
+const inverse = (x: number, p: number): number => { for (let y = 1; y < p; y++) if ((x * y) % p === 1) return y; return 0; };
 export const squares = (p: number): number[] => [...new Set(Array.from({ length: p - 1 }, (_, i) => ((i + 1) ** 2) % p))].sort((a, b) => a - b);
 /** The smallest number whose powers are all the nonzero squares. */
 export function squareRoot(p: number): number {
@@ -29,7 +29,7 @@ export function movePairing(a: Pairing, s: readonly number[]): number[] {
   return out;
 }
 /** ∞ with 0, and every square q with aq. For p = 7 and 11 the letter lists these pairs, and for 5 its rule gives them. */
-export function linked(p: number, a: number): number[] | null {
+function linked(p: number, a: number): number[] | null {
   const out = new Array<number>(p + 1).fill(-1);
   [out[p], out[0]] = [0, p];
   for (const q of squares(p)) { const b = (a * q) % p; if (out[q] !== -1 && out[q] !== b) return null; if (out[b] !== -1 && out[b] !== q) return null; out[q] = b; out[b] = q; }
