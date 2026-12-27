@@ -111,7 +111,9 @@ export function OrbitYearsDemo() {
           draw={(ctx, cw, h) => {
             const need = clamp(Math.max(Math.abs(rk) * 1.6, w.planets.leapfrog.worst * 2.2, 2e-4), 2e-4, 0.5);
             const top = [2e-4, 4e-4, 1e-3, 2e-3, 4e-3, 0.01, 0.02, 0.04, 0.1, 0.2, 0.4, 0.8].find((v) => v >= need) ?? 0.8;
-            const c = chart(ctx, cw, h, { x: [0, YEARS], y: [-top, top], xTicks: [0, 100, 200, 300, 400], yTicks: [-top / 2, 0, top / 2], yText: (v) => `${v > 0 ? '+' : ''}${fmt(100 * v, top < 0.001 ? 2 : top < 0.02 ? 2 : 0)}%`, xName: 'years', yName: 'energy gained or lost', left: 54, bottom: 36 });
+            // The axis grows with the run, so that the record fills it from early on.
+            const wide = [80, 120, 200, 280].find((v) => v > w.t) ?? YEARS;
+            const c = chart(ctx, cw, h, { x: [0, wide], y: [-top, top], xTicks: [0, 1, 2, 3, 4].map((k) => (k * wide) / 4), yTicks: [-top / 2, 0, top / 2], yText: (v) => `${v > 0 ? '+' : ''}${fmt(100 * v, top < 0.001 ? 2 : top < 0.02 ? 2 : 0)}%`, xName: 'years', yName: 'energy gained or lost', left: 54, bottom: 36 });
             c.level(0, INK.exact, [5, 5]);
             HOWS.forEach(({ id, colour }) => c.curve(w.planets[id].log.map(([t, v]) => [t, -v]) as Points, colour, 1.7));
           }}

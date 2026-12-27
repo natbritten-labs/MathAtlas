@@ -49,9 +49,9 @@ export default function ApplicationsPage() {
         </Prose>
       </Part>
 
-      <Part title="Run from the Dog" intro="First let the hare run straight. Then be the hare yourself." demo={<PursuitDemo />} minHeight={950}>
+      <Part title="Run from the Dog" intro="Two equally fast dogs, one that chases and one that plans. Then be the hare yourself." demo={<PursuitDemo />} minHeight={950}>
         <Prose>
-          A dog that always runs straight at its target obeys a differential equation: its velocity points from here to there. Pierre Bouguer solved the case of a target on a straight line in 1732.
+          A dog that always runs straight at its target obeys a differential equation: its velocity points from here to there. Pierre Bouguer solved the case of a target on a straight line in 1732. A dog that plans ahead needs no such equation. It runs straight to the meeting point, and the hare gets only dk/√(1 − k²) far.
         </Prose>
         <Fact name="How far the hare gets">
           Let the hare start at distance d from the dog and run at a right angle to the line between them, with a constant speed that is k times the dog’s. If 0 &lt; k &lt; 1, the dog catches the hare after the hare has run dk/(1 − k²). If k ≥ 1, it never does.

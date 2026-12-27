@@ -26,7 +26,7 @@ const fresh = (unit: number, seed: number): World => {
   const [x, y] = [huntRest(HUNT)[0] * 1.5, huntRest(HUNT)[1]];
   const w: World = { herds: Array.from({ length: FIELDS }, () => ({ rabbits: Math.round(x * unit), foxes: Math.round(y * unit), time: 0 })), t: 0, x, y, log: [[0, x, y, x, y]], random: lottery(seed), lost: [] };
   // Large fields cost more to follow, so they start with a shorter past.
-  while (w.t < Math.min(14, 280 / unit)) advance(w, unit, 0.05);
+  while (w.t < Math.min(30, 600 / unit)) advance(w, unit, 0.05);
   return w;
 };
 function advance(w: World, unit: number, dt: number) {

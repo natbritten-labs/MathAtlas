@@ -21,8 +21,9 @@ export function RulerDemo() {
     const alpha = bisect((a) => loadFor(a, n) - load * EULER, 1e-6, 3.13);
     return { n, alpha, pts: strip(alpha, n, 200) };
   }), [load]);
-  const branches = useMemo(() => [1, 2, 3].map((n) => Array.from({ length: 50 }, (_, i) => {
-    const a = 0.001 + (2.95 * i) / 49;
+  const branches = useMemo(() => [1, 2, 3].map((n) => Array.from({ length: 70 }, (_, i) => {
+    // Closer together where the load climbs steeply.
+    const a = 0.001 + 3.12 * (1 - (1 - i / 69) ** 2);
     return [loadFor(a, n) / EULER, bow(strip(a, n, 100))] as const;
   })), []);
   const mine = shapes.find((s) => String(s.n) === shape);
