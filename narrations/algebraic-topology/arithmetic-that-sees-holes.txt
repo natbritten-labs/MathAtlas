@@ -1,0 +1,9 @@
+You see at once that a ring has a hole. A computer sees only a list of dots. How can a sum, done by somebody who never looks at the picture, know that there is a hole in it?
+
+In the first demo you can carve any shape you like out of a small room. Tap to cut, tap to glue, or draw in the flat picture. A yellow loop appears round every tunnel, and closed walls appear round every hollow. The program does not know what a tunnel looks like. It has a list of dots, edges, squares and cubes, and it asks one question. Which loops are the rim of something in the shape? The loops that are no rim go round a hole. Then glue the walls of the room with a twist, and something strange turns up in violet. That loop cannot be filled. But if you run along it twice, it can.
+
+In the second demo, there is a counter at every corner of a grid, and each one sees only the four squares round it. Each writes down a small number. Add them all up, and you get the number of pieces minus the number of holes, for any picture you can paint. Nobody among them knows how many holes there are. Together they know the difference. To know the two numbers one by one, somebody has to look at the whole. That is the work of homology.
+
+In the third demo, you crush a mesh, pushing the two ends of an edge together, again and again. As long as you keep to a simple rule, hundreds of triangles go down to a handful, and the holes stay. Break the rule once, and a hole may be lost.
+
+That is the bargain of this whole module. Bend a shape, or cut it up differently, and its numbers do not change. So if the numbers of two shapes differ, nobody will ever bend one into the other, however clever they are.

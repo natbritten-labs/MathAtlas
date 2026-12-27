@@ -1,0 +1,9 @@
+In some old computer games, you leave the screen on the right and come back on the left. If you did not notice the jump, you would think that the world goes on for ever. That endless world is the universal cover of the screen.
+
+Draw a loop on the torus in the first demo. On the plane beside it, your loop becomes a path from home to another dot. That dot is two whole numbers. They say how often you went round one way, and how often the other way. Bend the loop, and the path bends as well, but its end cannot move, because from one dot to the next there is no small step. So these two numbers are all that matters about a loop on a torus.
+
+A figure eight unwraps to something else. It becomes a tree without end, with four roads at every crossing. Go right, go up, go back left, go down. On the plane that would be a walk round a square. In the tree you are far from home. A tree has no loops at all, so you get home only by going back the way you came.
+
+The third demo is a surface with two handles. Cut open, it is an octagon, and we need eight octagons at every corner. In the flat plane there is no room for that. In the hyperbolic plane there is. Drag the disc to walk, and every wall that you cross writes a letter. All the tiles have the same size there, though the ones near the edge look tiny.
+
+Can your loop be pulled in to a point? You need not even look at the map. Max Dehn found a rule in nineteen twelve. If a word leads home, then some part of it runs more than half of the way round a corner. Replace that part by the shorter way, and go on. If you get stuck before the word is empty, the loop is caught.
