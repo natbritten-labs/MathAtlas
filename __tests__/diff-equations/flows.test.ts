@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { basins, bowlLevel, brusselator, chance, crowdLaw, crowdTurns, epidemic, farRests, finalSize, herd, HUNT, huntHeight, huntLaw, huntRest, naturalBowl, onDisc, patrol, rivals, settledLoop, toggle, vanDerPol } from '@/lib/diff-equations/flows';
 import { cartEnergy, cartLinear, cartStep, CART, characteristic, droneRoots, droneStep, fallRate, feedbackRoots, kapitzaHertz, lateRoot, lateStep, pivotHolds, pivotStep, placeRoots, polyRoots, type State4 } from '@/lib/diff-equations/balance';
-import { firstSwing, fluid, lorenzRun, lorenzStep, nextHit, R_HOPF, R_LOOP, rolls, hull, skewFrom, skewStep, sureStep, type Box3, type V3 } from '@/lib/diff-equations/lorenz';
+import { firstSwing, fluid, lorenzRun, lorenzStep, nextHit, R_HOPF, R_LOOP, rolls, sides, UNDECIDED, hull, skewFrom, skewStep, sureStep, type Box3, type V3 } from '@/lib/diff-equations/lorenz';
 import { chaseStep, hareRun, jacobi, orbitEnergy, orbitStep, startOrbit, voyage, type Orbiter } from '@/lib/diff-equations/orbits';
 import { pathFrom, step2, type Law2 } from '@/lib/diff-equations/plane';
 import { lottery } from '@/lib/diff-equations/solve';
@@ -260,5 +260,32 @@ describe('orbits', () => {
       t += h;
     }
     expect(0.6 * t).toBeCloseTo(hareRun(1, 0.6), 2);
+  });
+});
+
+describe('which steady roll wins', () => {
+  it('agrees with long runs, also close to where the rolls give way', () => {
+    for (const r of [2, 10, 15, 22, 24.4]) {
+      const n = 14;
+      const run = sides(r, 25, n, 40, 0.01);
+      let q = run.next();
+      while (!q.done) q = run.next();
+      let seen = 0;
+      q.value.map.forEach((v, i) => {
+        // After a long wander the last digit of the start decides, so only the quicker ones can be compared.
+        if (v === UNDECIDED || i % 5 || v % 128 > 55) return;
+        seen++;
+        const start: V3 = [-25 + ((i % n) + 0.5) * (50 / n), 25 - (Math.floor(i / n) + 0.5) * (50 / n), r - 1];
+        let s = start;
+        const until = ((v % 128) * 40) / 100 + 60;
+        for (let t = 0; t < until; t += 0.01) s = lorenzStep(r, s, 0.01);
+        const [a, b] = rolls(r);
+        const end = v < 128 ? a : b;
+        expect(Math.hypot(s[0] - end[0], s[1] - end[1])).toBeLessThan(1.5);
+      });
+      if (r < 20) expect(seen).toBeGreaterThan(20);
+    }
+    const none = sides(28, 25, 6, 40, 0.01).next();
+    expect(none.done && none.value.map.every((v) => v === UNDECIDED)).toBe(true);
   });
 });

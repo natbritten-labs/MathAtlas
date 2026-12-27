@@ -1,154 +1,76 @@
-'use client';
-
+import React from 'react';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { DiffEquationsPageLayout } from '@/components/DiffEquations/DiffEquationsPageLayout';
-import { DeepDive } from '@/components/shared/DeepDive';
-import { LorenzAttractorDemo } from '@/components/DiffEquations/Lorenz/LorenzAttractorDemo';
-import { SensitiveDependenceDemo } from '@/components/DiffEquations/Lorenz/SensitiveDependenceDemo';
-import { LogisticMapDemo } from '@/components/DiffEquations/Lorenz/LogisticMapDemo';
+import { Closing, Drawer, Fact, Formula, LINK, Opening, Part, Prose } from '@/components/DiffEquations/shared/Part';
+import { ConvectionDemo } from '@/components/DiffEquations/Lorenz/ConvectionDemo';
+import { SureBoxesDemo } from '@/components/DiffEquations/Lorenz/SureBoxesDemo';
+import { WhichWayDemo } from '@/components/DiffEquations/Lorenz/WhichWayDemo';
+
+export const metadata: Metadata = {
+  title: 'The Lorenz Equations | Differential Equations | MathAtlas',
+  description: 'See the warm air behind Lorenz’s three equations, watch the border between two steady states tangle, and follow boxes that let a rounding computer prove a theorem about chaos.',
+};
 
 export default function LorenzPage() {
   return (
     <DiffEquationsPageLayout slug="lorenz">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Deterministic Chaos
-        </h2>
-        <p className="text-foreground/80">
-          Three simple equations with no randomness at all can still behave unpredictably. This
-          is deterministic chaos, found by Edward Lorenz in 1963.
-        </p>
-      </section>
+      <Opening title="The Lorenz Equations">
+        In 1963 Edward Lorenz boiled the motion of warm air down to three short equations, and a computer drew a path that never settled. But computers round. How can anyone be sure that the famous butterfly is really there?
+      </Opening>
 
-      {/* Demo 1: Lorenz Attractor */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          The Lorenz Attractor
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Drag to rotate the butterfly and watch the trajectory switch between its two lobes.
-          Then lower &rho; below 24.74 and see it settle to a fixed point.
-        </p>
-        <LorenzAttractorDemo />
-        <DeepDive title="The Lorenz Attractor" accentColor="cyan">
-          <p>
-            One of the most profound discoveries of 20th-century mathematics is that simple,
-            deterministic systems can produce behavior that looks completely random. There is no
-            randomness in these equations -- every future state is uniquely determined by the
-            initial conditions -- yet long-term prediction is impossible because infinitesimal
-            differences in starting conditions grow exponentially over time.
-          </p>
-          <p>
-            This is <strong>deterministic chaos</strong>. It was first observed by Edward Lorenz
-            in 1963 while studying simplified atmospheric convection. His discovery launched an
-            entirely new branch of mathematics and forever changed our understanding of
-            predictability in nature.
-          </p>
-          <p>
-            The Lorenz system is a set of three coupled ordinary differential equations:
-            dx/dt = &sigma;(y - x), dy/dt = x(&rho; - z) - y, dz/dt = xy - &beta;z.
-            For the classic parameters &sigma; = 10, &rho; = 28, &beta; = 8/3, the trajectory
-            never repeats and never escapes -- it is forever trapped on a <strong>strange
-            attractor</strong>, a fractal object with zero volume but infinite length.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The attractor has a butterfly shape with two lobes.
-            The trajectory spirals around one lobe, then unpredictably switches to the other.
-            The number of loops before each switch appears random, yet the system is completely
-            deterministic. Try adjusting &rho; below 24.74 to see the system settle to a
-            stable fixed point instead.
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="Warm Air in Three Numbers" intro="Turn up the heat from nothing. Watch the air, the point and the record together." demo={<ConvectionDemo />} minHeight={1250}>
+        <Prose>
+          A layer of fluid is warm below and cold above. If the difference is small, heat creeps through and nothing moves. If it is larger, warm fluid rises, cold fluid sinks, and rolls form. Barry Saltzman had described this in 1962 with a handful of equations, and in some of his runs all but three of the numbers died away. Lorenz kept those three.
+        </Prose>
+        <Formula>x′ = σ(y − x), &nbsp; y′ = x(r − z) − y, &nbsp; z′ = xy − bz</Formula>
+        <Prose>
+          Here x is how fast the rolls turn, and in which sense. The number y is the difference in warmth between rising and sinking fluid, and z is how far the warmth is from an even slope. The setting r is the heating, measured by the value at which motion begins. Lorenz took σ = 10 and b = 8/3.
+        </Prose>
+        <Fact name="Points of rest">
+          Let σ = 10 and b = 8/3. For 0 &lt; r &lt; 1 every solution tends to the origin. For r &gt; 1 the origin is unstable, and there are two more points of rest, with x = y = ±√(b(r − 1)) and z = r − 1. They are asymptotically stable for 1 &lt; r &lt; 470/19 = 24.7368… and unstable for larger r.
+        </Fact>
+        <Drawer title="Nothing escapes, and volumes vanish">
+          <p>Two facts hold for every r. First, there is a large ball that every solution enters and never leaves again. Second, the divergence of the law is −σ − 1 − b = −41/3 everywhere, so any blob of starts loses volume like e<sup>−41t/3</sup>. After one unit of time about a millionth of it is left. Whatever remains in the end has no volume at all.</p>
+        </Drawer>
+      </Part>
 
-      {/* Demo 2: Sensitive Dependence */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          The Butterfly Effect
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Two trajectories start a tiny distance apart. Watch them track each other, then split,
-          while the log-scale plot shows the gap growing in a straight line.
-        </p>
-        <SensitiveDependenceDemo />
-        <DeepDive title="The Butterfly Effect" accentColor="cyan">
-          <p>
-            Sensitive dependence on initial conditions is the mathematical heart of chaos.
-            Two trajectories starting from nearly identical points will eventually diverge
-            at an exponential rate. This is why weather forecasts degrade beyond about two
-            weeks -- not because the atmosphere is random, but because we can never measure
-            initial conditions with infinite precision.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The distance between the two trajectories grows
-            exponentially at first (the straight line on the log-scale plot), then saturates
-            at the size of the attractor. The rate of exponential growth is characterized by
-            the <strong>largest Lyapunov exponent</strong>, which for the standard Lorenz
-            system is approximately 0.91. A positive Lyapunov exponent is the defining
-            signature of chaos.
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="Which Way Will It Turn?" intro="Raise r past 13.93 and see the clean border break into stripes. Then drag the start into them." demo={<WhichWayDemo />} minHeight={1150}>
+        <Prose>
+          For moderate heating the air always settles into one of two steady rolls. Colour each start by the winner. At first two smooth regions appear. At r = 13.926 a path that leaves the still state just manages to come back to it, and from there on the regions are folded into each other without end.
+        </Prose>
+        <Fact kind="Computed values" name="What happens on the way to 28">
+          With σ = 10 and b = 8/3, numerical work puts the first returning path at r ≈ 13.926. From r ≈ 24.06 on, a set on which paths wander for ever attracts its neighbourhood, and up to r ≈ 24.74 the two steady rolls hold beside it. The last value has a formula, σ(σ + b + 3)/(σ − b − 1). The other two do not.
+        </Fact>
+        <Prose>
+          Between 13.93 and 24.06 almost every path does settle, but it may wander for a very long time first. Nobody who watches such a path can tell from its looks whether it will ever stop. How small differences grow for r = 28, and what that means for forecasts, is in <ModuleLink href="/chaos/forecasting-the-weather">Forecasting the Weather</ModuleLink>.
+        </Prose>
+      </Part>
 
-      {/* Demo 3: Logistic Map */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Period Doubling and the Logistic Map
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Follow the bifurcation diagram left to right as one branch splits into 2, 4, 8, then
-          chaos. Click and drag to zoom in and find small copies of the whole picture.
-        </p>
-        <LogisticMapDemo />
-        <DeepDive title="Period Doubling and the Logistic Map" accentColor="cyan">
-          <p>
-            Chaos is not limited to continuous flows. The logistic map x&#8345;&#8330;&#8321; = r x&#8345;(1 - x&#8345;)
-            is perhaps the simplest discrete system that exhibits chaos. As the parameter r
-            increases, the system undergoes a cascade of <strong>period-doubling
-            bifurcations</strong>: a stable fixed point splits into a period-2 cycle, then
-            period-4, period-8, and so on, converging to the onset of chaos at
-            r &asymp; 3.56995.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The ratio of successive bifurcation intervals
-            converges to the <strong>Feigenbaum constant</strong> &delta; &asymp; 4.669.
-            This constant is universal -- it appears in any one-dimensional map with a
-            quadratic maximum, connecting the logistic map to phenomena ranging from dripping
-            faucets to fluid turbulence. Zoom into the bifurcation diagram to discover
-            self-similar copies of the entire structure at every scale.
-          </p>
-        </DeepDive>
-        <DeepDive title="Flows, Maps, and Universality" accentColor="cyan">
-          <p>
-            The Lorenz attractor (a continuous flow in 3D) and the logistic map (a discrete
-            iteration in 1D) are connected through the concept of a <strong>Poincar&eacute;
-            section</strong>. If you slice the Lorenz attractor with a plane, the successive
-            intersections of the trajectory with that plane define a discrete map. This map
-            turns out to have a single hump, much like the logistic map, which explains why
-            both systems share the same route to chaos through period doubling.
-          </p>
-          <p>
-            The Feigenbaum universality theorem tells us that the period-doubling route to
-            chaos is not an accident of specific equations -- it is a <strong>universal
-            phenomenon</strong> governed by renormalization group theory, analogous to
-            universality in statistical mechanics. This is one of the deepest and most
-            beautiful results in nonlinear dynamics.
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="Boxes That Cannot Lie" intro="Start with a smaller box, or a larger one. How long can the computer promise anything?" demo={<SureBoxesDemo />} minHeight={1050}>
+        <Prose>
+          A computed path is wrong after a while, because each rounding error grows. For a proof the computer must work with boxes in place of points. Each step returns a box that is certain to contain every possible result. The art is to keep the boxes small, and it helps a great deal to let them turn and stretch with the flow.
+        </Prose>
+        <Fact name="Tucker’s theorem (1999, published 2002)">
+          For σ = 10, b = 8/3 and r = 28, the Lorenz equations have a robust strange attractor: a bounded set that attracts all nearby solutions, contains a dense orbit, and on which nearby solutions separate at an exponential rate. The same holds for all settings close enough to these.
+        </Fact>
+        <Prose>
+          No box lasts long enough to follow the attractor for ever. Warwick Tucker did not need that. He covered a flat strip with small boxes and followed each one only until it came back, once. Every one came back inside the strip, squeezed in one direction, and the stretching in the other added up from trip to trip. Close to the still state at the origin, where paths take arbitrarily long, he used a formula in place of the computer. Together these facts give the theorem, which had been the fourteenth problem on Stephen Smale’s list for the new century.
+        </Prose>
+        <Drawer title="How to compute without lying">
+          <p>In interval arithmetic each number is a pair, a lower and an upper bound. Sums and products are worked out with the lower bound rounded down and the upper one rounded up. So the true value is always caught between them, whatever the machine does with its last digit.</p>
+          <p>For a step in time the computer first finds a rough box that no path can leave during the step, with the same argument that proves that solutions exist. Then it takes a Taylor polynomial from the small box and adds the error term, bounded over the rough one. An upright box around a slanted one is too large, and at the next step that waste is stretched again. Boxes that turn with the flow avoid most of it.</p>
+        </Drawer>
+      </Part>
 
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-sky-50 to-cyan-50 dark:from-sky-900/20 dark:to-cyan-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>Simple equations with no randomness can still be unpredictable.</li>
-          <li>Chaotic trajectories live on strange attractors, fractals like the Lorenz butterfly.</li>
-          <li>A positive Lyapunov exponent measures the exponential divergence that defines chaos.</li>
-          <li>Period doubling leads to chaos at a rate set by the universal Feigenbaum constant.</li>
-        </ul>
-      </section>
+      <Closing points={[
+        'Lorenz’s equations describe rolls of warm fluid by three numbers, and are close to real fluids only for weak heating.',
+        'Two steady rolls can both hold while the border between their regions is infinitely folded.',
+        'Computation can prove a theorem if every rounding error is caught in a box.',
+      ]}>
+        <ModuleLink href="/chaos">Chaos</ModuleLink> for what sensitive dependence means, <ModuleLink href="/fractals/lorenz">Fractals</ModuleLink> for the shape of the attractor, <Link href="/diff-equations/numerical" className={LINK}>Numerical Methods</Link> for ordinary solvers, and <ModuleLink href="/proof-assistants">Proof Assistants</ModuleLink> for proofs that a computer checks line by line.
+      </Closing>
     </DiffEquationsPageLayout>
   );
 }

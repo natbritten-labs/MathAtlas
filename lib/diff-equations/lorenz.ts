@@ -238,3 +238,45 @@ export const lorenzRun = (r: number, s: V3, h: number, n: number): V3 => {
   for (let i = 0; i < n; i++) y = rk4(lorenzRhs(r), 0, y, h);
   return [y[0], y[1], y[2]];
 };
+
+export const UNDECIDED = 255;
+/**
+ * For starts (x, y, r − 1) on a square grid: which steady roll wins, and how long it takes. 0 to 100 for the one with x > 0, 128 to 228 for the other, by time; UNDECIDED if neither.
+ * A start counts as decided once it is so close to a roll that the unstable loop around it, which shrinks to nothing at r = 24.74, is well outside.
+ */
+export function* sides(r: number, half: number, n: number, time: number, h: number): Generator<{ map: Uint8Array; done: boolean }, { map: Uint8Array; done: boolean }> {
+  const map = new Uint8Array(n * n).fill(UNDECIDED);
+  const c = Math.sqrt(BETA * Math.max(0, r - 1));
+  const near = r >= R_HOPF ? 0 : 0.7 * Math.min(1, Math.sqrt((R_HOPF - r) / 6)) * Math.min(1, c);
+  if (!near) return { map, done: true };
+  // Coarse rows first, so that the whole picture is there early. The law looks the same after a half turn about the z-axis, which saves half the work.
+  const half2 = Math.ceil(n / 2);
+  for (const gap of [8, 4, 2, 1]) for (let j = 0; j < half2; j += gap) {
+    if (gap < 8 && j % (2 * gap) === 0) continue;
+    // What a coarser row left here is only a stand-in.
+    map.fill(UNDECIDED, j * n, (j + 1) * n);
+    for (let i = 0; i < n; i++) {
+      let [x, y, z] = [-half + ((i + 0.5) / n) * 2 * half, half - ((j + 0.5) / n) * 2 * half, r - 1];
+      for (let t = 0; t < time; t += h) {
+        // Written out: this runs tens of millions of times.
+        const [a1, b1, c1] = [SIGMA * (y - x), x * (r - z) - y, x * y - BETA * z];
+        const [x2, y2, z2] = [x + (h / 2) * a1, y + (h / 2) * b1, z + (h / 2) * c1];
+        const [a2, b2, c2] = [SIGMA * (y2 - x2), x2 * (r - z2) - y2, x2 * y2 - BETA * z2];
+        const [x3, y3, z3] = [x + (h / 2) * a2, y + (h / 2) * b2, z + (h / 2) * c2];
+        const [a3, b3, c3] = [SIGMA * (y3 - x3), x3 * (r - z3) - y3, x3 * y3 - BETA * z3];
+        const [x4, y4, z4] = [x + h * a3, y + h * b3, z + h * c3];
+        x += (h / 6) * (a1 + 2 * a2 + 2 * a3 + SIGMA * (y4 - x4));
+        y += (h / 6) * (b1 + 2 * b2 + 2 * b3 + x4 * (r - z4) - y4);
+        z += (h / 6) * (c1 + 2 * c2 + 2 * c3 + x4 * y4 - BETA * z4);
+        if (Math.abs(z - r + 1) < near && Math.abs(Math.abs(x) - c) < near && Math.abs(x - y) < near) {
+          map[j * n + i] = (x > 0 ? 0 : 128) + Math.round((100 * t) / time);
+          break;
+        }
+      }
+    }
+    for (let k = 1; k < gap && j + k < half2; k++) map.copyWithin((j + k) * n, j * n, (j + 1) * n);
+    for (let k = j * n; k < Math.min(half2, j + gap) * n; k++) map[n * n - 1 - k] = map[k] === UNDECIDED ? UNDECIDED : map[k] < 128 ? map[k] + 128 : map[k] - 128;
+    yield { map, done: false };
+  }
+  return { map, done: true };
+}
