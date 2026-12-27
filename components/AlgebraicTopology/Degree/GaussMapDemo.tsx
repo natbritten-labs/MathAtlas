@@ -4,15 +4,32 @@ import { useMemo, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { pull } from '@/lib/algebraic-topology/morse';
 import { makeSurface, normalsOf, type Kind, type Surface } from '@/lib/algebraic-topology/surface';
-import { cross, dot, unit } from '@/lib/polytopes/vec';
+import { cross, dot, sub, unit } from '@/lib/polytopes/vec';
 import { Callout, INK, Key, Legend, Pair, Panel, Scene3, signed, type Eye, type Shape3 } from '../shared/kit';
-import { arrow3, meet, skin } from '../shared/draw';
+import { arrow3, blendHex, meet, skin } from '../shared/draw';
 
 const KINDS: { id: Kind; name: string; reach: number; genus: number }[] = [{ id: 'sphere', name: 'Ball', reach: 1.5, genus: 0 }, { id: 'torus', name: 'Torus', reach: 1.65, genus: 1 }, { id: 'double', name: 'Two handles', reach: 1.85, genus: 2 }];
 const BALL = makeSurface('sphere', 0.17);
 const ROUND = { points: BALL.points.map((p) => unit(p)), normals: BALL.points.map((p) => unit(p)), faces: BALL.faces };
 /** For every triangle, + if its three normals turn the way it does, − if the other way. */
 const signOf = (s: Pick<Surface, 'normals'>, f: readonly number[]) => Math.sign(dot(s.normals[f[0]], cross(s.normals[f[1]], s.normals[f[2]])));
+/**
+ * How the surface bends at each corner: the area that the normals round it cover, over the area of the triangles round it.
+ * Painted from corner to corner, so that the border between hills and saddles is not a saw.
+ */
+function paint(s: Surface): string[] {
+  const [turn, area] = [s.points.map(() => 0), s.points.map(() => 0)];
+  for (const f of s.faces) {
+    const [a, b, c] = f.map((v) => s.points[v]);
+    const t = dot(s.normals[f[0]], cross(s.normals[f[1]], s.normals[f[2]]));
+    const size = Math.hypot(...cross(sub(b, a), sub(c, a)));
+    for (const v of f) {
+      turn[v] += t;
+      area[v] += size;
+    }
+  }
+  return turn.map((t, v) => blendHex('#2563a8', '#c2415c', 0.5 + (1.3 * t) / (area[v] || 1)));
+}
 /** Triangles whose normals surround a direction, with their signs. */
 function facing(s: Surface, d: readonly number[]): { at: number[]; sign: number }[] {
   return s.faces.flatMap((f) => {
@@ -40,7 +57,7 @@ export function GaussMapDemo() {
   const up = hits.filter((h) => h.sign > 0).length;
   const down = hits.length - up;
   const shape = useMemo((): Shape3 => ({
-    faces: skin(s, INK.space, { face: (k) => (signOf(s, s.faces[k]) < 0 ? '#2563a8' : '#c2415c') }),
+    faces: skin(s, INK.space, { corner: paint(s) }),
     rods: hits.flatMap((h) => arrow3(h.at, h.at.map((v, i) => v + 0.42 * aim[i]), h.sign > 0 ? INK.loop : INK.law, 0.018)),
     balls: hits.map((h) => ({ at: h.at, colour: h.sign > 0 ? INK.loop : INK.law, r: 0.055 })),
   }), [s, hits, aim]);

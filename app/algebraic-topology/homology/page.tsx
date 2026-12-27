@@ -35,7 +35,7 @@ export default function HomologyPage() {
           <p>If a loop can be shrunk to a point, it is a rim: the shrinking sweeps out a disc. So each element of π<sub>1</sub>(X) has a class in H<sub>1</sub>(X). For a path-connected space this map is onto, and what it forgets is exactly the order of multiplication: H<sub>1</sub>(X) is π<sub>1</sub>(X) with the rule <em>xy</em> = <em>yx</em> added. This is the first case of a theorem of Witold Hurewicz, and the others are in <Link href="/algebraic-topology/higher-homotopy" className={LINK}>Higher Homotopy</Link>.</p>
           <p>The loop round the waist of the surface with two handles spells <em>a b a</em><sup>−1</sup><em>b</em><sup>−1</sup>. It is not trivial in the group, but it is when letters commute. There are even spaces whose loops all vanish in H<sub>1</sub> although some can’t be shrunk, and <ModuleLink href="/poincare-conjecture/poincares-homology-sphere">Poincaré’s homology sphere</ModuleLink> is one of them.</p>
         </DeepDive>
-        <DeepDive title="One definition for all spaces" accentColor="rose">
+        <DeepDive title="One definition for all" accentColor="rose">
           <p>To be sure that homology belongs to the space and not to the way it was cut up, define it without cutting. A <em>singular simplex</em> in X is any continuous map from a standard simplex to X. Let C<sub>k</sub>(X) be the free group on all of them, with ∂ given by the same formula as before. These groups are absurdly large, but their homology is H<sub>k</sub>(X), and it is defined for every space.</p>
           <p>A continuous map X → Y sends singular simplices to singular simplices, so it gives maps H<sub>k</sub>(X) → H<sub>k</sub>(Y). If two maps can be bent into each other, cut the prism (simplex × interval) into simplices and sum them up with signs. This gives an operator P with ∂P + P∂ = <em>g</em> − <em>f</em>. On a cycle, the difference of the two images is then a rim, so <em>f</em> and <em>g</em> give the same map on homology. Hence spaces that can be bent into each other have the same homology.</p>
           <p>That the small complexes of triangles or cells give the same groups is proved by comparing long exact sequences, one dimension at a time. See <Link href="/algebraic-topology/cut-and-compute" className={LINK}>Cut and Compute</Link>.</p>
@@ -48,7 +48,7 @@ export default function HomologyPage() {
         </Prose>
       </DemoSection>
 
-      <DemoSection title="A Pocket Calculator for Spaces" try="Build a space by multiplying, joining and suspending. Can you make a space with holes only in dimensions 2 and 5?" demo={<SpaceCalculatorDemo />} minHeight={950}>
+      <DemoSection title="A Pocket Calculator for Spaces" try="Build a space by multiplying, joining and suspending. Can you make a space with holes only in dimensions 2 and 5?" demo={<SpaceCalculatorDemo />} minHeight={1070}>
         <Prose>
           Some constructions act on homology in a simple way. Join two spaces at a point and the groups are placed side by side. Suspend a connected space and every group above dimension 0 moves up one dimension. Products mix the groups of the two factors. And from the groups one number comes out again that you know already.
         </Prose>

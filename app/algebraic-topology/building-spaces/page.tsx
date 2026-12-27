@@ -31,7 +31,7 @@ export default function BuildingSpacesPage() {
         <Prose>
           Some spaces come out surprisingly small. Seven dots are enough for a torus, and six for the projective plane, which does not fit into ordinary space at all. The six-dot plane shows a finite part in H<sub>1</sub>, a sign of the twist in it.
         </Prose>
-        <DeepDive title="The definition, and what it leaves out" accentColor="rose">
+        <DeepDive title="What the definition omits" accentColor="rose">
           <p>A finite simplicial complex is a finite set of dots with a family of non-empty subsets, which contains each single dot, and with every set also all its non-empty subsets. A set of <em>k</em> + 1 dots is a simplex of dimension <em>k</em>. To get a space, place the dots so that they are as independent as possible in a space of high dimension and take the solid shapes spanned by the sets.</p>
           <p>Many different plans give the same space. For homology that does not matter, since the answer depends only on the space. It is less obvious than it sounds, and one proves it by defining homology for all spaces at once: see <Link href="/algebraic-topology/homology" className={LINK}>Homology</Link>.</p>
           <p>Not every space has such a plan. Surfaces do, and smooth manifolds of every dimension do. But in dimension four and above there are topological manifolds which have none. Ciprian Manolescu settled the last cases, five and up, in 2013.</p>
@@ -51,7 +51,7 @@ export default function BuildingSpacesPage() {
         </DeepDive>
       </DemoSection>
 
-      <DemoSection title="Count What You Cannot Tell Apart" try="Drag the things over one another. Each sensor says only how many it hears. Does the sum find the right number?" demo={<SensorsDemo />} minHeight={1050}>
+      <DemoSection title="Count What You Cannot Tell Apart" try="Each sensor says only how many things it hears. Does the sum find the right number? Show the things and drag them over one another." demo={<SensorsDemo />} minHeight={1050}>
         <Prose>
           The Euler characteristic of a space made of finitely many cells is the number of cells of even dimension minus the number of cells of odd dimension. A point has 1, a disc has 1, a circle 0, a sphere 2, a torus 1 − 2 + 1 = 0. It behaves like an area, and that can be put to work.
         </Prose>
@@ -61,7 +61,7 @@ export default function BuildingSpacesPage() {
         <Prose>
           Now let <em>h</em> be the number of things heard at each place. Take the places where <em>h</em> is at least 1, those where it is at least 2, and so on, and add the Euler characteristics of these layers. By the theorem this sum is additive in <em>h</em>. One thing whose footprint is a disc contributes 1, so all of them together contribute their number, however they overlap. Yuliy Baryshnikov and Robert Ghrist showed in 2009 how networks of simple sensors could use this.
         </Prose>
-        <DeepDive title="The same number from the holes" accentColor="rose">
+        <DeepDive title="The same number from holes" accentColor="rose">
           <p>That χ does not depend on how the space is cut up follows from a second way to compute it, as the alternating sum of the Betti numbers: χ = b<sub>0</sub> − b<sub>1</sub> + b<sub>2</sub> − … The proof is in <Link href="/algebraic-topology/homology" className={LINK}>Homology</Link>. For a product, χ(A × B) = χ(A) χ(B), because the cells of a product are the pairs of cells.</p>
           <p>It is not the only additive count of cells, but it is the only one that does not care about bending. For sets like open discs one has to be careful: the additive version used in the demo is the one for closed layers of a bounded picture.</p>
         </DeepDive>

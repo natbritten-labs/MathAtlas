@@ -4,10 +4,12 @@ import { useMemo, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
 import { eulerIntegral } from '@/lib/algebraic-topology/counting';
 import { random } from '@/lib/polytopes/vec';
-import { Callout, fmt, Grip, INK, LabeledSlider, plural, signed, Stage, tag } from '../shared/kit';
+import { Callout, fmt, Grip, INK, LabeledSlider, plural, signed, Stage } from '../shared/kit';
 import { blendHex } from '../shared/draw';
 
-const [W, H] = [120, 72];
+/** The field is 120 by 72, with two sensors along each unit of length. */
+const [WIDE, HIGH, FINE] = [120, 72, 2];
+const [W, H] = [WIDE * FINE, HIGH * FINE];
 interface Target { x: number; y: number; r: number }
 const make = (seed: number, n: number): Target[] => {
   const rnd = random(seed);
@@ -24,7 +26,7 @@ export function SensorsDemo() {
   const count = useMemo(() => {
     const c = new Uint8Array(W * H);
     for (const t of targets) for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      const d = Math.hypot(x + 0.5 - t.x, y + 0.5 - t.y);
+      const d = Math.hypot((x + 0.5) / FINE - t.x, (y + 0.5) / FINE - t.y);
       if (d < t.r && (rings === 'disc' || d > t.r - 3.6)) c[y * W + x]++;
     }
     return c;
@@ -38,13 +40,15 @@ export function SensorsDemo() {
     <DemoFrame>
       <Stage
         label={`${W * H} sensors watching ${targets.length} things`}
-        height={(w) => (w * H) / W}
+        height={(w) => (w * HIGH) / WIDE}
         draw={(ctx, w) => {
           const k = w / W;
-          for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-            const v = count[y * W + x];
-            ctx.fillStyle = colour(v);
-            ctx.fillRect(x * k, y * k, k + 0.6, k + 0.6);
+          // Sensors in a row that hear the same are painted in one go.
+          for (let y = 0; y < H; y++) for (let x = 0; x < W; ) {
+            const from = x;
+            while (x < W && count[y * W + x] === count[y * W + from]) x++;
+            ctx.fillStyle = colour(count[y * W + from]);
+            ctx.fillRect(from * k, y * k, (x - from) * k + 0.5, k + 0.5);
           }
           // The edge of the chosen layer.
           ctx.strokeStyle = INK.loop;
@@ -65,14 +69,13 @@ export function SensorsDemo() {
           if (reveal) for (const t of targets) {
             ctx.strokeStyle = INK.law;
             ctx.beginPath();
-            ctx.arc(t.x * k, t.y * k, t.r * k, 0, 2 * Math.PI);
+            ctx.arc(t.x * FINE * k, t.y * FINE * k, t.r * FINE * k, 0, 2 * Math.PI);
             ctx.stroke();
           }
-          tag(ctx, w, `yellow line: where at least ${level} ${level === 1 ? 'is' : 'are'} heard`, w / 2, 14);
         }}
         overlay={(w) => (reveal ? targets.map((t, i) => {
-          const k = w / W;
-          const go = (x: number, y: number) => setTargets((l) => l.map((q, j) => (j === i ? { ...q, x: Math.max(t.r + 1, Math.min(W - t.r - 1, x)), y: Math.max(t.r + 1, Math.min(H - t.r - 1, y)) } : q)));
+          const k = w / WIDE;
+          const go = (x: number, y: number) => setTargets((l) => l.map((q, j) => (j === i ? { ...q, x: Math.max(t.r + 1, Math.min(WIDE - t.r - 1, x)), y: Math.max(t.r + 1, Math.min(HIGH - t.r - 1, y)) } : q)));
           return <Grip key={i} x={t.x * k} y={t.y * k} size={11} colour={INK.law} name={`Thing ${i + 1}`} value={`${fmt(t.x, 0)}, ${fmt(t.y, 0)}`} onMove={(px, py) => go(px / k, py / k)} onNudge={(dx, dy) => go(t.x + dx, t.y - dy)} />;
         }) : null)}
       />
@@ -83,7 +86,7 @@ export function SensorsDemo() {
           <ToggleButton pressed={reveal} onPressedChange={setReveal}>Show the things</ToggleButton>
         </div>
         {reveal && <LabeledSlider label="How many there are" value={targets.length} min={1} max={14} onValueChange={size} />}
-        <LabeledSlider label="Layer outlined in yellow" value={level} min={1} max={Math.max(1, layers.length)} onValueChange={setPick} displayValue={`at least ${level}`} />
+        <LabeledSlider label="Layer outlined in yellow" value={level} min={1} max={Math.max(1, layers.length)} onValueChange={setPick} displayValue={`at least ${level} heard`} />
         <div className="overflow-x-auto">
           <table className="text-sm">
             <tbody>
@@ -101,7 +104,7 @@ export function SensorsDemo() {
             : total === truth ? <>Nobody in the field knows which sound came from where. Take each layer, count its pieces minus its holes, and add: {signed(total)}.{reveal ? ` There are ${plural(targets.length, 'thing')} indeed. Drag them over one another.` : ' Now look whether that is right.'}</>
               : `The sum is ${signed(total)}, but there are ${targets.length}. Two edges run so close together here that the gap falls between the sensors. With a finer field it would come out right.`}
         </Callout>
-        <DemoNote>Yuliy Baryshnikov and Robert Ghrist described this in 2009. It works because pieces − holes behaves like an area: for two overlapping shapes, both numbers together make the number of the union plus the number of the overlap.</DemoNote>
+        <DemoNote>There are {(W * H).toLocaleString('en-US')} sensors, and the brighter a place, the more things are heard there. Yuliy Baryshnikov and Robert Ghrist described this in 2009. It works because pieces − holes behaves like an area: for two overlapping shapes, both numbers together make the number of the union plus the number of the overlap.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

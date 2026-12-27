@@ -32,12 +32,12 @@ export function tube(path: readonly Vec[], colour: string, r = 0.016, closed = f
   }
   return out;
 }
-/** An arrow in space: a rod with a head made of a few thicker ones. */
+/** An arrow in space: a rod with a head made of slices that get thinner. */
 export function arrow3(from: Vec, to: Vec, colour: string, r = 0.014): Rod3[] {
   const d = sub(to, from);
   const at = (t: number) => from.map((v, i) => v + t * d[i]);
   const head = Math.min(0.45, 0.1 / (Math.hypot(...d) || 1));
-  return [{ from, to: at(1 - head), colour, r }, ...[0, 1, 2, 3].map((k) => ({ from: at(1 - head + (head * k) / 4), to: at(1 - head + (head * (k + 1)) / 4), colour, r: r * (2.6 - 0.62 * k) }))];
+  return [{ from, to: at(1 - head), colour, r }, ...Array.from({ length: 9 }, (_, k) => ({ from: at(1 - head + (head * k) / 9), to: at(1 - head + (head * (k + 1.2)) / 9), colour, r: r * (2.7 - 0.28 * k) }))];
 }
 /** Rounds the corners of a path (Chaikin's rule), without moving its ends unless it is closed. */
 export function rounded(path: readonly Vec[], times = 2, closed = false): number[][] {
