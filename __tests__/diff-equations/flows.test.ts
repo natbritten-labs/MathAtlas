@@ -111,7 +111,7 @@ describe('portraits', () => {
     const t = toggle(4, 2);
     expect(pathFrom(t, 3, 1, 60, { x0: 0, x1: 5, y0: 0, y1: 5 }).at(-1)![0]).toBeGreaterThan(3);
     expect(pathFrom(t, 1, 3, 60, { x0: 0, x1: 5, y0: 0, y1: 5 }).at(-1)![1]).toBeGreaterThan(3);
-    let b = new Uint8Array();
+    let b: Uint8Array = new Uint8Array();
     for (const v of basins(rivals(1.5, 1.4), { x0: 0, x1: 1.2, y0: 0, y1: 1.2 }, 12, 12, [[1, 0], [0, 1]], 80)) b = v;
     expect(new Set(b)).toEqual(new Set([0, 1]));
   });

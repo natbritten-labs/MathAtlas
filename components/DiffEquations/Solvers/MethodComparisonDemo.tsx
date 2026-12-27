@@ -43,7 +43,7 @@ const FROM = 4;
 const TO = 14;
 function runs(p: Problem, id: Id): Run[] {
   const r = RUNNERS.find((q) => q.id === id)!;
-  const made = (t: number[], y: Float64Array[], calls: number, whole: boolean): Run => ({ calls, error: whole ? miss(p, y.at(-1)!) : Infinity, path: y.map((v, i) => (p.plane ? [v[0], v[1]] : [t[i], v[0]]) as const) });
+  const made = (t: number[], y: Float64Array[], calls: number, whole: boolean): Run => ({ calls, error: whole ? miss(p, y.at(-1)!) : Infinity, path: y.map((v, i) => (p.plane ? [v[0], v[1]] : [t[i], v[0]]) as [number, number]) });
   if (r.step) return Array.from({ length: 2 * (TO - FROM) + 1 }, (_, i) => {
     const n = Math.max(1, Math.floor(2 ** (FROM + i / 2) / r.asks));
     const s = march(r.step!, p.f, 0, p.y0, p.end, n, 1e6);
@@ -68,7 +68,7 @@ export function MethodComparisonDemo() {
   });
   const truth = useMemo((): Points => {
     const s = adaptive(p.f, 0, p.y0, p.end, { tol: 1e-10, longest: p.end / 300 });
-    return s.y.map((v, i) => (p.plane ? [v[0], v[1]] : [s.t[i], v[0]]) as const);
+    return s.y.map((v, i) => (p.plane ? [v[0], v[1]] : [s.t[i], v[0]]) as [number, number]);
   }, [p]);
   const ranked = now.filter((r) => r.run && Number.isFinite(r.run.error)).sort((a, b) => a.run!.error - b.run!.error);
   const [first, second] = ranked;

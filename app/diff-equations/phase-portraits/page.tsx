@@ -1,136 +1,74 @@
-'use client';
-
+import React from 'react';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ModuleLink } from '@/components/shared/ModuleLink';
 import { DiffEquationsPageLayout } from '@/components/DiffEquations/DiffEquationsPageLayout';
-import { DeepDive } from '@/components/shared/DeepDive';
-import { PhasePortraitDemo } from '@/components/DiffEquations/PhasePortraits/PhasePortraitDemo';
-import { NullclineDemo } from '@/components/DiffEquations/PhasePortraits/NullclineDemo';
-import { LinearSystemClassifier } from '@/components/DiffEquations/PhasePortraits/LinearSystemClassifier';
+import { Closing, Drawer, Fact, Formula, LINK, Opening, Part, Prose } from '@/components/DiffEquations/shared/Part';
+import { GeneSwitchDemo } from '@/components/DiffEquations/Portraits/GeneSwitchDemo';
+import { PhasePortraitDemo } from '@/components/DiffEquations/Portraits/PhasePortraitDemo';
+import { WholePlaneDemo } from '@/components/DiffEquations/Portraits/WholePlaneDemo';
+
+export const metadata: Metadata = {
+  title: 'Phase Portraits | Differential Equations | MathAtlas',
+  description: 'See every future of two rival species in one picture, flip a switch built from two genes, and look at the whole infinite plane inside a disc.',
+};
 
 export default function PhasePortraitsPage() {
   return (
     <DiffEquationsPageLayout slug="phase-portraits">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          The Phase Plane
-        </h2>
-        <p className="text-foreground/80">
-          Plot two state variables against each other instead of against time, and a system&apos;s
-          whole story appears at once: spirals, saddles, nodes, and centers.
-        </p>
-      </section>
+      <Opening title="Phase Portraits">
+        Two kinds of squirrel eat the same nuts. Who will be left in a hundred years? One picture can hold the answer for every possible start at once, and it often shows a watershed where the answer flips.
+      </Opening>
 
-      {/* Demo 1: Phase Portrait */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Phase Portrait Visualizer
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a preset system, then click anywhere on the plane to launch trajectories. Notice
-          how each preset has its own shape: spiraling in, fleeing out, or circling forever.
-        </p>
-        <PhasePortraitDemo />
-        <DeepDive title="Phase Portrait Visualizer" accentColor="cyan">
-          <p>
-            A <strong>phase portrait</strong> captures the complete qualitative behavior of a
-            two-dimensional autonomous system. Instead of plotting solutions against time, we
-            plot the state variables against each other, revealing the geometry of the flow:
-            spirals, saddles, nodes, and centers emerge as trajectories weave through the
-            phase plane.
-          </p>
-          <p>
-            Every point in the phase plane represents a state of the system, and the vector
-            field assigns a velocity to each state. By tracing trajectories from different
-            initial conditions, we see how the system evolves without solving a single
-            equation analytically.
-          </p>
-          <p>
-            Explore classic 2D linear systems by selecting a preset and clicking on the phase
-            plane to launch trajectories from different initial conditions. The vector field
-            arrows show the instantaneous direction of motion at each point; trajectories
-            are integrated forward using the fourth-order Runge-Kutta method.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The qualitative shape of trajectories -- whether
-            they spiral inward, diverge outward, or orbit in closed loops -- is determined
-            entirely by the eigenvalues of the coefficient matrix. Real eigenvalues produce
-            nodes and saddles; complex eigenvalues produce spirals and centers.
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="Rivals" intro="Drag the start across the white line and watch the winner change. Then make the rivals gentler." demo={<PhasePortraitDemo />} minHeight={1150}>
+        <Prose>
+          Put the number of one species along the first axis and of the other along the second. A point is now the state of the whole forest, and the law gives it a direction to move. Time does not appear in the picture. All futures do.
+        </Prose>
+        <Prose>
+          On the dashed lines one of the two numbers stands still for a moment. They are called nullclines. Where two of them cross, both stand still, and that is a point of rest. Between them you know whether each number goes up or down, and this alone often tells how the story ends.
+        </Prose>
+        <Fact name="Paths do not cross">
+          Let x′ = F(x) with F continuously differentiable. Through each point of the plane runs exactly one path. Two paths either have no point in common or are the same.
+        </Fact>
+        <Prose>
+          At a saddle two paths run in, and all their neighbours are turned away to one side or the other. Together those two paths form the watershed. A forest, a lake or a fire that has <ModuleLink href="/partial-differential-equations/fires-and-fronts">two places to settle</ModuleLink> has such a border too.
+        </Prose>
+      </Part>
 
-      {/* Demo 2: Nullclines */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Nullcline Analysis
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Click to add trajectories. On the <span className="text-red-400">red</span> nullcline
-          the flow is purely vertical, on the <span className="text-blue-400">blue</span> one
-          purely horizontal, and equilibria sit where they cross.
-        </p>
-        <NullclineDemo />
-        <DeepDive title="Nullcline Analysis" accentColor="cyan">
-          <p>
-            <strong>Nullclines</strong> are curves where one component of the velocity is
-            zero. On an <span className="text-red-400">x-nullcline</span>, the horizontal
-            velocity vanishes (dx/dt = 0), so the flow is purely vertical. On a{' '}
-            <span className="text-blue-400">y-nullcline</span>, the vertical velocity
-            vanishes (dy/dt = 0), so the flow is purely horizontal. Equilibria occur where
-            nullclines intersect.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Nullclines partition the phase plane into regions
-            where the signs of dx/dt and dy/dt are constant. By checking which direction the
-            flow moves in each region, you can sketch the qualitative behavior of the system
-            without solving anything -- a technique called <em>qualitative analysis</em>.
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="A Switch Made of Two Genes" intro="Give the cells a short pulse of one chemical. What do they do when it is gone?" demo={<GeneSwitchDemo />} minHeight={1250}>
+        <Prose>
+          Each gene makes a protein that blocks the other gene. If one has the upper hand, it keeps the other down, and so keeps its own advantage. That makes two lasting states, and a cell can be flipped between them. It is a memory of one bit in a living thing.
+        </Prose>
+        <Formula>x′ = a/(1 + yⁿ) − x, &nbsp; y′ = a/(1 + xⁿ) − y</Formula>
+        <Fact name="Sharpness is needed">
+          For n = 1 and every a &gt; 0 this law has exactly one point of rest with x, y &gt; 0, and it draws in all paths there. For n = 2 there are two lasting states exactly if a &gt; 2.
+        </Fact>
+        <Drawer title="Why a = 2 is the limit for n = 2">
+          <p>By symmetry there is always a point of rest with x = y, where x(1 + x²) = a. The slope of each curve there is −2x²/(1 + x²) in size. Two further crossings appear when this passes 1 in size, which happens at x = 1, so at a = 2.</p>
+          <p>For larger a the other two crossings are at the solutions of xy = 1 and x + y = a. You can check this by putting y = 1/x into the first equation: it becomes ax²/(1 + x²) = x, or x² − ax + 1 = 0.</p>
+        </Drawer>
+      </Part>
 
-      {/* Demo 3: Linear System Classifier */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Linear System Classifier
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Move the a, b, c, d sliders and watch the dot travel across the trace-determinant
-          diagram. Crossing a boundary changes the portrait: node to spiral, stable to unstable,
-          or into a saddle.
-        </p>
-        <LinearSystemClassifier />
-        <DeepDive title="Linear System Classifier" accentColor="cyan">
-          <p>
-            For a linear system <strong>x&apos; = Ax</strong>, the behavior near the origin
-            is completely determined by the <strong>trace</strong> and{' '}
-            <strong>determinant</strong> of the matrix A. The trace-determinant plane provides
-            a complete classification: the parabola det = tr&sup2;/4 separates real eigenvalues
-            (nodes) from complex eigenvalues (spirals), while the sign of the trace determines
-            stability, and the sign of the determinant distinguishes saddles from all other types.
-          </p>
-          <p>
-            <strong>Key insight:</strong> Move the sliders and watch the dot on the
-            trace-determinant diagram traverse different classification regions. Crossing the
-            parabola transitions between nodes and spirals; crossing the trace = 0 axis
-            switches between stable and unstable; crossing the det = 0 axis produces a
-            saddle point. This classification extends to nonlinear systems near hyperbolic
-            equilibria via <em>linearization</em>.
-          </p>
-        </DeepDive>
-      </section>
+      <Part title="The Whole Plane in a Disc" intro="The rim is infinity. Send a path out there and see where it arrives." demo={<WholePlaneDemo />} minHeight={1200}>
+        <Prose>
+          A window shows only a part of the plane, and paths leave it. Henri Poincaré found a way to draw all of it. Lay the plane on top of a ball, look at each point from the centre of the ball, and mark where your line of sight meets the ball’s surface. Seen from above, the upper half of the ball is a disc, and its rim stands for infinity.
+        </Prose>
+        <Fact name="Flow at infinity">
+          Let x′ = f(x, y), y′ = g(x, y) with polynomials f and g whose largest degree is d. On Poincaré’s disc, after multiplying the speed by the positive factor (1 + x² + y²)<sup>−(d−1)/2</sup>, the law extends smoothly to the rim, and the rim is made of whole paths. If (cos θ, sin θ) is at rest there, so is the opposite point.
+        </Fact>
+        <Prose>
+          On this map one can ask how many loops a polynomial law can have altogether, without worrying about anything hiding far away. That question is still being fought over. It is told in <Link href="/diff-equations/nonlinear" className={LINK}>Living Systems and Limit Cycles</Link>.
+        </Prose>
+      </Part>
 
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-sky-50 to-cyan-50 dark:from-sky-900/20 dark:to-cyan-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>A phase portrait shows how a 2D system behaves without solving it.</li>
-          <li>Nullclines split the plane into regions of similar flow; equilibria sit where they cross.</li>
-          <li>The trace and determinant of A classify every linear system.</li>
-          <li>Real eigenvalues give nodes and saddles; complex ones give spirals and centers.</li>
-        </ul>
-      </section>
+      <Closing points={[
+        'One picture of the plane of states holds every future of a system with two unknowns.',
+        'The paths into a saddle form the watershed between two outcomes.',
+        'Two lasting states and a border between them make a memory.',
+        'Infinity can be drawn as a rim, with its own points of rest.',
+      ]}>
+        <Link href="/diff-equations/stability" className={LINK}>Stability</Link> for a closer look at points of rest, <Link href="/diff-equations/linear-systems" className={LINK}>Linear Systems</Link> for the pictures near them, <ModuleLink href="/game-theory">Game Theory</ModuleLink> for strategies that compete like species, and <ModuleLink href="/chaos/the-shape-of-motion">The Shape of Motion</ModuleLink> for three dimensions.
+      </Closing>
     </DiffEquationsPageLayout>
   );
 }

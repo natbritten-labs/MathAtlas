@@ -224,3 +224,17 @@ export function fateOf(path: readonly (readonly [number, number])[], box: Box): 
   if (back(last, n - 2, Math.floor(n * 0.3), -1) < 0.02) return 'joins a loop';
   return 'moves on';
 }
+/** The degree of a polynomial law, up to 5, or null if it is no such polynomial: along every line the differences of order degree + 1 must vanish. */
+export function polyDegree(law: Law2): number | null {
+  const lines = [[0.31, -0.2, 0.7, 0.45], [-0.6, 0.35, 0.3, -0.8], [0.1, 0.9, -0.55, 0.65], [1.1, -1.3, 0.25, 1.05]];
+  for (let d = 0; d <= 5; d++) {
+    const fits = lines.every(([a, b, u, v]) => [0, 1].every((part) => {
+      let row = Array.from({ length: d + 6 }, (_, i) => law(a + i * u, b + i * v)[part]);
+      const size = Math.max(1e-9, ...row.map(Math.abs));
+      for (let k = 0; k <= d; k++) row = row.slice(1).map((q, i) => q - row[i]);
+      return row.every((q) => Math.abs(q) < 1e-9 * size);
+    }));
+    if (fits) return Math.max(1, d);
+  }
+  return null;
+}

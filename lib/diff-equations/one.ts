@@ -1,5 +1,5 @@
 /** Laws for a single number: falling, medicine, growth, harvest, leaking buckets, blow-up, and rules drawn by hand. */
-import { adaptive, bisect } from './solve';
+import { adaptive } from './solve';
 
 // ---------------------------------------------------------------- falling
 /** A skydiver of 80 kg. Terminal speeds of about 55 m/s belly down and 5.5 m/s under a canopy are typical figures. */
@@ -159,18 +159,51 @@ export function powerLaw(y0: number, p: number, t: number): number {
 }
 
 // ---------------------------------------------------------------- separable
-/** Solves g(y) y′ = f(x) by balancing areas: the y for which the area under g from y0 equals the area under f from x0 to x. */
-export function balanceAreas(F: number, g: (y: number) => number, y0: number, lo: number, hi: number): number | null {
-  const area = (y: number) => {
-    const n = 60;
-    const h = (y - y0) / n;
-    let s = g(y0) + g(y);
-    for (let i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * g(y0 + i * h);
-    return (s * h) / 3;
+export interface Separated {
+  /** The solution from x = 0 on. */
+  path: [number, number][];
+  /** Area under f from 0 to each point of the path. */
+  area: number[];
+  /** The whole width, out of the window, or up to a height where g changes sign and the solution stands upright. */
+  end: 'whole' | 'window' | 'upright';
+}
+/** Solves g(y) y′ = f(x), y(0) = y0 by balancing areas: the area under g from y0 to y must equal the area under f from 0 to x. */
+export function separate(f: (x: number) => number, g: (y: number) => number, y0: number, x1: number, lo: number, hi: number, n = 400): Separated | null {
+  const sign = Math.sign(g(y0));
+  if (!sign || !Number.isFinite(g(y0))) return null;
+  // The area under g grows or falls all the way, up to where g changes sign.
+  const table = (to: number) => {
+    const m = 3000;
+    const h = (to - y0) / m;
+    const [ys, G] = [[y0], [0]];
+    for (let i = 0; i < m; i++) {
+      const v = g(y0 + (i + 0.5) * h);
+      if (!Number.isFinite(v) || Math.sign(v) !== sign) return { ys, G, upright: true };
+      ys.push(y0 + (i + 1) * h);
+      G.push(G[i] + v * h);
+    }
+    return { ys, G, upright: false };
   };
-  const [a, b] = [area(lo) - F, area(hi) - F];
-  if (!(a * b <= 0)) return null;
-  return bisect((y) => area(y) - F, lo, hi, 50);
+  const [up, down] = [table(hi), table(lo)];
+  const out: Separated = { path: [[0, y0]], area: [0], end: 'whole' };
+  let F = 0;
+  let [i, side] = [0, up];
+  for (let k = 0; k < n; k++) {
+    const h = x1 / n;
+    const v = (f(k * h) + 4 * f((k + 0.5) * h) + f((k + 1) * h)) / 6;
+    if (!Number.isFinite(v)) return { ...out, end: 'window' };
+    F += v * h;
+    const now = F * sign >= 0 ? up : down;
+    if (now !== side) [side, i] = [now, 0];
+    const A = Math.abs(F);
+    while (i < side.G.length - 1 && Math.abs(side.G[i + 1]) < A) i++;
+    while (i > 0 && Math.abs(side.G[i]) > A) i--;
+    if (i >= side.G.length - 1) return { ...out, end: side.upright ? 'upright' : 'window' };
+    const [a, b] = [side.G[i], side.G[i + 1]];
+    out.path.push([(k + 1) * h, side.ys[i] + ((F - a) / (b - a)) * (side.ys[i + 1] - side.ys[i])]);
+    out.area.push(F);
+  }
+  return out;
 }
 /** A single unknown from t0 to t1, as points for a chart. */
 export function curve1(f: (t: number, y: number) => number, t0: number, y0: number, t1: number, bound = 1e4): [number, number][] {

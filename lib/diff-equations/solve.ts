@@ -100,7 +100,7 @@ export function adaptive(f: Rhs, t0: number, y0: ArrayLike<number>, t1: number, 
   const s: Solution = { t: [t0], y: [Float64Array.from(y0)], calls: 1, refused: 0, end: 'done' };
   const way = Math.sign(t1 - t0) || 1;
   let t = t0;
-  let y = Float64Array.from(y0);
+  let y: Float64Array = Float64Array.from(y0);
   let k0 = at(f, t, y);
   let h = Math.min(longest, first ?? Math.max(1e-6, Math.abs(t1 - t0) / 200));
   for (let n = 0; (t1 - t) * way > 1e-13 * Math.max(1, Math.abs(t1)); n++) {
@@ -137,7 +137,7 @@ export function adaptive(f: Rhs, t0: number, y0: ArrayLike<number>, t1: number, 
 }
 /** Equal steps with one of the methods above; stops early if the numbers run away. */
 export function march(step: Stepper, f: Rhs, t0: number, y0: ArrayLike<number>, t1: number, n: number, bound = 1e12): { t: number[]; y: Float64Array[] } {
-  const out = { t: [t0], y: [Float64Array.from(y0)] };
+  const out: { t: number[]; y: Float64Array[] } = { t: [t0], y: [Float64Array.from(y0)] };
   const h = (t1 - t0) / n;
   for (let i = 0; i < n; i++) {
     const y = step(f, t0 + i * h, out.y[i], h);

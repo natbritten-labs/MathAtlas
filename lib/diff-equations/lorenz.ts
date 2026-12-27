@@ -4,7 +4,8 @@ import { rk4, type Rhs } from './solve';
 export type V3 = [number, number, number];
 export const SIGMA = 10;
 export const BETA = 8 / 3;
-export const lorenzRhs = (r: number): Rhs => (_t, [x, y, z]: ArrayLike<number> & Iterable<number>, o) => {
+export const lorenzRhs = (r: number): Rhs => (_t, s, o) => {
+  const [x, y, z] = [s[0], s[1], s[2]];
   o[0] = SIGMA * (y - x);
   o[1] = x * (r - z) - y;
   o[2] = x * y - BETA * z;

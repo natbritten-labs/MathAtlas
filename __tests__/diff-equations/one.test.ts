@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { balanceAreas, bestCatch, CENSUS, curve1, emptyAfter, escapeTime, fallDistance, fallSpeed, fitLogistic, gap, harvestRests, leak, logistic, picard, powerLaw, remaining, remainingSteady, stillPoints, YEAST } from '@/lib/diff-equations/one';
+import { bestCatch, CENSUS, curve1, emptyAfter, escapeTime, fallDistance, fallSpeed, fitLogistic, gap, harvestRests, leak, logistic, picard, powerLaw, remaining, remainingSteady, separate, stillPoints, YEAST } from '@/lib/diff-equations/one';
 import { abs, criticalCrowd, denHartog, drive, freeMotion, makeTower, pushed, response, settleTime, shake, swayGrowth, swings, withDamper } from '@/lib/diff-equations/shake';
 import { adaptive } from '@/lib/diff-equations/solve';
 
@@ -70,8 +70,13 @@ describe('laws for one number', () => {
     expect(powerLaw(4, 0.5, 2)).toBeCloseTo(9);
   });
   it('balances areas', () => {
-    expect(balanceAreas(Math.log(3), (y) => 1 / y, 1, 0.1, 9)).toBeCloseTo(3, 4);
-    expect(balanceAreas(99, (y) => 1 / y, 1, 0.1, 9)).toBeNull();
+    const grow = separate((x) => x, (y) => 1 / y, 1, 1.5, 0, 9)!;
+    expect(grow.path.at(-1)![1]).toBeCloseTo(Math.exp(1.125), 3);
+    // y′ = −x/y runs along a circle until it stands upright.
+    const round = separate((x) => -x, (y) => y, 2, 4, -5, 5)!;
+    expect(round.end).toBe('upright');
+    expect(round.path.at(-1)![0]).toBeCloseTo(2, 1);
+    expect(separate((x) => Math.cos(x), (y) => 1 / y ** 2, 2, 4, 0, 50)!.end).toBe('window');
   });
 });
 describe('things that shake', () => {
