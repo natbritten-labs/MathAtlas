@@ -2,7 +2,7 @@ Somewhere on Earth, at this moment, there are two places exactly opposite each o
 
 In the first demo, you paint the weather yourself. Yellow lines mark the places where the temperature agrees with the opposite side of the globe, and blue lines do the same for pressure. Somewhere they cross. Paint as wildly as you like, and the pair moves, but it never goes away.
 
-The same theorem shares out a necklace. Two thieves have a string with beads of several kinds, and want to share every kind fairly, with as few cuts as possible. If there are three kinds, three cuts are always enough, however the beads are strung. Every way to cut the string is a point on a sphere, and the opposite point is the same cut with the thieves swapped. So this is the weather once more.
+The same theorem shares out a necklace. Two thieves have a string with beads of several kinds, and want to share every kind fairly, with as few cuts as possible. If there are two kinds, two cuts are always enough, however the beads are strung. Every such way to cut is a point on a ball, and the opposite point is the same cut with the thieves swapped. On one line of the ball the red beads are shared fairly, on another the blue ones, and the two lines have to cross. So this is the weather once more.
 
 The third demo is a chain of rods, held at both ends. Collect all its positions, and they form a space of their own. Drag the chain, and a point runs over this surface. Drag the point, and the chain moves. With five rods, it can be a surface with four handles. Change the length of one rod slowly, and nothing happens to the shape, until suddenly it is pinched, and a handle is gone.
 

@@ -36,9 +36,12 @@ export default function ApplicationsPage() {
         </TheoremProof>
       </DemoSection>
 
-      <DemoSection title="A Fair Necklace" try="Cut the string so that both get half of every kind. Count your cuts." demo={<NecklaceDemo />} minHeight={800}>
+      <DemoSection title="A Fair Necklace" try="Drag the white dot to a place where the two lines cross, or cut the string by hand." demo={<NecklaceDemo />} minHeight={1050}>
         <Prose>
           Two thieves have an open necklace with beads of several kinds, an even number of each. They want to cut as seldom as possible and still share every kind equally. With <em>k</em> kinds, <em>k</em> cuts are always enough. If all beads of a kind hang together, fewer than <em>k</em> won’t do.
+        </Prose>
+        <Prose>
+          With two kinds, every way to cut is a point on a ball. On one line red is shared fairly, on the other blue is. Each line meets every path from a point to its opposite, and so they have to cross.
         </Prose>
         <DeepDive title="From beads to a sphere" accentColor="rose">
           <p>Let the string have length 1 and allow cuts through beads at first. A point (x<sub>0</sub>, …, x<sub>k</sub>) of S<sup>k</sup> has squares that add up to 1. Cut the string into <em>k</em> + 1 pieces with these squares as lengths, and give piece <em>i</em> to the first thief if x<sub>i</sub> is positive and to the second if it is negative. Let <em>f</em> say how much of each of the <em>k</em> kinds the first one gets. This is continuous, because a piece changes hands only when its length is 0.</p>

@@ -16,7 +16,11 @@ export function readAt(w: Weather, p: Vec): number {
 export const difference = (w: Weather, p: Vec): number => readAt(w, p) - readAt(w, p.map((v) => -v));
 /** The curves on the globe where something is the same as at the opposite place. */
 export function sameLine(ball: Surface, w: Weather): [number[], number[]][] {
-  const v = ball.points.map((p) => difference(w, unit(p)) || 1e-15);
+  return zeroLine(ball, ball.points.map((p) => difference(w, unit(p))));
+}
+/** Where numbers given at the corners of a globe change sign, in short pieces. */
+export function zeroLine(ball: Surface, values: readonly number[]): [number[], number[]][] {
+  const v = values.map((x) => x || 1e-15);
   return ball.faces.flatMap((f) => {
     const cut: number[][] = [];
     f.forEach((a, i) => {
@@ -62,6 +66,35 @@ export function twins(ball: Surface, a: Weather, b: Weather): number[][] {
   return out;
 }
 
+/**
+ * How a point of a sphere cuts a string of beads: the squares of its three coordinates are the lengths of three pieces,
+ * and the signs say who gets each. Cuts are places along the string, in beads; a piece without length cuts nothing.
+ */
+export function cutsAt(p: Vec, n: number): { cuts: number[]; swapped: boolean } {
+  const pieces = Array.from(p, (x) => ({ long: x * x * n, second: x < 0 })).filter((x) => x.long > 1e-9);
+  const cuts: number[] = [];
+  let along = 0;
+  pieces.forEach((x, i) => {
+    if (i && x.second !== pieces[i - 1].second) cuts.push(along);
+    along += x.long;
+  });
+  return { cuts, swapped: pieces[0].second };
+}
+/** The point of the sphere for at most two cuts. */
+export function pointOf(cuts: readonly number[], swapped: boolean, n: number): number[] {
+  const ends = [0, ...cuts, n];
+  return [0, 1, 2].map((i) => (i + 1 < ends.length ? Math.sqrt((ends[i + 1] - ends[i]) / n) * (i % 2 === (swapped ? 1 : 0) ? 1 : -1) : 0));
+}
+/** How much of one kind of bead the first person gets, when cuts may go through beads. */
+export function amount(beads: readonly number[], kind: number, cuts: readonly number[], swapped: boolean): number {
+  const ends = [0, ...cuts, beads.length];
+  let s = 0;
+  for (let i = swapped ? 1 : 0; i + 1 < ends.length; i += 2) beads.forEach((b, j) => {
+    if (b === kind) s += Math.max(0, Math.min(ends[i + 1], j + 1) - Math.max(ends[i], j));
+  });
+  return s;
+}
+
 /** Cuts that share a string of beads fairly between two people, with at most as many cuts as there are kinds. */
 export function fairCuts(beads: readonly number[], kinds: number): number[] | null {
   const n = beads.length;
@@ -92,13 +125,4 @@ const share = (prefix: readonly number[], cuts: readonly number[], n: number): n
   let s = 0;
   for (let i = 0; i + 1 < all.length; i += 2) s += prefix[all[i + 1]] - prefix[all[i]];
   return s;
-};
-/** What the first person gets of each kind, taking every other piece from the start. */
-export const sharesOf = (beads: readonly number[], kinds: number, cuts: readonly number[]): number[] => {
-  const all = [0, ...cuts, beads.length];
-  return Array.from({ length: kinds }, (_, k) => {
-    let s = 0;
-    for (let i = 0; i + 1 < all.length; i += 2) for (let j = all[i]; j < all[i + 1]; j++) if (beads[j] === k) s++;
-    return s;
-  });
 };

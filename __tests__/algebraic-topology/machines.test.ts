@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { groupName, homology } from '@/lib/algebraic-topology/algebra';
 import { blank, eulerByReports, eulerIntegral, flooding } from '@/lib/algebraic-topology/counting';
-import { crushEdge, crushMany, riskyEdge, safeToCrush } from '@/lib/algebraic-topology/crush';
+import { crushEdge, crushMany, leavesBareEdges, riskyEdge, safeToCrush } from '@/lib/algebraic-topology/crush';
 import { crossingRule, cup, gluedGrid, isCocycle, shiftAt, signedCrossings, total } from '@/lib/algebraic-topology/cup';
 import { closes, cubesOf, paintLoop, PRESETS, sidesOf } from '@/lib/algebraic-topology/impossible';
 import { heights } from '@/lib/algebraic-topology/morse';
@@ -10,7 +10,7 @@ import { sawThrough } from '@/lib/algebraic-topology/saw';
 import { complexOf, homologyOf, SMALL } from '@/lib/algebraic-topology/simplicial';
 import { KINDS, makeSurface, type Kind } from '@/lib/algebraic-topology/surface';
 import { countByTraces, countPoints, power, symmetries, torusFixed, torusNumber, traces, type Table } from '@/lib/algebraic-topology/traces';
-import { difference, fairCuts, sharesOf, twins, type Weather } from '@/lib/algebraic-topology/weather';
+import { amount, cutsAt, difference, fairCuts, pointOf, twins, type Weather } from '@/lib/algebraic-topology/weather';
 import { direction, norm, random, sub } from '@/lib/polytopes/vec';
 
 describe('cutting with a saw', () => {
@@ -137,9 +137,25 @@ describe('weather and beads', () => {
       const beads = Array.from({ length: kinds }, (_, k) => new Array(2 * (1 + Math.floor(rnd() * 3))).fill(k)).flat().sort(() => rnd() - 0.5);
       const cuts = fairCuts(beads, kinds)!;
       expect(cuts.length).toBeLessThanOrEqual(kinds);
-      sharesOf(beads, kinds, cuts).forEach((s, k) => expect(2 * s).toBe(beads.filter((b) => b === k).length));
+      for (let k = 0; k < kinds; k++) expect(2 * amount(beads, k, cuts, false)).toBe(beads.filter((b) => b === k).length);
     }
     expect(fairCuts([0, 0, 1], 2)).toBeNull();
+  });
+});
+
+describe('cuts as points of a ball', () => {
+  it('go there and back, and the opposite point swaps the two shares', () => {
+    const rnd = random(3);
+    const beads = [0, 0, 1, 0, 1, 1, 0, 1, 1, 0];
+    for (let t = 0; t < 200; t++) {
+      const p = direction(3, rnd);
+      const [a, b] = [cutsAt(p, 10), cutsAt(p.map((v) => -v), 10)];
+      expect(a.cuts.length).toBeLessThan(3);
+      for (const k of [0, 1]) expect(amount(beads, k, a.cuts, a.swapped) + amount(beads, k, b.cuts, b.swapped)).toBeCloseTo(5, 9);
+      const again = cutsAt(pointOf(a.cuts, a.swapped, 10), 10);
+      expect(again.swapped).toBe(a.swapped);
+      again.cuts.forEach((c, i) => expect(c).toBeCloseTo(a.cuts[i], 9));
+    }
   });
 });
 
@@ -156,6 +172,23 @@ describe('crushing', () => {
     const risky = riskyEdge(small)!;
     expect(safeToCrush(small.faces, ...risky)).toBe(false);
     expect(homologyOf(crushEdge(small, ...risky).faces).map(groupName)).not.toEqual(homologyOf(small.faces).map(groupName));
+  });
+  it('forbidden crushes that are offered keep a mesh of triangles, however many are made', () => {
+    for (const kind of ['sphere', 'torus', 'double'] as const) {
+      const s = makeSurface(kind, 0.24);
+      let now = crushMany({ points: s.points, faces: s.faces }, 1e6).shape;
+      for (let t = 0; t < 20; t++) {
+        const e = riskyEdge(now);
+        if (!e) break;
+        expect(leavesBareEdges(now, ...e)).toBe(false);
+        now = crushEdge(now, ...e);
+        expect(now.faces.length).toBeGreaterThan(0);
+        expect(groupName(homologyOf(now.faces)[0])).toBe('ℤ');
+      }
+    }
+    // Four triangles round a ball: any crush makes two of them flat and lays the others on one another, so they become one.
+    const four = { points: [[0, 0, 1], [1, 0, 0], [0, 1, 0], [-1, -1, 0]], faces: [[0, 1, 2], [0, 2, 3], [0, 3, 1], [1, 3, 2]] };
+    expect(crushEdge(four, 0, 1).faces.length).toBe(1);
   });
 });
 
