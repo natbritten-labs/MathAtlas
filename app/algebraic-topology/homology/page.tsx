@@ -50,7 +50,7 @@ export default function HomologyPage() {
 
       <DemoSection title="A Pocket Calculator for Spaces" try="Build a space by multiplying, joining and suspending. Can you make a space with holes only in dimensions 2 and 5?" demo={<SpaceCalculatorDemo />} minHeight={950}>
         <Prose>
-          Some constructions act on homology in a simple way. Join two spaces at a point and the groups are placed side by side. Suspend a space and every group moves up one dimension. Products mix the groups of the two factors. And from the groups one number comes out again that you know already.
+          Some constructions act on homology in a simple way. Join two spaces at a point and the groups are placed side by side. Suspend a connected space and every group above dimension 0 moves up one dimension. Products mix the groups of the two factors. And from the groups one number comes out again that you know already.
         </Prose>
         <TheoremProof kind="Theorem" name="Euler and Poincaré" accent="rose" statement={<>For a space made of finitely many cells, the number of cells of even dimension minus the number of cells of odd dimension equals b<sub>0</sub> − b<sub>1</sub> + b<sub>2</sub> − …, where b<sub>k</sub> is the rank of H<sub>k</sub>.</>}>
           <p>Let there be n<sub>k</sub> cells of dimension <em>k</em>, and let r<sub>k</sub> be the rank of ∂<sub>k</sub>. The cycles have rank n<sub>k</sub> − r<sub>k</sub>, and the boundaries among them have rank r<sub>k+1</sub>. So b<sub>k</sub> = n<sub>k</sub> − r<sub>k</sub> − r<sub>k+1</sub>.</p>
