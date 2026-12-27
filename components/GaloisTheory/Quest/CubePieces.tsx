@@ -65,7 +65,7 @@ export function CubePieces() {
           <Row name="A quadratic gives">u<sup>3</sup> = √{fmt(under, Number.isInteger(under) ? 0 : 3)} + {q / 2} = {fmt(u ** 3, 4)} and v<sup>3</sup> = √{fmt(under, Number.isInteger(under) ? 0 : 3)} − {q / 2} = {fmt(v ** 3, 4)}</Row>
           <Row name="Cube roots">u = {fmt(u, 5)}, v = {fmt(v, 5)}</Row>
         </Rows>
-        <DemoNote>x<sup>3</sup> + 6x = 20 is the example that Cardano worked in 1545. The formula gives ∛(√108 + 10) − ∛(√108 − 10), and that is exactly 2.</DemoNote>
+        <DemoNote>x<sup>3</sup> + 6x = 20 is the example that Cardano worked in 1545. The formula gives <sup>3</sup>√(√108 + 10) − <sup>3</sup>√(√108 − 10), and that is exactly 2.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );

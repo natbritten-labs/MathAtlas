@@ -27,8 +27,18 @@ const LETTERS = 'ABCDEFGHIJKL';
 /** A quiet grey that `fade` can thin out. */
 export const MIST = '#94a3b8';
 export type P2 = [number, number];
+/** The single signs for third and fourth roots are too small to read in most fonts. This writes the index before a plain root sign. */
+const spaced = (s: string) => s.replace(/([}²³⁴])(?=[∛∜])/g, '$1 · ').replace(/([\p{L}\d)])(?=[∛∜])/gu, '$1·');
+export const indexed = (s: string) => spaced(s).replace(/∛/g, '³√').replace(/∜/g, '⁴√');
+const INDEX: Record<string, number> = { '∛': 3, '∜': 4, '⁵√': 5, '⁶√': 6 };
+/** The same with a raised index, for text on the page. */
+export function rooted(s: string): React.ReactNode {
+  if (!/[∛∜]|[⁵⁶]√/.test(s)) return <MathText>{s}</MathText>;
+  return <span>{spaced(s).split(/([∛∜]|[⁵⁶]√)/).map((t, i) => (INDEX[t] ? <React.Fragment key={i}><sup>{INDEX[t]}</sup>√</React.Fragment> : <MathText key={i}>{t}</MathText>))}</span>;
+}
 /** Text on a canvas: with a dark rim on dark ground, and plain where the letters themselves are dark. */
 export function label(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, colour?: string, align?: CanvasTextAlign, font?: string) {
+  if (/[∛∜]/.test(text)) text = plain(indexed(text));
   if (colour === '#0a0a1a') { stamp(ctx, text, x, y, colour, font, align); return; }
   ctx.save();
   ctx.lineJoin = 'round';
@@ -48,6 +58,11 @@ export function ring(ctx: CanvasRenderingContext2D, x: number, y: number, r: num
   ctx.arc(x, y, r, 0, 2 * Math.PI);
   ctx.stroke();
   ctx.restore();
+}
+/** A root sign with its index as a small number that can still be read, or no index for a square root. */
+export function radical(ctx: CanvasRenderingContext2D, n: number, x: number, y: number, colour: string) {
+  label(ctx, '√', x + (n > 2 ? 3 : 0), y, colour, 'center', '600 18px ui-sans-serif, system-ui, sans-serif');
+  if (n > 2) label(ctx, String(n), x - 6, y - 6, colour, 'center', '600 11px ui-sans-serif, system-ui, sans-serif');
 }
 export function cross(ctx: CanvasRenderingContext2D, x: number, y: number, colour: string = INK.bad, r = 6, width = 3) {
   ctx.save();
@@ -110,7 +125,7 @@ export const onRing = (n: number, k: number, x: number, y: number, r: number): P
 
 /** Scripts such as S_{5} and x^{2} typeset at any depth of plain markup. */
 export function typeset(node: React.ReactNode): React.ReactNode {
-  if (typeof node === 'string') return <MathText>{node}</MathText>;
+  if (typeof node === 'string') return rooted(node);
   if (Array.isArray(node)) return node.map((c, i) => <React.Fragment key={i}>{typeset(c)}</React.Fragment>);
   if (React.isValidElement<{ children?: React.ReactNode }>(node) && (node.type === React.Fragment || typeof node.type === 'string') && node.props.children !== undefined) return React.cloneElement(node, undefined, typeset(node.props.children));
   return node;
@@ -134,7 +149,7 @@ export function Row({ name, tone, children }: { name: React.ReactNode; tone?: 'g
 export const pretty = (s: string) => s.replace(/\^(\d+)/g, '^{$1}').replace(/-/g, '−');
 /** Buttons that put a ready-made example into a text box. */
 export function Examples({ items, onPick, names }: { items: readonly string[]; onPick: (v: string) => void; names?: readonly string[] }) {
-  return <div className="flex flex-wrap gap-2">{items.map((p, i) => <ActionButton key={p} onClick={() => onPick(p)}><MathText>{names?.[i] ?? pretty(p)}</MathText></ActionButton>)}</div>;
+  return <div className="flex flex-wrap gap-2">{items.map((p, i) => <ActionButton key={p} onClick={() => onPick(p)}>{rooted(names?.[i] ?? pretty(p))}</ActionButton>)}</div>;
 }
 /** Text with Unicode scripts, for canvases, labels and titles. */
 export const plainText = plain;

@@ -11,8 +11,8 @@ export const GALOIS_THEORY_PAGES: GaloisTheoryPageInfo[] = [
     slug: 'quest-for-formulas',
     title: 'The Quest for Formulas',
     shortTitle: 'Quest',
-    description: 'Drag the roots and let the old formulas race to find them again. Then complete a cube, and meet Galois in Paris',
-    demoCount: 3,
+    description: 'Drag the roots and let the old formulas race to find them again. Then complete a cube, and follow the papers of Galois to his last letter',
+    demoCount: 4,
   },
   {
     slug: 'symmetry-hidden-in-coefficients',
