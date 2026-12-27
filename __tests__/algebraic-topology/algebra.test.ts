@@ -147,10 +147,52 @@ describe('rooms', () => {
         expect([...sum.values()].every((v) => v === 0)).toBe(true);
       }
       expect(f.loops.length).toBe(f.groups[1].rank + f.groups[1].torsion.length);
-      expect(f.hollows.length).toBe(bettiModulo(f.complex, 2)[2]);
+      expect(f.hollows.length).toBe(f.groups[2].rank);
     }
     expect(of('projective').loops[0].order).toBe(2);
     expect(of('klein').loops.map((l) => l.order).sort()).toEqual([0, 2]);
+  });
+  it('draws what it counts in random shapes: loops for the free part, torsion loops for the rest, closed walls', () => {
+    const rnd = random(5);
+    let twisted = 0;
+    for (const kind of ['plain', 'doughnut', 'mirror', 'antipodal'] as RoomKind[]) for (let t = 0; t < 60; t++) {
+      const n = 3 + (t % 2);
+      const room = { n, kind };
+      const m = 2 * n + 1;
+      // Tiles, blocks and sticks thrown in, so that pieces touch along edges and corners or not at all.
+      const cells = Array.from({ length: 4 + Math.floor(rnd() * 14 * n) }, (): Cell => [Math.floor(rnd() * m), Math.floor(rnd() * m), Math.floor(rnd() * m)]);
+      // Half the time they are thrown on a floor, some of which is then cut away.
+      const floor = Array.from({ length: t % 4 < 2 ? n * n : 0 }, (_, i): Cell => [2 * (i % n) + 1, 2 * Math.floor(i / n) + 1, 2 * Math.floor(n / 2)]);
+      const laid = put(room, new Set(), [...floor, ...(floor.length ? cells.slice(0, t % 9) : cells)]);
+      const f = findHoles(room, cut(room, laid, floor.length ? cells.slice(20, 20 + (t % 3)) : []));
+      const { rank, torsion } = f.groups[1];
+      if (kind === 'plain') expect(torsion).toEqual([]);
+      twisted += torsion.length ? 1 : 0;
+      for (const l of f.loops) {
+        const sum: Column = new Map();
+        for (const [e, s] of l.edges) for (const [v, x] of f.complex.d[1][e]) sum.set(v, (sum.get(v) ?? 0) + s * x);
+        expect([...sum.values()].every((v) => v === 0)).toBe(true);
+      }
+      const free = f.loops.filter((l) => !l.order);
+      expect(free.length, `${kind} ${t}`).toBe(rank);
+      expect(f.loops.length - free.length, `${kind} ${t}`).toBe(torsion.length);
+      // Filling every loop with a disc has to kill the whole group.
+      const filled = quotient(rank + torsion.length, [...torsion.map((o, i): Column => new Map([[rank + i, o]])), ...f.loops.map((l): Column => new Map(l.place.map((v, i): [number, number] => [i, v]).filter(([, v]) => v)))]);
+      expect(filled.rank + filled.torsion.length, `${kind} ${t}`).toBe(0);
+      expect(f.hollows.length, `${kind} ${t} ${f.groups.map(groupName)}`).toBe(f.groups[2].rank);
+      for (const p of [2, 3, 5]) expect(withCoefficients(f.groups, p).map((g) => g.torsion.length)).toEqual(bettiModulo(f.complex, p));
+    }
+    expect(twisted).toBeGreaterThan(10);
+  });
+  it('finds a loop of order three in the doughnut room, outside a tunnel that goes round three times', () => {
+    const room = { n: 6, kind: 'doughnut' as RoomKind };
+    const block = ([x, y, z]: readonly number[]): Cell => [2 * x + 1, 2 * y + 1, 2 * z + 1];
+    const all = Array.from({ length: 216 }, (_, i) => block([Math.floor(i / 36), Math.floor(i / 6) % 6, i % 6]));
+    const tunnel = [[0, 0, 0], [1, 0, 0], [2, 0, 0], [3, 0, 0], [3, 1, 0], [3, 2, 0], [4, 2, 0], [5, 2, 0], [0, 2, 0], [1, 2, 0], [1, 2, 1], [1, 2, 2], [2, 2, 2], [3, 2, 2], [4, 2, 2], [5, 2, 2], [5, 2, 3], [5, 2, 4], [0, 2, 4], [1, 2, 4], [2, 2, 4], [3, 2, 4], [3, 1, 4], [3, 0, 4], [4, 0, 4], [5, 0, 4], [5, 0, 3], [5, 0, 2], [5, 0, 1], [5, 0, 0]];
+    const f = findHoles(room, cut(room, put(room, new Set(), all), tunnel.map(block)));
+    expect(groupName(f.groups[1])).toBe('ℤ³ ⊕ ℤ/3');
+    expect(f.loops.map((l) => l.order).sort()).toEqual([0, 0, 0, 3]);
+    expect(f.hollows.length).toBe(f.groups[2].rank);
   });
   it('cutting and gluing at random keeps a true complex', () => {
     const rnd = random(77);

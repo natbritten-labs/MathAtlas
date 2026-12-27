@@ -24,11 +24,29 @@ export function traces(c: Simplicial, f: readonly number[]): Traces {
     return s + (to === i ? sign : 0);
   }, 0));
   const lefschetz = eulerOf(onCells);
-  // H₁ directly: follow a loop for each generator and read off its own coordinate.
-  const classes = loopClasses(c);
-  const h1 = traceOnLoops(c, f, classes);
-  const pieces = 1;
-  return { onCells, onHomology: [pieces, h1, ...(c.simplices.length > 2 ? [lefschetz - pieces + h1] : [])], lefschetz };
+  // Each trace on homology is found by itself, without the counts above. A space in one piece has trace 1 on H₀;
+  // on H₁, follow a loop for each generator and read off its own coordinate; on H₂, push the whole surface forward.
+  return { onCells, onHomology: [1, traceOnLoops(c, f, loopClasses(c)), ...(c.simplices.length > 2 ? [degreeOnSurface(c, f)] : [])], lefschetz };
+}
+/** How often a closed surface covers itself, with sign; 0 if its triangles cannot all be turned the same way. */
+function degreeOnSurface(c: Simplicial, f: readonly number[]): number {
+  const turn = new Map([[0, 1]]);
+  const queue = [0];
+  const on = new Map<number, [number, number][]>();
+  c.d[2].forEach((col, t) => col.forEach((v, e) => on.set(e, [...(on.get(e) ?? []), [t, v]])));
+  for (const t of queue) for (const [e, v] of c.d[2][t]) for (const [u, w] of on.get(e)!) {
+    if (u === t) continue;
+    const want = -turn.get(t)! * v * w;
+    if (!turn.has(u)) queue.push(u);
+    else if (turn.get(u) !== want) return 0;
+    turn.set(u, want);
+  }
+  let degree = 0;
+  for (const [t, s] of turn) {
+    const [to, sign] = imageOf(c, f, 2, t);
+    if (to === 0) degree += s * sign;
+  }
+  return degree;
 }
 function traceOnLoops(c: Simplicial, f: readonly number[], classes: ReturnType<typeof loopClasses>): number {
   if (!classes.rank) return 0;

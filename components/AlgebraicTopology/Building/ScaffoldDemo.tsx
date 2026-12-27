@@ -48,7 +48,7 @@ export function ScaffoldDemo() {
     setBuild({ points, facets: next });
     setChosen([]);
   };
-  const [b0, b1, b2] = [0, 1, 2].map((k) => groups[k]?.rank ?? 0);
+  const [b0, b1, b2, b3] = [0, 1, 2, 3].map((k) => groups[k]?.rank ?? 0);
   const twist = groups[1]?.torsion.length;
   return (
     <DemoFrame>
@@ -74,7 +74,7 @@ export function ScaffoldDemo() {
         <div className="grid grid-cols-3 gap-3">
           <DemoStat value={`${b0}, ${b1}, ${b2}`} label="pieces, loops, hollows" />
           <DemoStat value={T ? `${V}−${E}+${F}−${T}` : `${V}−${E}+${F}`} label={`dots − edges + triangles${T ? ' − solids' : ''} = ${V - E + F - T}`} />
-          <DemoStat value={`${b0}−${b1}+${b2}`} label={`pieces − loops + hollows = ${b0 - b1 + b2}`} tone="amber" />
+          <DemoStat value={`${b0}−${b1}+${b2}${b3 ? `−${b3}` : ''}`} label={`pieces − loops + hollows${b3 ? ' − closed solids' : ''} = ${b0 - b1 + b2 - b3}`} tone="amber" />
         </div>
         <Callout>{PRESETS.find((p) => p.id === id)!.note} H₁ = {groups[1] ? groupName(groups[1]) : '0'}.{twist ? ' The finite part comes from a loop that bounds only when it is run twice.' : ''}</Callout>
         <DemoNote>Tap dots in the picture or use the numbered buttons, and drag a dot to move it. Moving dots changes nothing that is counted. The computer knows the space only as {plural(facets.length ? complex.simplices.flat().length : V, 'item')} in a list: which dots make an edge, a triangle, a solid.</DemoNote>

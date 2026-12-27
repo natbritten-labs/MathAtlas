@@ -146,6 +146,7 @@ export function HoleFinderDemo() {
   const [pieces, loops, hollow] = found.groups;
   const whole = found.groups[3];
   const doubled = found.loops.filter((l) => l.order);
+  const orders = [...new Set(doubled.map((l) => l.order))].sort((a, b) => a - b).map((o) => (o === 2 ? 'twice' : `${o} times`)).join(' or ');
   const free = loops?.rank ?? 0;
   return (
     <DemoFrame>
@@ -231,7 +232,7 @@ export function HoleFinderDemo() {
         </div>
         <Legend>
           <Key colour={INK.loop}>a loop round a hole</Key>
-          {doubled.length > 0 && <Key colour={INK.twist}>a loop that vanishes when run {doubled[0].order === 2 ? 'twice' : `${doubled[0].order} times`}</Key>}
+          {doubled.length > 0 && <Key colour={INK.twist}>a loop that vanishes when run {orders}</Key>}
           <Key colour={INK.hollow}>the wall round a hollow</Key>
         </Legend>
         <div className="grid grid-cols-3 gap-3">
@@ -242,12 +243,12 @@ export function HoleFinderDemo() {
         <Callout>
           {!slow.size ? 'An empty room: no pieces, no holes. Draw something in the flat picture.' : <>
             {plural(pieces.rank, 'piece')}, {plural(free, 'loop')} that no surface inside the shape can fill, and {plural(hollow?.rank ?? 0, 'closed wall')} with nothing solid behind it.
-            {doubled.length > 0 && ` Besides, ${doubled.length === 1 ? 'there is one loop' : `there are ${doubled.length} loops`} (violet) that cannot be filled once, although run ${doubled[0].order === 2 ? 'twice' : `${doubled[0].order} times`} it can. That is possible only because the walls are glued with a twist.`}
+            {doubled.length > 0 && ` Besides, ${doubled.length === 1 ? 'there is one loop' : `there are ${doubled.length} loops`} (violet) that cannot be filled once, although run ${orders} it can. In a room with plain walls this never happens. It takes walls that are glued.`}
             {(whole?.rank ?? 0) > 0 && ' The shape fills the whole room, and since the room has no edge, the room itself counts as one closed thing of dimension three.'}
           </>}
         </Callout>
-        <p className="overflow-x-auto font-mono text-xs text-foreground">{found.groups.map((g, k) => `H${low(k)} = ${groupName(g)}`).slice(0, whole?.rank || whole?.torsion.length ? 4 : 3).join('   ')}</p>
-        <DemoNote>{WALLS[room.kind]} Everything is worked out with whole numbers, from {found.complex.sizes.reduce((a, b) => a + b, 0).toLocaleString('en-US')} cells. The yellow loops are as short as loops along the grid can be{found.complex.sizes[0] > 260 ? ', or nearly so in a shape as large as this' : ''}, and other choices would do as well.</DemoNote>
+        <p className="overflow-x-auto font-mono text-xs text-foreground">{found.groups.map((g, k) => `H${low(k)} = ${groupName(g)}`).slice(0, whole?.rank || whole?.torsion.length ? 4 : 3).join(', ')}</p>
+        <DemoNote>{WALLS[room.kind]} Everything is worked out with whole numbers, from {found.complex.sizes.reduce((a, b) => a + b, 0).toLocaleString('en-US')} cells. The loops are picked from the shortest that run along the grid, and other choices would do as well.</DemoNote>
       </DemoControls>
     </DemoFrame>
   );
