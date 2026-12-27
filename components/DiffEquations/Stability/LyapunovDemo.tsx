@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { basins, bowlLevel, naturalBowl } from '@/lib/diff-equations/flows';
 import { pathFrom, type Box, type Law2, type M2 } from '@/lib/diff-equations/plane';
 import { Flow } from '../shared/flow';
-import { ActionButton, Callout, chart, clamp, DemoControls, DemoFrame, DemoNote, DemoStat, fmt, Grip, INK, KeepPoint, Key, LabeledSlider, layout, Legend, OptionGroup, Pair, Panel, paste, picture, PlayButtons, restMark, Row, Stage, Stats, useRunning, useSimLoop, type Axes } from '../shared/kit';
+import { ActionButton, Callout, chart, clamp, DemoControls, DemoFrame, DemoNote, DemoStat, fmt, Grip, INK, KeepPair, Key, LabeledSlider, layout, Legend, OptionGroup, Pair, Panel, paste, picture, PlayButtons, restMark, Row, Stage, Stats, useRunning, useSimLoop, type Axes } from '../shared/kit';
 
 const LAWS: Record<'ring' | 'pendulum' | 'hill', { name: string; law: Law2; A: M2; half: number; text: string }> = {
   ring: { name: 'A whirl with a rim', law: (x, y) => [-y, x + (x * x - 1) * y], A: [0, -1, 1, -1], half: 3, text: 'x′ = −y, y′ = x + (x² − 1)y' },
@@ -175,7 +175,7 @@ export function LyapunovDemo() {
         <OptionGroup aria-label="Law" options={(Object.keys(LAWS) as Id[]).map((k) => ({ value: k, label: LAWS[k].name }))} value={id} onValueChange={setId} />
         <LabeledSlider label="Stretch of the bowl" value={stretch} min={0} max={0.8} step={0.01} displayValue={`${fmt(10 ** stretch, 2)} : 1`} onValueChange={setStretch} />
         <LabeledSlider label="Turn of the bowl" value={turn} min={0} max={180} step={1} displayValue={`${turn}°`} onValueChange={setTurn} />
-        <KeepPoint name="ball" value={at} onRestore={setAt} />
+        <KeepPair name="ball" x={[-half, half]} y={[-half, half]} value={at} onRestore={setAt} />
         <Row>
           <ActionButton onClick={natural}>Bowl from the straight law</ActionButton>
           <ActionButton primary onClick={search}>Search for the widest</ActionButton>

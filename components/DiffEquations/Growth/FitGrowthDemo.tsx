@@ -72,7 +72,7 @@ export function FitGrowthDemo() {
           <LabeledSlider label="Use the census up to" value={until} min={1850} max={2020} step={10} onValueChange={setUntil} />
         )}
         <Row>
-          <ActionButton primary onClick={() => setMine({ ...mine, [which]: { y0: clamp(best.y0, ...s.y0), r: clamp(best.r, ...s.r), K: clamp(best.K, ...s.K) } })}>Best fit</ActionButton>
+          <ActionButton primary onClick={() => setMine({ ...mine, [which]: { y0: clamp(best.y0, s.y0[0], s.y0[1]), r: clamp(best.r, s.r[0], s.r[1]), K: clamp(best.K, s.K[0], s.K[1]) } })}>Best fit</ActionButton>
           <ToggleButton pressed={log} onPressedChange={setLog}>Logarithmic scale</ToggleButton>
           <ToggleButton pressed={free} onPressedChange={setFree}>Without a limit</ToggleButton>
         </Row>

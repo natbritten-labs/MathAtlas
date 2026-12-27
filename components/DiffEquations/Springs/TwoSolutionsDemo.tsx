@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { step2 } from '@/lib/diff-equations/plane';
 import { freeMotion } from '@/lib/diff-equations/shake';
-import { ActionButton, Callout, chart, clamp, DemoControls, DemoFrame, DemoNote, DemoStat, fmt, Grip, INK, KeepPoint, Key, LabeledSlider, layout, Legend, line, OptionGroup, Pair, Panel, Stage, Stats, type Axes, type Points } from '../shared/kit';
+import { ActionButton, Callout, chart, clamp, DemoControls, DemoFrame, DemoNote, DemoStat, fmt, Grip, INK, KeepPair, Key, LabeledSlider, layout, Legend, line, OptionGroup, Pair, Panel, Stage, Stats, type Axes, type Points } from '../shared/kit';
 
 const T = 14;
 const HH = 0.02;
@@ -78,7 +78,7 @@ export function TwoSolutionsDemo() {
           <Key colour={INK.exact} dashed>true solution from your start</Key>
         </Legend>
         <OptionGroup aria-label="Law" options={[{ value: 'spring', label: 'A spring (linear)' }, { value: 'pendulum', label: 'A pendulum (not linear)' }]} value={law} onValueChange={setLaw} />
-        <KeepPoint name="start" value={mix} onRestore={setMix} />
+        <KeepPair name="start" x={[-3, 3]} y={[-3, 3]} value={mix} onRestore={setMix} />
         <LabeledSlider label="Friction" value={a} min={0} max={0.6} step={0.02} displayValue={fmt(a, 2)} onValueChange={setA} />
         <ActionButton onClick={() => setMix([0.2, 0.15])}>A tiny swing</ActionButton>
         <Stats>

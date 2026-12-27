@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { pathFrom, readPlanar, restPoints, type Box, type Law2, type Rest } from '@/lib/diff-equations/plane';
 import { Flow } from '../shared/flow';
-import { ActionButton, Callout, chart, clamp, DemoControls, DemoFrame, DemoNote, DemoStat, fmt, Grip, HOLDS, INK, Keep, KeepPoint, Key, LabeledSlider, layout, Legend, line, Pair, Panel, PlayButtons, restMark, RestKeys, Row, Stage, Stats, TextField, useRunning, useSimLoop, type Axes } from '../shared/kit';
+import { ActionButton, Callout, chart, clamp, DemoControls, DemoFrame, DemoNote, DemoStat, fmt, Grip, HOLDS, INK, Keep, KeepPair, Key, LabeledSlider, layout, Legend, line, Pair, Panel, PlayButtons, restMark, RestKeys, Row, Stage, Stats, TextField, useRunning, useSimLoop, type Axes } from '../shared/kit';
 
 const LAWS = [
   { name: 'Pendulum with friction', f: 'y', g: '-sin(x) - y/3', near: [0, 0] },
@@ -135,7 +135,7 @@ export function LinearizationDemo() {
         </div>
         <Keep name="lens across" value={near[0]} min={-HALF} max={HALF} onRestore={(a) => setNear([a, near[1]])} />
         <Keep name="lens up" value={near[1]} min={-HALF} max={HALF} onRestore={(b) => setNear([near[0], b])} />
-        <KeepPoint name="start in the lens" value={at} onRestore={setAt} />
+        <KeepPair name="start in the lens" x={[-1, 1]} y={[-1, 1]} value={at} onRestore={setAt} />
         <PlayButtons running={running} onToggle={() => setRunning(!running)} />
         <Stats>
           <DemoStat value={rest && Number.isFinite(off) ? `${fmt(100 * off, off < 0.01 ? 3 : off < 0.1 ? 2 : 1)}%` : '—'} label="most the straight law is off at the rim of the lens" />

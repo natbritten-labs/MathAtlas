@@ -10,7 +10,7 @@ export interface Second {
   bad: readonly (readonly [number, number])[];
 }
 /** The same polynomial in powers of x − x0. */
-export function shift(p: Poly, x0: number): number[] {
+function shift(p: Poly, x0: number): number[] {
   const out = [...p];
   for (let i = 0; i < out.length; i++) for (let j = out.length - 2; j >= i; j--) out[j] += x0 * out[j + 1];
   return out;

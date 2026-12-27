@@ -2,9 +2,9 @@
 import { rk4, type Rhs } from './solve';
 
 export type V3 = [number, number, number];
-export const SIGMA = 10;
-export const BETA = 8 / 3;
-export const lorenzRhs = (r: number): Rhs => (_t, s, o) => {
+const SIGMA = 10;
+const BETA = 8 / 3;
+const lorenzRhs = (r: number): Rhs => (_t, s, o) => {
   const [x, y, z] = [s[0], s[1], s[2]];
   o[0] = SIGMA * (y - x);
   o[1] = x * (r - z) - y;
@@ -65,9 +65,9 @@ export function fluid(r: number, [X, Y, Z]: V3, x: number, z: number): { u: numb
 export type I = readonly [number, number];
 const DOWN = (v: number) => v - Math.abs(v) * 2.3e-16 - 5e-324;
 const UP = (v: number) => v + Math.abs(v) * 2.3e-16 + 5e-324;
-export const iadd = (a: I, b: I): I => [DOWN(a[0] + b[0]), UP(a[1] + b[1])];
-export const isub = (a: I, b: I): I => [DOWN(a[0] - b[1]), UP(a[1] - b[0])];
-export const imul = (a: I, b: I): I => {
+const iadd = (a: I, b: I): I => [DOWN(a[0] + b[0]), UP(a[1] + b[1])];
+const isub = (a: I, b: I): I => [DOWN(a[0] - b[1]), UP(a[1] - b[0])];
+const imul = (a: I, b: I): I => {
   const p = [a[0] * b[0], a[0] * b[1], a[1] * b[0], a[1] * b[1]];
   return [DOWN(Math.min(...p)), UP(Math.max(...p))];
 };

@@ -46,7 +46,7 @@ export const startOrbit = (e: number): Float64Array => Float64Array.from([1 + e,
 // ---------------------------------------------------------------- the slingshot
 /** Jupiter on a circle: 5.203 au, 1/1047.35 of the Sun's mass, radius 71 492 km. */
 export const JUPITER = { r: 5.203, mass: 1 / 1047.35, size: 71492 / 149597870.7 };
-export const KMS = 149597870.7 / (365.25 * 86400);
+const KMS = 149597870.7 / (365.25 * 86400);
 const turn = (2 * Math.PI) / JUPITER.r ** 1.5;
 export const jupiterAt = (t: number, phase: number): [number, number] => [JUPITER.r * Math.cos(phase + turn * t), JUPITER.r * Math.sin(phase + turn * t)];
 export interface Voyage {

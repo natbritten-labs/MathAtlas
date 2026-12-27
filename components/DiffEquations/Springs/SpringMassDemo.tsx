@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from 'react';
 import { freeMotion } from '@/lib/diff-equations/shake';
-import { ActionButton, Callout, chart, clamp, dashpot, DemoControls, DemoFrame, DemoNote, DemoStat, fmt, Grip, ground, INK, KeepPoint, Key, label, layout, Legend, Pair, Panel, PlayButtons, polyline, Row, SMALL, spring, Stage, Stats, trace, useRunning, useSimLoop, type Axes } from '../shared/kit';
+import { ActionButton, Callout, chart, clamp, dashpot, DemoControls, DemoFrame, DemoNote, DemoStat, fmt, Grip, ground, INK, KeepPair, Key, label, layout, Legend, Pair, Panel, PlayButtons, polyline, Row, SMALL, spring, Stage, Stats, trace, useRunning, useSimLoop, type Axes } from '../shared/kit';
 
 /** Either a pair re ± i·im, or two real roots. */
 type Roots = { re: number; im: number } | { one: number; two: number };
@@ -103,7 +103,7 @@ export function SpringMassDemo() {
           {!real && <Key colour={INK.exact} dashed>how it fades</Key>}
         </Legend>
         <Row>{PRESETS.map((r) => <ActionButton key={r.name} onClick={() => { setRoots(r.r); setT(0); }}>{r.name}</ActionButton>)}</Row>
-        <KeepPoint name="pair of roots" value={'one' in roots ? [roots.one, roots.two] : [roots.re, 10 + roots.im]} onRestore={([u, v]) => setRoots(v >= 10 ? { re: u, im: v - 10 } : { one: u, two: v })} />
+        <KeepPair name="pair of roots" x={[-6, 6]} y={[-6, 16]} value={'one' in roots ? [roots.one, roots.two] : [roots.re, 10 + roots.im]} onRestore={([u, v]) => setRoots(v >= 10 ? { re: u, im: v - 10 } : { one: u, two: v })} />
         <PlayButtons running={running} onToggle={() => setRunning(!running)}>
           <ActionButton onClick={() => { setT(0); setRunning(true); }}>Let go again</ActionButton>
         </PlayButtons>

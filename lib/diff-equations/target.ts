@@ -8,7 +8,7 @@ export interface Air {
   /** Wind along the ground in m/s. */
   wind: number;
 }
-export const G = 9.81;
+const G = 9.81;
 /** The flight of a ball thrown at `angle` (radians) until it is back at the height `floor` on the way down. */
 export function flight(speed: number, angle: number, air: Air, floor = 0): { path: [number, number][]; land: number; time: number } {
   const s = adaptive((_t, y, o) => {

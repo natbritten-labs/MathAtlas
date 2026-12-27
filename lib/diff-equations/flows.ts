@@ -1,6 +1,6 @@
 /** Living systems and loops: predators and prey, epidemics, chemical clocks, switches; and tools for whole portraits. */
 import { step2, type Box, type Law2, type M2 } from './plane';
-import { bisect, lottery } from './solve';
+import { bisect } from './solve';
 
 // ---------------------------------------------------------------- foxes and rabbits
 export interface Hunt {
@@ -254,9 +254,4 @@ export function* basins(law: Law2, box: Box, nx: number, ny: number, ends: reado
     if (j % 8 === 7) yield out;
   }
   return out;
-}
-/** Scattered starts that are the same on every visit. */
-export function scatter(n: number, box: Box, seed = 1): [number, number][] {
-  const r = lottery(seed);
-  return Array.from({ length: n }, () => [box.x0 + r() * (box.x1 - box.x0), box.y0 + r() * (box.y1 - box.y0)]);
 }

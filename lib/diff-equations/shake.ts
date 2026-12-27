@@ -100,7 +100,7 @@ export interface Tower {
   /** Damping of each storey in MN·s/m. */
   dampers: number[];
 }
-export const KILO = 1000;
+const KILO = 1000;
 /** Storeys whose own damping is a small share of the critical one for each spring. */
 export function makeTower(floors: number[], stiffness: number[], share = 0.02): Tower {
   // Damping in proportion to stiffness: c = 2·share·k/ω₁, which gives the slowest swing exactly that share of critical damping.
@@ -214,7 +214,7 @@ export function pushed(f: number, mu: number, tune: number, share: number, own =
 /** The north span of London's Millennium Bridge as modelled by Belykh and colleagues (Nature Communications 12, 2021, Table 3): modal mass in kg, damping in N·s/m, and the frequency near 1.04 Hz. */
 export const FOOTBRIDGE = { mass: 113000, damping: 29251, hertz: 1.039 };
 /** Each walker acts on average like a damper of negative strength. Arup measured about 300 N·s/m at mid-span; spread evenly over a span shaped like half a sine wave, half of that counts. */
-export const PER_WALKER = 300;
+const PER_WALKER = 300;
 export const criticalCrowd = (perWalker = PER_WALKER): number => FOOTBRIDGE.damping / (perWalker / 2);
 /** Rate at which the sway grows (or dies away, if negative), per second. */
 export const swayGrowth = (walkers: number, extra = 0, perWalker = PER_WALKER): number => ((walkers * perWalker) / 2 - FOOTBRIDGE.damping - extra) / (2 * FOOTBRIDGE.mass);

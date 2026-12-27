@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { cdiv, cexp, cmul, laplaceOf, type C } from '@/lib/diff-equations/kicks';
 import { lottery } from '@/lib/diff-equations/solve';
-import { ActionButton, Callout, chart, clamp, DemoControls, DemoFrame, DemoNote, DemoStat, fmt, Grip, INK, KeepPoint, Key, layout, Legend, line, Pair, Panel, paste, picture, Row, Stage, Stats, ToggleButton, trace, type Axes } from '../shared/kit';
+import { ActionButton, Callout, chart, clamp, DemoControls, DemoFrame, DemoNote, DemoStat, fmt, Grip, INK, KeepPair, Key, layout, Legend, line, Pair, Panel, paste, picture, Row, Stage, Stats, ToggleButton, trace, type Axes } from '../shared/kit';
 
 interface Part {
   pole: C;
@@ -133,7 +133,7 @@ export function HiddenTonesDemo() {
           <Key colour={INK.exact} dashed>border: beyond it the sum runs away</Key>
           {formula && <Key colour={INK.warn}>poles</Key>}
         </Legend>
-        <KeepPoint name="trial tone" value={at} onRestore={setAt} />
+        <KeepPair name="trial tone" x={[-1.6, 1.6]} y={[0, 8]} value={at} onRestore={setAt} />
         <Row>
           <ToggleButton pressed={formula} onPressedChange={setFormula}>Go on by formula</ToggleButton>
           <ActionButton onClick={() => { setWhich(which + 1); setFormula(false); }}>Another recording</ActionButton>

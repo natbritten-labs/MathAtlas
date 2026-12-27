@@ -1,10 +1,10 @@
 'use client';
 
-import { INK as BASE, label, line, SMALL } from '@/components/Chaos/shared/kit';
+import { INK as BASE, Keep, label, line, SMALL } from '@/components/Chaos/shared/kit';
 import type { Kind } from '@/lib/diff-equations/plane';
 
 export { ActionButton, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup, ToggleButton } from '@/components/shared/DemoControls';
-export { arrow, BOLD, Callout, chart, clamp, disc, fmt, Grip, Keep, KeepPoint, Key, label, LabeledSlider, layout, Legend, line, Pair, Panel, paste, picture, PlayButtons, polyline, sci, SMALL, Stage, tags, tens, TextField, trace, useRunning, useSimLoop, type Axes, type Points } from '@/components/Chaos/shared/kit';
+export { arrow, BOLD, Callout, chart, clamp, disc, fmt, Grip, Keep, Key, label, LabeledSlider, layout, Legend, line, Pair, Panel, paste, picture, PlayButtons, polyline, sci, SMALL, Stage, tens, TextField, trace, useRunning, useSimLoop, type Axes, type Points } from '@/components/Chaos/shared/kit';
 export { holdsStill, Row, Sliders, Stats } from '@/components/PartialDifferentialEquations/shared/kit';
 
 /**
@@ -144,4 +144,15 @@ export function pieces(rest: { current: number }, dt: number, h: number, step: (
     rest.current -= h;
     step();
   }
+}
+
+/** Puts a dragged point into the demo's share link, one coordinate at a time. */
+export function KeepPair({ name, value, x, y, onRestore }: { name: string; value: readonly [number, number]; x: [number, number]; y: [number, number]; onRestore: (value: [number, number]) => void }) {
+  const [a, b] = value;
+  return (
+    <>
+      <Keep name={`${name} across`} value={a} min={x[0]} max={x[1]} onRestore={(v) => onRestore([v, b])} />
+      <Keep name={`${name} up`} value={b} min={y[0]} max={y[1]} onRestore={(v) => onRestore([a, v])} />
+    </>
+  );
 }

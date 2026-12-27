@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from 'react';
 import { hull, lorenzStep, nextHit, skewFrom, skewStep, sureStep, type Box3, type Skew, type V3 } from '@/lib/diff-equations/lorenz';
-import { ActionButton, Callout, chart, clamp, DemoControls, DemoFrame, DemoNote, DemoStat, disc, fmt, Grip, INK, KeepPoint, Key, LabeledSlider, layout, Legend, OptionGroup, Pair, Panel, PlayButtons, sci, Stage, Stats, tens, useRunning, useSimLoop, type Axes } from '../shared/kit';
+import { ActionButton, Callout, chart, clamp, DemoControls, DemoFrame, DemoNote, DemoStat, disc, fmt, Grip, INK, KeepPair, Key, LabeledSlider, layout, Legend, OptionGroup, Pair, Panel, PlayButtons, sci, Stage, Stats, tens, useRunning, useSimLoop, type Axes } from '../shared/kit';
 
 const R = 28;
 const H = 0.01;
@@ -236,7 +236,7 @@ export function SureBoxesDemo() {
         </Legend>
         <OptionGroup aria-label="View" options={[{ value: 'box', label: 'Follow one box' }, { value: 'sheet', label: 'Send a patch round' }]} value={mode} onValueChange={setMode} />
         {mode === 'box' && <LabeledSlider label="Size of the first box" value={size} min={-6} max={-1} step={0.5} displayValue={sci(10 ** size)} onValueChange={(v) => { setSize(v); again(v); }} />}
-        <KeepPoint name="patch" value={at} onRestore={setAt} />
+        <KeepPair name="patch" x={[-16, 16]} y={[-22, 22]} value={at} onRestore={setAt} />
         {mode === 'box' && (
           <PlayButtons running={running} onToggle={() => setRunning(!running)}>
             <ActionButton primary onClick={() => again(size)}>Start again</ActionButton>

@@ -4,7 +4,7 @@ import { useMemo, useRef, useState } from 'react';
 import { rivals } from '@/lib/diff-equations/flows';
 import { natureOf, pathFrom, type Box, type Kind } from '@/lib/diff-equations/plane';
 import { Flow } from '../shared/flow';
-import { ActionButton, Callout, chart, clamp, DemoControls, DemoFrame, DemoNote, fmt, Grip, INK, KeepPoint, Key, LabeledSlider, layout, Legend, PlayButtons, restMark, RestKeys, Row, Stage, ToggleButton, useRunning, useSimLoop, type Axes } from '../shared/kit';
+import { ActionButton, Callout, chart, clamp, DemoControls, DemoFrame, DemoNote, fmt, Grip, INK, KeepPair, Key, LabeledSlider, layout, Legend, PlayButtons, restMark, RestKeys, Row, Stage, ToggleButton, useRunning, useSimLoop, type Axes } from '../shared/kit';
 
 const TOP = 1.3;
 const VIEW: Box = { x0: 0, x1: TOP, y0: 0, y1: TOP };
@@ -95,7 +95,7 @@ export function PhasePortraitDemo() {
         </Legend>
         <LabeledSlider label="How much a grey one takes from the red" value={p} min={0.2} max={2.5} step={0.05} displayValue={fmt(p, 2)} onValueChange={setP} />
         <LabeledSlider label="How much a red one takes from the grey" value={q} min={0.2} max={2.5} step={0.05} displayValue={fmt(q, 2)} onValueChange={setQ} />
-        <KeepPoint name="first numbers" value={at} onRestore={setAt} />
+        <KeepPair name="first numbers" x={[0, TOP]} y={[0, TOP]} value={at} onRestore={setAt} />
         <Row>
           <ActionButton onClick={() => { setP(1.6); setQ(1.4); }}>Fierce rivals</ActionButton>
           <ActionButton onClick={() => { setP(0.6); setQ(0.5); }}>Good neighbours</ActionButton>

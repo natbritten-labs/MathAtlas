@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { lorenzStep, R_HOPF, R_LOOP, rolls, sides, UNDECIDED, type V3 } from '@/lib/diff-equations/lorenz';
-import { ActionButton, Callout, chart, clamp, DemoControls, DemoFrame, DemoNote, DemoStat, fmt, Grip, INK, KeepPoint, Key, label, LabeledSlider, layout, Legend, line, Pair, Panel, paste, picture, Row, SMALL, Stage, Stats, type Axes } from '../shared/kit';
+import { ActionButton, Callout, chart, clamp, DemoControls, DemoFrame, DemoNote, DemoStat, fmt, Grip, INK, KeepPair, Key, label, LabeledSlider, layout, Legend, line, Pair, Panel, paste, picture, Row, SMALL, Stage, Stats, type Axes } from '../shared/kit';
 
 const N = 120;
 const [TIME, H] = [40, 0.01];
@@ -123,7 +123,7 @@ export function WhichWayDemo() {
           <ActionButton onClick={() => setR(22)}>22: a long wait</ActionButton>
           <ActionButton onClick={() => setR(28)}>28: no end</ActionButton>
         </Row>
-        <KeepPoint name="start" value={at} onRestore={setAt} />
+        <KeepPair name="start" x={[-W, W]} y={[-W, W]} value={at} onRestore={setAt} />
         <Stats>
           <DemoStat value={ready ? `${fmt(100 * done.open, 0)}%` : '…'} label={`of the starts not settled after ${TIME}`} />
           <DemoStat value={flips} label="reversals from your start" />

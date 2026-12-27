@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { pathFrom, readPlanar, zeroLines, type Box, type Law2 } from '@/lib/diff-equations/plane';
 import { Flow } from '../shared/flow';
-import { ActionButton, arrow, Callout, chart, clamp, DemoControls, DemoFrame, DemoNote, DemoStat, fmt, Grip, INK, KeepPoint, Key, layout, Legend, line, picture, paste, PlayButtons, Row, Stage, Stats, TextField, ToggleButton, useRunning, useSimLoop, type Axes } from '../shared/kit';
+import { ActionButton, arrow, Callout, chart, clamp, DemoControls, DemoFrame, DemoNote, DemoStat, fmt, Grip, INK, KeepPair, Key, layout, Legend, line, picture, paste, PlayButtons, Row, Stage, Stats, TextField, ToggleButton, useRunning, useSimLoop, type Axes } from '../shared/kit';
 
 const HALF = 3;
 const VIEW: Box = { x0: -HALF, x1: HALF, y0: -HALF, y1: HALF };
@@ -94,7 +94,7 @@ export function ContourStreamDemo() {
         </Legend>
         <Row>{PRESETS.map((p) => <ActionButton key={p.name} onClick={() => { setText(p.F); setAt([p.at[0], p.at[1]]); }}>{p.name}</ActionButton>)}</Row>
         <TextField label="Height F(x, y)" value={text} onChange={setText} problem={read.error} max={80} mono />
-        <KeepPoint name="point" value={at} onRestore={setAt} />
+        <KeepPair name="point" x={[-HALF, HALF]} y={[-HALF, HALF]} value={at} onRestore={setAt} />
         <PlayButtons running={running} onToggle={() => setRunning(!running)}>
           <ToggleButton pressed={water} onPressedChange={setWater}>Show the water</ToggleButton>
         </PlayButtons>

@@ -4,7 +4,7 @@ import { useMemo, useRef, useState } from 'react';
 import { farRests, onDisc } from '@/lib/diff-equations/flows';
 import { pathFrom, polyDegree, readPlanar, restPoints, type Box, type Law2 } from '@/lib/diff-equations/plane';
 import { Flow } from '../shared/flow';
-import { ActionButton, Callout, DemoControls, DemoFrame, DemoNote, DemoStat, fmt, Grip, INK, KeepPoint, Key, Legend, PlayButtons, polyline, restMark, RestKeys, Row, Stage, Stats, TextField, useRunning, useSimLoop } from '../shared/kit';
+import { ActionButton, Callout, DemoControls, DemoFrame, DemoNote, DemoStat, fmt, Grip, INK, KeepPair, Key, Legend, PlayButtons, polyline, restMark, RestKeys, Row, Stage, Stats, TextField, useRunning, useSimLoop } from '../shared/kit';
 
 const VIEW: Box = { x0: -1, x1: 1, y0: -1, y1: 1 };
 const PRESETS: { name: string; f: string; g: string; at: [number, number] }[] = [
@@ -114,7 +114,7 @@ export function WholePlaneDemo() {
           <TextField label="x′ =" value={pair[0]} onChange={(f) => setPair([f, pair[1]])} problem={read.error !== null && read.which !== 1 ? read.error : odd ? 'Only sums of powers here, up to degree 5.' : null} mono />
           <TextField label="y′ =" value={pair[1]} onChange={(g) => setPair([pair[0], g])} problem={read.error !== null && read.which === 1 ? read.error : null} mono />
         </div>
-        <KeepPoint name="start" value={at} onRestore={setAt} />
+        <KeepPair name="start" x={[-BIG, BIG]} y={[-BIG, BIG]} value={at} onRestore={setAt} />
         <PlayButtons running={running} onToggle={() => setRunning(!running)} />
         <Stats>
           <DemoStat value={near.crowded ? 'a whole curve' : String(near.points.length)} label="points of rest found with |x|, |y| up to 8" />

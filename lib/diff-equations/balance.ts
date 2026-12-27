@@ -12,7 +12,7 @@ export const CART: Cart = { M: 1, m: 0.2, L: 1 };
 /** Place, speed, lean from upright (radians, positive to the right), rate of lean. */
 export type State4 = readonly [number, number, number, number];
 /** The full equations, from Newton's laws, without friction. F pushes the cart to the right. */
-export function cartLaw({ M, m, L }: Cart, [, v, th, w]: State4, F: number, g = 9.81): State4 {
+function cartLaw({ M, m, L }: Cart, [, v, th, w]: State4, F: number, g = 9.81): State4 {
   const l = L / 2;
   const [s, c] = [Math.sin(th), Math.cos(th)];
   const total = M + m;
@@ -162,7 +162,7 @@ export interface Drone {
   /** The error added up over time. */
   sum: number;
 }
-export const DRONE = { lag: 0.15, most: 25, drag: 0.25 };
+const DRONE = { lag: 0.15, most: 25, drag: 0.25 };
 /** `gust` is the downward push of the wind and of any extra load, in m/s². The drone knows its own weight, g. */
 export function droneStep(s: Drone, goal: number, k: Gains, gust: number, h: number, g = 9.81): Drone {
   const e = goal - s.y;
