@@ -1,120 +1,80 @@
-'use client';
-
-import { AlgebraicTopologyPageLayout } from '@/components/AlgebraicTopology/AlgebraicTopologyPageLayout';
+import React from 'react';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { PageHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
-import { SimplicialComplexBuilder } from '@/components/AlgebraicTopology/BuildingSpaces/SimplicialComplexBuilder';
-import { CWComplexAttacher } from '@/components/AlgebraicTopology/BuildingSpaces/CWComplexAttacher';
-import { EulerCharacteristicExplorer } from '@/components/AlgebraicTopology/BuildingSpaces/EulerCharacteristicExplorer';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { TheoremProof } from '@/components/ProofTechniques/shared/Proof';
+import { AlgebraicTopologyPageLayout } from '@/components/AlgebraicTopology/AlgebraicTopologyPageLayout';
+import { DemoSection, LINK, Prose } from '@/components/ConvexityAndPolytopes/shared/DemoSection';
+import { AttachDiscDemo } from '@/components/AlgebraicTopology/Building/AttachDiscDemo';
+import { ScaffoldDemo } from '@/components/AlgebraicTopology/Building/ScaffoldDemo';
+import { SensorsDemo } from '@/components/AlgebraicTopology/Building/SensorsDemo';
+
+export const metadata: Metadata = {
+  title: 'Building Spaces | Algebraic Topology | MathAtlas',
+  description:
+    'Build spaces from dots, edges, triangles and discs, wind a disc several times round a circle, and count hidden things with the Euler characteristic.',
+};
 
 export default function BuildingSpacesPage() {
   return (
     <AlgebraicTopologyPageLayout slug="building-spaces">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          From Points to Spaces
-        </h2>
-        <p className="text-foreground/80">
-          Build a surface from pieces you can count: points, edges, triangles, and glued-on
-          disks. However you cut it up, one number built from those counts never changes.
-        </p>
-      </section>
+      <PageHeader title="Building Spaces" theme="rose">
+        <p>To compute with a shape you first have to tell a computer what it is. A photograph won’t do. What works is a building plan: take some dots, join these by edges, fill those with triangles, or glue this disc along that circle. What kinds of shapes can be built this way, and what can be read off the plan?</p>
+      </PageHeader>
 
-      {/* Demo 1: Simplicial Complex Builder */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Simplicial Complex Builder
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Click to place vertices, join them with edges, and fill in triangles, or load a preset.
-          Watch the counts V, E, F and the Euler characteristic &chi; = V &minus; E + F update as
-          you build.
-        </p>
-        <SimplicialComplexBuilder />
-        <DeepDive title="Simplicial Complex Builder" accentColor="rose">
-          <p>
-            Algebraic topology begins by breaking spaces into combinatorial pieces we can
-            count and compute with. A <strong>simplicial complex</strong> is built from
-            vertices, edges, triangles, and their higher-dimensional analogues. A <strong>CW
-            complex</strong> is assembled by gluing disks along their boundaries.
-          </p>
-          <p>
-            Both constructions turn continuous geometry into discrete, algebraic data &mdash;
-            the first step toward detecting holes with linear algebra.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The f-vector counts simplices of each dimension.
-            While adding more triangles changes V, E, and F individually, the Euler
-            characteristic &chi; = V &minus; E + F depends only on the
-            topology &mdash; it is the same for every triangulation of the same surface.
-          </p>
+      <DemoSection title="Dots, Edges, Triangles" try="Pick two, three or four dots and add what lies between them. Load one of the ready spaces and take a triangle out." demo={<ScaffoldDemo />} minHeight={1150}>
+        <Prose>
+          The rule is simple. Every piece is the shape spanned by some of the dots, and whenever a piece is in the plan, so are all its sides. The result is a <em>simplicial complex</em>. The program sees nothing but the list of dots for each piece, and from that list it finds every hole.
+        </Prose>
+        <Prose>
+          Some spaces come out surprisingly small. Seven dots are enough for a torus, and six for the projective plane, which does not fit into ordinary space at all. The six-dot plane shows a finite part in H<sub>1</sub>, a sign of the twist in it.
+        </Prose>
+        <DeepDive title="The definition, and what it leaves out" accentColor="rose">
+          <p>A finite simplicial complex is a finite set of dots with a family of non-empty subsets, which contains each single dot, and with every set also all its non-empty subsets. A set of <em>k</em> + 1 dots is a simplex of dimension <em>k</em>. To get a space, place the dots so that they are as independent as possible in a space of high dimension and take the solid shapes spanned by the sets.</p>
+          <p>Many different plans give the same space. For homology that does not matter, since the answer depends only on the space. It is less obvious than it sounds, and one proves it by defining homology for all spaces at once: see <Link href="/algebraic-topology/homology" className={LINK}>Homology</Link>.</p>
+          <p>Not every space has such a plan. Surfaces do, and smooth manifolds of every dimension do. But in dimension four and above there are topological manifolds which have none. Ciprian Manolescu settled the last cases, five and up, in 2013.</p>
         </DeepDive>
-      </section>
+      </DemoSection>
 
-      {/* Demo 2: CW Complex Attacher */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          CW Complex Cell Attachment
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a surface and step through its cells: one vertex, then loops, then a disk glued
-          along a boundary word. Compare the words: aba&#8315;&sup1;b&#8315;&sup1; makes a torus,
-          and aa makes the projective plane RP&sup2;.
-        </p>
-        <CWComplexAttacher />
-        <DeepDive title="CW Complex Cell Attachment" accentColor="rose">
-          <p>
-            Build a surface by attaching cells one at a time. Start with a single vertex,
-            attach loops (1-cells), then glue on a disk (2-cell) along a <strong>boundary
-            word</strong>. The boundary word encodes the topology: aba⁻&sup1;b⁻&sup1;
-            gives a torus, aa gives RP&sup2;.
-          </p>
-          <p>
-            <strong>Key insight:</strong> CW complexes encode surfaces with very few cells.
-            A torus needs just one vertex, two edges, and one face &mdash; far fewer than
-            any triangulation. The boundary word tells you exactly how the 2-cell&apos;s
-            boundary wraps around the 1-skeleton.
-          </p>
+      <DemoSection title="Glue a Disc Along Its Rim" try="Move the winding number, then slide the yellow loop. For which windings can it slip off?" demo={<AttachDiscDemo />} minHeight={1000}>
+        <Prose>
+          Triangles are fine for a machine, but for people there is a shorter way. Take the pieces to be discs and balls, and allow the rim of a disc to be laid down on what is there already in any way, folded or wound several times. A ball glued by its surface to a single point makes a sphere. A square whose sides are glued in pairs makes a torus from one dot, two edges and one disc.
+        </Prose>
+        <Prose>
+          Winding the rim <em>n</em> times round a circle gives a space that ordinary space has no room for, and one with a new kind of behaviour: a loop that is not nothing, but becomes nothing after <em>n</em> rounds. More about this in <Link href="/algebraic-topology/going-round-twice" className={LINK}>Going Round Twice</Link>. Gluing the sides of polygons is taken up in <Link href="/algebraic-topology/gluing-groups" className={LINK}>Gluing Groups</Link> and in <ModuleLink href="/topology/gluing-and-quotients">Gluing and Quotients</ModuleLink>.
+        </Prose>
+        <DeepDive title="Spaces built from cells" accentColor="rose">
+          <p>A <em>CW complex</em> is built in stages. Begin with separate points. Having built everything up to dimension <em>k</em> − 1, glue on balls of dimension <em>k</em>, each by a continuous map from its rim into what is there already. J. H. C. Whitehead introduced these spaces in 1949. If there are infinitely many cells, one asks also that a set is closed when it meets each closed cell in a closed set.</p>
+          <p>If a rim is bent to another position without tearing, the glued space stays the same up to homotopy. So only the class of the gluing map matters. For a disc on a circle that is the winding number, and for a disc on any space it is a loop. For a ball on a sphere of lower dimension it is an element of a <Link href="/algebraic-topology/homotopy-groups-of-spheres" className={LINK}>homotopy group of spheres</Link>, so knowing those groups means knowing how spaces can be built from two cells.</p>
         </DeepDive>
-      </section>
+      </DemoSection>
 
-      {/* Demo 3: Euler Characteristic Explorer */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          The Euler Characteristic
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a surface and drag the refinement slider: V, E, and F all change, but &chi; stays
-          put. Then try the connect sum and check that &chi;(A # B) = &chi;(A) + &chi;(B)
-          &minus; 2.
-        </p>
-        <EulerCharacteristicExplorer />
-        <DeepDive title="The Euler Characteristic" accentColor="rose">
-          <p>
-            The Euler characteristic &chi; = V &minus; E + F is the simplest topological
-            invariant. It does not change when you refine or coarsen a triangulation.
-          </p>
-          <p>
-            <strong>Key insight:</strong> For orientable surfaces, &chi; = 2 &minus; 2g
-            where g is the genus (number of handles). The Euler characteristic is the
-            gateway invariant &mdash; easy to compute, powerful enough to distinguish
-            surfaces, and a preview of the richer invariants (homology groups) to come.
-          </p>
+      <DemoSection title="Count What You Cannot Tell Apart" try="Drag the things over one another. Each sensor says only how many it hears. Does the sum find the right number?" demo={<SensorsDemo />} minHeight={1050}>
+        <Prose>
+          The Euler characteristic of a space made of finitely many cells is the number of cells of even dimension minus the number of cells of odd dimension. A point has 1, a disc has 1, a circle 0, a sphere 2, a torus 1 − 2 + 1 = 0. It behaves like an area, and that can be put to work.
+        </Prose>
+        <TheoremProof kind="Theorem" name="Inclusion and exclusion" accent="rose" statement="If a space with finitely many cells is the union of A and B, each made of whole cells, then χ(A ∪ B) = χ(A) + χ(B) − χ(A ∩ B).">
+          <p>Every cell lies in A only, in B only, or in both. In the sum χ(A) + χ(B) the cells of the first two kinds are counted once and those of the third kind twice. The last term takes one of the two away.</p>
+        </TheoremProof>
+        <Prose>
+          Now let <em>h</em> be the number of things heard at each place. Take the places where <em>h</em> is at least 1, those where it is at least 2, and so on, and add the Euler characteristics of these layers. By the theorem this sum is additive in <em>h</em>. One thing whose footprint is a disc contributes 1, so all of them together contribute their number, however they overlap. Yuliy Baryshnikov and Robert Ghrist showed in 2009 how networks of simple sensors could use this.
+        </Prose>
+        <DeepDive title="The same number from the holes" accentColor="rose">
+          <p>That χ does not depend on how the space is cut up follows from a second way to compute it, as the alternating sum of the Betti numbers: χ = b<sub>0</sub> − b<sub>1</sub> + b<sub>2</sub> − … The proof is in <Link href="/algebraic-topology/homology" className={LINK}>Homology</Link>. For a product, χ(A × B) = χ(A) χ(B), because the cells of a product are the pairs of cells.</p>
+          <p>It is not the only additive count of cells, but it is the only one that does not care about bending. For sets like open discs one has to be careful: the additive version used in the demo is the one for closed layers of a bounded picture.</p>
         </DeepDive>
-      </section>
+      </DemoSection>
 
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-rose-50 to-pink-50 dark:from-rose-900/20 dark:to-pink-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>Simplicial complexes build spaces from vertices, edges, and triangles.</li>
-          <li>CW complexes glue cells along boundary words and need far fewer pieces.</li>
-          <li>&chi; = V &minus; E + F is the same for every triangulation of a surface.</li>
-          <li>For orientable surfaces, &chi; = 2 &minus; 2g, where g counts the handles.</li>
+      <SummaryCard title="Key Takeaways" theme="rose">
+        <ul className="space-y-2 text-sm">
+          <li>A finite list of dots, edges, triangles and solids is enough to describe a great many spaces.</li>
+          <li>Discs may be glued along any loop, and only the class of that loop matters.</li>
+          <li>The Euler characteristic adds up like an area, so it can count things that overlap.</li>
         </ul>
-      </section>
+        <p className="mt-3 text-sm text-muted-foreground">See also: <ModuleLink href="/set-theory/equivalence-relations">Equivalence Relations</ModuleLink> for what gluing means, <ModuleLink href="/topology/surfaces">Surfaces</ModuleLink> for the full list of closed surfaces, and <ModuleLink href="/tda/point-clouds-simplicial">Point Clouds</ModuleLink> for complexes built from data.</p>
+      </SummaryCard>
     </AlgebraicTopologyPageLayout>
   );
 }

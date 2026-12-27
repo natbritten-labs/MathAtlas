@@ -82,7 +82,7 @@ const WALLS: Record<Room['kind'], string> = {
 /** Build or carve any shape and have its holes found, over the whole numbers, with a loop round each. */
 export function HoleFinderDemo() {
   const [preset, setPreset] = useState('house');
-  const [{ room, shape }, setNow] = useState<{ room: Room; shape: Shape }>(() => readyShape('house'));
+  const [now, setNow] = useState<{ room: Room; shape: Shape }>(() => readyShape('house'));
   const [past, setPast] = useState<{ room: Room; shape: Shape }[]>([]);
   const [tap, setTap] = useState<'cut' | 'add'>('cut');
   const [glass, setGlass] = useState(true);
@@ -92,19 +92,22 @@ export function HoleFinderDemo() {
   const [spin, setSpin] = useState(false);
   const cursor = useRef<[number, number]>([7, 7]);
   const [, redraw] = useState(0);
-  const slow = useDeferredValue(shape);
-  const found = useMemo(() => findHoles(room, slow), [room, slow]);
+  const { room, shape } = now;
+  // The room and the shape are held back together: a shape is only right in its own room.
+  const late = useDeferredValue(now);
+  const slow = late.shape;
+  const found = useMemo(() => findHoles(late.room, late.shape), [late]);
   const base = useMemo(() => build(room, shape, glass), [room, shape, glass]);
-  const paths = useMemo(() => found.loops.map((l) => ({ loop: l, runs: runs(room, found, l) })), [room, found]);
+  const paths = useMemo(() => found.loops.map((l) => ({ loop: l, runs: runs(late.room, found, l) })), [late, found]);
   const scene = useMemo((): Shape3 => ({
-    faces: [...base.faces, ...(shells ? found.hollows.flatMap((h) => [...h].flatMap((t) => names(room, found.complex.cells[2][t]).slice(0, 1).map((m) => ({ loop: corners(m), colour: INK.hollow, alpha: 0.4 })))) : [])],
+    faces: [...base.faces, ...(shells ? found.hollows.flatMap((h) => [...h].flatMap((t) => names(late.room, found.complex.cells[2][t]).slice(0, 1).map((m) => ({ loop: corners(m), colour: INK.hollow, alpha: 0.4 })))) : [])],
     rods: [
       ...EDGES.map(([from, to]) => ({ from, to, colour: room.kind === 'plain' ? '#475569' : '#a5b4fc', r: 0.007 })),
       ...base.rods,
       ...paths.flatMap(({ loop, runs: r }) => r.flatMap((p) => tube(p, loop.order ? INK.twist : INK.loop, 0.028))),
     ],
     balls: base.balls,
-  }), [base, paths, found, shells, room]);
+  }), [base, paths, found, shells, room, late]);
   const change = (next: Set<number>, keep = true) => {
     if (keep) setPast((p) => [...p.slice(-40), { room, shape }]);
     setNow({ room, shape: next });

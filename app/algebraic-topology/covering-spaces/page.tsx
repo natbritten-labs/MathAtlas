@@ -1,126 +1,79 @@
-'use client';
-
-import { AlgebraicTopologyPageLayout } from '@/components/AlgebraicTopology/AlgebraicTopologyPageLayout';
+import React from 'react';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { PageHeader, SummaryCard } from '@/components/Algorithms/ui/Cards';
 import { DeepDive } from '@/components/shared/DeepDive';
-import { CoveringSpaceUnwrapper } from '@/components/AlgebraicTopology/CoveringSpaces/CoveringSpaceUnwrapper';
-import { PathLiftingVisualizer } from '@/components/AlgebraicTopology/CoveringSpaces/PathLiftingVisualizer';
-import { GaloisCorrespondenceTree } from '@/components/AlgebraicTopology/CoveringSpaces/GaloisCorrespondenceTree';
+import { ModuleLink } from '@/components/shared/ModuleLink';
+import { Formula, TheoremProof } from '@/components/ProofTechniques/shared/Proof';
+import { AlgebraicTopologyPageLayout } from '@/components/AlgebraicTopology/AlgebraicTopologyPageLayout';
+import { DemoSection, LINK, Prose } from '@/components/ConvexityAndPolytopes/shared/DemoSection';
+import { CoverAtlasDemo } from '@/components/AlgebraicTopology/Covers/CoverAtlasDemo';
+import { SurfaceOverSurfaceDemo } from '@/components/AlgebraicTopology/Covers/SurfaceOverSurfaceDemo';
+import { WireSheetsDemo } from '@/components/AlgebraicTopology/Covers/WireSheetsDemo';
+
+export const metadata: Metadata = {
+  title: 'Covering Spaces | Algebraic Topology | MathAtlas',
+  description:
+    'Wire the sheets of a covering space yourself, watch a point move on every sheet at once, and meet every covering with a given number of sheets.',
+};
 
 export default function CoveringSpacesPage() {
   return (
     <AlgebraicTopologyPageLayout slug="covering-spaces">
-      {/* Introduction */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-4">
-          Unwrapping Spaces
-        </h2>
-        <p className="text-foreground/80">
-          Unwind a circle and you get an endless helix. Covering spaces unwrap a space layer by
-          layer, and the way loops lift into the cover reveals the space&apos;s fundamental group.
-        </p>
-      </section>
+      <PageHeader title="Covering Spaces" theme="rose">
+        <p>In a car park of several floors, drive once round the ramp and you are back at the same corner, one floor up. From above it looks as if you had made a closed loop. What do we learn about loops below from watching where they end above?</p>
+      </PageHeader>
 
-      {/* Demo 1: Covering Space Unwrapper */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Covering Space Unwrapper
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Pick a cover and drag the <strong>peel slider</strong> to lift it off the base circle.
-          Press <strong>deck transformation</strong> to shift the helix up one level, or turn
-          an n-fold cover by 1/n of a circle.
-        </p>
-        <CoveringSpaceUnwrapper />
-        <DeepDive title="Covering Space Unwrapper" accentColor="rose">
-          <p>
-            A <strong>covering space</strong> is a space that maps onto another space by
-            &ldquo;evenly covering&rdquo; it &mdash; locally the map looks like stacking
-            identical copies, but globally the covering space may have a very different shape.
-            The classic example: the real line ℝ wraps helically over the circle S&sup1;,
-            unwinding it into something simply connected.
-          </p>
-          <p>
-            Covering spaces are intimately connected to the <strong>fundamental group</strong>.
-            Paths in the base space <em>lift</em> uniquely to the cover, and whether a loop
-            lifts to a loop or an open path tells you everything about &pi;₁. The
-            crowning result is the <strong>Galois correspondence</strong>: there is a bijection
-            between covering spaces and subgroups of the fundamental group, paralleling the
-            classical correspondence in field theory.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The deck transformations of a covering form a group
-            that acts freely on each fiber. For the universal cover ℝ &rarr; S&sup1;, the
-            deck group is ℤ (integer shifts of the helix). For the n-fold cover, it is
-            ℤ/nℤ (rotations by multiples of 2&pi;/n). This group is isomorphic to
-            &pi;₁(base) / p&#8346;(&pi;₁(cover)).
-          </p>
+      <DemoSection title="Wire the Sheets" try="Press letters to walk below. Tap two strands of one colour to change the wiring. Which walks bring everybody home?" demo={<WireSheetsDemo />} minHeight={1150}>
+        <Prose>
+          Below is a figure eight with two loops, <em>a</em> and <em>b</em>. Above every point of it there are several floors. Close to any point the floors are just copies of what is below, but when you follow a loop you may come back on another floor. A loop thus becomes a shuffle of the floors, and one loop after another becomes one shuffle after another.
+        </Prose>
+        <Prose>
+          A space that lies over another like this is a <em>covering</em>: every point below has a neighbourhood above which there is nothing but separate copies of it. The surface of the <ModuleLink href="/complex-analysis/many-valued-functions">square root or the logarithm</ModuleLink> is one, once its branch points are left out.
+        </Prose>
+        <TheoremProof kind="Theorem" name="Lifting" accent="rose" statement={<>Let <em>p</em> : Y → X be a covering, and let a path in X and a point of Y above its beginning be given. Then there is exactly one path in Y that starts there and lies above the given one. If two paths in X with the same ends can be bent into each other with the ends held, their lifts from the same point have the same end.</>}>
+          <p>Cut the path into finitely many stretches, each so short that it lies in a neighbourhood that is covered by separate copies. The first stretch has to be lifted into the copy that contains the starting point, which can be done in just one way. Its end then says which copy the next stretch goes into, and so on.</p>
+          <p>A bending is a map from a square. Cut the square into small tiles and lift tile by tile in the same way. The lifts of all the paths in between form a continuous family. Their ends all lie above one point, and the points above it are separate from each other, so the end can’t move.</p>
+        </TheoremProof>
+      </DemoSection>
+
+      <DemoSection title="All the Coverings There Are" try="Choose the number of sheets and tap a covering. The loops that close from dot 1 are listed under it." demo={<CoverAtlasDemo />} minHeight={1150}>
+        <Prose>
+          How many ways are there to wire up <em>n</em> floors so that they hang together? For the figure eight, count wirings that differ only in the names of the floors as one. The answer is a finite list, and the program has made it. Each entry belongs to a family of subgroups of the group of loops. Bigger subgroups go with fewer floors.
+        </Prose>
+        <TheoremProof kind="Theorem" name="Classification of coverings" accent="rose" statement={<>Let X be path-connected, locally path-connected and semilocally simply connected, with a base point. Then the path-connected coverings with a chosen point above the base point, up to isomorphism, correspond one to one to the subgroups of π<sub>1</sub>(X). The number of sheets is the index of the subgroup. If no point is chosen above, coverings correspond to subgroups up to conjugation.</>}>
+          <p>From a covering we get the subgroup H of those loops whose lift from the chosen point closes. The points above the base point are the ends of lifts, and two loops have lifts with the same end exactly when they differ by an element of H. So there are as many points as cosets of H, and that is the index.</p>
+          <p>For the way back, take all paths in X that start at the base point, and call two of them equal if they end at the same place and the loop, out along one and back along the other, belongs to H. The classes are the points of the covering, and a class lies above the end of its paths. The two local conditions on X make sure that this set has a topology in which it is a covering: every point needs a neighbourhood whose loops shrink in X.</p>
+          <p>Suppose two coverings give the same H. Send a point of the first to a point of the second by joining it to the chosen point, going down and lifting to the second. The choice of path does not matter, because both have the same H. This map and the one the other way are inverse to each other. Moving the chosen point to another one above the base point replaces H by a conjugate.</p>
+        </TheoremProof>
+        <DeepDive title="Moves of the covering" accentColor="rose">
+          <p>A <em>deck transformation</em> is a map of the covering to itself that leaves every point above the same point below. If the covering is connected, such a map is known once we know where one point goes. The group of all of them is N(H)/H, where N(H) is the group of elements that carry H into itself by conjugation. If H is a normal subgroup, all floors look alike, the covering is called <em>regular</em>, and the moves form the group π<sub>1</sub>(X)/H.</p>
+          <p>Anyone who has met field extensions will recognise the pattern: subgroups against intermediate fields, normal subgroups against normal extensions. In Alexander Grothendieck’s hands the two became one theory. See <ModuleLink href="/galois-theory">Galois Theory</ModuleLink> for the other half.</p>
         </DeepDive>
-      </section>
-
-      {/* Demo 2: Path Lifting */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          Path Lifting
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Click points on the base circle to draw a path and watch it lift to the helix, or
-          load a preset. A loop that doesn&apos;t wind around comes back to its start upstairs;
-          a loop that goes once around ends on the next level up.
-        </p>
-        <PathLiftingVisualizer />
-        <DeepDive title="Path Lifting" accentColor="rose">
-          <p>
-            Every path in the base space lifts uniquely to the covering space once you fix
-            a starting point.
-          </p>
-          <p>
-            <strong>Key insight:</strong> A loop in the base lifts to a loop in the cover if
-            and only if it represents an element of the subgroup p&#8346;(&pi;₁(cover))
-            &le; &pi;₁(base). For the universal cover, only contractible loops lift to
-            loops &mdash; because &pi;₁(ℝ) is trivial. This is how covering spaces
-            &ldquo;detect&rdquo; the fundamental group.
-          </p>
+        <DeepDive title="Subgroups of free groups are free" accentColor="rose">
+          <p>Here is a theorem of algebra that coverings prove in three lines. A free group on <em>r</em> letters is the group of a bunch of <em>r</em> circles. A subgroup belongs to a covering of that bunch. A covering of a network is a network, and the group of a network is free.</p>
+          <p>The count comes free of charge. A covering with <em>n</em> sheets has <em>n</em> dots and <em>nr</em> edges, so the subgroup needs <em>nr</em> − <em>n</em> + 1 letters. A subgroup of index 3 in the free group on two letters needs four. Subgroups can need more letters than the group they lie in.</p>
         </DeepDive>
-      </section>
+      </DemoSection>
 
-      {/* Demo 3: Galois Correspondence */}
-      <section className="mb-12">
-        <h2 className="text-2xl font-semibold text-foreground mb-2">
-          The Galois Correspondence
-        </h2>
-        <p className="text-foreground/80 mb-4">
-          Click a subgroup of ℤ in the lattice to see the covering of the circle that
-          matches it. Notice the order flips: bigger subgroups give smaller covers.
-        </p>
-        <GaloisCorrespondenceTree />
-        <DeepDive title="The Galois Correspondence" accentColor="rose">
-          <p>
-            The classification theorem for covering spaces establishes a lattice-reversing
-            bijection: <strong>subgroups of &pi;₁</strong> correspond to covering spaces,
-            with bigger subgroups giving smaller (more folded) covers.
-          </p>
-          <p>
-            <strong>Key insight:</strong> The trivial subgroup &#123;0&#125; corresponds to the
-            universal cover ℝ, which is the &ldquo;largest&rdquo; covering space. The
-            whole group ℤ corresponds to the identity cover. Subgroups nℤ of index n
-            give exactly the n-fold covers. This mirrors the Galois correspondence between
-            subgroups and intermediate field extensions.
-          </p>
-        </DeepDive>
-      </section>
+      <DemoSection title="A Surface over a Surface" try="Move the point below. Then add more turns." demo={<SurfaceOverSurfaceDemo />} minHeight={950}>
+        <Prose>
+          Coverings of surfaces are surfaces. Take a ring with <em>n</em> handles arranged evenly round it and divide out the turning. One stretch with one handle is left, bent into a ring itself: a surface with two holes. Counting corners, edges and triangles shows what is possible.
+        </Prose>
+        <Formula>χ(Y) = <em>n</em> · χ(X) for a covering with <em>n</em> sheets</Formula>
+        <Prose>
+          The surface with two handles has χ = −2. A covering with <em>n</em> sheets has χ = −2<em>n</em>, so it has <em>n</em> + 1 handles. A sphere has χ = 2 and can cover only itself and the projective plane, whose number is 1. A torus can cover only surfaces of number 0, the torus and the Klein bottle.
+        </Prose>
+      </DemoSection>
 
-      {/* Key Takeaways */}
-      <section className="bg-gradient-to-r from-rose-50 to-pink-50 dark:from-rose-900/20 dark:to-pink-900/20 rounded-lg p-6">
-        <h2 className="text-xl font-semibold text-foreground mb-3">
-          Key Takeaways
-        </h2>
-        <ul className="space-y-2 text-foreground/80">
-          <li>A covering space looks like stacked copies up close but can unwrap the space globally.</li>
-          <li>Paths lift uniquely; a loop lifts to a loop only if it lies in the cover&apos;s subgroup.</li>
-          <li>Deck transformations are the symmetries of a cover, and they form a group.</li>
-          <li>Covers match subgroups of &pi;&#8321;: the bigger the subgroup, the smaller the cover.</li>
+      <SummaryCard title="Key Takeaways" theme="rose">
+        <ul className="space-y-2 text-sm">
+          <li>A loop below shuffles the sheets above, and lifts of paths are unique.</li>
+          <li>For well-behaved spaces, connected coverings and subgroups of the group of loops are the same thing seen from two sides.</li>
+          <li>With <em>n</em> sheets, the Euler characteristic is multiplied by <em>n</em>.</li>
         </ul>
-      </section>
+        <p className="mt-3 text-sm text-muted-foreground">See also: <Link href="/algebraic-topology/the-universal-cover" className={LINK}>The Universal Cover</Link> for the largest covering of all, <ModuleLink href="/topology/winding-numbers">Winding Numbers</ModuleLink> for the line over the circle, and <ModuleLink href="/group-theory">Group Theory</ModuleLink> for cosets and index.</p>
+      </SummaryCard>
     </AlgebraicTopologyPageLayout>
   );
 }

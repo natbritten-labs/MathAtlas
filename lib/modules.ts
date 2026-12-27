@@ -957,18 +957,18 @@ export const MATH_MODULES = [
   {
     id: 'algebraic-topology',
     title: 'Algebraic Topology',
-    description: 'Homology, cohomology, and the algebra of holes',
+    description: 'How arithmetic sees holes, from loops and coverings to homology and the homotopy groups of spheres',
     longDescription:
-      'Turn geometric questions into algebraic ones. Build simplicial complexes, compute homology to detect holes, '
-      + 'explore cohomology rings and cup products, unwrap covering spaces, and visualize the Hopf fibration. '
-      + 'From the boundary operator to persistent homology, experience the machinery that connects topology and algebra.',
+      'Carve any shape and have its holes found by whole-number arithmetic, twisted ones included. Wire up covering spaces, saw surfaces apart '
+      + 'and add up their holes again, comb the hair on a ball and see why it fails, flood a landscape you made yourself, and hold the Hopf map in your hands. '
+      + 'Then use it all to find two opposite places with the same weather, share a necklace and steer a robot.',
     accentColor: 'rose',
     features: [
-      'Interactive simplicial complex builder with 3D toggle',
-      'Boundary operator and ∂² = 0 annihilation animation',
-      'Cycle vs boundary explorer on triangulated surfaces',
-      'Covering space unwrapper with path lifting',
-      'Hopf fibration rainbow fiber visualization',
+      'A hole finder that computes homology over the whole numbers for any shape you carve',
+      'A machine for covering spaces: wire the sheets and watch loops become shuffles',
+      'Hair to comb on a ball, a torus and a two-handled surface, with every bald spot counted',
+      'Hopf’s map and its relatives: draw on a ball and see what lies over it',
+      'The known homotopy groups of spheres as a skyline to explore',
     ],
     pages: ALGEBRAIC_TOPOLOGY_PAGES,
   },
