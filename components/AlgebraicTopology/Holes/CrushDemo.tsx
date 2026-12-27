@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { ActionButton, DemoControls, DemoFrame, DemoNote, DemoStat, OptionGroup } from '@/components/shared/DemoControls';
 import { groupName } from '@/lib/algebraic-topology/algebra';
-import { crushEdge, crushMany, riskyEdge, safeToCrush, type Crushed } from '@/lib/algebraic-topology/crush';
+import { crushEdge, crushMany, leavesBareEdges, riskyEdge, safeToCrush, type Crushed } from '@/lib/algebraic-topology/crush';
 import { complexOf, homologyOf } from '@/lib/algebraic-topology/simplicial';
 import { makeSurface, type Kind } from '@/lib/algebraic-topology/surface';
 import { Callout, INK, Key, Legend, plural, Scene3, type Shape3 } from '../shared/kit';
@@ -17,8 +17,18 @@ const fresh = (k: Kind): Crushed => {
 export function CrushDemo() {
   const [kind, setKind] = useState<Kind>('torus');
   const [shape, setShape] = useState<Crushed>(() => fresh('torus'));
-  const [broken, setBroken] = useState(false);
+  const [broken, setBroken] = useState<'neck' | 'flat' | null>(null);
   const [stuck, setStuck] = useState(false);
+  /** The last edge asked for would have left edges without triangles. */
+  const [bare, setBare] = useState(false);
+  const crushOne = (a: number, b: number) => {
+    setBare(leavesBareEdges(shape, a, b));
+    if (leavesBareEdges(shape, a, b)) return;
+    // Four triangles closed up have no common neighbour to blame: the last hollow is squeezed flat.
+    if (!safeToCrush(shape.faces, a, b)) setBroken(shape.faces.length <= 4 ? 'flat' : 'neck');
+    setShape(crushEdge(shape, a, b));
+    setStuck(false);
+  };
   const groups = useMemo(() => homologyOf(shape.faces).map(groupName), [shape]);
   const first = useMemo(() => homologyOf(fresh(kind).faces).map(groupName), [kind]);
   const complex = useMemo(() => complexOf(shape.faces), [shape]);
@@ -35,12 +45,14 @@ export function CrushDemo() {
     const r = crushMany(shape, times);
     setShape(r.shape);
     setStuck(r.done < times);
+    setBare(false);
   };
   const load = (k: Kind) => {
     setKind(k);
     setShape(fresh(k));
-    setBroken(false);
+    setBroken(null);
     setStuck(false);
+    setBare(false);
   };
   const corners = new Set(shape.faces.flat()).size;
   const same = groups.join() === first.join();
@@ -50,16 +62,14 @@ export function CrushDemo() {
         onTap={(hit) => {
           if (hit.kind !== 'rod') return;
           const [a, b] = edges[hit.id];
-          if (!safeToCrush(shape.faces, a, b)) setBroken(true);
-          setShape(crushEdge(shape, a, b));
-          setStuck(false);
+          crushOne(a, b);
         }} />
       <DemoControls>
         <OptionGroup aria-label="Surface" value={kind} onValueChange={load} options={KINDS.map((k) => ({ value: k.id, label: k.name }))} />
         <div className="flex flex-wrap items-center gap-2">
           <ActionButton primary disabled={stuck} onClick={() => go(12)}>Crush 12 edges</ActionButton>
           <ActionButton disabled={stuck} onClick={() => go(1e6)}>Crush all that is safe</ActionButton>
-          <ActionButton disabled={!risky} onClick={() => { if (risky) { setShape(crushEdge(shape, ...risky)); setBroken(true); setStuck(false); } }}>Crush a forbidden one</ActionButton>
+          <ActionButton disabled={!risky} onClick={() => { if (risky) crushOne(...risky); }}>Crush a forbidden one</ActionButton>
           <ActionButton onClick={() => load(kind)}>Start again</ActionButton>
         </div>
         {risky && <Legend><Key colour={INK.loop}>an edge that the rule forbids</Key></Legend>}
@@ -69,7 +79,7 @@ export function CrushDemo() {
           <DemoStat value={first.join(', ')} label="homology at the start" />
         </div>
         <Callout>
-          {!broken
+          {bare ? 'That crush would leave edges with no triangle on them, and this mesh is a list of triangles. Pick another edge, or start again.' : broken === 'flat' ? 'Four triangles are the fewest that can close up round a hollow. Pushing two of the last four corners together folds them flat, and the hollow is gone.' : !broken
             ? stuck ? `No safe edge is left. The mesh is down to ${plural(corners, 'corner')} and its homology is still the same.` : 'Each crush pushes the two ends of an edge together. The triangles at the edge go flat and vanish. The holes stay.'
             : same ? 'A forbidden edge was crushed, and this time the numbers happen to agree. The rule promises nothing either way once it is broken.' : 'A forbidden edge was crushed. Its two ends had a common neighbour that belongs to no triangle at the edge, so a loop of three edges went flat with nothing inside it, and the homology has changed.'}
         </Callout>

@@ -33,6 +33,15 @@ export function crushEdge(s: Crushed, a: number, b: number): Crushed {
   points[a] = mix(s.points[a], s.points[b], 0.5);
   return { points, faces };
 }
+/** Whether some edge of the mesh would lose all its triangles, so that a list of triangles could no longer hold the shape. */
+export function leavesBareEdges(s: Crushed, a: number, b: number): boolean {
+  const key = (v: number, w: number) => (v < w ? `${v},${w}` : `${w},${v}`);
+  const covered = new Set(crushEdge(s, a, b).faces.flatMap((f) => f.map((v, i) => key(v, f[(i + 1) % 3]))));
+  return s.faces.some((f) => f.some((v, i) => {
+    const [x, y] = [v, f[(i + 1) % 3]].map((w) => (w === b ? a : w));
+    return x !== y && !covered.has(key(x, y));
+  }));
+}
 const length = (p: readonly Vec[], a: number, b: number) => norm(sub(p[a], p[b]));
 /** Crushes short edges for as long as it is safe, up to a number of times. Says how many it did. */
 export function crushMany(s: Crushed, times: number): { shape: Crushed; done: number } {
@@ -62,14 +71,14 @@ export function crushMany(s: Crushed, times: number): { shape: Crushed; done: nu
   }
   return { shape, done };
 }
-/** An edge that cannot be crushed without damage, if there is one. */
+/** The shortest edge that cannot be crushed without damage, if there is one that still leaves a mesh of triangles. */
 export function riskyEdge(s: Crushed): [number, number] | null {
   let best: [number, number] | null = null;
   let short = Infinity;
   for (const f of s.faces) for (let i = 0; i < 3; i++) {
     const [a, b] = [f[i], f[(i + 1) % 3]];
     const l = length(s.points, a, b);
-    if (l < short && !safeToCrush(s.faces, a, b)) [short, best] = [l, [a, b]];
+    if (l < short && !safeToCrush(s.faces, a, b) && !leavesBareEdges(s, a, b)) [short, best] = [l, [a, b]];
   }
   return best;
 }
