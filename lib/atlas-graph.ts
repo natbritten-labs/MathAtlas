@@ -142,6 +142,8 @@ export const ATLAS_EDGES: readonly AtlasEdge[] = [
   { source: 'frontier-geometry', target: 'measure-theory' },
   { source: 'frontier-geometry', target: 'number-theory' },
   { source: 'galois-theory', target: 'number-theory' },
+  { source: 'galois-theory', target: 'langlands-program' },
+  { source: 'galois-theory', target: 'schanuels-conjecture' },
   { source: 'game-theory', target: 'probability' },
   { source: 'game-theory', target: 'optimization' },
   { source: 'game-theory', target: 'auctions-and-market-design' },
