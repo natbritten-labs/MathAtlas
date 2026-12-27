@@ -5,7 +5,7 @@ import { ActionButton, DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/
 import { abs, sub, type Complex } from '@/lib/complex/arithmetic';
 import { arrival, depthOf, family, follow, nestName, spell, stubborn, wordPath, type Nest } from '@/lib/galois/monodromy';
 import { advance, begin, isHome, nesting, readFormula, rootsIn, showExpr, turns, type Expr, type Held } from '@/lib/galois/radical';
-import { BOLD, Callout, clamp, Examples, fade, glow, INK, Key, label, Legend, line, makeView, Pair, Panel, permText, polyline, ring, ROOTS, Row, Rows, SMALL, stamp, Stage, TextField, type P2 } from '../shared/kit';
+import { Callout, clamp, Examples, fade, glow, INK, Key, label, Legend, line, makeView, Pair, Panel, permText, polyline, radical, ring, ROOTS, Row, Rows, SMALL, stamp, Stage, TextField, type P2 } from '../shared/kit';
 import { drawPath, drawRoots } from '../Loops/pictures';
 import { useLoops } from '../Loops/useLoops';
 
@@ -25,7 +25,7 @@ type Read = { e: Expr } | { error: string };
 const parse = (text: string, base: Complex): Read => {
   const r = readFormula(text);
   if ('error' in r) return r;
-  return begin(r.e, base) ? r : { error: 'At the start, something in this formula is zero under a root or below a fraction bar. Change it a little.' };
+  return begin(r.e, base) ? r : { error: 'At the start, something in this formula is zero or enormous under a root or below a fraction bar. Change it a little.' };
 };
 export function ArnoldsGame() {
   const [n, setN] = useState(5);
@@ -79,6 +79,7 @@ export function ArnoldsGame() {
   const is = f.start.findIndex((z) => abs(sub(z, first.value)) < 1e-7);
   const result = done?.key === key ? done : null;
   const off = result ? turns(e, first, held.current) : null;
+  const stray = !!off && [...off.values()].some((k) => k !== 0);
   const moved = arrival(f.start, live.roots);
   const letter = 'ABCDE'[target];
   const far = Math.min(4, Math.max(1.55, 1.15 * Math.max(...trail.current.map(([x, y]) => Math.hypot(x, y)))));
@@ -115,7 +116,7 @@ export function ArnoldsGame() {
           </Panel>
         </Pair>
         {sheets.length ? (
-          <Stage height={() => 92} label={`${sheets.length} dials, one for each root sign in the formula`} draw={(ctx, w) => {
+          <Stage height={() => 98} label={`${sheets.length} dials, one for each root sign in the formula`} draw={(ctx, w) => {
             label(ctx, 'one dial for each root sign, innermost first', 10, 12, INK.dim, 'left', SMALL);
             const gap = Math.min(78, (w - 20) / sheets.length);
             sheets.forEach((s, i) => {
@@ -126,7 +127,7 @@ export function ArnoldsGame() {
               for (let k = 0; k < s.n; k++) { const q = (2 * Math.PI * k) / s.n; line(ctx, x + Math.sin(q) * (r - 4), y - Math.cos(q) * (r - 4), x + Math.sin(q) * r, y - Math.cos(q) * r, INK.exact, 1.5); }
               const still = Math.abs(t) < 1e-4;
               line(ctx, x, y, x - Math.sin(t) * r * 0.8, y - Math.cos(t) * r * 0.8, still ? INK.good : INK.two, 3);
-              label(ctx, { 2: '√', 3: '∛', 4: '∜' }[s.n] ?? `${'⁰¹²³⁴⁵⁶⁷⁸⁹'[s.n]}√`, x, 81, still ? INK.good : INK.two, 'center', BOLD);
+              radical(ctx, s.n, x, 84, still ? INK.good : INK.two);
             });
           }} />
         ) : null}
@@ -154,10 +155,10 @@ export function ArnoldsGame() {
           {lost ? 'On this way something under a root sign becomes zero, and its root cannot be followed. Change a number in the formula a little.'
             : L.running ? `Running a loop of level ${level.current}, made of ${4 ** level.current} simple loops.`
               : result ? result.home
-                ? <><strong>Caught.</strong> {sheets.length ? 'Every dial is home, so F is back at its starting value' : 'F has no root signs, so it is back at its starting value'}. But the roots did {permText(result.perm)}: {letter} now stands where {'ABCDE'[result.perm[target]]} began. A formula for {letter} would have gone there with it. So F is not root {letter}.</>
-                : <><strong>This loop proves nothing yet.</strong> {[...off!.values()].some((k) => k) ? 'A dial has ended on another mark, so F changed along with the roots.' : 'F did not come home.'} {result.level < deep ? `F has roots ${deep} deep. Nest the loops to level ${deep}.` : ''}</>
+                ? <><strong>Caught.</strong> F is back at its starting value{!sheets.length ? ', as it has no root signs' : stray ? ', though not every dial is home' : ', and so is every dial'}. But the roots did {permText(result.perm)}: {letter} now stands where {'ABCDE'[result.perm[target]]} began. A formula for {letter} would have gone there with it. So F is not root {letter}.</>
+                : <><strong>This loop proves nothing.</strong> {stray ? 'A dial has ended on another mark, so F changed along with the roots.' : 'F did not come home.'} {result.level >= deep ? '' : nest ? `F has roots ${deep} deep. Nest the loops to level ${deep}.` : `F has roots ${deep} deep, and for degree ${n} no loop of level ${deep} moves any root. So the argument cannot catch this F.`}</>
                 : nest ? <>F has {deep === 0 ? 'no roots' : deep === 1 ? 'roots, but none inside another' : `roots ${deep} deep`}. For degree {n} there is a loop of level {deep} that brings every such formula home and still moves root {letter}. Run it.</>
-                  : <><strong>F gets away.</strong> {is >= 0 ? `It really is root ${'ABCDE'[is]}. ` : ''}F has roots {deep} deep, and for degree {n} no loop of level {deep} moves any root. The argument has nothing to hold against a formula like this.</>}
+                  : <><strong>F gets away.</strong> F has roots {deep} deep, and for degree {n} no loop of level {deep} moves any root. So this argument cannot rule out a formula of that shape. {is === target ? `And F really is root ${letter}.` : is >= 0 ? `This F is root ${'ABCDE'[is]}, not ${letter}.` : 'This F fails for a simpler reason: it does not even start on a root.'}</>}
         </Callout>
         <Rows>
           <Row name="F">{showExpr(e)}</Row>

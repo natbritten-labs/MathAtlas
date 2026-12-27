@@ -9,7 +9,7 @@ import { compose, gcd, identity, isIdentity } from '@/lib/group-theory/perm';
 import { arrow, bead, BOLD, Callout, comma, Examples, fade, INK, Key, label, LabeledSlider, Legend, line, onRing, Row, Rows, Stage, tags, usePoly, type P2 } from '../shared/kit';
 
 const PRIMES = primesUpTo(230);
-const five = (p: Rat[]) => { if (deg(p) !== 5) return 'Use a polynomial of degree 5.'; const g = findGroup(p); return 'error' in g ? g.error : null; };
+const five = (p: Rat[]) => { if (deg(p) !== 5) return 'Use a polynomial of degree 5.'; const g = findGroup(p); return 'error' in g ? g.error : g.degree < 5 ? 'Two of the five roots of this equation are equal. Use one with five different roots.' : null; };
 const PRESETS = ['x^5 - x - 1', 'x^5 - 4x + 2', 'x^5 + 20x + 16', 'x^5 - 5x + 12', 'x^5 - 2'];
 /** The shortest list of turns and swaps that leads home from an arrangement. */
 function wayHome(from: readonly number[], turn: readonly number[], swap: readonly number[]): ('turn' | 'swap')[] | null {

@@ -9,7 +9,7 @@ import { Callout, Key, LabeledSlider, Legend, permText, PlayButtons, ROOTS, Text
 
 const LAST = 12;
 /** Rounds off the corners where a loop changes from a straight way to a circle. The ends stay put. */
-const smooth = (l: number[][]) => { let out = l; for (let r = 0; r < 5; r++) out = out.map((p, i) => (i && i < out.length - 1 ? p.map((v, q) => (out[i - 1][q] + 2 * v + out[i + 1][q]) / 4) : p)); return out; };
+const smooth = (l: number[][], rounds: number) => { let out = l; for (let r = 0; r < rounds; r++) out = out.map((p, i) => (i && i < out.length - 1 ? p.map((v, q) => (out[i - 1][q] + 2 * v + out[i + 1][q]) / 4) : p)); return out; };
 const read = (text: string, letters: number): { word: { k: number; back: boolean }[] } | { error: string } => {
   const s = text.replace(/\s+/g, '');
   const names = 'abcd'.slice(0, letters);
@@ -39,7 +39,8 @@ export function RootBraid() {
     const steps = follow(wordPath(w, f.loops).map(f.at), f.start)!;
     const count = Math.min(steps.length - 1, 150);
     const pick = Array.from({ length: count + 1 }, (_, i) => steps[Math.round((i * (steps.length - 1)) / count)]);
-    return { strands: f.start.map((_, i) => smooth(pick.map((s, j) => [s[i].re, -1.45 + (2.9 * j) / count, -s[i].im]))), perm: arrival(f.start, steps[steps.length - 1])!, sum: w.reduce((s, l) => s + (l.back ? -1 : 1), 0), word: w };
+    const rounds = Math.max(5, Math.round((count / Math.max(1, w.length)) ** 2 / 30));
+    return { strands: f.start.map((_, i) => smooth(pick.map((s, j) => [s[i].re, -1.45 + (2.9 * j) / count, -s[i].im]), rounds)), perm: arrival(f.start, steps[steps.length - 1])!, sum: w.reduce((s, l) => s + (l.back ? -1 : 1), 0), word: w };
   }, [good, n, f]);
   useSimLoop((dt) => { setNow((v) => { const next = v + (dt * 100) / (2 + 0.9 * word.length); return next >= 100 ? 100 : next; }); if (now >= 100) setRunning(false); }, running, box);
   const shape = useMemo((): Shape3 => {
@@ -52,7 +53,11 @@ export function RootBraid() {
         ...strands.flatMap((l, i) => l.slice(1).map((p, k) => ({ from: l[k], to: p, colour: ROOTS[i], r: k < here ? 0.034 : 0.011 }))),
         ...[-1.45, 1.45].flatMap((y) => Array.from({ length: 24 }, (_, k) => { const at = (q: number) => [1.3 * Math.cos((q * Math.PI) / 12), y, 1.3 * Math.sin((q * Math.PI) / 12)]; return { from: at(k), to: at(k + 1), colour: '#475569', r: 0.008 }; })),
       ],
-      balls: strands.map((l, i) => ({ at: l[j].map((v, q) => v + s * (l[j + 1][q] - v)), colour: ROOTS[i], r: 0.09 })),
+      balls: [
+        ...strands.map((l, i) => ({ at: l[j].map((v, q) => v + s * (l[j + 1][q] - v)), colour: ROOTS[i], r: 0.09 })),
+        // A ball in every joint, so that a strand reads as one bent tube.
+        ...strands.flatMap((l, i) => l.slice(1, -1).map((p, k) => ({ at: p, colour: ROOTS[i], r: k + 1 < here ? 0.034 : 0.011 }))),
+      ],
       labels: [
         ...strands.map((l, i) => ({ at: [l[0][0], -1.68, l[0][2]], text: 'ABCDE'[i], colour: ROOTS[i] })),
         ...strands.map((l, i) => ({ at: [l[m][0], 1.68, l[m][2]], text: 'ABCDE'[i], colour: ROOTS[i] })),

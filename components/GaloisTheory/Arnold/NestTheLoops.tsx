@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
 import { closure, family, reachable } from '@/lib/galois/monodromy';
 import { commutator, cycles, inverse, isIdentity, type Perm } from '@/lib/group-theory/perm';
@@ -32,6 +32,7 @@ export function NestTheLoops() {
     return null;
   }, [chosen, depth, levels, lit]);
   const cols = (w: number) => (n === 5 ? (w < 600 ? 12 : 20) : n === 4 ? (w < 600 ? 6 : 12) : all.length);
+  const wide = useRef(1000);
   const cell = (w: number) => Math.min(64, (w - 16) / cols(w));
   const rows = (w: number) => Math.ceil(all.length / cols(w));
   const top = 26;
@@ -42,12 +43,13 @@ export function NestTheLoops() {
       <Stage
         height={(w) => top + rows(w) * cell(w) + (w < 600 ? 128 : 136)}
         label={`All ${all.length} orders of ${n} roots. ${lit.length} of them can be reached at level ${depth}.`}
-        onKeyDown={(e) => { const k = arrowKey(e); if (k) setAt((v) => clamp(v + k[0] - k[1] * 12, 0, all.length - 1)); }}
+        onKeyDown={(e) => { const k = arrowKey(e); if (k) setAt((v) => clamp(v + k[0] - k[1] * cols(wide.current), 0, all.length - 1)); }}
         pointer={{
           start: (x, y, w) => { const c = cell(w); const left = (w - c * cols(w)) / 2; const i = Math.floor((x - left) / c) + cols(w) * Math.floor((y - top) / c); if (x >= left && x < left + c * cols(w) && y >= top && i >= 0 && i < all.length) setAt(i); return null; },
           move: () => {},
         }}
         draw={(ctx, w, h) => {
+          wide.current = w;
           const c = cell(w);
           const left = (w - c * cols(w)) / 2;
           label(ctx, `${lit.length} of ${all.length} light up at level ${depth}. Tap one.`, 10, 13, INK.dim, 'left');
@@ -63,12 +65,12 @@ export function NestTheLoops() {
           // The chosen one, large, as the four moves that make it.
           const y0 = h - 92;
           const parts: [string, Perm][] = recipe ? [['x', recipe[0]], ['y', recipe[1]], ['x back', inverse(recipe[0])], ['y back', inverse(recipe[1])], ['together', chosen]] : [['chosen', chosen]];
-          const wide = Math.min(110, (w - 20) / 5 - 8);
+          const each = Math.min(110, (w - 20) / 5 - 8);
           parts.forEach(([name, p], k) => {
-            const x = recipe ? 10 + k * ((w - 20) / 5) + ((w - 20) / 5 - wide) / 2 : w / 2 - wide / 2;
-            wires(ctx, p, x, y0, wide, 50, true, 2.4);
-            p.forEach((_, i) => { const dx = x + (wide * (i + 0.5)) / n; disc(ctx, dx, y0, 3.5, ROOTS[i]); disc(ctx, dx, y0 + 50, 3.5, ROOTS[p.indexOf(i)]); });
-            label(ctx, name, x + wide / 2, y0 + 72, name === 'together' ? INK.exact : INK.two, 'center', BOLD);
+            const x = recipe ? 10 + k * ((w - 20) / 5) + ((w - 20) / 5 - each) / 2 : w / 2 - each / 2;
+            wires(ctx, p, x, y0, each, 50, true, 2.4);
+            p.forEach((_, i) => { const dx = x + (each * (i + 0.5)) / n; disc(ctx, dx, y0, 3.5, ROOTS[i]); disc(ctx, dx, y0 + 50, 3.5, ROOTS[p.indexOf(i)]); });
+            label(ctx, name, x + each / 2, y0 + 72, name === 'together' ? INK.exact : INK.two, 'center', BOLD);
           });
         }}
       />
@@ -82,7 +84,7 @@ export function NestTheLoops() {
         <Callout>
           {lit.length === 1
             ? <><strong>Only one is left, and it moves nothing.</strong> With {n} roots, loops of level {depth} bring every root home. That leaves room for a formula with {depth === levels.findIndex((l) => l.length === 1) ? 'that many' : 'fewer'} nested roots.</>
-            : forever && depth ? <><strong>60 are left, at this level and at every deeper one.</strong> With five roots, each of the 60 is a commutator of two others among the same 60. The nesting never runs dry.</>
+            : forever && depth ? <><strong>60 are left, at this level and at every deeper one.</strong> With five roots, each of the 60 is a commutator of two of the same 60. The nesting never runs dry.</>
               : <><strong>{lit.length} orders can be reached</strong> with {WORD[depth] ?? 'nested commutators of'} loops{depth ? '' : ', in any combination'}.{forever ? '' : ' Go one level down.'}</>}
         </Callout>
         <DemoNote>

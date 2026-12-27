@@ -52,7 +52,7 @@ describe('loops of x^n − x + t', () => {
 describe('formulas with roots', () => {
   it('reads and prints', () => {
     const r = readFormula('√(1−4t)/2 + cbrt(t + sqrt(t^2 - 1/27))');
-    expect('e' in r && showExpr(r.e)).toBe('√(1 − 4t)/2 + ∛(t + √(t·t − 1/27))');
+    expect('e' in r && showExpr(r.e)).toBe('√(1 − 4t)/2 + ∛(t + √(t^{2} − 1/27))');
     expect('e' in r && nesting(r.e)).toBe(2);
     for (const bad of ['', 'x', 'sqrt(', 't)', 't^t', 'sqrt(sqrt(sqrt(sqrt(sqrt(t)))))']) expect(readFormula(bad)).toHaveProperty('error');
   });
@@ -99,5 +99,18 @@ describe('the equation P(x) = t', () => {
       const all = g.perms.reduce((a, b) => compose(a, b));
       expect(cycleText(all).split(' ')).toHaveLength(c.length - 1);
     }
+  });
+});
+describe('covers of awkward polynomials', () => {
+  const group = (...c: number[]) => cover(c.map((v) => cx(v)));
+  it('does not depend on the size of the coefficients', () => {
+    expect(group(0, -1, 0, 1)!.critical).toHaveLength(2);
+    expect(group(0, -0.001, 0, 0.001)!.critical).toHaveLength(2);
+    expect(group(0, -0.001, 0, 0.001)!.group).toHaveLength(6);
+  });
+  it('counts equal values once and refuses values too close to tell apart', () => {
+    // (x² − 1)² has the value 0 at both 1 and −1.
+    expect(group(1, 0, -2, 0, 1)!.critical).toHaveLength(2);
+    expect(group(1, 0.0005, -2, 0, 1)).toBeNull();
   });
 });

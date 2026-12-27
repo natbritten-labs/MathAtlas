@@ -89,7 +89,10 @@ export function readFormula(text: string): { e: Expr } | { error: string } {
     throw x;
   }
 }
+/** n for a product of n letters t, and 0 for anything else. */
+const powerOfT = (e: Expr): number => (e.op === 't' ? 1 : e.op === '*' && powerOfT(e.a) && powerOfT(e.b) ? powerOfT(e.a) + powerOfT(e.b) : 0);
 export function showExpr(e: Expr): string {
+  if (powerOfT(e) > 1) return `t^{${powerOfT(e)}}`;
   const rank = (x: Expr) => (x.op === '+' || x.op === '-' ? 1 : x.op === '*' || x.op === '/' ? 2 : 3);
   const wrap = (x: Expr, r: number) => (rank(x) < r ? `(${showExpr(x)})` : showExpr(x));
   switch (e.op) {

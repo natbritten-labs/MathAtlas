@@ -165,7 +165,15 @@ export function cover(P: Coefs): Cover | null {
   const slope = P.slice(1).map((c, i) => scale(c, i + 1));
   const values = n > 1 ? polyRoots(slope).map((z) => valueAt(P, z).v) : [];
   const critical: Complex[] = [];
-  for (const v of values) if (!critical.some((c) => abs(sub(c, v)) < 1e-3)) critical.push(v);
+  // Equal values come from several places where the graph is level, and count once. Values that are close without
+  // being equal would need loops too small to follow; to treat them as one would give a wrong group.
+  const spread = Math.max(1e-9, ...values.flatMap((v) => values.map((w) => abs(sub(v, w)))), ...values.map((v) => 1e-6 * abs(v)));
+  for (const v of values) {
+    const d = Math.min(Infinity, ...critical.map((c) => abs(sub(c, v))));
+    if (d < 1e-6 * spread) continue;
+    if (d < 2e-3 * spread) return null;
+    critical.push(v);
+  }
   const mid = scale(critical.reduce(add, cx(0)), 1 / Math.max(1, critical.length));
   const reach = Math.max(0.6, ...critical.map((c) => abs(sub(c, mid))));
   // A base point from which no two of the places lie in nearly the same direction.
