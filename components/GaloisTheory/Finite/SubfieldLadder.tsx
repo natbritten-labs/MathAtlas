@@ -59,7 +59,7 @@ export function SubfieldLadder() {
       <DemoControls>
         <OptionGroup aria-label="Size of the big field" value={size} onValueChange={(v) => { setSize(v); setPick(0); }} options={SIZES.map(([a, b]) => ({ value: `${a}^${b}`, label: comma(a ** b) }))} />
         <LabeledSlider label="Field to light up" value={ds.indexOf(d)} displayValue={`${comma(p ** d)} members`} min={0} max={ds.length - 1} onValueChange={(v) => setPick(ds[v])} />
-        <Callout><strong>The field with {comma(p ** d)} members is what stays put under x to x<sup>{comma(p ** d)}</sup>.</strong> That map is the {p}-th power done {d} time{d > 1 ? 's' : ''}. It generates {n / d === 1 ? 'only the map that moves nothing, so all numbers stay' : `a group of ${n / d} maps`}.</Callout>
+        <Callout><strong>The field with {comma(p ** d)} members is what stays put under x to x<sup>{comma(p ** d)}</sup>.</strong> That map is {p === 2 ? 'squaring' : p === 3 ? 'cubing' : `the ${p}th power`}, done {d} time{d > 1 ? 's' : ''}. It generates {n / d === 1 ? 'only the map that moves nothing, so all numbers stay' : `a group of ${n / d} maps`}.</Callout>
         <Rows>
           <Row name="Who sits in whom">p<sup>a</sup> members inside p<sup>b</sup> members exactly when a divides b. Here b = {n}, and its divisors are {ds.join(', ')}</Row>
           {rows.map((x) => <Row key={x} name={`Rings of ${x}`}>{comma(countIrreducible(p, x) * x)} numbers in {comma(countIrreducible(p, x))} ring{countIrreducible(p, x) > 1 ? 's' : ''}, so {comma(countIrreducible(p, x))} polynomial{countIrreducible(p, x) > 1 ? 's' : ''} of degree {x} modulo {p} that {countIrreducible(p, x) > 1 ? 'do' : 'does'} not split</Row>)}

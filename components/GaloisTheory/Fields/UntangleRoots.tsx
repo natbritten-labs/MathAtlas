@@ -61,8 +61,8 @@ export function UntangleRoots() {
       <Legend>
         <Key dot colour={INK.good}>untangles into two roots</Key>
         <Key dot colour={INK.exact}>a square already in ℚ(√{n})</Key>
-        <Key dot colour={INK.two}>striped: stays nested, group C₄</Key>
-        <Key dot colour={INK.bad}>dim: stays nested, group D₄</Key>
+        <Key dot colour={INK.two}>striped: stays nested, group C<sub>4</sub></Key>
+        <Key dot colour={INK.bad}>dim: stays nested, group D<sub>4</sub></Key>
       </Legend>
       <DemoControls>
         <Examples items={PICKS.map((x) => x[0])} onPick={(s) => { const x = PICKS.find((y) => y[0] === s)!; set([x[1], x[2], x[3]]); }} />

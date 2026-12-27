@@ -62,7 +62,7 @@ export function CubePieces() {
         <Rows>
           <Row name="The cube says">u<sup>3</sup> = x<sup>3</sup> + v<sup>3</sup> + 3uvx, so x<sup>3</sup> + 3uv·x = u<sup>3</sup> − v<sup>3</sup></Row>
           <Row name="So choose">3uv = {p} and u<sup>3</sup> − v<sup>3</sup> = {q}</Row>
-          <Row name="A quadratic gives">u<sup>3</sup> = √{fmt(under, 3)} + {q / 2} = {fmt(u ** 3, 4)} and v<sup>3</sup> = √{fmt(under, 3)} − {q / 2} = {fmt(v ** 3, 4)}</Row>
+          <Row name="A quadratic gives">u<sup>3</sup> = √{fmt(under, Number.isInteger(under) ? 0 : 3)} + {q / 2} = {fmt(u ** 3, 4)} and v<sup>3</sup> = √{fmt(under, Number.isInteger(under) ? 0 : 3)} − {q / 2} = {fmt(v ** 3, 4)}</Row>
           <Row name="Cube roots">u = {fmt(u, 5)}, v = {fmt(v, 5)}</Row>
         </Rows>
         <DemoNote>x<sup>3</sup> + 6x = 20 is the example that Cardano worked in 1545. The formula gives ∛(√108 + 10) − ∛(√108 − 10), and that is exactly 2.</DemoNote>

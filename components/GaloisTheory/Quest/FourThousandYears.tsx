@@ -98,7 +98,7 @@ export function FourThousandYears() {
       </div>
       <Legend>
         <Key colour={INK.one}>highest degree with a general formula in roots</Key>
-        <Key colour={INK.bad} dashed>degree five: proved impossible in 1824</Key>
+        <Key colour={INK.bad}>degree five: proved impossible in 1824</Key>
         <Key dot colour={INK.two}>a moment. Tap one</Key>
       </Legend>
       <DemoControls>

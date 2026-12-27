@@ -5,7 +5,7 @@ import { DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/sha
 import { abs, cx, sub, type Complex } from '@/lib/complex/arithmetic';
 import { fromRoots } from '@/lib/complex/polynomial';
 import { cardano, ferrari } from '@/lib/galois/lagrange';
-import { bead, Callout, chart, clamp, cnum, drawGrid, fmt, Grip, INK, Key, Legend, makeView, Pair, Panel, ring, ROOTS, Row, Rows, Stage } from '../shared/kit';
+import { bead, Callout, chart, clamp, cnum, drawGrid, fmt, gridStep, Grip, INK, Key, Legend, makeView, Pair, Panel, ring, ROOTS, Row, Rows, Stage } from '../shared/kit';
 
 type Spot = { re: number; im: number; pair: boolean };
 const START: Record<string, Spot[]> = {
@@ -94,7 +94,7 @@ export function FormulaRace() {
         </Panel>
         <Panel title="The graph of the polynomial">
           <Stage height={(w) => Math.min(380, w)} label="The graph, which meets the axis at every real solution" draw={(ctx, w, h) => {
-            const p = chart(ctx, w, h, { x: [-REACH, REACH], y: [-top, top], xTicks: [-2, -1, 0, 1, 2], yTicks: [-top / 2, 0, top / 2], yText: (v) => fmt(v, 1), xName: 'x', yName: 'value', left: 42, bottom: 38 });
+            const p = chart(ctx, w, h, { x: [-REACH, REACH], y: [-top, top], xTicks: [-2, -1, 0, 1, 2], yTicks: [-gridStep(top), 0, gridStep(top)], yText: (v) => String(Number(v.toPrecision(3))).replace('-', '−'), xName: 'x', yName: 'value', left: 42, bottom: 38 });
             p.level(0, INK.axis, []);
             p.curve(Array.from({ length: 241 }, (_, i) => { const x = -REACH + (i * REACH) / 120; return [x, clamp(f(x), -50 * top, 50 * top)] as const; }), INK.exact, 2.4);
             spots.forEach((s, i) => { if (!s.pair) bead(ctx, p.X(s.re), p.Y(0), letters[i], { r: 8 }); });

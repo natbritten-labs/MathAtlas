@@ -99,11 +99,11 @@ export function TrinomialMap() {
         />
       </div>
       <Legend>
-        <Key colour="#475569">S₅: no roots will do</Key>
+        <Key colour="#475569">S<sub>5</sub>: no roots will do</Key>
         <Key colour={COLOURS.splits}>splits into smaller pieces</Key>
-        <Key dot colour={COLOURS['F_{20}']}>disc: F₂₀</Key>
-        <Key colour={COLOURS['D_{5}']}>triangle: D₅</Key>
-        <Key colour={COLOURS['A_{5}']}>square: A₅</Key>
+        <Key dot colour={COLOURS['F_{20}']}>disc: F<sub>20</sub></Key>
+        <Key colour={COLOURS['D_{5}']}>triangle: D<sub>5</sub></Key>
+        <Key colour={COLOURS['A_{5}']}>square: A<sub>5</sub></Key>
       </Legend>
       <DemoControls>
         <LabeledSlider label="Move across: a in the middle" value={middle} min={-80} max={80} onValueChange={setMiddle} />
@@ -114,7 +114,7 @@ export function TrinomialMap() {
         <Callout><strong>{showP(poly(at[1], at[0], 0, 0, 0, 1))}:</strong> {say[chosen]}</Callout>
         <DemoNote>
           {done < cells.length ? `${comma(done)} of ${comma(cells.length)} worked out so far. ` : `Of the ${comma(cells.length)} equations in view, ${comma(tally.get('S_{5}') ?? 0)} have the group S_{5}, and ${comma(tally.get('splits') ?? 0)} split. `}
-          Along the line a = 0 lie the equations x^{5} = −b, which one fifth root solves. Changing b to −b only turns every solution round, so half of the map is enough. Tap a cell or use the arrow keys.
+          Along the line a = 0 lie the equations x<sup>5</sup> = −b, which one fifth root solves. Changing b to −b only turns every solution round, so half of the map is enough. Tap a cell or use the arrow keys.
         </DemoNote>
       </DemoControls>
     </DemoFrame>

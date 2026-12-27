@@ -25,7 +25,7 @@ export function ThreeCopies() {
   const of = (r: Complex, k: readonly number[]) => add(add(cx(k[0]), scale(r, k[1])), scale(mul(r, r), k[2]));
   const clouds = useMemo(() => roots.map((r) => {
     const out: Complex[] = [];
-    for (let k = -9; k <= 9; k++) for (let l = -9; l <= 9; l++) for (let m = -5; m <= 5; m++) { const z = of(r, [k, l, m]); if (Math.abs(z.re) < REACH && Math.abs(z.im) < REACH) out.push(z); }
+    for (let k = -14; k <= 14; k++) for (let l = -9; l <= 9; l++) for (let m = -5; m <= 5; m++) { const z = of(r, [k, l, m]); if (Math.abs(z.re) < 2.1 * REACH && Math.abs(z.im) < REACH) out.push(z); }
     return out;
   }), [roots]);
   const values = roots.map((r) => of(r, c));

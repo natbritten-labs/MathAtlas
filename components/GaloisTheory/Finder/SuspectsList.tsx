@@ -5,7 +5,7 @@ import { DemoControls, DemoFrame, OptionGroup } from '@/components/shared/DemoCo
 import { deg, primitive, showP, type Rat } from '@/lib/galois/exact';
 import { findGroup, primesUpTo, splitting, transitive, typeShares, type Finding } from '@/lib/galois/finder';
 import { cycleType } from '@/lib/group-theory/perm';
-import { BOLD, Callout, clamp, Examples, fade, INK, Key, label, LabeledSlider, Legend, line, ROOTS, Row, Rows, SMALL, Stage, usePoly } from '../shared/kit';
+import { BOLD, Callout, clamp, Examples, fade, INK, Key, label, LabeledSlider, Legend, line, ROOTS, Row, Rows, SMALL, Stage, typeset, usePoly } from '../shared/kit';
 
 const PRIMES = primesUpTo(4000);
 const PRESETS = ['x^4 - 2', 'x^4 + 1', 'x^4 + 8x + 12', 'x^4 - x - 1', 'x^5 - 5x + 12', 'x^5 + 20x + 16', 'x^5 - 2', 'x^5 - x - 1', 'x^3 - 3x + 1'];
@@ -33,7 +33,7 @@ export function SuspectsList() {
   const shown = suspects.find((s) => s.name === pick) ?? left[left.length - 1];
   const gap = (s: (typeof suspects)[number]) => TYPES[n].reduce((d, t) => d + ((seen.get(t) ?? 0) / used.length - (s.shares.get(t) ?? 0)) ** 2, 0);
   const best = [...left].sort((a, b) => gap(a) - gap(b))[0];
-  const first = (s: (typeof suspects)[number]) => { const r = used.find((q) => !s.shares.has(q.type!)); return r ? `${r.type} appears at ${r.p}, and no member does that` : ''; };
+  const first = (s: (typeof suspects)[number]) => { const r = used.find((q) => !s.shares.has(q.type!)); return r ? `${r.type} appears modulo ${r.p}, and no member has such rings` : ''; };
   return (
     <DemoFrame>
       <Stage height={(w) => (w < 600 ? 400 : 430)} label={`Splitting types of ${showP(poly.p)} at ${used.length} primes`} draw={(ctx, w, h) => {
@@ -71,7 +71,7 @@ export function SuspectsList() {
       }} />
       <Legend>
         <Key colour={ROOTS[0]}>bars: what the primes show</Key>
-        <Key colour={INK.exact}>white marks: what {shown.name.replace(/[_{}]/g, '')} would give in the long run</Key>
+        <Key colour={INK.exact}>white marks: what {typeset(shown.name)} would give in the long run</Key>
       </Legend>
       <DemoControls>
         {poly.field('A polynomial of degree 3, 4 or 5 that does not split')}
@@ -89,7 +89,7 @@ export function SuspectsList() {
             : <><strong>{left.length} suspects are left</strong>, and {best.name} fits the shares best. {best.name === truth.name ? '' : 'More primes may change that. '}Primes can rule a suspect out for good, but a smaller group inside a larger one is never proved by shares alone.</>}
         </Callout>
         <p className="text-xs text-muted-foreground">
-          The exact method in the finder above says {truth.name.replace(/[_{}]/g, '')}. Left out here: primes that divide the discriminant or the first coefficient. The largest cycle type of the group has rings of {cycleType(truth.perms.reduce((a, b) => (cycleType(b)[0] > cycleType(a)[0] ? b : a))).join(' + ')}.
+          The exact method in the finder above says {typeset(truth.name)}. Left out here: primes that divide the discriminant or the first coefficient. The largest cycle type of the group has rings of {cycleType(truth.perms.reduce((a, b) => (cycleType(b)[0] > cycleType(a)[0] ? b : a))).join(' + ')}.
         </p>
       </DemoControls>
     </DemoFrame>

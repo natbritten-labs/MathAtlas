@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { DemoControls, DemoFrame, DemoNote, OptionGroup } from '@/components/shared/DemoControls';
 import { rat, showR, type Rat } from '@/lib/galois/exact';
-import { bead, Callout, clamp, cross, disc, drawGrid, fade, fmt, Grip, INK, Key, LabeledSlider, label, Legend, line, makeView, MIST, polyline, ring, ROOTS, Row, Rows, Stage, tags, type P2 } from '../shared/kit';
+import { bead, Callout, clamp, comma, cross, disc, drawGrid, fade, fmt, Grip, INK, Key, LabeledSlider, label, Legend, line, makeView, MIST, polyline, ring, ROOTS, Row, Rows, Stage, tags, type P2 } from '../shared/kit';
 
 type Num = [number, number];
 /** A number u + v√d whose multiples by itself move every whole combination onto another one. */
@@ -88,7 +88,7 @@ export function AdjoinARoot() {
         </Callout>
         <Rows>
           <Row name="A in decimals">{d > 0 ? <>{fmt(spot(A)[0], 5)}, and its twin {showNum(A[0], -A[1], root)} is {fmt(spot(A)[1], 5)}</> : <>the point ({A[0]}, {A[1]}) of the plane</>}</Row>
-          <Row name="A times its twin">{A[0]}<sup>2</sup> − ({d}) · {A[1]}<sup>2</sup> = {product}. {d > 0 ? 'A stays on this curve while the slider moves it' : 'It is the square of the distance from 0'}</Row>
+          <Row name="A times its twin">{A[0] < 0 ? `(${comma(A[0])})` : A[0]}<sup>2</sup> {d > 0 ? '−' : '+'} {Math.abs(d) === 1 ? '' : `${Math.abs(d)} · `}{A[1] < 0 ? `(${comma(A[1])})` : A[1]}<sup>2</sup> = {comma(product)}. {d > 0 ? 'A stays on this curve while the slider moves it' : 'It is the square of the distance from 0'}</Row>
           {t === 1 ? <Row name="Where it lands" tone="good">every dot lands on a dot, since {showNum(...unit, root)} and one over it are both whole combinations</Row> : null}
         </Rows>
         <DemoNote>{d > 0 ? <>On the line alone the numbers a + b{root} are crowded: in any gap, however small, there are infinitely many. Drawn with its twin as height, each gets a place of its own.</> : <>Adjoining i turns the line of real numbers into the plane. Here you see the whole numbers a + bi inside it.</>} The field itself also holds all fractions of these.</DemoNote>

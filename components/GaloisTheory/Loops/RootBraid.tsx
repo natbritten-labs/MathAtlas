@@ -8,6 +8,8 @@ import { arrival, family, follow, wordPath } from '@/lib/galois/monodromy';
 import { Callout, Key, LabeledSlider, Legend, permText, PlayButtons, ROOTS, TextField, useRunning, useSimLoop } from '../shared/kit';
 
 const LAST = 12;
+/** Rounds off the corners where a loop changes from a straight way to a circle. The ends stay put. */
+const smooth = (l: number[][]) => { let out = l; for (let r = 0; r < 5; r++) out = out.map((p, i) => (i && i < out.length - 1 ? p.map((v, q) => (out[i - 1][q] + 2 * v + out[i + 1][q]) / 4) : p)); return out; };
 const read = (text: string, letters: number): { word: { k: number; back: boolean }[] } | { error: string } => {
   const s = text.replace(/\s+/g, '');
   const names = 'abcd'.slice(0, letters);
@@ -37,7 +39,7 @@ export function RootBraid() {
     const steps = follow(wordPath(w, f.loops).map(f.at), f.start)!;
     const count = Math.min(steps.length - 1, 150);
     const pick = Array.from({ length: count + 1 }, (_, i) => steps[Math.round((i * (steps.length - 1)) / count)]);
-    return { strands: f.start.map((_, i) => pick.map((s, j) => [s[i].re, -1.45 + (2.9 * j) / count, -s[i].im])), perm: arrival(f.start, steps[steps.length - 1])!, sum: w.reduce((s, l) => s + (l.back ? -1 : 1), 0), word: w };
+    return { strands: f.start.map((_, i) => smooth(pick.map((s, j) => [s[i].re, -1.45 + (2.9 * j) / count, -s[i].im]))), perm: arrival(f.start, steps[steps.length - 1])!, sum: w.reduce((s, l) => s + (l.back ? -1 : 1), 0), word: w };
   }, [good, n, f]);
   useSimLoop((dt) => { setNow((v) => { const next = v + (dt * 100) / (2 + 0.9 * word.length); return next >= 100 ? 100 : next; }); if (now >= 100) setRunning(false); }, running, box);
   const shape = useMemo((): Shape3 => {

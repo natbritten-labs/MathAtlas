@@ -22,7 +22,7 @@ export default function ConstructionsAndCyclotomyPage() {
           name="the theorem on regular polygons"
           statement={<>The regular polygon with n sides can be drawn with ruler and compasses exactly when n is a power of 2 (at least 4), or a power of 2 (1 included) times different primes of the form 2<sup>m</sup> + 1.</>}
         >
-          <p>To draw the polygon is to construct ζ, the first corner after 1 on the unit circle. The field ℚ(ζ) has degree φ(n), which counts the numbers from 1 to n that have no factor in common with n. The drawer below proves this.</p>
+          <p>To draw the polygon is to construct ζ, the first corner after 1 on the unit circle. The field ℚ(ζ) has degree φ(n), which counts the numbers from 1 to n that have no factor in common with n. A drawer further down proves this.</p>
           <p><strong>If it can be drawn</strong>, φ(n) is a power of 2. Now φ(n) is the product of q<sup>e−1</sup>(q − 1) over the prime powers q<sup>e</sup> in n. For an odd q this is a power of 2 only if e = 1 and q − 1 is a power of 2.</p>
           <p><strong>If n has this form</strong>, φ(n) is a power of 2. The Galois group is commutative with that many members. Such a group has a chain of subgroups in which each has half the members of the one before. By the fundamental theorem there is a tower of fields from ℚ to ℚ(ζ) with every step of degree 2, that is, a square root. So ζ can be constructed.</p>
         </Result>
@@ -31,7 +31,7 @@ export default function ConstructionsAndCyclotomyPage() {
         </Prose>
       </DemoSection>
 
-      <DemoSection title="Turn the Star" try="Multiply all corners by 3, and then by 3 again. How many different stars can you reach?" demo={<TurnTheStar />} minHeight={1300}>
+      <DemoSection title="Turn the Star" try="Multiply all corners by 5, and then by 5 again. Then take 7 corners and multiply by 3 until all are home." demo={<TurnTheStar />} minHeight={1300}>
         <Prose>
           “Cyclotomy” means dividing the circle. A symmetry of the field ℚ(ζ) sends ζ to another corner ζ<sup>a</sup>, and so every corner ζ<sup>j</sup> to ζ<sup>aj</sup>. Here a must have no factor in common with n, or corners would fall together. Two symmetries in a row multiply their numbers a. So the group is the multiplication table of the clock with n hours, taken over those a.
         </Prose>

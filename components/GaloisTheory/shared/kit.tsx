@@ -4,9 +4,9 @@ import { plain, readPoly, type Rat } from '@/lib/galois/exact';
 import { cycles, type Perm } from '@/lib/group-theory/perm';
 import { ActionButton, DemoCallout } from '@/components/shared/DemoControls';
 import { MathText } from '@/components/shared/MathText';
-import { BOLD, disc, fade, INK as BASE, stamp, TextField } from '@/components/NumberSystems/shared/kit';
+import { BOLD, disc, fade, INK as BASE, label as rimmed, stamp, TextField } from '@/components/NumberSystems/shared/kit';
 
-export { arrow, arrowKey, BIG, BOLD, chart, clamp, comma, disc, drawGrid, fade, fillArea, fmt, glow, Grip, Key, label, LabeledSlider, Legend, line, makeView, MONO, Pair, Panel, PlayButtons, polyline, roundRect, Rows, SMALL, stamp, Stage, tags, TextField, useGlide, useRunning, useSimLoop, type View } from '@/components/NumberSystems/shared/kit';
+export { arrow, arrowKey, BIG, BOLD, chart, clamp, comma, disc, drawGrid, fade, fillArea, fmt, glow, Grip, Key, LabeledSlider, Legend, line, makeView, MONO, Pair, Panel, PlayButtons, polyline, roundRect, Rows, SMALL, stamp, Stage, tags, TextField, useGlide, useRunning, useSimLoop, type View } from '@/components/NumberSystems/shared/kit';
 
 /**
  * Shared pieces for the Galois Theory demos.
@@ -27,6 +27,14 @@ export const LETTERS = 'ABCDEFGHIJKL';
 /** A quiet grey that `fade` can thin out. */
 export const MIST = '#94a3b8';
 export type P2 = [number, number];
+/** Text on a canvas: with a dark rim on dark ground, and plain where the letters themselves are dark. */
+export function label(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, colour?: string, align?: CanvasTextAlign, font?: string) {
+  if (colour === '#0a0a1a') { stamp(ctx, text, x, y, colour, font, align); return; }
+  ctx.save();
+  ctx.lineJoin = 'round';
+  rimmed(ctx, text, x, y, colour, align, font);
+  ctx.restore();
+}
 export const pt = (z: Complex): P2 => [z.re, z.im];
 /** A root: a disc in its colour with its letter on it. */
 export function bead(ctx: CanvasRenderingContext2D, x: number, y: number, i: number, { r = 10, text = LETTERS[i], alpha = 1 }: { r?: number; text?: string; alpha?: number } = {}) {

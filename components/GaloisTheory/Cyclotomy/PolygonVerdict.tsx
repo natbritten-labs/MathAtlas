@@ -54,7 +54,7 @@ export function PolygonVerdict() {
               const yes = v > 2 && isFermatPolygon(v);
               ctx.fillStyle = v < 3 ? 'transparent' : yes ? fade(INK.good, 0.9) : fade('#94a3b8', 0.13);
               ctx.fillRect(x + 1, y + 1, f.c - 2, f.c - 2);
-              if (yes && f.c > 17) label(ctx, String(v), x + f.c / 2, y + f.c / 2, '#0a0a1a', 'center', f.c > 24 ? SMALL : '600 9px ui-sans-serif, system-ui, sans-serif');
+              if (yes && f.c > 17 && (v < 100 || f.c > 20)) label(ctx, String(v), x + f.c / 2, y + f.c / 2, '#0a0a1a', 'center', f.c > 24 ? SMALL : '600 10px ui-sans-serif, system-ui, sans-serif');
               if (v === n) { ctx.strokeStyle = INK.out; ctx.lineWidth = 2.5; ctx.strokeRect(x, y, f.c, f.c); }
             }
           }} />
@@ -62,7 +62,7 @@ export function PolygonVerdict() {
       </Pair>
       <Legend>
         <Key colour={INK.good}>ruler and compasses can draw it</Key>
-        <Key colour={INK.bad}>they cannot</Key>
+        <Key colour={INK.bad}>red polygon: they cannot</Key>
         <Key colour={INK.out}>the one shown</Key>
       </Legend>
       <DemoControls>

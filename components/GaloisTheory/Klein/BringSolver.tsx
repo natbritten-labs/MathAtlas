@@ -44,19 +44,22 @@ export function BringSolver() {
   const match = w.map((_, j) => { const e = paths[j][paths[j].length - 1]; return W.w.reduce((b, z, i) => (abs(sub(z, e)) < abs(sub(W.w[b], e)) ? i : b), 0); });
   const done = s >= 100;
   const [ra, rb] = [1.2 * Math.max(1.1, ...paths.flat().map(abs)), 1.35 * Math.max(0.5, ...W.roots.map(abs))];
-  const inset = 92;
   return (
     <DemoFrame>
       <div ref={box}>
         <Pair>
           <Panel title={<>Five solutions of w<sup>5</sup> + w + a = 0</>}>
             <Stage height={(q) => Math.min(400, q)} label={`At ${Math.round(s)} percent of a the five values are ${w.map((z) => cnum(z)).join(', ')}`} draw={(ctx, cw, h) => {
-              const v = makeView(cw, h, ra);
+              const inset = cw < 420 ? 66 : 92;
+              const v = makeView(cw, h, cw < 420 ? 1.25 * ra : ra);
               drawGrid(ctx, v, { step: gridStep(ra) });
               paths.forEach((p, j) => { polyline(ctx, p.slice(0, at + 1).map((z): P2 => [v.X(z.re), v.Y(z.im)]), fade(ROOTS[j], 0.75), 2.2); ring(ctx, v.X(p[0].re), v.Y(p[0].im), 5, fade(ROOTS[j], 0.7), 1.5); });
               w.forEach((z, j) => bead(ctx, v.X(z.re), v.Y(z.im), j, { r: 10 }));
               // A small picture of a itself.
-              const [ox, oy] = [cw - inset - 8, h - inset - 8];
+              // In the corner that the paths leave emptiest.
+              const all = paths.flat().map((z): P2 => [v.X(z.re), v.Y(z.im)]);
+              const near = ([x, y]: P2) => Math.min(...all.map(([px, py]) => Math.hypot(px - x - inset / 2, py - y - inset / 2)));
+              const [ox, oy] = ([[cw - inset - 8, h - inset - 8], [8, h - inset - 8], [cw - inset - 8, 30], [8, 30]] as P2[]).reduce((a, b) => (near(b) > near(a) + 1 ? b : a));
               ctx.fillStyle = 'rgba(10, 10, 26, 0.88)';
               ctx.fillRect(ox, oy, inset, inset);
               ctx.strokeStyle = INK.axis;
