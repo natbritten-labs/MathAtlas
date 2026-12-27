@@ -135,7 +135,7 @@ export function swings({ masses, springs }: Tower): { w: number; shape: number[]
 export function symmetricEigen(input: number[][]): { values: number[]; vectors: number[][] } {
   const a = input.map((r) => [...r]);
   const n = a.length;
-  const v = a.map((_, i) => a.map((__, j) => (i === j ? 1 : 0)));
+  const v: number[][] = a.map((_, i) => a.map((__, j) => (i === j ? 1 : 0)));
   for (let sweep = 0; sweep < 60; sweep++) {
     let off = 0;
     for (let p = 0; p < n; p++)
