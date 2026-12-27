@@ -177,3 +177,9 @@ export function curve1(f: (t: number, y: number) => number, t0: number, y0: numb
   const s = adaptive((t, y, o) => void (o[0] = f(t, y[0])), t0, [y0], t1, { tol: 1e-7, longest: Math.abs(t1 - t0) / 160, most: 3000, bound });
   return s.t.map((t, i) => [t, s.y[i][0]]);
 }
+
+/** World population: years in which each billion was passed, by the United Nations' reckoning (the first two are rough). */
+export const BILLIONS: readonly (readonly [number, number])[] = [[1804, 1], [1927, 2], [1960, 3], [1974, 4], [1987, 5], [1999, 6], [2011, 7], [2022, 8]];
+/** The fit of von Foerster, Mora and Amiot, Science 132 (1960), equations 10 and 11, in billions: infinite in November 2026. */
+export const DOOM = { when: 2026.87, power: 0.99, top: 179 };
+export const doomsday = (year: number): number => (year < DOOM.when ? DOOM.top / (DOOM.when - year) ** DOOM.power : Infinity);

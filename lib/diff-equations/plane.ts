@@ -198,3 +198,29 @@ export function zeroLines(f: (x: number, y: number) => number, box: Box, nx: num
     }
   return out;
 }
+
+export type Fate = 'rests' | 'loops' | 'joins a loop' | 'leaves' | 'moves on';
+/** What has become of a path: at rest, back where it began, gone round and round the same way, out of the box, or none of these yet. Judged from equal steps of time. */
+export function fateOf(path: readonly (readonly [number, number])[], box: Box): Fate {
+  const n = path.length;
+  if (n < 20) return 'moves on';
+  const d = (a: readonly [number, number], b: readonly [number, number]) => Math.hypot((a[0] - b[0]) / (box.x1 - box.x0), (a[1] - b[1]) / (box.y1 - box.y0));
+  const last = path[n - 1];
+  if (last[0] < box.x0 || last[0] > box.x1 || last[1] < box.y0 || last[1] > box.y1 || !Number.isFinite(last[0] + last[1])) return 'leaves';
+  const late = path.slice(Math.floor(n * 0.92));
+  if (late.every((p) => d(p, last) < 2e-3)) return 'rests';
+  // Distance from a point to the stretch of path that comes back past it.
+  const back = (p: readonly [number, number], from: number, to: number, step: 1 | -1): number => {
+    let [away, best] = [0, Infinity];
+    for (let i = from; i !== to; i += step) {
+      const q = d(path[i], p);
+      if (q > away && best === Infinity) away = q;
+      if (away > 0.01 && q < away * 0.5) best = Math.min(best, q);
+      if (best < Infinity && q > away * 0.6) break;
+    }
+    return best === Infinity ? Infinity : best / away;
+  };
+  if (back(path[0], 1, n, 1) < 0.02) return 'loops';
+  if (back(last, n - 2, Math.floor(n * 0.3), -1) < 0.02) return 'joins a loop';
+  return 'moves on';
+}
