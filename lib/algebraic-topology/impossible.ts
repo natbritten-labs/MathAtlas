@@ -30,7 +30,7 @@ export function sidesOf([x, y, z]: readonly [number, number, number]): { cell: s
  * directions a and b is split into the triangles 0: (0,0),(1,0),(1,1) and 1: (0,0),(0,1),(1,1).
  */
 const SIDES: readonly (readonly [number, number, number, number])[] = [
-  [0, 0, 0, 2], [0, 0, 1, 2], [0, -1, 1, 0], [-1, -1, 0, 0], [-1, 0, 0, 1], [-1, -1, 1, 1],
+  [-1, -1, 0, 2], [-1, -1, 1, 2], [0, 0, 0, 0], [0, -1, 1, 0], [0, 0, 1, 1], [-1, 0, 0, 1],
 ];
 /** The corners of a small triangle, in steps of a and b. */
 export function triangleOf(cell: string): [number, number][] {
@@ -61,7 +61,7 @@ export function paintLoop(steps: readonly Step[]): Map<string, { cube: number; s
   return out;
 }
 export const PRESETS: { id: string; name: string; steps: Step[] }[] = [
-  { id: 'triangle', name: 'Penrose triangle', steps: [...rep(0, 4), ...rep(1, 4), ...rep(2, 4)] },
+  { id: 'triangle', name: 'Penrose triangle', steps: [...rep(0, 6), ...rep(1, 6), ...rep(2, 6)] },
   { id: 'square', name: 'Honest square', steps: [...rep(0, 4), ...rep(1, 4), ...rep(3, 4), ...rep(4, 4)] },
   { id: 'hexagon', name: 'Honest six-sider', steps: [...rep(0, 3), ...rep(1, 3), ...rep(5, 3), ...rep(3, 3), ...rep(4, 3), ...rep(2, 3)] },
   { id: 'stairs', name: 'Impossible frame', steps: [...rep(0, 5), ...rep(1, 6), ...rep(3, 2), ...rep(2, 3), ...rep(4, 3)] },

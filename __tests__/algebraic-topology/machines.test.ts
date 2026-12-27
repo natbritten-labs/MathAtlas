@@ -58,7 +58,7 @@ describe('counting without seeing the whole', () => {
 describe('impossible figures', () => {
   it('knows which close where', () => {
     const by = Object.fromEntries(PRESETS.map((p) => [p.id, closes(p.steps)]));
-    expect(by.triangle).toEqual({ picture: true, gain: 12 });
+    expect(by.triangle).toEqual({ picture: true, gain: 18 });
     expect(by.square).toEqual({ picture: true, gain: 0 });
     expect(by.hexagon).toEqual({ picture: true, gain: 0 });
     expect(by.stairs.picture).toBe(true);
