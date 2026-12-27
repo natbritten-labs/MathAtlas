@@ -15,7 +15,7 @@ export const PEELS: Peel[] = [
 ];
 export const ORDERS: readonly Perm[] = allPerms(4);
 const GENERIC = [cx(0.31, 1.27), cx(-1.13, 0.42), cx(0.77, -0.59), cx(-0.23, -1.71)];
-export const shuffle = (r: Roots, p: Perm) => p.map((j) => r[j]);
+const shuffle = (r: Roots, p: Perm) => p.map((j) => r[j]);
 const near = (a: Complex, b: Complex) => abs(sub(a, b)) < 1e-9 * (1 + abs(a));
 /** Which shuffles leave the first k numbers alone, tested on four roots with no relation between them. */
 export const LEFT: number[][] = [ORDERS.map((_, i) => i)];

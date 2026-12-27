@@ -11,7 +11,7 @@ export function orbitsOf(perms: readonly Perm[], n: number): number[][] {
   return out.sort((a, b) => b.length - a.length);
 }
 /** h(g(x)) modulo f. */
-export function into(h: Poly, g: Poly, f: Poly): Rat[] {
+function into(h: Poly, g: Poly, f: Poly): Rat[] {
   return [...h].reverse().reduce<Rat[]>((s, c) => { const t = divP(mulP(s, g), f).r; if (!t.length) return trim([c]); return trim([addR(t[0], c), ...t.slice(1)]); }, []);
 }
 /**

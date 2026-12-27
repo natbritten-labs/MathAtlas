@@ -5,7 +5,7 @@ export type Mark =
   | { kind: 'line'; a: P2; b: P2; faint?: boolean }
   | { kind: 'circle'; o: P2; r: number; faint?: boolean }
   | { kind: 'arc'; o: P2; r: number; from: number; to: number; faint?: boolean };
-export interface Act { say: string; marks: Mark[]; roots?: number }
+interface Act { say: string; marks: Mark[]; roots?: number }
 const angle = (a: P2, b: P2) => Math.atan2(b[1] - a[1], b[0] - a[0]);
 const go = (a: P2, dir: number, r: number): P2 => [a[0] + r * Math.cos(dir), a[1] + r * Math.sin(dir)];
 /** Where the line from a in a direction meets the horizontal axis. */

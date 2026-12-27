@@ -8,7 +8,7 @@ import { arrow, bead, Callout, cnum, disc, drawGrid, fade, fmt, gridStep, INK, K
 
 const PRIMES = [5, 7, 11, 13, 31, 41, 43];
 /** A whole combination of powers of the n-th root of one. */
-export function inPowers(c: readonly number[], n: number): string {
+function inPowers(c: readonly number[], n: number): string {
   if (n === 2) return String(c[0]).replace('-', '−');
   const name = n === 3 ? 'ω' : 'ζ';
   let out = '';

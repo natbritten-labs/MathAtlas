@@ -4,13 +4,13 @@ import { polyRoots } from '@/lib/complex/polynomial';
 import { commutator, compose, identity, inverse, isIdentity, type Perm } from '@/lib/group-theory/perm';
 
 export type Coefs = readonly Complex[];
-export const mixC = (a: Coefs, b: Coefs, s: number): Complex[] => a.map((c, i) => add(scale(c, 1 - s), scale(b[i], s)));
-export function valueAt(p: Coefs, z: Complex): { v: Complex; d: Complex } {
+const mixC = (a: Coefs, b: Coefs, s: number): Complex[] => a.map((c, i) => add(scale(c, 1 - s), scale(b[i], s)));
+function valueAt(p: Coefs, z: Complex): { v: Complex; d: Complex } {
   let [v, d] = [cx(0), cx(0)];
   for (let k = p.length - 1; k >= 0; k--) { d = add(mul(d, z), v); v = add(mul(v, z), p[k]); }
   return { v, d };
 }
-export function gapOf(roots: readonly Complex[]): number {
+function gapOf(roots: readonly Complex[]): number {
   let g = Infinity;
   for (let i = 0; i < roots.length; i++) for (let j = 0; j < i; j++) g = Math.min(g, abs(sub(roots[i], roots[j])));
   return g;
@@ -59,7 +59,7 @@ export function follow(path: readonly Coefs[], start: readonly Complex[]): Compl
   return out;
 }
 /** From the base straight towards a point, once round it against the clock, and back. */
-export function lasso(base: Complex, target: Complex, radius: number, spacing = 0.02): Complex[] {
+function lasso(base: Complex, target: Complex, radius: number, spacing = 0.02): Complex[] {
   const way = sub(base, target);
   const far = abs(way);
   const r = Math.min(radius, far * 0.6);
@@ -72,12 +72,11 @@ export function lasso(base: Complex, target: Complex, radius: number, spacing = 
   return [...out, ...ring, ...out.slice().reverse()];
 }
 /** Loops one after another; every loop starts and ends at the same point. */
-export const chain = (loops: readonly (readonly Complex[])[]): Complex[] => loops.flatMap((l, i) => (i ? l.slice(1) : l.slice()));
+const chain = (loops: readonly (readonly Complex[])[]): Complex[] => loops.flatMap((l, i) => (i ? l.slice(1) : l.slice()));
 const backwards = (l: readonly Complex[]) => l.slice().reverse();
 
 /** A loop built from basic ones: number k, number k backwards, or a commutator (a, b, a back, b back). */
 export type Nest = { k: number; back?: boolean } | { a: Nest; b: Nest };
-export const undo = (n: Nest): Nest => ('k' in n ? { k: n.k, back: !n.back } : { a: n.b, b: n.a });
 export function spell(n: Nest): { k: number; back: boolean }[] {
   if ('k' in n) return [{ k: n.k, back: !!n.back }];
   const [a, b] = [spell(n.a), spell(n.b)];

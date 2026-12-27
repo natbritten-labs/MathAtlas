@@ -1,6 +1,6 @@
 /** Galois extensions of ℚ with every automorphism, every subgroup and every subfield worked out exactly. */
 import { cx, polar, sqrt, type Complex } from '@/lib/complex/arithmetic';
-import { fromPerms, normaliser, type FiniteGroup } from '@/lib/group-theory/finite';
+import { fromPerms, type FiniteGroup } from '@/lib/group-theory/finite';
 import { lattice, type Lattice } from '@/lib/group-theory/lattice';
 import { compose } from '@/lib/group-theory/perm';
 import { absB, addR, deg, discriminant, divP, divR, gcdB, isZero, mulR, negR, poly, R0, R1, rat, same, showP, sqrtR, squareOut, Z0, Z1, type Poly, type Rat } from './exact';
@@ -99,7 +99,7 @@ function pureRoot(n: number, d: number, radical: string): GaloisField {
   const units = Array.from({ length: n }, (_, k) => k).filter((k) => Number(gcdB(BigInt(k), BigInt(n))) === 1).map((k) => t.pow(z, k));
   return finish({ id: `p${n}.${d}`, label: `x^{${n}} − ${d}`, name: `ℚ(${unit}, ${radical})`, poly: [rat(-d), ...new Array<Rat>(n - 1).fill(R0), R1], tower: t, roots, rootNames: n === 4 ? ['', 'i', '−', '−i'].map((u) => u + radical) : roots.map((_, k) => (k === 0 ? '' : k === 1 ? unit : `${unit}^{${k}}`) + radical) }, [units, roots]);
 }
-/** Dedekind’s example of 1886 with the quaternion group. */
+/** Dedekind’s example of the 1880s with the quaternion group. */
 function quaternionField(): GaloisField {
   const t = new Tower([
     { name: '√2', degree: 2, relation: [[rat(2)], [R0]], value: root2(2) },
@@ -135,7 +135,7 @@ export function galoisField(id: FieldId): GaloisField {
 }
 export const act = (F: GaloisField, g: number, e: Elt): Rat[] => F.tower.send(e, F.images[g]);
 
-export interface Subfield {
+interface Subfield {
   /** Written as ℚ(…). */
   name: string;
   degree: number;
@@ -247,7 +247,6 @@ export const conjugateBy = (F: GaloisField, H: readonly number[], g: number): nu
   // The field g(E) is fixed by g⁻¹Hg, with products read from left to right.
   return H.map((h) => key.get(compose(compose(p[F.group.inv[g]], p[h]), p[g]).join())!).sort((a, b) => a - b);
 };
-export const isNormalIn = (F: GaloisField, H: readonly number[]) => normaliser(F.group, H).length === F.group.n;
 /** The average over a subgroup: a number that the subgroup leaves alone. */
 export const average = (F: GaloisField, H: readonly number[], e: Elt): Rat[] => F.tower.scale(H.reduce<Rat[]>((s, g) => F.tower.add(s, act(F, g, e)), F.tower.zero()), rat(1, H.length));
 export const sameElt = (a: Elt, b: Elt) => a.every((v, i) => same(v, b[i]));

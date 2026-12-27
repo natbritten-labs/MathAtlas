@@ -1,7 +1,7 @@
 /** Gauss’s periods: the p-th roots of unity sorted into halves, or thirds, again and again. All arithmetic is in whole numbers. */
 import { cx, add, polar, type Complex } from '@/lib/complex/arithmetic';
 
-export function primitiveRoot(p: number): number {
+function primitiveRoot(p: number): number {
   for (let g = 2; g < p; g++) { let [k, x] = [1, g]; while (x !== 1) { x = (x * g) % p; k++; } if (k === p - 1) return g; }
   return 1;
 }

@@ -3,7 +3,7 @@ import { identity, type Perm } from '@/lib/group-theory/perm';
 
 /** Exponents, joined by commas, against whole-number coefficients. */
 export type Many = ReadonlyMap<string, number>;
-export const LETTERS = 'abcde';
+const LETTERS = 'abcde';
 const plus = (out: Map<string, number>, k: string, c: number) => { const v = (out.get(k) ?? 0) + c; if (v) out.set(k, v); else out.delete(k); };
 export function addM(a: Many, b: Many, k = 1): Map<string, number> { const out = new Map(a); b.forEach((c, e) => plus(out, e, k * c)); return out; }
 export function mulM(a: Many, b: Many): Map<string, number> {
@@ -12,7 +12,7 @@ export function mulM(a: Many, b: Many): Map<string, number> {
   return out;
 }
 export const constant = (n: number, c: number): Map<string, number> => new Map(c ? [[new Array(n).fill(0).join(), c]] : []);
-export const letter = (n: number, i: number): Map<string, number> => new Map([[identity(n).map((k) => (k === i ? 1 : 0)).join(), 1]]);
+const letter = (n: number, i: number): Map<string, number> => new Map([[identity(n).map((k) => (k === i ? 1 : 0)).join(), 1]]);
 export const sameM = (a: Many, b: Many) => a.size === b.size && [...a].every(([k, v]) => b.get(k) === v);
 const total = (e: string) => e.split(',').reduce((s, v) => s + Number(v), 0);
 export const degreeM = (a: Many) => Math.max(0, ...[...a.keys()].map(total));
@@ -68,7 +68,7 @@ export function readMany(text: string, n: number, maxDegree = 8): { m: Map<strin
   } catch (e) { if (e instanceof Fault) return { error: e.message }; throw e; }
 }
 /** Letter i becomes letter p[i]. */
-export function shuffle(a: Many, p: Perm): Map<string, number> {
+function shuffle(a: Many, p: Perm): Map<string, number> {
   const out = new Map<string, number>();
   a.forEach((c, k) => { const e = k.split(',').map(Number); const f = new Array<number>(e.length); e.forEach((v, i) => (f[p[i]] = v)); plus(out, f.join(), c); });
   return out;

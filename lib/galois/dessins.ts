@@ -113,7 +113,7 @@ function refine(t: Tree, guess: ReturnType<typeof sketch>): Shape | null {
   return trace(now.p.map((v) => mul(c, v)), B, bz, W, wz);
 }
 /** Draws the edges by following P(z) = s from s = 0 to s = 1, and notes how they are arranged. */
-export function trace(P: Complex[], B: Complex[], bz: number[], W: Complex[], wz: number[]): Shape | null {
+function trace(P: Complex[], B: Complex[], bz: number[], W: Complex[], wz: number[]): Shape | null {
   const reach = Math.max(...[...B, ...W].map((z) => abs(sub(z, B[0]))));
   const paths: Complex[][] = [];
   const black = B.map((at) => ({ at, edges: [] as number[] }));

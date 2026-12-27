@@ -14,7 +14,7 @@ export function wheel(p: number, n: number): Wheel {
   }
   return made.get(key)!;
 }
-export const SIZE_COLOUR = ['#f8fafc', '#a3e635', '#22d3ee', '#fbbf24', '#e879f9', '#fb923c', '#fb7185', '#38bdf8', '#a78bfa', '#2dd4bf', '#fde047', '#c084fc', '#22d3ee'];
+const SIZE_COLOUR = ['#f8fafc', '#a3e635', '#22d3ee', '#fbbf24', '#e879f9', '#fb923c', '#fb7185', '#38bdf8', '#a78bfa', '#2dd4bf', '#fde047', '#c084fc', '#22d3ee'];
 /** The colour of a ring by its length. */
 export const ringColour = (len: number) => SIZE_COLOUR[len % SIZE_COLOUR.length];
 /** A number of the field as a sum of powers of γ. */

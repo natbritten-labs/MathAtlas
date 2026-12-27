@@ -14,7 +14,7 @@ const PRESETS = ['x^3 - 2', 'x^4 - 10x^2 + 1', 'x^5 - x - 1', 'x^3 - 3x + 1', 'x
 const TESTS = ['r^2', 'r^3 - 2', '1/r', 'r^2 + r', 'r^3 - 9r', 'r^4 - 10r^2 + 1'];
 const check = (p: Rat[]) => (deg(p) < 2 ? 'Use degree 2 to 5.' : p.some((c) => Math.abs(num(c)) > 1e6) ? 'Those coefficients are too large to be worked out here.' : factorQ(p).length > 1 ? 'This one splits over the fractions, so its roots do not all belong together. Try one that does not split.' : null);
 /** The fractions with one root r of p adjoined, whichever root that is. */
-export function adjoin(p: readonly Rat[], at: Complex): Tower {
+function adjoin(p: readonly Rat[], at: Complex): Tower {
   const q = monic(p);
   return new Tower([{ name: 'r', degree: deg(q), relation: q.slice(0, -1).map((c) => [negR(c)]), value: at }]);
 }

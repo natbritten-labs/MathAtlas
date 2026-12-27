@@ -9,7 +9,7 @@ export const CARDS: Card[] = [
   { name: '√2', at: [2, 0, 0, 0, 0] }, { name: '√3', at: [0, 1, 0, 0, 0] }, { name: '√5', at: [0, 0, 1, 0, 0] }, { name: '√6', at: [2, 1, 0, 0, 0] },
   { name: 'i', at: [0, 0, 0, 1, 0] }, { name: '√−3', at: [0, 1, 0, 1, 0] }, { name: '∛2', at: [0, 0, 0, 0, 1] }, { name: '∜2', at: [1, 0, 0, 0, 0] }, { name: '⁶√2', at: [2, 0, 0, 0, 2] },
 ];
-export const plus = (a: Mono, b: Mono): Mono => a.map((v, i) => (v + b[i]) % SIZE[i]);
+const plus = (a: Mono, b: Mono): Mono => a.map((v, i) => (v + b[i]) % SIZE[i]);
 const key = (a: Mono) => a.join('');
 export interface Floor { card: Card; degree: number; basis: Mono[]; /** The first power of the new number that was there before, as a brick; empty when that is a fraction. */ power: string }
 /** The products on each floor: the group that the cards so far generate. */

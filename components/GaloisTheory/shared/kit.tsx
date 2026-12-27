@@ -6,7 +6,7 @@ import { ActionButton, DemoCallout } from '@/components/shared/DemoControls';
 import { MathText } from '@/components/shared/MathText';
 import { BOLD, disc, fade, INK as BASE, label as rimmed, stamp, TextField } from '@/components/NumberSystems/shared/kit';
 
-export { arrow, arrowKey, BIG, BOLD, chart, clamp, comma, disc, drawGrid, fade, fillArea, fmt, glow, Grip, Key, LabeledSlider, Legend, line, makeView, MONO, Pair, Panel, PlayButtons, polyline, roundRect, Rows, SMALL, stamp, Stage, tags, TextField, useGlide, useRunning, useSimLoop, type View } from '@/components/NumberSystems/shared/kit';
+export { arrow, arrowKey, BOLD, chart, clamp, comma, disc, drawGrid, fade, fillArea, fmt, glow, Grip, Key, LabeledSlider, Legend, line, makeView, Pair, Panel, PlayButtons, polyline, roundRect, Rows, SMALL, stamp, Stage, tags, TextField, useGlide, useRunning, useSimLoop, type View } from '@/components/NumberSystems/shared/kit';
 
 /**
  * Shared pieces for the Galois Theory demos.
@@ -23,7 +23,7 @@ export { arrow, arrowKey, BIG, BOLD, chart, clamp, comma, disc, drawGrid, fade, 
  */
 export const INK = BASE;
 export const ROOTS = ['#22d3ee', '#fbbf24', '#f472b6', '#a3e635', '#a78bfa', '#fb923c', '#38bdf8', '#f8fafc', '#fb7185', '#2dd4bf', '#fde047', '#c084fc'] as const;
-export const LETTERS = 'ABCDEFGHIJKL';
+const LETTERS = 'ABCDEFGHIJKL';
 /** A quiet grey that `fade` can thin out. */
 export const MIST = '#94a3b8';
 export type P2 = [number, number];
@@ -35,7 +35,6 @@ export function label(ctx: CanvasRenderingContext2D, text: string, x: number, y:
   rimmed(ctx, text, x, y, colour, align, font);
   ctx.restore();
 }
-export const pt = (z: Complex): P2 => [z.re, z.im];
 /** A root: a disc in its colour with its letter on it. */
 export function bead(ctx: CanvasRenderingContext2D, x: number, y: number, i: number, { r = 10, text = LETTERS[i], alpha = 1 }: { r?: number; text?: string; alpha?: number } = {}) {
   disc(ctx, x, y, r, alpha < 1 ? fade(ROOTS[i % ROOTS.length], alpha) : ROOTS[i % ROOTS.length]);

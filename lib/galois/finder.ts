@@ -9,7 +9,7 @@
  * coefficient cannot go wrong, and each whole-number root is then checked in whole numbers.
  */
 import { factorPattern } from '@/lib/langlands/polymod';
-import { allSubgroups, fromPerms, type FiniteGroup } from '@/lib/group-theory/finite';
+import { allSubgroups } from '@/lib/group-theory/finite';
 import { compose, cycleType, identity, inverse, type Perm } from '@/lib/group-theory/perm';
 import { symmetric } from '@/lib/group-theory/catalogue';
 import type { Complex } from '@/lib/complex/arithmetic';
@@ -17,8 +17,8 @@ import { big, deg, discriminant, divP, gcdP, monic, primitive, rat, slopeP, sqrt
 import { expand, lengthB, preciseRoots, type Fix, type Fixed } from './precise';
 
 const LAST = 5;
-export interface Trial { name: string; index: number; /** The resolvent, constant term first. */ resolvent: bigint[]; hit: bigint | null; kind: 'square' | 'resolvent' }
-export interface Descent { from: string; order: number; trials: Trial[] }
+interface Trial { name: string; index: number; /** The resolvent, constant term first. */ resolvent: bigint[]; hit: bigint | null; kind: 'square' | 'resolvent' }
+interface Descent { from: string; order: number; trials: Trial[] }
 export interface Finding {
   degree: number;
   /** Factors over ℚ, monic. */
@@ -136,7 +136,7 @@ function precisionFor(f: readonly bigint[]): number {
   const reach = 1 + Math.max(...f.slice(0, n).map((c, i) => Math.ceil(lengthB(c) / (n - i))));
   return 160 + reach * 400;
 }
-export const TOO_LARGE = 'Those coefficients are too large to be worked out here.';
+const TOO_LARGE = 'Those coefficients are too large to be worked out here.';
 export function findGroup(input: Poly): Finding | { error: string } {
   if (deg(input) < 1) return { error: 'The polynomial needs an x in it.' };
   if (deg(input) > 12) return { error: 'Keep the degree at 12 or below.' };
@@ -250,10 +250,4 @@ export function transitive(n: number): { name: string; perms: Perm[] }[] {
     seen.add(name);
     return [{ name, perms }];
   });
-}
-export function asGroup(perms: readonly Perm[]): FiniteGroup {
-  const gens: Perm[] = [];
-  let G = fromPerms([identity(perms[0].length)])!;
-  for (const p of perms) if (!G.perms!.some((q) => q.join() === p.join())) { gens.push(p); G = fromPerms(gens)!; if (G.n === perms.length) break; }
-  return G;
 }

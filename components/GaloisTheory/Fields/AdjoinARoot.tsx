@@ -11,7 +11,7 @@ const UNIT: Record<string, Num> = { '2': [3, 2], '3': [2, 1], '5': [9, 4], '6': 
 const FIRST: Record<string, [Num, Num]> = { '2': [[1, 1], [3, -1]], '3': [[2, 1], [1, -1]], '5': [[1, 1], [3, -1]], '6': [[1, 1], [3, -1]], '-1': [[2, 1], [1, 2]] };
 const REACH = 8.5;
 const name = (d: string) => (d === '-1' ? 'i' : `√${d}`);
-export function showNum(a: Rat | number, b: Rat | number, root: string): string {
+function showNum(a: Rat | number, b: Rat | number, root: string): string {
   const [x, y] = [typeof a === 'number' ? rat(a) : a, typeof b === 'number' ? rat(b) : b];
   const minus = y.n < BigInt(0);
   const size = showR(minus ? { n: -y.n, d: y.d } : y);

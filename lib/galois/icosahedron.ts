@@ -4,7 +4,7 @@ import { abs, add, cx, div, mul, polar, powInt, scale, sub, type Complex } from 
 /** A point of the sphere as a pair (x, y) standing for x/y, of length 1. */
 export type Pair = readonly [Complex, Complex];
 export type Vec3 = [number, number, number];
-export const unitPair = ([x, y]: Pair): Pair => { const n = Math.hypot(x.re, x.im, y.re, y.im); return [scale(x, 1 / n), scale(y, 1 / n)]; };
+const unitPair = ([x, y]: Pair): Pair => { const n = Math.hypot(x.re, x.im, y.re, y.im); return [scale(x, 1 / n), scale(y, 1 / n)]; };
 const form = (terms: readonly (readonly [number, number, number])[]) => ([x, y]: Pair): Complex => terms.reduce((s, [c, i, j]) => add(s, scale(mul(powInt(x, i), powInt(y, j)), c)), cx(0));
 /** Zero at the 12 corners, the 20 face centres and the 30 edge centres. T² + H³ = 1728 f⁵. */
 export const corners = form([[1, 11, 1], [11, 6, 6], [-1, 1, 11]]);

@@ -29,7 +29,7 @@ export function cardano(p: number, q: number): CubicWork {
 }
 export interface QuarticWork { a: number; b: number; c: number; /** ab + cd, ac + bd, ad + bc for the shifted roots, up to order. */ pairs: Complex[]; halves: Complex[]; roots: Complex[] }
 /** The complex cube-root formula for a cubic with complex coefficients, x³ + px + q. */
-export function cubicC(p: Complex, q: Complex): Complex[] {
+function cubicC(p: Complex, q: Complex): Complex[] {
   const h = scale(q, -0.5);
   const d = sqrt(add(mul(h, h), powInt(scale(p, 1 / 3), 3)));
   const [a, b] = [add(h, d), sub(h, d)];

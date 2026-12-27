@@ -21,7 +21,7 @@ export const isZero = (a: Rat) => a.n === Z0;
 export const same = (a: Rat, b: Rat) => a.n === b.n && a.d === b.d;
 export const addR = (a: Rat, b: Rat): Rat => (isZero(a) ? b : isZero(b) ? a : rat(a.n * b.d + b.n * a.d, a.d * b.d));
 export const negR = (a: Rat): Rat => ({ n: -a.n, d: a.d });
-export const subR = (a: Rat, b: Rat): Rat => addR(a, negR(b));
+const subR = (a: Rat, b: Rat): Rat => addR(a, negR(b));
 export const mulR = (a: Rat, b: Rat): Rat => (isZero(a) || isZero(b) ? R0 : rat(a.n * b.n, a.d * b.d));
 export const divR = (a: Rat, b: Rat): Rat => rat(a.n * b.d, a.d * b.n);
 /** The nearest ordinary number, also for very long numerators and denominators. */
@@ -31,7 +31,7 @@ export function num(a: Rat): number {
   return Number(a.n >> BigInt(cut)) / Number(a.d >> BigInt(cut));
 }
 export const showR = (a: Rat): string => `${a.n < Z0 ? '−' : ''}${absB(a.n)}${a.d === Z1 ? '' : `/${a.d}`}`;
-export function readR(text: string): Rat | null {
+function readR(text: string): Rat | null {
   const m = /^\s*([-−+]?)\s*(\d{1,30})(?:\s*\/\s*(\d{1,30})|\.(\d{1,20}))?\s*$/.exec(text);
   if (!m || (m[3] && /^0+$/.test(m[3]))) return null;
   const v = m[4] ? rat(BigInt(m[2] + m[4]), BigInt(10) ** BigInt(m[4].length)) : rat(BigInt(m[2]), BigInt(m[3] ?? 1));
@@ -46,9 +46,9 @@ export function trim(p: readonly Rat[]): Rat[] {
   return p.slice(0, n);
 }
 export const deg = (p: Poly) => p.length - 1;
-export const addP = (a: Poly, b: Poly): Rat[] => trim(Array.from({ length: Math.max(a.length, b.length) }, (_, i) => addR(a[i] ?? R0, b[i] ?? R0)));
-export const scaleP = (a: Poly, k: Rat): Rat[] => trim(a.map((c) => mulR(c, k)));
-export const subP = (a: Poly, b: Poly): Rat[] => addP(a, b.map(negR));
+const addP = (a: Poly, b: Poly): Rat[] => trim(Array.from({ length: Math.max(a.length, b.length) }, (_, i) => addR(a[i] ?? R0, b[i] ?? R0)));
+const scaleP = (a: Poly, k: Rat): Rat[] => trim(a.map((c) => mulR(c, k)));
+const subP = (a: Poly, b: Poly): Rat[] => addP(a, b.map(negR));
 export function mulP(a: Poly, b: Poly): Rat[] {
   if (!a.length || !b.length) return [];
   const out = new Array<Rat>(a.length + b.length - 1).fill(R0);
@@ -76,7 +76,7 @@ export const evalP = (p: Poly, x: Rat): Rat => p.reduceRight((s, c) => addR(mulR
 export const eqP = (a: Poly, b: Poly) => a.length === b.length && a.every((c, i) => same(c, b[i]));
 
 /** Determinant of a matrix of fractions. */
-export function det(m: readonly (readonly Rat[])[]): Rat {
+function det(m: readonly (readonly Rat[])[]): Rat {
   const a = m.map((r) => r.slice());
   let out = R1;
   for (let k = 0; k < a.length; k++) {
