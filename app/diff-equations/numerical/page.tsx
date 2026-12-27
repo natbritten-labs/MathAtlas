@@ -26,7 +26,7 @@ export default function NumericalPage() {
         </Prose>
         <Formula>Euler: &nbsp; y<sub>n+1</sub> = y<sub>n</sub> + h f(t<sub>n</sub>, y<sub>n</sub>)</Formula>
         <Fact name="Order of a method">
-          Let f have continuous derivatives of every order, and let the solution exist on the whole interval [0, T]. Then the error at time T is at most a constant times h for Euler’s method, h² for the midpoint method and h⁴ for the classical Runge–Kutta method, for all small enough steps h. The constant depends on f and T, and it can be huge.
+          Let f have continuous derivatives of every order, and let the solution exist on the whole interval [0, T]. Then the error at time T is at most a constant times h for Euler’s method, h² for the midpoint method and h<sup>4</sup> for the classical Runge–Kutta method, for all small enough steps h. The constant depends on f and T, and it can be huge.
         </Fact>
         <Prose>
           A solver can also judge itself. The pair of John Dormand and Peter Prince (1980) computes two answers of different order from the same questions. Their difference tells how long the next step may be. Most scientific software has such a pair as its first choice.

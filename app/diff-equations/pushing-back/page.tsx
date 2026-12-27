@@ -41,7 +41,7 @@ export default function PushingBackPage() {
           A second mass on a spring can take over the swing of the first. Tuned well, a ball with one per cent of the mass does the work of a great deal of damping. In Taipei 101 a steel ball of 660 tonnes hangs between the 87th and the 92nd floor. In typhoon Soudelor, in August 2015, it swung a full metre from its place.
         </Prose>
         <Fact name="Den Hartog’s setting">
-          Take a mass without damping, pushed by a force of steady rhythm, with a damper of mass ratio μ. If the damper’s rhythm is 1/(1 + μ) times that of the mass, then for every strength of its damping the response passes through two points of equal height, √(1 + 2/μ) times the still response. A damping share of √(3μ / 8(1 + μ)) puts the two peaks close to those points.
+          Take a mass without damping, pushed by a force of steady rhythm, with a damper of mass ratio μ. If the damper’s rhythm is 1/(1 + μ) times that of the mass, then for every strength of its damping the response passes through two points of equal height, √(1 + 2/μ) times the still response. A damping share of √(3μ/(8(1 + μ))) puts the two peaks close to those points.
         </Fact>
         <Prose>
           Jacob den Hartog and John Ormondroyd worked out the theory in 1928. Look at what it does: it does not aim for the smallest sway at one rhythm, but for the smallest worst case.
@@ -54,7 +54,7 @@ export default function PushingBackPage() {
         </Prose>
         <Formula>m x″ + (c − N·c<sub>p</sub>) x′ + k x = 0: &nbsp; the sway grows once N &gt; c / c<sub>p</sub></Formula>
         <Prose>
-          So there is a limit, not a gradual effect. In one of the tests the bridge was quiet with 164 people on it, and the next few set it swaying. For a long time the story was that the crowd fell into step first. In 2021 Igor Belykh and colleagues argued the other way round: single walkers keeping their balance are enough to start the sway, and walking in step comes afterwards, if at all. The repair added dampers, and the bridge has been still since 2002.
+          So there is a limit, not a gradual effect. In one of the tests people were added a few at a time. With 156 of them walking no sway could be seen, and with ten more it began within seconds. For a long time the story was that the crowd fell into step first. In 2021 Igor Belykh and colleagues argued the other way round: single walkers keeping their balance are enough to start the sway, and walking in step comes afterwards, if at all. The repair added dampers, and the bridge has been still since 2002.
         </Prose>
       </Part>
 

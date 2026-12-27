@@ -26,7 +26,7 @@ export default function TheLawOfChangePage() {
         </Prose>
         <Formula>x′ = f(x, y), &nbsp; y′ = g(x, y), &nbsp; with x(0) and y(0) given</Formula>
         <Prose>
-          The dash means “rate of change in time”. Isaac Newton thought the idea so valuable that he hid it in a coded message in a letter to Leibniz in 1676. In Vladimir Arnold’s free translation it reads: “It is useful to solve differential equations.” This module is about laws with time alone. When a quantity also spreads out in space, as heat and waves do, the laws become <ModuleLink href="/partial-differential-equations">partial differential equations</ModuleLink>.
+          The dash means “rate of change in time”. Isaac Newton thought the idea so valuable that he hid it in a coded message in a letter meant for Leibniz in 1676. In Vladimir Arnold’s free translation it reads: “It is useful to solve differential equations.” This module is about laws with time alone. When a quantity also spreads out in space, as heat and waves do, the laws become <ModuleLink href="/partial-differential-equations">partial differential equations</ModuleLink>.
         </Prose>
         <Fact name="One law, one future">
           Suppose f and g have continuous partial derivatives. Then through every starting point runs exactly one solution, for some stretch of time at least. In particular, two different paths can never cross.
@@ -42,7 +42,7 @@ export default function TheLawOfChangePage() {
         </Prose>
         <Formula>v′ = g (1 − v²/V²), &nbsp; v(0) = 0 &nbsp; gives &nbsp; v(t) = V tanh(g t / V)</Formula>
         <Prose>
-          The speed V is a point of rest of the law, and it draws every other speed towards it. Opening the canopy does not push the diver to a new speed. It changes V from about 55 to about 5 metres a second, and the same law does the rest.
+          The speed V is a point of rest of the law, and it draws every other speed towards it. Opening the canopy does not push the diver to a new speed. It changes V from about 55 to between 5 and 6 metres a second, and the same law does the rest.
         </Prose>
       </Part>
 

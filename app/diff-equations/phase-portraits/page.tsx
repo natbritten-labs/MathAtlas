@@ -39,7 +39,7 @@ export default function PhasePortraitsPage() {
         <Prose>
           Each gene makes a protein that blocks the other gene. If one has the upper hand, it keeps the other down, and so keeps its own advantage. That makes two lasting states, and a cell can be flipped between them. It is a memory of one bit in a living thing.
         </Prose>
-        <Formula>x′ = a/(1 + yⁿ) − x, &nbsp; y′ = a/(1 + xⁿ) − y</Formula>
+        <Formula>x′ = a/(1 + y<sup>n</sup>) − x, &nbsp; y′ = a/(1 + x<sup>n</sup>) − y</Formula>
         <Fact name="Sharpness is needed">
           For n = 1 and every a &gt; 0 this law has exactly one point of rest with x, y &gt; 0, and it draws in all paths there. For n = 2 there are two lasting states exactly if a &gt; 2.
         </Fact>
@@ -57,7 +57,7 @@ export default function PhasePortraitsPage() {
           Let x′ = f(x, y), y′ = g(x, y) with polynomials f and g whose largest degree is d. On Poincaré’s disc, after multiplying the speed by the positive factor (1 + x² + y²)<sup>−(d−1)/2</sup>, the law extends smoothly to the rim, and the rim is made of whole paths. If (cos θ, sin θ) is at rest there, so is the opposite point.
         </Fact>
         <Prose>
-          On this map one can ask how many loops a polynomial law can have altogether, without worrying about anything hiding far away. That question is still being fought over. It is told in <Link href="/diff-equations/nonlinear" className={LINK}>Living Systems and Limit Cycles</Link>.
+          On this map one can ask how many loops a polynomial law can have altogether, without worrying about anything hiding far away. That is part of a problem that David Hilbert posed in 1900. It is told in <Link href="/diff-equations/nonlinear" className={LINK}>Living Systems and Limit Cycles</Link>.
         </Prose>
       </Part>
 

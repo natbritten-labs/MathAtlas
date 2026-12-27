@@ -59,7 +59,7 @@ export default function WhenTheFutureForksPage() {
         </Prose>
         <Formula>y′ = y<sup>p</sup>, &nbsp; y(0) = y<sub>0</sub> &gt; 0, &nbsp; p &gt; 1: &nbsp; infinity at time y<sub>0</sub><sup>1−p</sup> / (p − 1)</Formula>
         <Prose>
-          In 1960 three scientists in Illinois fitted such a law to the numbers of mankind and found that they would become infinite on Friday, 13 November 2026. The paper was half a joke and wholly a warning about extrapolation. Whether a law blows up can also be the deepest question about it. For the <ModuleLink href="/navier-stokes/burgers-and-blow-up">equations of fluids</ModuleLink> in three dimensions, it is one of the great problems.
+          In 1960 three scientists in Illinois fitted such a law to the numbers of mankind and found that they would become infinite on Friday, 13 November 2026. The date has passed. A formula can fit the past well and still say nothing true about the day on which it breaks down. Whether a law blows up can also be the deepest question about it. For the <ModuleLink href="/navier-stokes/burgers-and-blow-up">equations of fluids</ModuleLink> in three dimensions, it is one of the great problems.
         </Prose>
         <Fact kind="Fact" name="How a solution can end">
           Let f be continuous and Lipschitz in y near every point, for all t and y. If the solution of y′ = f(t, y) cannot be continued beyond a finite time T, then |y(t)| grows beyond every bound as t approaches T.

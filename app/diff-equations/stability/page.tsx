@@ -57,7 +57,7 @@ export default function StabilityPage() {
           Let k &gt; 0 and τ &gt; 0. Every solution of e′(t) = −k e(t − τ) tends to 0 exactly if kτ &lt; π/2. If kτ &gt; 1/e, every solution swings for ever through zero. If kτ ≤ 1/e, there are solutions that do not swing.
         </Fact>
         <Prose>
-          To know the future here, one number is not enough. You need the error at every moment of the last τ seconds, because all that water is still in the pipe. Delays of this kind make stocks swing in <ModuleLink href="/cycles-and-chaos/the-beer-game">supply chains</ModuleLink>, and they are why drivers in dense traffic brake in waves.
+          To know the future here, one number is not enough. You need the error at every moment of the last τ seconds, because all that water is still in the pipe. Delays of this kind make stocks swing in <ModuleLink href="/cycles-and-chaos/the-beer-game">supply chains</ModuleLink>, and they are one reason why drivers in dense traffic brake in waves.
         </Prose>
         <Drawer title="Where π/2 comes from">
           <p>Try e(t) = e<sup>st</sup>. This solves the equation if s = −k e<sup>−sτ</sup>. For no delay s is −k. As the delay grows, roots s wander over the complex plane, and stability is lost when a pair of them reaches the imaginary axis.</p>

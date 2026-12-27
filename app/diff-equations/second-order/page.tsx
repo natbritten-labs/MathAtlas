@@ -38,7 +38,7 @@ export default function SecondOrderPage() {
           In a car the road pushes. The wheel follows it almost exactly, and the body follows the wheel through a spring and a damper. This makes two equations of second order that act on each other. Without the damper every bump would set off a swing that lasts for blocks. With too strong a damper you would feel each pebble.
         </Prose>
         <Fact kind="Rule" name="What a spring lets through">
-          Let a body on a spring and a damper follow a base that moves as a sine wave, and let ω<sub>0</sub> = √(k/m). Once the start has faded, slow movements with ω much smaller than ω<sub>0</sub> are followed almost fully. For ω &gt; √2 ω<sub>0</sub> the body moves less than the base, whatever the damper. Between them it can move more.
+          Let a body on a spring and a damper follow a base that moves as a sine wave, and let ω<sub>0</sub> = √(k/m). Once the start has faded, slow movements with ω much smaller than ω<sub>0</sub> are followed almost fully. For ω &gt; √2 ω<sub>0</sub> the body moves less than the base, whatever the damper. For every ω between 0 and √2 ω<sub>0</sub> it moves more, and most of all near ω<sub>0</sub> if the damper is weak.
         </Fact>
         <Prose>
           The same calculation protects cameras, laboratory tables and whole buildings. What happens when the pushes come at just the wrong pace is shown in <Link href="/diff-equations/pushing-back" className={LINK}>Resonance</Link>.

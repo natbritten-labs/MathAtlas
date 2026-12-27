@@ -26,7 +26,7 @@ export default function ApplicationsPage() {
         </Prose>
         <Formula>S′ = −βSI, &nbsp; I′ = βSI − γI, &nbsp; R′ = γI, &nbsp; R<sub>0</sub> = β/γ</Formula>
         <Fact name="Threshold and final size">
-          Let S, I and R be shares of the population, with constant β, γ &gt; 0. I grows exactly as long as R<sub>0</sub>S &gt; 1. In an outbreak that starts with S close to 1 and very few cases, the share S<sub>∞</sub> that is never infected solves ln S<sub>∞</sub> = −R<sub>0</sub>(1 − S<sub>∞</sub>). It is always above 0.
+          Let S, I and R be shares of the population, with constant β, γ &gt; 0. I grows exactly as long as R<sub>0</sub>S &gt; 1. Let R<sub>0</sub> &gt; 1, and let an outbreak start with S close to 1 and very few cases. The share S<sub>∞</sub> that is never infected is then close to the solution below 1 of ln S<sub>∞</sub> = −R<sub>0</sub>(1 − S<sub>∞</sub>). It is always above 0.
         </Fact>
         <Prose>
           Growth stops once a share of 1 − 1/R<sub>0</sub> is immune. But an epidemic without brakes runs past that point, because so many are infectious at that moment. This is why a brake can lower the final number as well as the peak, and why its timing matters. A brake that is hard and early only postpones the wave unless a vaccine arrives meanwhile.
