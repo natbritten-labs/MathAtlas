@@ -60,7 +60,7 @@ export function turnAbout(axis: Vec3, angle: number): Turn {
 export const turnPoint = (turn: Turn, point: Vec3): Vec3 => hopfMap(applyTurn(turn, lift(point)));
 
 /** Stereographic projection from (0, 0, 0, 1) into ordinary space */
-export const project = ([a, b, c, d]: Pair): Vec3 => [a / (1 - d), b / (1 - d), c / (1 - d)];
+const project = ([a, b, c, d]: Pair): Vec3 => [a / (1 - d), b / (1 - d), c / (1 - d)];
 
 /** The circle over a point, seen in ordinary space */
 export function circleOver(point: Vec3, count: number, turn: Turn = STILL): Vec3[] {
@@ -105,8 +105,8 @@ export interface Fibre {
 }
 
 /** The two points that open the room */
-export const FIRST = onSphere(0.12, -0.9);
-export const SECOND = onSphere(0.12, 1.1);
+const FIRST = onSphere(0.12, -0.9);
+const SECOND = onSphere(0.12, 1.1);
 
 /**
  * The circles that fill the room, in the order they appear: one, a second, the ring through both (whose

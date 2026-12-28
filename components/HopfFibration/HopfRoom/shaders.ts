@@ -47,9 +47,10 @@ export const THREAD_VERTEX = /* glsl */ `
     vec4 n2 = vec4(-n1.y, n1.x, -n1.w, n1.z);
     vec4 side = cos(position.y) * n1 + sin(position.y) * n2;
     float tip = 1.0 - smoothstep(0.42, 0.5, abs(position.x - 0.5)) * (1.0 - smoothstep(0.9, 1.0, grown));
-    // Far out, a thread tapers away to nothing
-    float out0 = length(q.xyz) / max(1.0 - q.w, 0.004);
-    float r = aState.y * (1.0 - 0.92 * smoothstep(uReach * 0.42, uReach, out0)) * tip * step(0.0005, grown);
+    // Far out, a thread tapers away to nothing. It has to reach zero: the thread through infinity would
+    // otherwise be drawn as a tube wide enough to swallow the camera.
+    float out0 = sqrt((1.0 + q.w) / max(1.0 - q.w, 0.004)); // its distance from the middle, safe at infinity
+    float r = aState.y * (1.0 - smoothstep(uReach * 0.42, uReach * 1.05, out0)) * tip * step(0.0005, grown);
     vec4 p4 = cos(r) * q + sin(r) * side;
     vec4 out4 = cos(r) * side - sin(r) * q;
     float depth = max(1.0 - p4.w, 0.004);
