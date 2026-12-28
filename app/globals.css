@@ -350,3 +350,11 @@
     @apply font-sans;
   }
 }
+/* A full-screen room keeps the floating search button out of the picture, but not out of reach of the keyboard */
+[data-search-link] {
+  transition: opacity 0.4s;
+}
+html[data-in-room] [data-search-link]:not(:focus-visible) {
+  opacity: 0;
+  pointer-events: none;
+}

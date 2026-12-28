@@ -6,6 +6,7 @@ import {
   getTotalHopfFibrationDemos,
 } from '@/lib/hopf-fibration-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { HopfRoom } from '@/components/HopfFibration/HopfRoom/HopfRoom';
 import { HopfFibrationIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
@@ -36,6 +37,7 @@ export default function HopfFibrationOverview() {
       accentColor="purple"
       icon={<HopfFibrationIcon size={64} />}
       pages={HOPF_FIBRATION_PAGES}
+      room={<HopfRoom />}
     >
       <p className="text-lg text-foreground/80">
         {metadata.description}
