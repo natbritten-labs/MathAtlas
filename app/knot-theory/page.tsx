@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ModuleLink } from '@/components/shared/ModuleLink';
+import { KnotRoom } from '@/components/KnotTheory/Room/KnotRoom';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { KnotTheoryIcon } from '@/components/shared/ModuleIcons';
 import { KNOT_THEORY_PAGES } from '@/lib/knot-theory-config';
@@ -51,7 +52,7 @@ export const metadata: Metadata = {
 
 export default function KnotTheoryOverview() {
   return (
-    <ModuleOverviewLayout name="Knot Theory" route="/knot-theory" accentColor="cyan" icon={<KnotTheoryIcon size={64} />} pages={KNOT_THEORY_PAGES}>
+    <ModuleOverviewLayout name="Knot Theory" route="/knot-theory" accentColor="cyan" icon={<KnotTheoryIcon size={64} />} pages={KNOT_THEORY_PAGES} room={<KnotRoom />}>
       <p className="text-lg text-foreground/80">
         Tie a knot in a piece of string and glue the ends together. However you push and pull it, you cannot undo it without cutting. Knot theory asks how to
         tell one such loop from another, and the answers run from Gauss’s notebooks and Kelvin’s vortex atoms to Jones’s polynomial, Witten’s quantum field theory
