@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ModuleLink } from '@/components/shared/ModuleLink';
+import { BlackHoleRoom } from '@/components/BlackHoles/Room/BlackHoleRoom';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { BlackHolesIcon } from '@/components/shared/ModuleIcons';
 import { BLACK_HOLES_PAGES } from '@/lib/black-holes-config';
@@ -81,6 +82,7 @@ export default function BlackHolesOverview() {
       accentColor="teal"
       icon={<BlackHolesIcon size={64} />}
       pages={BLACK_HOLES_PAGES}
+      room={<BlackHoleRoom />}
     >
       <p className="text-lg text-foreground/80">
         A black hole is a region of spacetime that nothing, not even light, can leave. John Michell imagined one in 1783 with nothing but Newton’s gravity; Karl
