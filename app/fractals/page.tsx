@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ModuleLink } from '@/components/shared/ModuleLink';
+import { FractalsRoom } from '@/components/Fractals/Room/FractalsRoom';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { FractalsIcon } from '@/components/shared/ModuleIcons';
 import { FRACTALS_PAGES } from '@/lib/fractals-config';
@@ -58,6 +59,7 @@ export default function FractalsOverview() {
       accentColor="teal"
       icon={<FractalsIcon size={64} />}
       pages={FRACTALS_PAGES}
+      room={<FractalsRoom />}
     >
       <p className="text-lg text-foreground/80">
         Magnify a circle and it turns into a straight line. Magnify a coastline, a fern or the edge of the Mandelbrot set and it stays rough. Shapes like these come from short rules used again and again, and so does chaos:

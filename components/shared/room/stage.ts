@@ -9,7 +9,8 @@ import { FINISH } from './finish';
 
 /** What a full-screen room can be asked to do. Places are CSS pixels from its top left corner. */
 export interface Room {
-  drag(dx: number, dy: number): void;
+  /** The finger moved by (dx, dy) and is now at `at`, which the keyboard leaves out */
+  drag(dx: number, dy: number, at?: { x: number; y: number }): void;
   tap(x: number, y: number): void;
   hover?(at: { x: number; y: number } | null): void;
   dispose(): void;
@@ -18,9 +19,11 @@ export interface Room {
 export interface RoomOptions {
   /** The visitor prefers reduced motion: show the finished picture, and let nothing move by itself */
   calm: boolean;
+  /** Put a line of words under the title, until the next tap */
+  say(line: string): void;
 }
 
-export interface StageOptions extends RoomOptions {
+export interface StageOptions extends Pick<RoomOptions, 'calm'> {
   bloom: { strength: number; radius: number; threshold: number };
   /** Drawing buffer pixels per CSS pixel: never more than `max`, and never less than `min` on a slow device */
   sharpness: { max: number; min: number };
