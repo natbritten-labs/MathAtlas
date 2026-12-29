@@ -5,6 +5,7 @@ import {
   HYPERBOLIC_GEOMETRY_PAGES,
   getTotalHyperbolicGeometryDemos,
 } from '@/lib/hyperbolic-geometry-config';
+import { HyperbolicRoom } from '@/components/HyperbolicGeometry/Room/HyperbolicRoom';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { HyperbolicGeometryIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
@@ -36,6 +37,7 @@ export default function HyperbolicGeometryOverview() {
       accentColor="indigo"
       icon={<HyperbolicGeometryIcon size={64} />}
       pages={HYPERBOLIC_GEOMETRY_PAGES}
+      room={<HyperbolicRoom />}
     >
       <p className="text-lg text-foreground/80">
         {metadata.description}

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ModuleLink } from '@/components/shared/ModuleLink';
+import { ChaosRoom } from '@/components/Chaos/Room/ChaosRoom';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { ChaosIcon } from '@/components/shared/ModuleIcons';
 import { CHAOS_PAGES } from '@/lib/chaos-config';
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
 
 export default function ChaosOverview() {
   return (
-    <ModuleOverviewLayout name="Chaos" route="/chaos" accentColor="fuchsia" icon={<ChaosIcon size={64} />} pages={CHAOS_PAGES}>
+    <ModuleOverviewLayout name="Chaos" route="/chaos" accentColor="fuchsia" icon={<ChaosIcon size={64} />} pages={CHAOS_PAGES} room={<ChaosRoom />}>
       <p className="text-lg text-foreground/80">
         If the rules are exact, why can’t we say what will happen? A pendulum with one more joint, a few planets, a pan of
         water or a day’s weather all follow known laws, and all of them get away from us. Here you can see how that comes

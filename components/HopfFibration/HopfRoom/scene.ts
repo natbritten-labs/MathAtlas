@@ -4,12 +4,13 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { createRenderer, removeFallback } from '@/components/shared/webglRenderer';
+import { FINISH } from '@/components/shared/room/finish';
 import { disposeObject3D } from '@/components/shared/disposeThree';
 import {
   colourOf, compose, fillSpace, lift, onSphere, STILL, turnAbout, turnPoint, undo, type Fibre, type Turn, type Vec3,
 } from '@/lib/hopf-fibration/room';
 import {
-  BALL_FRAGMENT, BALL_VERTEX, BEAD_FRAGMENT, BEAD_VERTEX, FINISH, THREAD_FRAGMENT, THREAD_VERTEX,
+  BALL_FRAGMENT, BALL_VERTEX, BEAD_FRAGMENT, BEAD_VERTEX, THREAD_FRAGMENT, THREAD_VERTEX,
 } from './shaders';
 
 const FIELD = 24;
