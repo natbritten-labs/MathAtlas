@@ -23,6 +23,7 @@ export function RoomFrame({ title, opening, replies, label, load }: RoomFramePro
   const press = useRef<{ x: number; y: number; moved: number } | null>(null);
   const [line, setLine] = useState(-1);
   const [taps, setTaps] = useState(0);
+  const [told, setTold] = useState<string | null>(null);
 
   useEffect(() => {
     let gone = false;
@@ -30,7 +31,7 @@ export function RoomFrame({ title, opening, replies, label, load }: RoomFramePro
     const timers: number[] = [];
     load().then((create) => {
       if (gone || !stage.current) return;
-      room.current = create(stage.current, { calm });
+      room.current = create(stage.current, { calm, say: setTold });
       if (!room.current) return;
       if (calm) setLine(opening.length - 1);
       else opening.forEach(([at], i) => timers.push(window.setTimeout(() => setLine(i), at * 1000)));
@@ -49,10 +50,11 @@ export function RoomFrame({ title, opening, replies, label, load }: RoomFramePro
   };
   const tap = (x: number, y: number) => {
     if (!room.current) return;
+    setTold(null);
     room.current.tap(x, y);
     setTaps((n) => n + 1);
   };
-  const said = taps ? replies[Math.min(taps, replies.length) - 1] : (opening[line]?.[1] ?? '');
+  const said = told ?? (taps ? replies[Math.min(taps, replies.length) - 1] : (opening[line]?.[1] ?? ''));
 
   return (
     <div className="relative h-svh min-h-[540px] w-full overflow-hidden bg-[#04050c] text-white select-none">
@@ -74,7 +76,7 @@ export function RoomFrame({ title, opening, replies, label, load }: RoomFramePro
           p.x = e.clientX;
           p.y = e.clientY;
           // A finger moving up or down scrolls the page
-          if (p.moved > 5) { room.current?.hover?.(null); room.current?.drag(dx, e.pointerType === 'touch' ? 0 : dy); }
+          if (p.moved > 5) { room.current?.hover?.(null); room.current?.drag(dx, e.pointerType === 'touch' ? 0 : dy, local(e)); }
         }}
         onPointerUp={(e) => {
           const at = local(e);
@@ -94,7 +96,7 @@ export function RoomFrame({ title, opening, replies, label, load }: RoomFramePro
       />
       {/* Quiet for the words */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[34svh] bg-gradient-to-b from-[#04050c]/85 via-[#04050c]/45 to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 top-[max(4.25rem,7.5svh)] px-6 text-center font-[Georgia,serif]">
+      <div className="pointer-events-none absolute inset-x-0 top-[max(4.25rem,7.5svh)] px-6 text-center font-[Georgia,serif] [text-shadow:0_1px_14px_rgb(4_5_12/0.9)]">
         <h1 className="text-3xl italic tracking-tight text-white/95 sm:text-5xl">{title}</h1>
         <p key={said} aria-live="polite" className="animate-fade-in mx-auto mt-3 min-h-7 max-w-2xl text-base text-balance text-white/70 sm:text-xl">{said}</p>
       </div>
