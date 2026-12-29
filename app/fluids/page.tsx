@@ -5,6 +5,7 @@ import {
   FLUIDS_PAGES,
   getTotalFluidDemos,
 } from '@/lib/fluids-config';
+import { FluidsRoom } from '@/components/Fluids/Room/FluidsRoom';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { FluidDynamicsIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
@@ -26,6 +27,7 @@ export default function FluidsOverview() {
       accentColor="blue"
       icon={<FluidDynamicsIcon size={64} />}
       pages={FLUIDS_PAGES}
+      room={<FluidsRoom />}
     >
       <p className="text-lg text-foreground/80">
         {metadata.description}
