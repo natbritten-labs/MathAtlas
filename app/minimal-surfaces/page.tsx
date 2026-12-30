@@ -5,6 +5,7 @@ import {
   getTotalMinimalSurfacesDemos,
 } from '@/lib/minimal-surfaces-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { MinimalSurfacesRoom } from '@/components/MinimalSurfaces/Room/MinimalSurfacesRoom';
 import { MinimalSurfacesIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
@@ -38,6 +39,7 @@ export default function MinimalSurfacesOverview() {
       accentColor="cyan"
       icon={<MinimalSurfacesIcon size={64} />}
       pages={MINIMAL_SURFACES_PAGES}
+      room={<MinimalSurfacesRoom />}
     >
       <p className="text-lg text-foreground/80">
         {metadata.description}
