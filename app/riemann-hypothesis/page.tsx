@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { RIEMANN_PAGES, getTotalRiemannDemos } from '@/lib/riemann-hypothesis-config';
+import { RiemannRoom } from '@/components/Riemann/Room/RiemannRoom';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { RiemannIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
@@ -46,6 +47,7 @@ export default function RiemannHypothesisOverview() {
       accentColor="fuchsia"
       icon={<RiemannIcon size={64} />}
       pages={RIEMANN_PAGES}
+      room={<RiemannRoom />}
     >
       <p className="text-lg text-foreground/80">
         {metadata.description}
