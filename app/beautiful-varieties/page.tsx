@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { VarietiesRoom } from '@/components/BeautifulVarieties/Room/VarietiesRoom';
 import {
   BEAUTIFUL_VARIETIES_PAGES,
   getTotalBeautifulVarietiesDemos,
@@ -41,6 +42,7 @@ export default function BeautifulVarietiesOverview() {
       accentColor="fuchsia"
       icon={<BeautifulVarietiesIcon size={64} />}
       pages={BEAUTIFUL_VARIETIES_PAGES}
+      room={<VarietiesRoom />}
     >
       <p className="text-lg text-foreground/80">
         A gallery of the most beautiful objects in algebraic geometry —{' '}
