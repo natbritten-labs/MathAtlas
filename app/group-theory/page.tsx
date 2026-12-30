@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ModuleLink } from '@/components/shared/ModuleLink';
+import { GroupRoom } from '@/components/GroupTheory/Room/GroupRoom';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { GroupTheoryIcon } from '@/components/shared/ModuleIcons';
 import { GROUP_THEORY_PAGES } from '@/lib/group-theory-config';
@@ -55,7 +56,7 @@ export const metadata: Metadata = {
 
 export default function GroupTheoryOverview() {
   return (
-    <ModuleOverviewLayout name="Group Theory" route="/group-theory" accentColor="teal" icon={<GroupTheoryIcon size={64} />} pages={GROUP_THEORY_PAGES}>
+    <ModuleOverviewLayout name="Group Theory" route="/group-theory" accentColor="teal" icon={<GroupTheoryIcon size={64} />} pages={GROUP_THEORY_PAGES} room={<GroupRoom />}>
       <p className="text-lg text-foreground/80">
         A cube can be turned onto itself in twenty-four ways. Those turns can be combined, undone and compared with each other, and with the shuffles of a pack of cards, long after the cube has been put away. Group theory is the study of what they have in common. Here it is something to handle, across{' '}
         <strong>{demoCount(getModule('group-theory'))} interactive demonstrations</strong> that compute real groups as you go. Choose some moves and pull the diagram they make about in space. Drag the cosets of a table together and see a smaller group appear, or fail to. Scramble a cube puzzle and have
