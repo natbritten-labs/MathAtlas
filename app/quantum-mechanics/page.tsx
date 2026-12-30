@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { ModuleLink } from '@/components/shared/ModuleLink';
+import { QuantumRoom } from '@/components/QuantumMechanics/Room/QuantumRoom';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { QuantumMechanicsIcon } from '@/components/shared/ModuleIcons';
 import { QUANTUM_MECHANICS_PAGES } from '@/lib/quantum-mechanics-config';
@@ -49,6 +50,7 @@ export default function QuantumMechanicsOverview() {
       accentColor="emerald"
       icon={<QuantumMechanicsIcon size={64} />}
       pages={QUANTUM_MECHANICS_PAGES}
+      room={<QuantumRoom />}
     >
       <p className="text-lg text-foreground/80">
         Everything around you is held up by electrons, and electrons are described by waves. One equation, written down by Erwin Schrödinger in 1926, says how those waves move. From it follow the sizes of atoms, the colours of neon and
