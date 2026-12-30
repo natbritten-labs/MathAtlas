@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { ElectromagnetismIcon } from '@/components/shared/ModuleIcons';
+import { ElectromagnetismRoom } from '@/components/Electromagnetism/Room/ElectromagnetismRoom';
 import { ELECTROMAGNETISM_PAGES } from '@/lib/electromagnetism-config';
 import { demoCount, getModule } from '@/lib/modules';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
@@ -52,6 +53,7 @@ export default function ElectromagnetismOverview() {
       accentColor="purple"
       icon={<ElectromagnetismIcon size={64} />}
       pages={ELECTROMAGNETISM_PAGES}
+      room={<ElectromagnetismRoom />}
     >
       <p className="text-lg text-foreground/80">
         How do charges that never touch push one another? The answer is a field that fills the space between them, and it has a life of its own: it carries energy, it takes time to change, and shaken hard enough it breaks away and travels off as light. This module follows that field from rubbed amber to radio, through{' '}
