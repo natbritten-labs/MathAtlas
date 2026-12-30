@@ -33,17 +33,17 @@ describe('getAudioPath', () => {
     );
   });
 
-  it('falls back to ElevenLabs audio for other lessons', async () => {
+  it('uses the voice model for other lessons', async () => {
     vi.stubEnv('NEXT_PUBLIC_BLOB_URL', 'https://blob.example');
     const getAudioPath = await loadGetAudioPath(manifest);
-    expect(getAudioPath('/schemes', 'the-spectrum')).toBe('https://blob.example/audio/schemes/the-spectrum.mp3');
+    expect(getAudioPath('/schemes', 'the-spectrum')).toBe('https://blob.example/audio/nat-voice-1/schemes/the-spectrum.mp3');
   });
 
   it('serves local paths without a Blob URL', async () => {
     vi.stubEnv('NEXT_PUBLIC_BLOB_URL', '');
     const getAudioPath = await loadGetAudioPath(manifest);
     expect(getAudioPath('schemes', 'affine-schemes')).toBe('/audio/recorded/schemes/affine-schemes.0123456789ab.mp3');
-    expect(getAudioPath('home', 'intro')).toBe('/audio/home/intro.mp3');
+    expect(getAudioPath('home', 'intro')).toBe('/audio/nat-voice-1/home/intro.mp3');
   });
 });
 

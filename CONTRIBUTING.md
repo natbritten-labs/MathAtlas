@@ -47,15 +47,15 @@ These rules keep the site feeling like one place rather than many.
 
 ## Narration
 
-Every lesson has a narration script in `narrations/<module>/<lesson-slug>.txt`. It is both what the listener hears and the transcript on the page. Nat is gradually recording every lesson; until a lesson is recorded, its audio is synthesized.
+Every lesson has a narration script in `narrations/<module>/<lesson-slug>.txt`. It is both what the listener hears and the transcript on the page. The audio is read by an AI model of Nat's voice, except for any lessons Nat has recorded in person.
 
-**You write words. The maintainer makes the audio.** Please don't include audio files in a pull request. Generating audio needs API keys, and all recordings are in Nat's voice.
+**You write words. The maintainer makes the audio.** Please don't include audio files in a pull request. All of it is in Nat's voice, made with a model that isn't public.
 
 - **New lessons need a script.** Write plain text, 200 to 400 words, conversational, meant to be heard rather than read. Add pronunciations for math terms and names to the `PRONUNCIATIONS` array in `scripts/generate-audio.mjs`.
 - **Scripts that haven't been recorded** can be edited in a pull request like any other file.
 - **Scripts that have been recorded** are locked, so the transcript keeps matching the voice. They're the lessons listed in [`lib/recorded-narrations.json`](lib/recorded-narrations.json), and a test fails if one changes. Open a "Narration suggestion" issue instead. Suggestions are collected for the next recording session; a factual mistake gets fixed sooner.
 
-After your pull request is merged, the maintainer synthesizes audio for the new or changed lessons, so a new lesson may be silent for a short time. Nat records it later.
+After your pull request is merged, the maintainer synthesizes audio for the new or changed lessons, so a new lesson may be silent for a short time.
 
 ## Adding a lesson
 
