@@ -6,6 +6,7 @@ import {
   getTotalFourColorTheoremDemos,
 } from '@/lib/four-color-theorem-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { FourColorRoom } from '@/components/FourColorTheorem/Room/FourColorRoom';
 import { FourColorTheoremIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
@@ -36,6 +37,7 @@ export default function FourColorTheoremOverview() {
       accentColor="blue"
       icon={<FourColorTheoremIcon size={64} />}
       pages={FOUR_COLOR_THEOREM_PAGES}
+      room={<FourColorRoom />}
     >
       <p className="text-lg text-foreground/80">
         {metadata.description}
