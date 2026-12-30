@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { FourierRoom } from '@/components/Fourier/Room/FourierRoom';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { FourierIcon } from '@/components/shared/ModuleIcons';
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
 
 export default function FourierOverview() {
   return (
-    <ModuleOverviewLayout name="Fourier" route="/fourier" accentColor="purple" icon={<FourierIcon size={64} />} pages={FOURIER_PAGES}>
+    <ModuleOverviewLayout name="Fourier" route="/fourier" accentColor="purple" icon={<FourierIcon size={64} />} pages={FOURIER_PAGES} room={<FourierRoom />}>
       <p className="text-lg text-foreground/80">
         In 1807 Joseph Fourier told the Institut de France in Paris that any function on an interval, even one with corners and jumps, could be written as a sum of sines
         and cosines. The claim was resisted, took a century to make precise, and became one of the most used ideas in science: sound, images, radio, medical

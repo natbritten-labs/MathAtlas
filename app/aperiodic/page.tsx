@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { APERIODIC_PAGES, getTotalAperiodicDemos } from '@/lib/aperiodic-config';
+import { AperiodicRoom } from '@/components/Aperiodic/Room/AperiodicRoom';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { AperiodicIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
@@ -35,6 +36,7 @@ export default function AperiodicOverview() {
       accentColor="amber"
       icon={<AperiodicIcon size={64} />}
       pages={APERIODIC_PAGES}
+      room={<AperiodicRoom />}
     >
       <p className="text-lg text-foreground/80">
         Most shapes that tile the plane do it the boring way: find a patch,
