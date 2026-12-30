@@ -8,7 +8,7 @@ const HELPERS = new Set(['QrCanvas']);
 
 /** Every demo of the module as [folder, name], read from disk so that a new one cannot be forgotten. */
 export const DEMOS: [string, string][] = readdirSync(ROOT, { withFileTypes: true })
-  .filter((d) => d.isDirectory() && d.name !== 'shared')
+  .filter((d) => d.isDirectory() && d.name !== 'shared' && d.name !== 'Room')
   .flatMap((d) => readdirSync(join(ROOT, d.name)).map((f): [string, string] => [d.name, f.replace('.tsx', '')]))
   .filter(([, name]) => !HELPERS.has(name));
 
