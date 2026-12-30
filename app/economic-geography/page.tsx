@@ -1,5 +1,6 @@
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
+import { GeographyRoom } from '@/components/EconomicGeography/Room/GeographyRoom';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { EconomicGeographyIcon } from '@/components/shared/ModuleIcons';
 import { ECONOMIC_GEOGRAPHY_PAGES } from '@/lib/economic-geography-config';
@@ -21,6 +22,7 @@ export default function EconomicGeographyOverview() {
       accentColor="teal"
       icon={<EconomicGeographyIcon size={64} />}
       pages={ECONOMIC_GEOGRAPHY_PAGES}
+      room={<GeographyRoom />}
     >
       <p className="text-lg text-foreground/80">
         Why is anything where it is? Watch transport costs and the pull of other people arrange farms, shops and cities through{' '}
