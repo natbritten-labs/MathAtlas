@@ -185,7 +185,7 @@ function country(seed: number): Design {
 
 const DESIGNS: Record<Style, (seed: number) => Design> = { arch, rose, country };
 
-export interface Piece { x: number; y: number; area: number }
+interface Piece { x: number; y: number; area: number }
 export interface WindowMap {
   outline: Outline;
   /** Left, bottom, right and top of the sampled plane */

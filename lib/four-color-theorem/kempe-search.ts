@@ -5,7 +5,7 @@ import { colourWith } from '@/lib/graph-theory/coloring';
  * colours, swap two of them along a chain. Colours are 0 to 3, and −1 is clear glass.
  */
 
-export const COLOURS = 4;
+const COLOURS = 4;
 
 export interface Swap {
   from: number;

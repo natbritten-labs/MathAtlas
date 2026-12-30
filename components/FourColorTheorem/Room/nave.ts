@@ -6,7 +6,7 @@ import { AISLE, ARCADE, BAY, RISE, ROW, SPRING } from './shaders';
 
 /** The church, in metres. The window stands at z = 0, and the nave runs towards +z. */
 
-export const BAYS = 6;
+const BAYS = 6;
 const LONG = BAYS * BAY;
 /** How deep the window sits in the wall, and how wide its splayed frame is */
 const DEEP = 0.62;

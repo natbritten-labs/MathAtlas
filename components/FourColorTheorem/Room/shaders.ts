@@ -1,7 +1,7 @@
 /** Half the width between the two rows of pillars, the length of a bay, and how thick a pillar is */
 export const ROW = 6.7;
 export const BAY = 6.2;
-export const STOUT = 0.62;
+const STOUT = 0.62;
 /** The arches between the pillars */
 export const ARCADE = { w: BAY / 2 - STOUT, b: 0, s: 5.4, r: 3.4 };
 /** Where the vault springs from, how high it rises above that, and where the side walls stand */
@@ -276,7 +276,6 @@ export const STONE_FRAGMENT = /* glsl */ `
 
 // ---- the glass, seen from inside
 
-export const GLASS_VERTEX = STONE_VERTEX;
 export const GLASS_FRAGMENT = /* glsl */ `
   precision highp float;
   varying vec3 vAt;

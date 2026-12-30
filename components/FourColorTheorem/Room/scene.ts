@@ -6,7 +6,7 @@ import { outside, STYLES, topOf, windowMap, type WindowMap } from '@/lib/four-co
 import { mulberry32 } from '@/lib/statistics/random';
 import { buildFrame, buildNave } from './nave';
 import {
-  AIR_FRAGMENT, DEPTH_FRAGMENT, DUST_FRAGMENT, DUST_VERTEX, FLAT_VERTEX, GLASS_FRAGMENT, GLASS_VERTEX, JOIN_FRAGMENT, LIT_FRAGMENT, MARK_FRAGMENT, MARK_VERTEX,
+  AIR_FRAGMENT, DEPTH_FRAGMENT, DUST_FRAGMENT, DUST_VERTEX, FLAT_VERTEX, GLASS_FRAGMENT, JOIN_FRAGMENT, LIT_FRAGMENT, MARK_FRAGMENT, MARK_VERTEX,
   NAME_FRAGMENT, NAME_VERTEX, PATCHES, STONE_FRAGMENT, STONE_VERTEX,
 } from './shaders';
 
@@ -75,7 +75,7 @@ export function createRoom(container: HTMLElement, { calm, say }: RoomOptions): 
   const [blocks, smoothStone, slabs] = [stone(1, 0), stone(0, 0), stone(1, 1)];
   const built = buildNave(small);
   church.add(new THREE.Mesh(built.walls, blocks), new THREE.Mesh(built.carved, smoothStone), new THREE.Mesh(built.floor, slabs));
-  const [endWall, frame, glass] = [new THREE.Mesh(undefined, blocks), new THREE.Mesh(undefined, smoothStone), new THREE.Mesh(undefined, new THREE.ShaderMaterial({ vertexShader: GLASS_VERTEX, fragmentShader: GLASS_FRAGMENT, uniforms: shared }))];
+  const [endWall, frame, glass] = [new THREE.Mesh(undefined, blocks), new THREE.Mesh(undefined, smoothStone), new THREE.Mesh(undefined, new THREE.ShaderMaterial({ vertexShader: STONE_VERTEX, fragmentShader: GLASS_FRAGMENT, uniforms: shared }))];
   church.add(endWall, frame, glass);
   church.traverse((o) => { o.frustumCulled = false; });
 
