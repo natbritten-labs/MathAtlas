@@ -1,6 +1,7 @@
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { DiophantineRoom } from '@/components/DiophantineApproximation/Room/DiophantineRoom';
 import { DiophantineIcon } from '@/components/shared/ModuleIcons';
 import { DIOPHANTINE_PAGES } from '@/lib/diophantine-approximation-config';
 import { demoCount, getModule } from '@/lib/modules';
@@ -51,6 +52,7 @@ export default function DiophantineApproximationOverview() {
       accentColor="teal"
       icon={<DiophantineIcon size={64} />}
       pages={DIOPHANTINE_PAGES}
+      room={<DiophantineRoom />}
     >
       <p className="text-lg text-foreground/80">
         355/113 agrees with π to six decimal places, though its denominator has only three digits. Some numbers have
