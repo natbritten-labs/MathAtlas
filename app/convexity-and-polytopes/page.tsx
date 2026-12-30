@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { PolytopesRoom } from '@/components/ConvexityAndPolytopes/Room/PolytopesRoom';
 import { ConvexityAndPolytopesIcon } from '@/components/shared/ModuleIcons';
 import { CONVEXITY_AND_POLYTOPES_PAGES } from '@/lib/convexity-and-polytopes-config';
 import { demoCount, getModule } from '@/lib/modules';
@@ -49,7 +50,7 @@ export const metadata: Metadata = {
 
 export default function ConvexityAndPolytopesOverview() {
   return (
-    <ModuleOverviewLayout name="Convexity and Polytopes" route="/convexity-and-polytopes" accentColor="rose" icon={<ConvexityAndPolytopesIcon size={64} />} pages={CONVEXITY_AND_POLYTOPES_PAGES}>
+    <ModuleOverviewLayout name="Convexity and Polytopes" route="/convexity-and-polytopes" accentColor="rose" icon={<ConvexityAndPolytopesIcon size={64} />} pages={CONVEXITY_AND_POLYTOPES_PAGES} room={<PolytopesRoom />}>
       <p className="text-lg text-foreground/80">
         What can you say about shapes with no dents? A surprising amount. There are five regular solids and no sixth, and in
         four dimensions there are six. A closed paper shape with no dents cannot be bent, and one with a dent sometimes can.
