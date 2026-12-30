@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ModuleLink } from '@/components/shared/ModuleLink';
+import { RelativityRoom } from '@/components/Relativity/Room/RelativityRoom';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { RelativityIcon } from '@/components/shared/ModuleIcons';
 import { demoCount, getModule } from '@/lib/modules';
@@ -55,6 +56,7 @@ export default function RelativityOverview() {
       accentColor="amber"
       icon={<RelativityIcon size={64} />}
       pages={RELATIVITY_PAGES}
+      room={<RelativityRoom />}
     >
       <p className="text-lg text-foreground/80">
         Light passes everyone at the same speed, however fast they chase it. Take that seriously and
