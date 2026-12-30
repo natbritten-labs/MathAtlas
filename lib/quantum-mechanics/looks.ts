@@ -5,7 +5,7 @@
 import { drawRadius, radial, type Orbital } from './hydrogen';
 
 /** Coefficients of p in Y = sin^|m|θ · p(cos θ) · e^(imφ), lowest power first */
-export function harmonicPolynomial(l: number, m: number): number[] {
+function harmonicPolynomial(l: number, m: number): number[] {
   const am = Math.abs(m);
   let pmm = Math.sqrt(1 / (4 * Math.PI));
   for (let k = 1; k <= am; k++) pmm *= Math.sqrt((2 * k + 1) / (2 * k));
