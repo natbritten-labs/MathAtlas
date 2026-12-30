@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { AutomataRoom } from '@/components/CellularAutomata/Room/AutomataRoom';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { CellularAutomataIcon } from '@/components/shared/ModuleIcons';
@@ -46,6 +47,7 @@ export default function CellularAutomataOverview() {
       accentColor="amber"
       icon={<CellularAutomataIcon size={64} />}
       pages={CELLULAR_AUTOMATA_PAGES}
+      room={<AutomataRoom />}
     >
       <p className="text-lg text-foreground/80">
         How much can come out of a rule that fits on a postcard? Take a grid of cells, let each one look only at its neighbours, and update them all together, over and over. Some of these worlds freeze. Others grow, compute, copy themselves, jam like traffic or crackle like sand. Across <strong>{demoCount(getModule('cellular-automata'))} interactive demonstrations</strong> you can fly over an endless Game of Life, wire a computer out of gliders, blow a wind made of single bits past a shape you drew, run a world backwards, and tear up a picture that knows how to heal. Everything here is computed on your own device as you watch.

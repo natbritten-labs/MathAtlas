@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ProbabilityRoom } from '@/components/Probability/Room/ProbabilityRoom';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { ProbabilityIcon } from '@/components/shared/ModuleIcons';
@@ -55,7 +56,7 @@ export const metadata: Metadata = {
 
 export default function ProbabilityOverview() {
   return (
-    <ModuleOverviewLayout name="Probability" route="/probability" accentColor="amber" icon={<ProbabilityIcon size={64} />} pages={PROBABILITY_PAGES}>
+    <ModuleOverviewLayout name="Probability" route="/probability" accentColor="amber" icon={<ProbabilityIcon size={64} />} pages={PROBABILITY_PAGES} room={<ProbabilityRoom />}>
       <p className="text-lg text-foreground/80">
         Chance is everywhere and our intuitions about it are poor. A room of 23 people probably shares a birthday, switching doors wins Monty Hall two times in three,
         a positive result from a good test can still mean you are probably healthy, and a coin that has landed heads five times in a row is no more due a tail than
