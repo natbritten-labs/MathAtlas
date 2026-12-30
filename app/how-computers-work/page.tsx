@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ComputersRoom } from '@/components/HowComputersWork/Room/ComputersRoom';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { HowComputersWorkIcon } from '@/components/shared/ModuleIcons';
@@ -77,6 +78,7 @@ export default function HowComputersWorkOverview() {
       accentColor="purple"
       icon={<HowComputersWorkIcon size={64} />}
       pages={HOW_COMPUTERS_WORK_PAGES}
+      room={<ComputersRoom />}
     >
       <p className="text-lg text-foreground/80">
         How does a lump of silicon run a program? This module builds a computer from the bottom up, and you build it too: switches become gates, gates become adders and
