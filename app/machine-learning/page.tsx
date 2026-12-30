@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ModuleLink } from '@/components/shared/ModuleLink';
+import { MachineLearningRoom } from '@/components/MachineLearning/Room/MachineLearningRoom';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { MachineLearningIcon } from '@/components/shared/ModuleIcons';
 import { MACHINE_LEARNING_PAGES } from '@/lib/machine-learning-config';
@@ -62,6 +63,7 @@ export default function MachineLearningOverview() {
       accentColor="emerald"
       icon={<MachineLearningIcon size={64} />}
       pages={MACHINE_LEARNING_PAGES}
+      room={<MachineLearningRoom />}
     >
       <p className="text-lg text-foreground/80">
         How does a machine learn from examples, and what is actually going on inside a neural network or a language model? Here, learning means one thing: choose a model with

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ModuleLink } from '@/components/shared/ModuleLink';
+import { WavesRoom } from '@/components/WavesAndOptics/Room/WavesRoom';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { WavesAndOpticsIcon } from '@/components/shared/ModuleIcons';
 import { WAVES_AND_OPTICS_PAGES } from '@/lib/waves-and-optics-config';
@@ -73,6 +74,7 @@ export default function WavesAndOpticsOverview() {
       accentColor="fuchsia"
       icon={<WavesAndOpticsIcon size={64} />}
       pages={WAVES_AND_OPTICS_PAGES}
+      room={<WavesRoom />}
     >
       <p className="text-lg text-foreground/80">
         Sound, light, water ripples, guitar strings and quantum particles all obey the same mathematics. This module starts with a mass on a spring and ends with electrons
