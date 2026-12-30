@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { GameTheoryRoom } from '@/components/GameTheory/Room/GameTheoryRoom';
 import { GameTheoryIcon } from '@/components/shared/ModuleIcons';
 import { GAME_THEORY_PAGES } from '@/lib/game-theory-config';
 import { demoCount, getModule } from '@/lib/modules';
@@ -57,7 +58,7 @@ export const metadata: Metadata = {
 
 export default function GameTheoryOverview() {
   return (
-    <ModuleOverviewLayout name="Game Theory" route="/game-theory" accentColor="emerald" icon={<GameTheoryIcon size={64} />} pages={GAME_THEORY_PAGES}>
+    <ModuleOverviewLayout name="Game Theory" route="/game-theory" accentColor="emerald" icon={<GameTheoryIcon size={64} />} pages={GAME_THEORY_PAGES} room={<GameTheoryRoom />}>
       <p className="text-lg text-foreground/80">
         What should you do when the best move depends on what someone else does, and they are thinking the same about you? Game theory turns that question into arithmetic. Here the arithmetic is done live, across{' '}
         <strong>{demoCount(getModule('game-theory'))} interactive demonstrations</strong>, on games you can change. Type any payoffs and see every equilibrium in exact fractions. Play rock, paper, scissors against a program that hunts for your habits, and poker
