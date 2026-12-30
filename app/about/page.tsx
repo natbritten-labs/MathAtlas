@@ -33,7 +33,10 @@ export default function AboutPage() {
             , and I made it. Some of the topics, like physics and algebra, I know deeply. Others I don&apos;t, and I built
             those the way I would have found useful for learning them.
           </p>
-          <p>The demos are created with the help of Claude Opus 5.5, and the audio with ElevenLabs.</p>
+          <p>
+            The demos are created with the help of Claude Opus 5.5. The audio is my voice, read by an AI model trained on
+            recordings of me.
+          </p>
           <p>
             Some of the ideas are also short animations on{' '}
             <a href={YOUTUBE_URL} className="text-foreground underline underline-offset-4">

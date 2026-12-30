@@ -12,6 +12,7 @@
     "test:ui": "vitest --ui",
     "test:run": "vitest run",
     "generate-audio": "node scripts/generate-audio.mjs",
+    "publish-narrations": "node scripts/publish-narrations.mjs",
     "publish-recording": "node scripts/publish-recording.mjs",
     "preknip": "node scripts/generate-embeds.mjs",
     "knip": "knip",

@@ -10,8 +10,14 @@ export interface RecordedNarration {
   scriptHash: string;
 }
 
-// Lessons narrated in Nat's own voice, keyed by "<module>/<slug>".
-// Written by scripts/publish-recording.mjs; everything else uses ElevenLabs audio.
+/**
+ * Blob folder holding every lesson read by the model of Nat's voice (scripts/publish-narrations.mjs).
+ * The earlier ElevenLabs audio is still in 'audio', so setting this back to 'audio' restores it.
+ */
+const NARRATION_FOLDER = 'audio/nat-voice-1';
+
+// Lessons Nat recorded in person, keyed by "<module>/<slug>". These win over the voice model.
+// Written by scripts/publish-recording.mjs.
 const RECORDED: Record<string, RecordedNarration> = recordedNarrations;
 
 /**
@@ -25,11 +31,11 @@ export function narrationModule(moduleRoute: string): string {
 
 /**
  * Returns the public audio path for a given module and page slug.
- * Example: getAudioPath('complex-analysis', 'basics') → '/audio/complex-analysis/basics.mp3'
+ * Example: getAudioPath('complex-analysis', 'basics') → '/audio/nat-voice-1/complex-analysis/basics.mp3'
  */
 export function getAudioPath(moduleRoute: string, slug: string): string {
   const moduleName = narrationModule(moduleRoute);
-  const file = RECORDED[`${moduleName}/${slug}`]?.path ?? `audio/${moduleName}/${slug}.mp3`;
+  const file = RECORDED[`${moduleName}/${slug}`]?.path ?? `${NARRATION_FOLDER}/${moduleName}/${slug}.mp3`;
   const blobUrl = process.env.NEXT_PUBLIC_BLOB_URL;
   if (blobUrl) {
     return `${blobUrl}/${file}`;
