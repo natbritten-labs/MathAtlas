@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ComplexAnalysisRoom } from '@/components/ComplexAnalysis/Room/ComplexAnalysisRoom';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { ComplexAnalysisIcon } from '@/components/shared/ModuleIcons';
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
 
 export default function ComplexAnalysisOverview() {
   return (
-    <ModuleOverviewLayout name="Complex Analysis" route="/complex-analysis" accentColor="orange" icon={<ComplexAnalysisIcon size={64} />} pages={COMPLEX_ANALYSIS_PAGES}>
+    <ModuleOverviewLayout name="Complex Analysis" route="/complex-analysis" accentColor="orange" icon={<ComplexAnalysisIcon size={64} />} pages={COMPLEX_ANALYSIS_PAGES} room={<ComplexAnalysisRoom />}>
       <p className="text-lg text-foreground/80">
         What happens to calculus when numbers can turn as well as stretch? Ask that a function have a derivative, the same in every direction, and everything else is forced. Its values on a loop fix its values inside. Knowing it on a scrap of the plane
         means knowing it everywhere it can go. Hard real integrals come down to counting a few points. Type functions, draw loops and shapes, and check each theorem as numbers, across{' '}
