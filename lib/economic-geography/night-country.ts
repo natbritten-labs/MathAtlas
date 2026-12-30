@@ -197,7 +197,7 @@ export function createCountry(seed: number): Country {
   return { heights, villages, farmers, rivers: Float32Array.from(reaches), roads: createRoads(villages, land, height) };
 }
 
-export interface Roads {
+interface Roads {
   /** Every stretch of road that could be used: from this cell */
   from: Int32Array;
   /** to this one */
