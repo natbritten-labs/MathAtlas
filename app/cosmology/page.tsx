@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { CosmologyIcon } from '@/components/shared/ModuleIcons';
+import { CosmologyRoom } from '@/components/Cosmology/Room/CosmologyRoom';
 import { demoCount, getModule } from '@/lib/modules';
 import { COSMOLOGY_PAGES } from '@/lib/cosmology-config';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
@@ -48,7 +49,7 @@ export const metadata: Metadata = {
 
 export default function CosmologyOverview() {
   return (
-    <ModuleOverviewLayout name="Cosmology" route="/cosmology" accentColor="cyan" icon={<CosmologyIcon size={64} />} pages={COSMOLOGY_PAGES}>
+    <ModuleOverviewLayout name="Cosmology" route="/cosmology" accentColor="cyan" icon={<CosmologyIcon size={64} />} pages={COSMOLOGY_PAGES} room={<CosmologyRoom />}>
       <p className="text-lg text-foreground/80">
         We have only ever seen the universe from one place, and only for an instant. Still, we know how old it is, what
         happened in its first three minutes, and that most of what it is made of has never been identified. How can anyone
