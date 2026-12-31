@@ -7,6 +7,7 @@ import {
 } from '@/lib/information-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { InformationTheoryIcon } from '@/components/shared/ModuleIcons';
+import { InformationTheoryRoom } from '@/components/InformationTheory/Room/InformationTheoryRoom';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
@@ -40,6 +41,7 @@ export default function InformationTheoryOverview() {
       accentColor="amber"
       icon={<InformationTheoryIcon size={64} />}
       pages={INFORMATION_THEORY_PAGES}
+      room={<InformationTheoryRoom />}
     >
       <p className="text-lg text-foreground/80">
         {metadata.description}
