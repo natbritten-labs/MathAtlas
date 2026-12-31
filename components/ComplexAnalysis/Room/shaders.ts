@@ -8,7 +8,7 @@ import { SLOTS } from '@/lib/complex/ink';
  * Every edge is softened by its true width on the screen. `J` carries that width along: how the place in the pattern
  * changes from one pixel to the next, through f and through every stroke of the comb.
  */
-export const BANDS = 22;
+const BANDS = 22;
 
 export const INK_FRAGMENT = /* glsl */ `
   varying vec2 vScreen;

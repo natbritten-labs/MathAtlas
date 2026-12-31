@@ -27,13 +27,13 @@ export type TankId = 'income' | 'bank' | 'treasury' | 'foreign' | 'bowl' | 'basi
 export const depth = (tank: TankSpec, units: number) => (units * UNIT) / (Math.PI * tank.inner ** 2);
 
 export type P3 = [number, number, number];
-export interface PipeSpec {
+interface PipeSpec {
   flow: Valve | 'consumption';
   radius: number;
   points: P3[];
 }
 /** Where words stand in the scene, and which part of them is there: 0 the left or top edge, 1 the right or bottom one */
-export interface Label { at: P3; ax: number; ay: number }
+interface Label { at: P3; ax: number; ay: number }
 type Shot = [seconds: number, x: number, y: number, z: number, yaw: number, pitch: number, away: number];
 
 export interface Layout {

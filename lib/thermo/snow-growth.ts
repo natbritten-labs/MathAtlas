@@ -26,8 +26,8 @@ export interface Climate {
   gamma: number;
 }
 
-export const AIR = 0;
-export const EDGE = 1;
+const AIR = 0;
+const EDGE = 1;
 export const ICE = 2;
 /** Outside the lattice */
 const WALL = 3;
