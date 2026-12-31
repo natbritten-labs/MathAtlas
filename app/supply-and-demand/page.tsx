@@ -1,6 +1,7 @@
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { SupplyAndDemandRoom } from '@/components/SupplyAndDemand/Room/SupplyAndDemandRoom';
 import { SupplyAndDemandIcon } from '@/components/shared/ModuleIcons';
 import { SUPPLY_AND_DEMAND_PAGES } from '@/lib/supply-and-demand-config';
 import { demoCount, getModule } from '@/lib/modules';
@@ -21,6 +22,7 @@ export default function SupplyAndDemandOverview() {
       accentColor="amber"
       icon={<SupplyAndDemandIcon size={64} />}
       pages={SUPPLY_AND_DEMAND_PAGES}
+      room={<SupplyAndDemandRoom />}
     >
       <p className="text-lg text-foreground/80">
         How do millions of buyers and sellers, none of them in charge, settle on a price? Explore it through{' '}
