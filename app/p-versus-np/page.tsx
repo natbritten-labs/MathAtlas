@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { PNP_PAGES, getTotalPnpDemos } from '@/lib/p-versus-np-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { PvsNPIcon } from '@/components/shared/ModuleIcons';
+import { PvsNPRoom } from '@/components/PvsNP/Room/PvsNPRoom';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
@@ -45,6 +46,7 @@ export default function PVersusNPOverview() {
       accentColor="indigo"
       icon={<PvsNPIcon size={64} />}
       pages={PNP_PAGES}
+      room={<PvsNPRoom />}
     >
       <p className="text-lg text-foreground/80">
         A filled-in Sudoku takes a moment to check and can take an afternoon to solve. Is that gap
