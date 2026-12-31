@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { TheoryOfComputationIcon } from '@/components/shared/ModuleIcons';
+import { TheoryOfComputationRoom } from '@/components/TheoryOfComputation/Room/TheoryOfComputationRoom';
 import { THEORY_OF_COMPUTATION_PAGES } from '@/lib/theory-of-computation-config';
 import { demoCount, getModule } from '@/lib/modules';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
@@ -60,6 +61,7 @@ export default function TheoryOfComputationOverview() {
       accentColor="teal"
       icon={<TheoryOfComputationIcon size={64} />}
       pages={THEORY_OF_COMPUTATION_PAGES}
+      room={<TheoryOfComputationRoom />}
     >
       <p className="text-lg text-foreground/80">
         In 1928 David Hilbert and Wilhelm Ackermann asked for a mechanical procedure that would decide whether any statement of logic is valid. To answer, Alonzo
