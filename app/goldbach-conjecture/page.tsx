@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { GoldbachRoom } from '@/components/Goldbach/Room/GoldbachRoom';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { GoldbachIcon } from '@/components/shared/ModuleIcons';
@@ -53,6 +54,7 @@ export default function GoldbachConjectureOverview() {
       accentColor="orange"
       icon={<GoldbachIcon size={64} />}
       pages={GOLDBACH_CONJECTURE_PAGES}
+      room={<GoldbachRoom />}
     >
       <p className="text-lg text-foreground/80">
         Is every even number above 2 a sum of two primes? In 1742 Euler called it a completely certain theorem that he could not prove, and nobody has proved it since. Computers have checked every even number up to 4 × 10<sup>18</sup>. The version with three primes is a theorem, and exceptions, if there are any, are known to be rare. Across <strong>{demoCount(getModule('goldbach-conjecture'))} interactive demonstrations</strong> you can count the ways for yourself, see why almost everyone believes the conjecture, run the methods that came closest, and find exactly where each of them stops.

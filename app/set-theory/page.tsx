@@ -5,6 +5,7 @@ import type { Metadata } from 'next';
 import { SET_THEORY_PAGES, getTotalSetTheoryDemos } from '@/lib/set-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { SetTheoryIcon } from '@/components/shared/ModuleIcons';
+import { SetTheoryRoom } from '@/components/SetTheory/Room/SetTheoryRoom';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
@@ -50,6 +51,7 @@ export default function SetTheoryOverview() {
       accentColor="blue"
       icon={<SetTheoryIcon size={64} />}
       pages={SET_THEORY_PAGES}
+      room={<SetTheoryRoom />}
     >
       <p className="text-lg text-foreground/80">
         A set is a collection of things, and a function is a rule pairing the things in one set with the
