@@ -7,6 +7,7 @@ import {
 } from '@/lib/string-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { StringTheoryIcon } from '@/components/shared/ModuleIcons';
+import { StringTheoryRoom } from '@/components/StringTheory/Room/StringTheoryRoom';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
@@ -38,6 +39,7 @@ export default function StringTheoryOverview() {
       accentColor="indigo"
       icon={<StringTheoryIcon size={64} />}
       pages={STRING_THEORY_PAGES}
+      room={<StringTheoryRoom />}
     >
       <p className="text-lg text-foreground/80">
         {metadata.description}
