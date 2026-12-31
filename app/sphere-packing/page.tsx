@@ -6,6 +6,7 @@ import {
   getTotalSpherePackingDemos,
 } from '@/lib/sphere-packing-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { SpherePackingRoom } from '@/components/SpherePacking/Room/SpherePackingRoom';
 import { SpherePackingIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
@@ -38,6 +39,7 @@ export default function SpherePackingOverview() {
       accentColor="violet"
       icon={<SpherePackingIcon size={64} />}
       pages={SPHERE_PACKING_PAGES}
+      room={<SpherePackingRoom />}
     >
       <p className="text-lg text-foreground/80">
         How much of space can you fill with equal spheres? Kepler guessed the
