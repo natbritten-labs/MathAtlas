@@ -6,6 +6,7 @@ import {
   getTotalLieGroupsDemos,
 } from '@/lib/lie-groups-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { LieGroupsRoom } from '@/components/LieGroups/Room/LieGroupsRoom';
 import { LieGroupsIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
@@ -38,6 +39,7 @@ export default function LieGroupsOverview() {
       accentColor="rose"
       icon={<LieGroupsIcon size={64} />}
       pages={LIE_GROUPS_PAGES}
+      room={<LieGroupsRoom />}
     >
       <p className="text-lg text-foreground/80">
         {metadata.description}
