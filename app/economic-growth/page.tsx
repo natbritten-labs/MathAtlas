@@ -1,6 +1,7 @@
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { EconomicGrowthRoom } from '@/components/EconomicGrowth/Room/EconomicGrowthRoom';
 import { EconomicGrowthIcon } from '@/components/shared/ModuleIcons';
 import { ECONOMIC_GROWTH_PAGES } from '@/lib/economic-growth-config';
 import { demoCount, getModule } from '@/lib/modules';
@@ -21,6 +22,7 @@ export default function EconomicGrowthOverview() {
       accentColor="emerald"
       icon={<EconomicGrowthIcon size={64} />}
       pages={ECONOMIC_GROWTH_PAGES}
+      room={<EconomicGrowthRoom />}
     >
       <p className="text-lg text-foreground/80">
         For almost all of history nearly everyone was poor. Then, around 1800, income per person in a few countries began to climb, and it has not
