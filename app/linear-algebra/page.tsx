@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { LINEAR_ALGEBRA_PAGES, getTotalLinearAlgebraDemos } from '@/lib/linear-algebra-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { LinearAlgebraRoom } from '@/components/LinearAlgebra/Room/LinearAlgebraRoom';
 import { LinearAlgebraIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
@@ -49,6 +50,7 @@ export default function LinearAlgebraOverview() {
       accentColor="indigo"
       icon={<LinearAlgebraIcon size={64} />}
       pages={LINEAR_ALGEBRA_PAGES}
+      room={<LinearAlgebraRoom />}
     >
       <p className="text-lg text-foreground/80">
         Linear algebra is the mathematics of things you can add together and scale: arrows in space, lists
