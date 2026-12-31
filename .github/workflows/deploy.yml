@@ -9,6 +9,8 @@ on:
 
 permissions:
   contents: read
+  # Lets the job sign in to Vercel, which trusts only this workflow on main.
+  id-token: write
 
 # One deploy at a time. While one runs, only the newest waiting commit is kept,
 # so a burst of merges ships together.
@@ -37,16 +39,21 @@ jobs:
           node-version: 22.x
           cache: npm
       - run: npm ci
+      - name: Sign in to Vercel
+        uses: vercel/authenticate-cli-action@1d60c0e74a487523ecfe0345df7d8045e187d70a # v1.0.0
+        with:
+          team: ${{ vars.VERCEL_ORG_ID }}
       - name: Pull Vercel project settings
         run: $VERCEL_CLI pull --yes --environment=production
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       - name: Build
         run: $VERCEL_CLI build --prod
         env:
           # The runner has 16 GB; Turbopack also needs memory outside this heap.
           NODE_OPTIONS: --max-old-space-size=10240
+      # A sign-in lasts 10 minutes, less than the build takes.
+      - name: Sign in to Vercel again
+        uses: vercel/authenticate-cli-action@1d60c0e74a487523ecfe0345df7d8045e187d70a # v1.0.0
+        with:
+          team: ${{ vars.VERCEL_ORG_ID }}
       - name: Upload to Vercel
         run: $VERCEL_CLI deploy --prebuilt --prod --archive=tgz
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
