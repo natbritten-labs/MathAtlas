@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { VECTOR_CALCULUS_PAGES, getTotalVectorCalculusDemos } from '@/lib/vector-calculus-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { VectorCalculusIcon } from '@/components/shared/ModuleIcons';
+import { VectorCalculusRoom } from '@/components/Calculus/Vector/Room/VectorCalculusRoom';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
@@ -44,6 +45,7 @@ export default function VectorCalculusOverview() {
       accentColor="purple"
       icon={<VectorCalculusIcon size={64} />}
       pages={VECTOR_CALCULUS_PAGES}
+      room={<VectorCalculusRoom />}
     >
       <p className="text-lg text-foreground/80">
         Calculus in more than one dimension: functions become landscapes, slopes become gradients, and
