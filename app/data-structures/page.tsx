@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { DataStructuresRoom } from '@/components/DataStructures/Room/DataStructuresRoom';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { DataStructuresIcon } from '@/components/shared/ModuleIcons';
@@ -51,7 +52,7 @@ export const metadata: Metadata = {
 
 export default function DataStructuresOverview() {
   return (
-    <ModuleOverviewLayout name="Data Structures" route="/data-structures" accentColor="cyan" icon={<DataStructuresIcon size={64} />} pages={DATA_STRUCTURES_PAGES}>
+    <ModuleOverviewLayout name="Data Structures" route="/data-structures" accentColor="cyan" icon={<DataStructuresIcon size={64} />} pages={DATA_STRUCTURES_PAGES} room={<DataStructuresRoom />}>
       <p className="text-lg text-foreground/80">
         A data structure is a way of arranging data in memory so that the operations you need are fast. This module builds the standard ones and runs them: across{' '}
         <strong>{demoCount(getModule('data-structures'))} interactive demonstrations</strong>, every structure is drawn live as you insert, delete and search, and every probe,
