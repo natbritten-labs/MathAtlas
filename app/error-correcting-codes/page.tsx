@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { CodesRoom } from '@/components/Codes/Room/CodesRoom';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { ErrorCorrectingCodesIcon } from '@/components/shared/ModuleIcons';
@@ -59,6 +60,7 @@ export default function ErrorCorrectingCodesOverview() {
       accentColor="blue"
       icon={<ErrorCorrectingCodesIcon size={64} />}
       pages={ERROR_CORRECTING_CODES_PAGES}
+      room={<CodesRoom />}
     >
       <p className="text-lg text-foreground/80">
         How can a message arrive perfectly when part of it has been destroyed? The answer is to add structure, so that every damaged message is still closest to only one real one. Richard Hamming worked out the first
