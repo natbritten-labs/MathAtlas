@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { QFT_PAGES, getTotalQftDemos } from '@/lib/quantum-field-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { QFTIcon } from '@/components/shared/ModuleIcons';
+import { QFTRoom } from '@/components/QFT/Room/QFTRoom';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
@@ -48,6 +49,7 @@ export default function QuantumFieldTheoryOverview() {
       accentColor="violet"
       icon={<QFTIcon size={64} />}
       pages={QFT_PAGES}
+      room={<QFTRoom />}
     >
       <p className="text-lg text-foreground/80">
         Quantum field theory is the language of the Standard Model, and its predictions agree with
