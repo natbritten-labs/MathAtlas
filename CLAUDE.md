@@ -16,6 +16,10 @@ MathAtlas is an interactive math site built with Next.js 15, TypeScript, React 1
 
 Don't run `npm run build` while a dev server is running in the same checkout: both write to `.next/`.
 
+## Deploys
+
+Merging to `main` deploys through `.github/workflows/deploy.yml`: GitHub Actions builds the site and uploads the output to Vercel. Merges that land during a deploy ship together in the next one. Vercel's own Git builds are off in `vercel.json` because they are billed per CPU minute, so don't turn them back on or run `vercel deploy` without `--prebuilt`.
+
 ## Narration audio (maintainers)
 
 Lesson audio is read by a model of Nat's voice, or is a human recording listed in `lib/recorded-narrations.json`. `getAudioPath` prefers the recording. Audio is stored in Vercel Blob: recordings at content-addressed paths, synthesized audio at a fixed path per lesson under `NARRATION_FOLDER` (`lib/audio-config.ts`).
