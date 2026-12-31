@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { THERMO_PAGES, getTotalThermoDemos } from '@/lib/thermodynamics-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { ThermodynamicsRoom } from '@/components/Thermo/Room/ThermodynamicsRoom';
 import { ThermoIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
@@ -51,6 +52,7 @@ export default function ThermodynamicsOverview() {
       accentColor="rose"
       icon={<ThermoIcon size={64} />}
       pages={THERMO_PAGES}
+      room={<ThermodynamicsRoom />}
     >
       <p className="text-lg text-foreground/80">
         Thermodynamics is the science of heat, and statistical mechanics is the discovery that heat
