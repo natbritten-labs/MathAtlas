@@ -1,5 +1,6 @@
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
+import { CyclesRoom } from '@/components/CyclesAndChaos/Room/CyclesRoom';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { CyclesAndChaosIcon } from '@/components/shared/ModuleIcons';
 import { CYCLES_AND_CHAOS_PAGES } from '@/lib/cycles-and-chaos-config';
@@ -21,6 +22,7 @@ export default function CyclesAndChaosOverview() {
       accentColor="fuchsia"
       icon={<CyclesAndChaosIcon size={64} />}
       pages={CYCLES_AND_CHAOS_PAGES}
+      room={<CyclesRoom />}
     >
       <p className="text-lg text-foreground/80">
         Economies rarely sit still. Watch feedback loops make supply chains whip, output oscillate and prices turn chaotic through{' '}
