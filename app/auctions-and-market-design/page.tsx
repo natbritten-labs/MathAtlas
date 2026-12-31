@@ -1,5 +1,6 @@
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
+import { AuctionsRoom } from '@/components/AuctionsAndMarketDesign/Room/AuctionsRoom';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { AuctionsAndMarketDesignIcon } from '@/components/shared/ModuleIcons';
 import { AUCTIONS_AND_MARKET_DESIGN_PAGES } from '@/lib/auctions-and-market-design-config';
@@ -21,6 +22,7 @@ export default function AuctionsAndMarketDesignOverview() {
       accentColor="amber"
       icon={<AuctionsAndMarketDesignIcon size={64} />}
       pages={AUCTIONS_AND_MARKET_DESIGN_PAGES}
+      room={<AuctionsRoom />}
     >
       <p className="text-lg text-foreground/80">
         Most markets grow up by accident, but some are designed: the auctions that sell radio spectrum and search ads, the
