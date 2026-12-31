@@ -79,13 +79,10 @@ describe('drift', () => {
 describe('preview card route', () => {
   const call = (segments: string[]) => GET(new Request('http://x/og'), { params: Promise.resolve({ path: segments }) });
 
-  it('builds a card for the homepage, every module and every lesson', () => {
+  it('prebuilds a card for the homepage and every module', () => {
     const paths = generateStaticParams().map((p) => p.path.join('/'));
     expect(paths).toContain('');
-    for (const m of MATH_MODULES) {
-      expect(paths).toContain(m.id);
-      for (const { slug } of m.pages) expect(paths).toContain(shareImagePath(m.id, slug).replace('/og/', ''));
-    }
+    for (const m of MATH_MODULES) expect(paths).toContain(shareImagePath(m.id).replace('/og/', ''));
   });
 
   it('draws a PNG', async () => {
@@ -95,7 +92,9 @@ describe('preview card route', () => {
     expect((await res.arrayBuffer()).byteLength).toBeGreaterThan(10_000);
   }, 30_000);
 
-  it('has no card for an unknown lesson', async () => {
+  it('has no card for an unknown module, lesson or deeper path', async () => {
+    await expect(call(['no-such-module'])).rejects.toThrow();
     await expect(call(['fractals', 'no-such-lesson'])).rejects.toThrow();
+    await expect(call(['fractals', 'mandelbrot', 'extra'])).rejects.toThrow();
   });
 });
