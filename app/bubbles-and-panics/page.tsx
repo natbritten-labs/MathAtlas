@@ -1,5 +1,6 @@
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
+import { PanicsRoom } from '@/components/BubblesAndPanics/Room/PanicsRoom';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { BubblesAndPanicsIcon } from '@/components/shared/ModuleIcons';
 import { BUBBLES_AND_PANICS_PAGES } from '@/lib/bubbles-and-panics-config';
@@ -21,6 +22,7 @@ export default function BubblesAndPanicsOverview() {
       accentColor="rose"
       icon={<BubblesAndPanicsIcon size={64} />}
       pages={BUBBLES_AND_PANICS_PAGES}
+      room={<PanicsRoom />}
     >
       <p className="text-lg text-foreground/80">
         Manias and panics are made of people acting sensibly given what they can see. Watch crowds herd, prices balloon and banks fall like dominoes through{' '}
