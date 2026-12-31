@@ -4,6 +4,7 @@ import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { GEOMETRY_PAGES, getTotalGeometryDemos } from '@/lib/geometry-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { GeometryRoom } from '@/components/Geometry/Room/GeometryRoom';
 import { GeometryIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
@@ -58,6 +59,7 @@ export default function GeometryOverview() {
       accentColor="blue"
       icon={<GeometryIcon size={64} />}
       pages={GEOMETRY_PAGES}
+      room={<GeometryRoom />}
     >
       <p className="text-lg text-foreground/80">
         Geometry is the oldest science of shape and size, and trigonometry is the art of turning its
