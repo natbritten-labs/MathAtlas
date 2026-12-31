@@ -5,6 +5,7 @@ import {
   QUANTUM_PAGES,
   getTotalQuantumDemos,
 } from '@/lib/quantum-config';
+import { QuantumRoom } from '@/components/Quantum/Room/QuantumRoom';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { QuantumIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
@@ -37,6 +38,7 @@ export default function QuantumOverview() {
       accentColor="cyan"
       icon={<QuantumIcon size={64} />}
       pages={QUANTUM_PAGES}
+      room={<QuantumRoom />}
     >
       <p className="text-lg text-foreground/80">
         {metadata.description}

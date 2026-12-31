@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { CollatzRoom } from '@/components/CollatzConjecture/Room/CollatzRoom';
 import { CollatzConjectureIcon } from '@/components/shared/ModuleIcons';
 import { COLLATZ_CONJECTURE_PAGES } from '@/lib/collatz-conjecture-config';
 import { demoCount, getModule } from '@/lib/modules';
@@ -56,6 +57,7 @@ export default function CollatzConjectureOverview() {
       accentColor="blue"
       icon={<CollatzConjectureIcon size={64} />}
       pages={COLLATZ_CONJECTURE_PAGES}
+      room={<CollatzRoom />}
     >
       <p className="text-lg text-foreground/80">
         Take a positive whole number. If it is even, halve it; if it is odd, triple it and add one. Repeat. Lothar Collatz asked in the 1930s whether every start
