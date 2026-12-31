@@ -8,20 +8,17 @@ import { MATH_MODULES, getModule, isModuleId, plainTitle } from '@/lib/modules';
 /**
  * Link-preview cards: /og for the homepage, /og/<module> for a module's
  * overview, /og/<module>/<lesson> for a lesson and /og/great-problems for the
- * status page. All are drawn at build time, the modules' from their registry.
+ * status page. Lesson cards are drawn on first request and then cached, because
+ * drawing all of them took about a third of the build. The rest are prebuilt.
  */
 
 export const dynamic = 'force-static';
-export const dynamicParams = false;
 
 export function generateStaticParams() {
   return [
     { path: [] },
     { path: [GREAT_PROBLEMS_PAGE.id] },
-    ...MATH_MODULES.filter((m) => isModuleEnabled(m.id)).flatMap((m) => [
-      { path: [m.id] },
-      ...m.pages.map((page) => ({ path: [m.id, page.slug] })),
-    ]),
+    ...MATH_MODULES.filter((m) => isModuleEnabled(m.id)).map((m) => ({ path: [m.id] })),
   ];
 }
 
@@ -39,7 +36,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ pat
       accent: 'amber',
     });
   }
-  if (!isModuleId(moduleId) || rest.length > 0) notFound();
+  if (!isModuleId(moduleId) || !isModuleEnabled(moduleId) || rest.length > 0) notFound();
 
   const mod = getModule(moduleId);
   if (!slug) {

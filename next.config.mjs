@@ -17,6 +17,11 @@ const nextConfig = {
     return config;
   },
 
+  // Lesson share cards are drawn on request, so their fonts must ship with the route.
+  outputFileTracingIncludes: {
+    '/og/**': ['./lib/share/fonts/*'],
+  },
+
   experimental: {
     optimizePackageImports: ['d3', 'lucide-react', 'three', '@react-three/drei'],
   },
