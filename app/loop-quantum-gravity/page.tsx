@@ -7,6 +7,7 @@ import {
 } from '@/lib/loop-quantum-gravity-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { LoopQuantumGravityIcon } from '@/components/shared/ModuleIcons';
+import { LoopQuantumGravityRoom } from '@/components/LoopQuantumGravity/Room/LoopQuantumGravityRoom';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
@@ -43,6 +44,7 @@ export default function LoopQuantumGravityOverview() {
       accentColor="emerald"
       icon={<LoopQuantumGravityIcon size={64} />}
       pages={LOOP_QUANTUM_GRAVITY_PAGES}
+      room={<LoopQuantumGravityRoom />}
     >
       <p className="text-lg text-foreground/80">
         What happens when you take general relativity&rsquo;s central lesson
