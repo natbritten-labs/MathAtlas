@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { RL_PAGES, getTotalRLDemos } from '@/lib/reinforcement-learning-config';
+import { ReinforcementLearningRoom } from '@/components/ReinforcementLearning/Room/ReinforcementLearningRoom';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { ReinforcementLearningIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
@@ -46,6 +47,7 @@ export default function ReinforcementLearningOverview() {
       accentColor="orange"
       icon={<ReinforcementLearningIcon size={64} />}
       pages={RL_PAGES}
+      room={<ReinforcementLearningRoom />}
     >
       <p className="text-lg text-foreground/80">
         No teacher gives the right answers. An agent acts, the world responds, and a single number

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
+import { BilliardsRoom } from '@/components/Billiards/Room/BilliardsRoom';
 import { BILLIARDS_PAGES, getTotalBilliardsDemos } from '@/lib/billiards-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { BilliardsIcon } from '@/components/shared/ModuleIcons';
@@ -40,6 +41,7 @@ export default function BilliardsOverview() {
       accentColor="emerald"
       icon={<BilliardsIcon size={64} />}
       pages={BILLIARDS_PAGES}
+      room={<BilliardsRoom />}
     >
       <p className="text-lg text-foreground/80">
         A ball rolls across a frictionless table and bounces off the walls, angle in equal to angle
