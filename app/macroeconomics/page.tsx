@@ -1,6 +1,7 @@
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { MacroeconomicsRoom } from '@/components/Macroeconomics/Room/MacroeconomicsRoom';
 import { MacroeconomicsIcon } from '@/components/shared/ModuleIcons';
 import { MACROECONOMICS_PAGES } from '@/lib/macroeconomics-config';
 import { demoCount, getModule } from '@/lib/modules';
@@ -48,6 +49,7 @@ export default function MacroeconomicsOverview() {
       accentColor="blue"
       icon={<MacroeconomicsIcon size={64} />}
       pages={MACROECONOMICS_PAGES}
+      room={<MacroeconomicsRoom />}
     >
       <p className="text-lg text-foreground/80">
         How do you measure a whole economy, and what can anyone do when it stalls or overheats? This module answers
