@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { INTEGRAL_CALCULUS_PAGES, getTotalIntegralCalculusDemos } from '@/lib/integral-calculus-config';
+import { IntegralCalculusRoom } from '@/components/Calculus/Integral/Room/IntegralCalculusRoom';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { IntegralCalculusIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
@@ -42,6 +43,7 @@ export default function IntegralCalculusOverview() {
       accentColor="indigo"
       icon={<IntegralCalculusIcon size={64} />}
       pages={INTEGRAL_CALCULUS_PAGES}
+      room={<IntegralCalculusRoom />}
     >
       <p className="text-lg text-foreground/80">
         Integration adds up infinitely many infinitely thin pieces, and series add up infinitely many
