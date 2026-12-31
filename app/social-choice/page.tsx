@@ -1,6 +1,7 @@
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { SocialChoiceRoom } from '@/components/SocialChoice/Room/SocialChoiceRoom';
 import { SocialChoiceIcon } from '@/components/shared/ModuleIcons';
 import { SOCIAL_CHOICE_PAGES } from '@/lib/social-choice-config';
 import { demoCount, getModule } from '@/lib/modules';
@@ -21,6 +22,7 @@ export default function SocialChoiceOverview() {
       accentColor="indigo"
       icon={<SocialChoiceIcon size={64} />}
       pages={SOCIAL_CHOICE_PAGES}
+      room={<SocialChoiceRoom />}
     >
       <p className="text-lg text-foreground/80">
         Every election turns many rankings into one result, and mathematics proves that no way of doing it is perfect. Find each rule’s flaw yourself through{' '}
