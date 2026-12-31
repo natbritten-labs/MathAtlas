@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { HowLanguageModelsWorkIcon } from '@/components/shared/ModuleIcons';
+import { LanguageModelsRoom } from '@/components/LanguageModels/Room/LanguageModelsRoom';
 import { HOW_LANGUAGE_MODELS_WORK_PAGES } from '@/lib/how-language-models-work-config';
 import { demoCount, getModule } from '@/lib/modules';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
@@ -45,6 +46,7 @@ export default function HowLanguageModelsWorkOverview() {
       accentColor="blue"
       icon={<HowLanguageModelsWorkIcon size={64} />}
       pages={HOW_LANGUAGE_MODELS_WORK_PAGES}
+      room={<LanguageModelsRoom />}
     >
       <p className="text-lg text-foreground/80">
         You type a question, press Enter, and words appear one after another. Each of those words was chosen from a list of probabilities that a large network of numbers worked out from everything before it. This module opens one such

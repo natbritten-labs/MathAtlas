@@ -5,6 +5,7 @@ import {
   getTotalSymmetryDemos,
 } from '@/lib/symmetry-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { SymmetryRoom } from '@/components/Symmetry/Room/SymmetryRoom';
 import { SymmetryIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
@@ -37,6 +38,7 @@ export default function SymmetryOverview() {
       accentColor="cyan"
       icon={<SymmetryIcon size={64} />}
       pages={SYMMETRY_PAGES}
+      room={<SymmetryRoom />}
     >
       <p className="text-lg text-foreground/80">
         {metadata.description}

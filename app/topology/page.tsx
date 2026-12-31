@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ModuleLink } from '@/components/shared/ModuleLink';
+import { TopologyRoom } from '@/components/Topology/Room/TopologyRoom';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { TopologyIcon } from '@/components/shared/ModuleIcons';
 import { TOPOLOGY_PAGES } from '@/lib/topology-config';
@@ -55,7 +56,7 @@ export const metadata: Metadata = {
 
 export default function TopologyOverview() {
   return (
-    <ModuleOverviewLayout name="Topology" route="/topology" accentColor="purple" icon={<TopologyIcon size={64} />} pages={TOPOLOGY_PAGES}>
+    <ModuleOverviewLayout name="Topology" route="/topology" accentColor="purple" icon={<TopologyIcon size={64} />} pages={TOPOLOGY_PAGES} room={<TopologyRoom />}>
       <p className="text-lg text-foreground/80">
         Topology studies the properties of a shape that survive stretching, bending and squeezing, but not tearing or gluing. A coffee mug and a doughnut
         count as the same; a sphere and a doughnut do not. The subject began with Euler’s bridges of Königsberg in 1736 and his polyhedron formula, was named

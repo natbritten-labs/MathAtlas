@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { CryptographyRoom } from '@/components/Cryptography/Room/CryptographyRoom';
 import { CRYPTOGRAPHY_PAGES, getTotalCryptographyDemos } from '@/lib/cryptography-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { CryptographyIcon } from '@/components/shared/ModuleIcons';
@@ -50,6 +51,7 @@ export default function CryptographyOverview() {
       accentColor="emerald"
       icon={<CryptographyIcon size={64} />}
       pages={CRYPTOGRAPHY_PAGES}
+      room={<CryptographyRoom />}
     >
       <p className="text-lg text-foreground/80">
         Cryptography is the mathematics of keeping secrets in public: scrambling a message so that only the
