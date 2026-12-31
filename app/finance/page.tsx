@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { FinanceRoom } from '@/components/Finance/Room/FinanceRoom';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { FinanceIcon } from '@/components/shared/ModuleIcons';
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function FinanceOverview() {
   return (
-    <ModuleOverviewLayout name="Finance" route="/finance" accentColor="purple" icon={<FinanceIcon size={64} />} pages={FINANCE_PAGES}>
+    <ModuleOverviewLayout name="Finance" route="/finance" accentColor="purple" icon={<FinanceIcon size={64} />} pages={FINANCE_PAGES} room={<FinanceRoom />}>
       <p className="text-lg text-foreground/80">
         Finance asks two questions. What is money tomorrow worth today? And what is risk worth? The first leads from compound interest to mortgages, bonds and the price of a share. The second leads to
         diversification, options and the question of how much to bet. Work through both with <strong>{demoCount(getModule('finance'))} interactive demonstrations</strong>, each computed live in your
