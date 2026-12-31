@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { NumberTheoryRoom } from '@/components/NumberTheory/Room/NumberTheoryRoom';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { NumberTheoryIcon } from '@/components/shared/ModuleIcons';
@@ -55,7 +56,7 @@ export const metadata: Metadata = {
 
 export default function NumberTheoryOverview() {
   return (
-    <ModuleOverviewLayout name="Number Theory" route="/number-theory" accentColor="amber" icon={<NumberTheoryIcon size={64} />} pages={NUMBER_THEORY_PAGES}>
+    <ModuleOverviewLayout name="Number Theory" route="/number-theory" accentColor="amber" icon={<NumberTheoryIcon size={64} />} pages={NUMBER_THEORY_PAGES} room={<NumberTheoryRoom />}>
       <p className="text-lg text-foreground/80">
         Everybody can count, and nobody understands the whole numbers completely. Number theory is full of questions a child can ask, with answers that took centuries or have not been found yet. Here you can put your hands on them, in{' '}
         <strong>{demoCount(getModule('number-theory'))} interactive demonstrations</strong> that compute as you play. Fly over forty million numbers on a spiral. Cross-examine a number of sixty digits until it admits that it is not prime. Wind a thread round a doughnut, turn windmills into squares, and

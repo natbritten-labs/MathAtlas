@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { MechanicsRoom } from '@/components/Mechanics/Room/MechanicsRoom';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { MECHANICS_PAGES, getTotalMechanicsDemos } from '@/lib/classical-mechanics-config';
@@ -50,6 +51,7 @@ export default function ClassicalMechanicsOverview() {
       accentColor="orange"
       icon={<MechanicsIcon size={64} />}
       pages={MECHANICS_PAGES}
+      room={<MechanicsRoom />}
     >
       <p className="text-lg text-foreground/80">
         Classical mechanics is the science of how things move and why: a thrown ball, a swinging
