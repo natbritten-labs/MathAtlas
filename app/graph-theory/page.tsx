@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { GraphTheoryRoom } from '@/components/GraphTheory/Room/GraphTheoryRoom';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { GraphTheoryIcon } from '@/components/shared/ModuleIcons';
@@ -57,6 +58,7 @@ export default function GraphTheoryOverview() {
       accentColor="teal"
       icon={<GraphTheoryIcon size={64} />}
       pages={GRAPH_THEORY_PAGES}
+      room={<GraphTheoryRoom />}
     >
       <p className="text-lg text-foreground/80">
         Take away the distances, the angles and the names, and keep only who is connected to whom. What is left is a graph, and it still knows a great deal. In{' '}
