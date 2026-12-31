@@ -7,6 +7,7 @@ import {
 } from '@/lib/optimization-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { OptimizationIcon } from '@/components/shared/ModuleIcons';
+import { OptimizationRoom } from '@/components/Optimization/Room/OptimizationRoom';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
@@ -36,6 +37,7 @@ export default function OptimizationOverview() {
       accentColor="indigo"
       icon={<OptimizationIcon size={64} />}
       pages={OPTIMIZATION_PAGES}
+      room={<OptimizationRoom />}
     >
       <p className="text-lg text-foreground/80">
         {metadata.description}
