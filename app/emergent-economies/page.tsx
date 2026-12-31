@@ -1,5 +1,6 @@
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
+import { EmergentRoom } from '@/components/EmergentEconomies/Room/EmergentRoom';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { EmergentEconomiesIcon } from '@/components/shared/ModuleIcons';
 import { EMERGENT_ECONOMIES_PAGES } from '@/lib/emergent-economies-config';
@@ -21,6 +22,7 @@ export default function EmergentEconomiesOverview() {
       accentColor="cyan"
       icon={<EmergentEconomiesIcon size={64} />}
       pages={EMERGENT_ECONOMIES_PAGES}
+      room={<EmergentRoom />}
     >
       <p className="text-lg text-foreground/80">
         Nobody plans a segregated city, a fortune or a crowded bar. Watch them emerge from simple rules followed by many agents through{' '}
