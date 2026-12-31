@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { DiffEquationsIcon } from '@/components/shared/ModuleIcons';
+import { DiffEquationsRoom } from '@/components/DiffEquations/Room/DiffEquationsRoom';
 import { DIFF_EQUATIONS_PAGES } from '@/lib/diff-equations-config';
 import { demoCount, getModule } from '@/lib/modules';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
 
 export default function DiffEquationsOverview() {
   return (
-    <ModuleOverviewLayout name="Differential Equations" route="/diff-equations" accentColor="cyan" icon={<DiffEquationsIcon size={64} />} pages={DIFF_EQUATIONS_PAGES}>
+    <ModuleOverviewLayout name="Differential Equations" route="/diff-equations" accentColor="cyan" icon={<DiffEquationsIcon size={64} />} pages={DIFF_EQUATIONS_PAGES} room={<DiffEquationsRoom />}>
       <p className="text-lg text-foreground/80">
         If you know how something changes at this moment, do you know its whole future? A differential equation is one rule
         about change, and epidemics, rockets, bridges, hearts and foxes all follow rules of this kind. Here you can type a
