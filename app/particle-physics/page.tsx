@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { PARTICLE_PHYSICS_PAGES } from '@/lib/particle-physics-config';
+import { ParticlePhysicsRoom } from '@/components/ParticlePhysics/Room/ParticlePhysicsRoom';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { ParticlePhysicsIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
@@ -35,6 +36,7 @@ export default function ParticlePhysicsOverview() {
       accentColor="rose"
       icon={<ParticlePhysicsIcon size={64} />}
       pages={PARTICLE_PHYSICS_PAGES}
+      room={<ParticlePhysicsRoom />}
     >
       <p className="text-lg text-foreground/80">
         {metadata.description}
