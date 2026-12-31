@@ -4,6 +4,7 @@ import {
   DIFFERENTIAL_GEOMETRY_PAGES,
   getTotalDifferentialGeometryDemos,
 } from '@/lib/differential-geometry-config';
+import { DifferentialGeometryRoom } from '@/components/DifferentialGeometry/Room/DifferentialGeometryRoom';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { DifferentialGeometryIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
@@ -35,6 +36,7 @@ export default function DifferentialGeometryOverview() {
       accentColor="teal"
       icon={<DifferentialGeometryIcon size={64} />}
       pages={DIFFERENTIAL_GEOMETRY_PAGES}
+      room={<DifferentialGeometryRoom />}
     >
       <p className="text-lg text-foreground/80">
         {metadata.description}
