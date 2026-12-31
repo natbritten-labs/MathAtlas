@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { AlgorithmsRoom } from '@/components/Algorithms/Room/AlgorithmsRoom';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { AlgorithmsIcon } from '@/components/shared/ModuleIcons';
@@ -53,6 +54,7 @@ export default function AlgorithmsOverview() {
       accentColor="indigo"
       icon={<AlgorithmsIcon size={64} />}
       pages={ALGORITHMS_PAGES}
+      room={<AlgorithmsRoom />}
     >
       <p className="text-lg text-foreground/80">
         An algorithm is a recipe precise enough for a machine: fixed steps that always finish with the right answer. This module asks how we know a recipe is right and how we
