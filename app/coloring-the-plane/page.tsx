@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ColoringPlaneRoom } from '@/components/ColoringPlane/Room/ColoringPlaneRoom';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { ColoringPlaneIcon } from '@/components/shared/ModuleIcons';
@@ -48,6 +49,7 @@ export default function ColoringThePlaneOverview() {
       accentColor="emerald"
       icon={<ColoringPlaneIcon size={64} />}
       pages={COLORING_THE_PLANE_PAGES}
+      room={<ColoringPlaneRoom />}
     >
       <p className="text-lg text-foreground/80">
         Paint every point of the plane so that no two points exactly one unit apart have the same color. How many colors do you need? This is the Hadwiger–Nelson problem, and the answer is called the chromatic number of the plane. An 18-year-old asked it in 1950. Seven colors are enough, four are not, and a Lean proof of October 2026, re-checked independently and not yet refereed, says that five are not either. Across <strong>{demoCount(getModule('coloring-the-plane'))} interactive demonstrations</strong> you can prove both easy bounds with your own hands, run the computer steps of the 2018 breakthrough in your browser, and see exactly what is known today.
