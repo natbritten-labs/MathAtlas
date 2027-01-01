@@ -4,6 +4,7 @@ import type { Metadata } from 'next';
 import { POINCARE_PAGES, getTotalPoincareDemos } from '@/lib/poincare-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { PoincareIcon } from '@/components/shared/ModuleIcons';
+import { PoincareRoom } from '@/components/Poincare/Room/PoincareRoom';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
@@ -47,6 +48,7 @@ export default function PoincareOverview() {
       accentColor="rose"
       icon={<PoincareIcon size={64} />}
       pages={POINCARE_PAGES}
+      room={<PoincareRoom />}
     >
       <p className="text-lg text-foreground/80">
         In 1904 Henri Poincaré asked a question about the shape of space. A loop of string on the surface of

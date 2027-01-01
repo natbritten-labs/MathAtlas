@@ -1,6 +1,7 @@
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { LemonsAndSignalsRoom } from '@/components/LemonsAndSignals/Room/LemonsAndSignalsRoom';
 import { LemonsAndSignalsIcon } from '@/components/shared/ModuleIcons';
 import { LEMONS_AND_SIGNALS_PAGES } from '@/lib/lemons-and-signals-config';
 import { demoCount, getModule } from '@/lib/modules';
@@ -20,6 +21,7 @@ export default function LemonsAndSignalsOverview() {
       route="/lemons-and-signals"
       accentColor="orange"
       icon={<LemonsAndSignalsIcon size={64} />}
+      room={<LemonsAndSignalsRoom />}
       pages={LEMONS_AND_SIGNALS_PAGES}
     >
       <p className="text-lg text-foreground/80">
