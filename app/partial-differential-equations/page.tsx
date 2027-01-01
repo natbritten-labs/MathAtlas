@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { PartialDifferentialEquationsRoom } from '@/components/PartialDifferentialEquations/Room/PartialDifferentialEquationsRoom';
 import { PartialDifferentialEquationsIcon } from '@/components/shared/ModuleIcons';
 import { PARTIAL_DIFFERENTIAL_EQUATIONS_PAGES } from '@/lib/partial-differential-equations-config';
 import { demoCount, getModule } from '@/lib/modules';
@@ -47,7 +48,7 @@ export const metadata: Metadata = {
 
 export default function PartialDifferentialEquationsOverview() {
   return (
-    <ModuleOverviewLayout name="Partial Differential Equations" route="/partial-differential-equations" accentColor="indigo" icon={<PartialDifferentialEquationsIcon size={64} />} pages={PARTIAL_DIFFERENTIAL_EQUATIONS_PAGES}>
+    <ModuleOverviewLayout name="Partial Differential Equations" route="/partial-differential-equations" accentColor="indigo" icon={<PartialDifferentialEquationsIcon size={64} />} pages={PARTIAL_DIFFERENTIAL_EQUATIONS_PAGES} room={<PartialDifferentialEquationsRoom />}>
       <p className="text-lg text-foreground/80">
         How can a rule about a point and its closest neighbours decide the weather, a drumbeat, a traffic jam and a leopard’s
         coat? Nothing in nature sees farther than the place next to it. Heat, sound, water and skin all follow laws of this
