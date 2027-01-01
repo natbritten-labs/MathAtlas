@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { FunctionsIcon } from '@/components/shared/ModuleIcons';
+import { FunctionsRoom } from '@/components/Functions/Room/FunctionsRoom';
 import { FUNCTIONS_PAGES } from '@/lib/functions-config';
 import { demoCount, getModule } from '@/lib/modules';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
 
 export default function FunctionsOverview() {
   return (
-    <ModuleOverviewLayout name="Functions and Their Graphs" route="/functions" accentColor="orange" icon={<FunctionsIcon size={64} />} pages={FUNCTIONS_PAGES}>
+    <ModuleOverviewLayout name="Functions and Their Graphs" route="/functions" accentColor="orange" icon={<FunctionsIcon size={64} />} pages={FUNCTIONS_PAGES} room={<FunctionsRoom />}>
       <p className="text-lg text-foreground/80">
         How does one quantity depend on another? The height of a ball depends on the time since it was thrown; the length of a day depends on the date; the pressure of
         trapped air depends on the space it is squeezed into. A function is a rule that says exactly how, and its graph is a picture of the rule. A few families of
