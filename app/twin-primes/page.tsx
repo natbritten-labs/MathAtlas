@@ -1,6 +1,7 @@
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { TwinPrimesRoom } from '@/components/TwinPrimes/Room/TwinPrimesRoom';
 import { TwinPrimesIcon } from '@/components/shared/ModuleIcons';
 import { TWIN_PRIMES_PAGES } from '@/lib/twin-primes-config';
 import { demoCount, getModule } from '@/lib/modules';
@@ -47,6 +48,7 @@ export default function TwinPrimesOverview() {
       accentColor="purple"
       icon={<TwinPrimesIcon size={64} />}
       pages={TWIN_PRIMES_PAGES}
+      room={<TwinPrimesRoom />}
     >
       <p className="text-lg text-foreground/80">
         3 and 5, 11 and 13, 101 and 103, 1,000,037 and 1,000,039: primes two apart. Primes thin out as numbers grow, and
