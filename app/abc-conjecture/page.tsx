@@ -1,6 +1,7 @@
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { AbcConjectureRoom } from '@/components/AbcConjecture/Room/AbcConjectureRoom';
 import { AbcIcon } from '@/components/shared/ModuleIcons';
 import { ABC_PAGES } from '@/lib/abc-conjecture-config';
 import { demoCount, getModule } from '@/lib/modules';
@@ -47,6 +48,7 @@ export default function AbcConjectureOverview() {
       accentColor="violet"
       icon={<AbcIcon size={64} />}
       pages={ABC_PAGES}
+      room={<AbcConjectureRoom />}
     >
       <p className="text-lg text-foreground/80">
         Take two whole numbers with no common factor and add them: 2 + 6,436,341 = 6,436,343. Adding is easy, and

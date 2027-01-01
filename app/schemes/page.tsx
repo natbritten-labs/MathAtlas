@@ -5,6 +5,7 @@ import {
   getTotalSchemesDemos,
 } from '@/lib/schemes-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { SchemesRoom } from '@/components/Schemes/Room/SchemesRoom';
 import { SchemesIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
@@ -39,6 +40,7 @@ export default function SchemesOverview() {
       accentColor="rose"
       icon={<SchemesIcon size={64} />}
       pages={SCHEMES_PAGES}
+      room={<SchemesRoom />}
     >
       <p className="text-lg text-foreground/80">
         {metadata.description}
