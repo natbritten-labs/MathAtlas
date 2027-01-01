@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { FunctionalAnalysisRoom } from '@/components/FunctionalAnalysis/Room/FunctionalAnalysisRoom';
 import { FunctionalAnalysisIcon } from '@/components/shared/ModuleIcons';
 import { FUNCTIONAL_ANALYSIS_PAGES } from '@/lib/functional-analysis-config';
 import { demoCount, getModule } from '@/lib/modules';
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
 
 export default function FunctionalAnalysisOverview() {
   return (
-    <ModuleOverviewLayout name="Functional Analysis" route="/functional-analysis" accentColor="fuchsia" icon={<FunctionalAnalysisIcon size={64} />} pages={FUNCTIONAL_ANALYSIS_PAGES}>
+    <ModuleOverviewLayout name="Functional Analysis" route="/functional-analysis" accentColor="fuchsia" icon={<FunctionalAnalysisIcon size={64} />} pages={FUNCTIONAL_ANALYSIS_PAGES} room={<FunctionalAnalysisRoom />}>
       <p className="text-lg text-foreground/80">
         What happens to geometry when a single point is a whole function? Lengths, angles, shadows and eigenvectors survive
         the move to infinitely many dimensions. Compactness doesn’t, and neither does common sense. Here you draw the
