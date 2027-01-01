@@ -8,15 +8,15 @@ interface Point {
   y: number;
 }
 
-type CurvePreset = 'circle' | 'ellipse' | 'cardioid' | 'star' | 'random-convex' | 'figure-eight';
+type CurvePreset = 'circle' | 'ellipse' | 'cardioid' | 'star' | 'lopsided-convex' | 'four-lobes';
 
 const CURVE_PRESETS: { key: CurvePreset; label: string }[] = [
   { key: 'circle', label: 'Circle' },
   { key: 'ellipse', label: 'Ellipse' },
   { key: 'cardioid', label: 'Cardioid' },
   { key: 'star', label: 'Star (5-pointed)' },
-  { key: 'random-convex', label: 'Random Convex' },
-  { key: 'figure-eight', label: 'Figure Eight' },
+  { key: 'lopsided-convex', label: 'Lopsided Oval' },
+  { key: 'four-lobes', label: 'Four Lobes' },
 ];
 
 function generateCurve(preset: CurvePreset, cx: number, cy: number, scale: number): Point[] {
@@ -51,21 +51,21 @@ function generateCurve(preset: CurvePreset, cx: number, cy: number, scale: numbe
           y = r * Math.sin(t);
         }
         break;
-      case 'random-convex':
+      case 'lopsided-convex':
         {
-          // Generate a random convex shape using harmonics with a fixed seed
+          // A lopsided oval: the harmonics are small enough that it stays convex
           const r =
             0.8 +
-            0.2 * Math.cos(2 * t + 1.3) +
-            0.15 * Math.cos(3 * t + 0.7) +
-            0.1 * Math.cos(5 * t + 2.1);
+            0.07 * Math.cos(2 * t + 1.3) +
+            0.05 * Math.cos(3 * t + 0.7) +
+            0.01 * Math.cos(5 * t + 2.1);
           x = r * Math.cos(t);
           y = r * Math.sin(t);
         }
         break;
-      case 'figure-eight':
+      case 'four-lobes':
         {
-          // Lemniscate-like but as a simple closed curve with two lobes
+          // A clover: one simple closed curve with four lobes
           const r = 0.9 * Math.sqrt(Math.abs(Math.cos(2 * t)) + 0.3);
           x = r * Math.cos(t);
           y = r * Math.sin(t);

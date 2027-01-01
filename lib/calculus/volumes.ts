@@ -181,8 +181,8 @@ export function hemisphereSliceArea(R: number, z: number): number {
 
 /**
  * The ring cut at height z from a cylinder of radius and height R with a cone
- * removed (apex at the bottom centre, base the cylinder’s top). Archimedes’
- * observation: this always equals the hemisphere’s slice.
+ * removed (apex at the bottom centre, base the cylinder’s top). By
+ * Pythagoras, this always equals the hemisphere’s slice.
  */
 export function cylinderMinusConeSliceArea(R: number, z: number): number {
   const r = Math.min(R, Math.max(0, z));
