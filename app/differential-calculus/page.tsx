@@ -4,6 +4,7 @@ import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { DIFFERENTIAL_CALCULUS_PAGES, getTotalDifferentialCalculusDemos } from '@/lib/differential-calculus-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { DifferentialCalculusRoom } from '@/components/Calculus/Differential/Room/DifferentialCalculusRoom';
 import { DifferentialCalculusIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
@@ -42,6 +43,7 @@ export default function DifferentialCalculusOverview() {
       accentColor="blue"
       icon={<DifferentialCalculusIcon size={64} />}
       pages={DIFFERENTIAL_CALCULUS_PAGES}
+      room={<DifferentialCalculusRoom />}
     >
       <p className="text-lg text-foreground/80">
         Calculus begins with one question: how fast is something changing <em>right now</em>? Answering it

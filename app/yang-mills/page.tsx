@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { YangMillsIcon } from '@/components/shared/ModuleIcons';
+import { YangMillsRoom } from '@/components/YangMills/Room/YangMillsRoom';
 import { YANG_MILLS_PAGES } from '@/lib/yang-mills-config';
 import { demoCount, getModule } from '@/lib/modules';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
 
 export default function YangMillsOverview() {
   return (
-    <ModuleOverviewLayout name="Yang–Mills and the Mass Gap" route="/yang-mills" accentColor="orange" icon={<YangMillsIcon size={64} />} pages={YANG_MILLS_PAGES}>
+    <ModuleOverviewLayout name="Yang–Mills and the Mass Gap" route="/yang-mills" accentColor="orange" icon={<YangMillsIcon size={64} />} pages={YANG_MILLS_PAGES} room={<YangMillsRoom />}>
       <p className="text-lg text-foreground/80">
         In 1954 Chen Ning Yang and Robert Mills wrote down a version of electromagnetism in which the field itself carries charge. Its descendants describe the strong and weak
         nuclear forces, and physicists have tested them to great precision. Two things are still missing from the mathematics. One of the seven Millennium Prize problems asks for

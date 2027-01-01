@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { ProofTechniquesRoom } from '@/components/ProofTechniques/Room/ProofTechniquesRoom';
 import { ProofTechniquesIcon } from '@/components/shared/ModuleIcons';
 import { PROOF_TECHNIQUES_PAGES } from '@/lib/proof-techniques-config';
 import { demoCount, getModule } from '@/lib/modules';
@@ -47,6 +48,7 @@ export default function ProofTechniquesOverview() {
       accentColor="teal"
       icon={<ProofTechniquesIcon size={64} />}
       pages={PROOF_TECHNIQUES_PAGES}
+      room={<ProofTechniquesRoom />}
     >
       <p className="text-lg text-foreground/80">
         A proof is an argument that leaves no room for a counterexample. Euclid’s <em>Elements</em> set the pattern around 300 BCE, and the techniques have
