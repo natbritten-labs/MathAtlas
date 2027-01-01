@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { AlgebraicGeometryRoom } from '@/components/AlgebraicGeometry/Room/AlgebraicGeometryRoom';
 import { AlgebraicGeometryIcon } from '@/components/shared/ModuleIcons';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
@@ -50,6 +51,7 @@ export default function AlgebraicGeometryOverview() {
       accentColor="violet"
       icon={<AlgebraicGeometryIcon size={64} />}
       pages={ALGEBRAIC_GEOMETRY_PAGES}
+      room={<AlgebraicGeometryRoom />}
     >
       <p className="text-lg text-foreground/80">
         Write down a polynomial, and the points where it is zero form a shape. Algebraic geometry asks what the equation knows about that shape, and what the shape knows about the equation. The answers are cleanest when you also count the points you can’t see: the complex ones, and those at infinity. In <strong>{demoCount(getModule('algebraic-geometry'))} interactive demonstrations</strong> you can type equations of your own and see them drawn and counted with exact arithmetic, take a sharp point apart, prove a theorem by machine, and bend a cubic surface with its 27 straight lines.
