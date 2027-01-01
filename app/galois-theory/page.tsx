@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { GaloisRoom } from '@/components/GaloisTheory/Room/GaloisRoom';
 import { GaloisTheoryIcon } from '@/components/shared/ModuleIcons';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
 
 export default function GaloisTheoryOverview() {
   return (
-    <ModuleOverviewLayout name="Galois Theory" route="/galois-theory" accentColor="purple" icon={<GaloisTheoryIcon size={64} />} pages={GALOIS_THEORY_PAGES}>
+    <ModuleOverviewLayout name="Galois Theory" route="/galois-theory" accentColor="purple" icon={<GaloisTheoryIcon size={64} />} pages={GALOIS_THEORY_PAGES} room={<GaloisRoom />}>
       <p className="text-lg text-foreground/80">
         School teaches a formula for quadratic equations. There is one for degree three and one for degree four. For degree
         five nothing made of root signs will do, and it is not that nobody has found it. In 1830 a student of eighteen saw why. The solutions of an

@@ -6,6 +6,7 @@ import {
   getTotalRamseyTheoryDemos,
 } from '@/lib/ramsey-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { RamseyTheoryRoom } from '@/components/RamseyTheory/Room/RamseyTheoryRoom';
 import { RamseyTheoryIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
@@ -39,6 +40,7 @@ export default function RamseyTheoryOverview() {
       accentColor="rose"
       icon={<RamseyTheoryIcon size={64} />}
       pages={RAMSEY_THEORY_PAGES}
+      room={<RamseyTheoryRoom />}
     >
       <p className="text-lg text-foreground/80">
         Invite six people to a party and three of them are guaranteed to be
