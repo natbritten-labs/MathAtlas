@@ -271,7 +271,7 @@ export function createRoom(container: HTMLElement, { calm, say }: RoomOptions): 
   // ---- what the visitor has chosen
   let chosen = -1;
   let mode: Mode = 'below';
-  let [below, above] = [new Uint8Array(0), new Uint8Array(0)];
+  let [below, above]: Uint8Array[] = [new Uint8Array(0), new Uint8Array(0)];
   let counts = [0, 0];
   let over = false;
   let changed = 0;
