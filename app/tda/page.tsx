@@ -3,6 +3,7 @@ import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { TDA_PAGES, getTotalTDADemos } from '@/lib/tda-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { TDARoom } from '@/components/TDA/Room/TDARoom';
 import { TDAIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
@@ -35,6 +36,7 @@ export default function TDAOverview() {
       accentColor="cyan"
       icon={<TDAIcon size={64} />}
       pages={TDA_PAGES}
+      room={<TDARoom />}
     >
       <p className="text-lg text-foreground/80">
         {metadata.description}
