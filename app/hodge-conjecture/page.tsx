@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { HODGE_PAGES, getTotalHodgeDemos } from '@/lib/hodge-conjecture-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { HodgeConjectureRoom } from '@/components/Hodge/Room/HodgeConjectureRoom';
 import { HodgeIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
@@ -49,6 +50,7 @@ export default function HodgeOverview() {
       accentColor="cyan"
       icon={<HodgeIcon size={64} />}
       pages={HODGE_PAGES}
+      room={<HodgeConjectureRoom />}
     >
       <p className="text-lg text-foreground/80">
         Polynomial equations cut out curves, surfaces and their higher-dimensional cousins, and these
