@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { NumberSystemsRoom } from '@/components/NumberSystems/Room/NumberSystemsRoom';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { NumberSystemsIcon } from '@/components/shared/ModuleIcons';
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
 
 export default function NumberSystemsOverview() {
   return (
-    <ModuleOverviewLayout name="Number Systems" route="/number-systems" accentColor="cyan" icon={<NumberSystemsIcon size={64} />} pages={NUMBER_SYSTEMS_PAGES}>
+    <ModuleOverviewLayout room={<NumberSystemsRoom />} name="Number Systems" route="/number-systems" accentColor="cyan" icon={<NumberSystemsIcon size={64} />} pages={NUMBER_SYSTEMS_PAGES}>
       <p className="text-lg text-foreground/80">
         What is a number? Counting gives us 1, 2, 3. But counting cannot take 3 from 1, share two loaves among five people, or
         measure the diagonal of a square. Each time, somebody made a new kind of number that could. Here you can make them
