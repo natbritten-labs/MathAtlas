@@ -5,6 +5,7 @@ import {
   REPRESENTATION_THEORY_PAGES,
   getTotalRepresentationTheoryDemos,
 } from '@/lib/representation-theory-config';
+import { RepresentationTheoryRoom } from '@/components/RepresentationTheory/Room/RepresentationTheoryRoom';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { RepresentationTheoryIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
@@ -36,6 +37,7 @@ export default function RepresentationTheoryOverview() {
       accentColor="rose"
       icon={<RepresentationTheoryIcon size={64} />}
       pages={REPRESENTATION_THEORY_PAGES}
+      room={<RepresentationTheoryRoom />}
     >
       <p className="text-lg text-foreground/80">
         {metadata.description}
