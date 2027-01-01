@@ -6,6 +6,7 @@ import {
   getTotalHomotopyTypeTheoryDemos,
 } from '@/lib/homotopy-type-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { HomotopyTypeTheoryRoom } from '@/components/HomotopyTypeTheory/Room/HomotopyTypeTheoryRoom';
 import { HomotopyTypeTheoryIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
@@ -41,6 +42,7 @@ export default function HomotopyTypeTheoryOverview() {
       accentColor="violet"
       icon={<HomotopyTypeTheoryIcon size={64} />}
       pages={HOMOTOPY_TYPE_THEORY_PAGES}
+      room={<HomotopyTypeTheoryRoom />}
     >
       <p className="text-lg text-foreground/80">
         The foundations of mathematics, rebuilt out of paths —{' '}
