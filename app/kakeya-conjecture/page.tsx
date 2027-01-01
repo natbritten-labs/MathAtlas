@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { KakeyaRoom } from '@/components/KakeyaConjecture/Room/KakeyaRoom';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { KakeyaIcon } from '@/components/shared/ModuleIcons';
@@ -51,6 +52,7 @@ export default function KakeyaConjectureOverview() {
       accentColor="fuchsia"
       icon={<KakeyaIcon size={64} />}
       pages={KAKEYA_CONJECTURE_PAGES}
+      room={<KakeyaRoom />}
     >
       <p className="text-lg text-foreground/80">
         In 1917 Sōichi Kakeya asked for the smallest region in which a needle can be turned completely around. Besicovitch showed that there is no smallest: the
