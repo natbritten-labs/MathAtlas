@@ -6,6 +6,7 @@ import {
   getTotalRingsAndFieldsDemos,
 } from '@/lib/rings-and-fields-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { RingsAndFieldsRoom } from '@/components/RingsAndFields/Room/RingsAndFieldsRoom';
 import { RingsAndFieldsIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
@@ -37,6 +38,7 @@ export default function RingsAndFieldsOverview() {
       accentColor="emerald"
       icon={<RingsAndFieldsIcon size={64} />}
       pages={RINGS_AND_FIELDS_PAGES}
+      room={<RingsAndFieldsRoom />}
     >
       <p className="text-lg text-foreground/80">
         {metadata.description}
