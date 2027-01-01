@@ -1,3 +1,4 @@
+import { FirmsAndMarketsRoom } from '@/components/FirmsAndMarkets/Room/FirmsAndMarketsRoom';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
@@ -21,6 +22,7 @@ export default function FirmsAndMarketsOverview() {
       accentColor="emerald"
       icon={<FirmsAndMarketsIcon size={64} />}
       pages={FIRMS_AND_MARKETS_PAGES}
+      room={<FirmsAndMarketsRoom />}
     >
       <p className="text-lg text-foreground/80">
         Every firm asks how much to make and what to charge. Explore how the answer depends on costs and on rivals
