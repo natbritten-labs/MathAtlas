@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { AlgebraicTopologyRoom } from '@/components/AlgebraicTopology/Room/AlgebraicTopologyRoom';
 import { AlgebraicTopologyIcon } from '@/components/shared/ModuleIcons';
 import { ALGEBRAIC_TOPOLOGY_PAGES } from '@/lib/algebraic-topology-config';
 import { demoCount, getModule } from '@/lib/modules';
@@ -46,7 +47,7 @@ export const metadata: Metadata = {
 
 export default function AlgebraicTopologyOverview() {
   return (
-    <ModuleOverviewLayout name="Algebraic Topology" route="/algebraic-topology" accentColor="rose" icon={<AlgebraicTopologyIcon size={64} />} pages={ALGEBRAIC_TOPOLOGY_PAGES}>
+    <ModuleOverviewLayout name="Algebraic Topology" route="/algebraic-topology" accentColor="rose" icon={<AlgebraicTopologyIcon size={64} />} pages={ALGEBRAIC_TOPOLOGY_PAGES} room={<AlgebraicTopologyRoom />}>
       <p className="text-lg text-foreground/80">
         How can arithmetic see a hole? Take a shape apart into dots, edges and triangles, write down which is a side of which,
         and calculate. Out come numbers and groups that no bending can change. They find every tunnel in a shape you carve
