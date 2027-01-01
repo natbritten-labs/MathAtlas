@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { MeasureTheoryRoom } from '@/components/MeasureTheory/Room/MeasureTheoryRoom';
 import { MeasureTheoryIcon } from '@/components/shared/ModuleIcons';
 import { MEASURE_THEORY_PAGES } from '@/lib/measure-theory-config';
 import { demoCount, getModule } from '@/lib/modules';
@@ -56,6 +57,7 @@ export default function MeasureTheoryOverview() {
       accentColor="rose"
       icon={<MeasureTheoryIcon size={64} />}
       pages={MEASURE_THEORY_PAGES}
+      room={<MeasureTheoryRoom />}
     >
       <p className="text-lg text-foreground/80">
         Everyone knows what the area of a table is. What is the area of a cloud of dust, or the length of all the fractions? Around 1900 Émile Borel and Henri Lebesgue found an answer that covers nearly every set, and with it a better integral. Here you can work with both, in{' '}

@@ -1,6 +1,7 @@
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { SkolemRoom } from '@/components/SkolemProblem/Room/SkolemRoom';
 import { SkolemIcon } from '@/components/shared/ModuleIcons';
 import { SKOLEM_PAGES } from '@/lib/skolem-problem-config';
 import { demoCount, getModule } from '@/lib/modules';
@@ -48,6 +49,7 @@ export default function SkolemProblemOverview() {
       accentColor="amber"
       icon={<SkolemIcon size={64} />}
       pages={SKOLEM_PAGES}
+      room={<SkolemRoom />}
     >
       <p className="text-lg text-foreground/80">
         Start with a few whole numbers and a rule like “each new term is twice the last, minus four times the one before, plus

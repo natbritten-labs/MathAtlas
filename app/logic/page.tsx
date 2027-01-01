@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { LogicRoom } from '@/components/Logic/Room/LogicRoom';
 import { LogicIcon } from '@/components/shared/ModuleIcons';
 import { LOGIC_PAGES } from '@/lib/logic-config';
 import { demoCount, getModule } from '@/lib/modules';
@@ -45,6 +46,7 @@ export default function LogicOverview() {
       accentColor="blue"
       icon={<LogicIcon size={64} />}
       pages={LOGIC_PAGES}
+      room={<LogicRoom />}
     >
       <p className="text-lg text-foreground/80">
         What exactly is a proof? Can a machine find them all? And what must every machine miss? Around 1930, Kurt Gödel gave two surprising answers. Every sentence that follows from some rules has a proof, so a patient machine will find it. But take any list of rules that a machine can read, that never contradicts itself, and that covers simple arithmetic. It leaves some question about whole numbers open. Across <strong>{demoCount(getModule('logic'))} interactive demonstrations</strong> you can build proofs that are checked line by line, play sentences as games, outwit liars, run a proof as a program, and look inside the sentence that says it has no proof.
