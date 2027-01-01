@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { LANGLANDS_PAGES, getTotalLanglandsDemos } from '@/lib/langlands-program-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { LanglandsRoom } from '@/components/Langlands/Room/LanglandsRoom';
 import { LanglandsProgramIcon } from '@/components/shared/ModuleIcons';
 import { moduleShareMetadata } from '@/lib/share/metadata';
 
@@ -45,6 +46,7 @@ export default function LanglandsProgramOverview() {
       accentColor="violet"
       icon={<LanglandsProgramIcon size={64} />}
       pages={LANGLANDS_PAGES}
+      room={<LanglandsRoom />}
     >
       <p className="text-lg text-foreground/80">
         Explore the Langlands program through <strong>{totalDemos} interactive demos</strong>.

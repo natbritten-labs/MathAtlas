@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { SIMPLE_GROUPS_PAGES, getTotalSimpleGroupsDemos } from '@/lib/simple-groups-config';
+import { SimpleGroupsRoom } from '@/components/SimpleGroups/Room/SimpleGroupsRoom';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { SimpleGroupsIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
@@ -33,6 +34,7 @@ export default function SimpleGroupsOverview() {
       accentColor="amber"
       icon={<SimpleGroupsIcon size={64} />}
       pages={SIMPLE_GROUPS_PAGES}
+      room={<SimpleGroupsRoom />}
     >
       <p className="text-lg text-foreground/80">
         The &quot;enormous theorem&quot; — one of the greatest achievements in the history of
