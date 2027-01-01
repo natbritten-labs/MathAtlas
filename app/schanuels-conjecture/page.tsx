@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { SchanuelsConjectureRoom } from '@/components/SchanuelsConjecture/Room/SchanuelsConjectureRoom';
 import { SchanuelIcon } from '@/components/shared/ModuleIcons';
 import { SCHANUEL_PAGES } from '@/lib/schanuels-conjecture-config';
 import { demoCount, getModule } from '@/lib/modules';
@@ -49,6 +50,7 @@ export default function SchanuelsConjectureOverview() {
       accentColor="violet"
       icon={<SchanuelIcon size={64} />}
       pages={SCHANUEL_PAGES}
+      room={<SchanuelsConjectureRoom />}
     >
       <p className="text-lg text-foreground/80">
         The numbers <i>e</i> and π meet in one famous equation, <i>e</i><sup>π<i>i</i></sup> = −1. Are there other hidden links between numbers made with the exponential function? In the 1960s Stephen Schanuel proposed a single inequality that would answer almost every question of this kind, and a Lean proof released in December 2026, re-checked independently and not yet refereed, says that it is true. Across <strong>{demoCount(getModule('schanuels-conjecture'))} interactive demonstrations</strong> you can fly among the algebraic numbers, run the classic proofs about <i>e</i> and π, count how many numbers in a list are truly free, and see exactly what is known today.
