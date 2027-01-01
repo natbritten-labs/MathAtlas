@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { FastMultiplicationIcon } from '@/components/shared/ModuleIcons';
+import { FastMultiplicationRoom } from '@/components/FastMultiplication/Room/FastMultiplicationRoom';
 import { FAST_MULTIPLICATION_PAGES } from '@/lib/fast-multiplication-config';
 import { demoCount, getModule } from '@/lib/modules';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
@@ -42,6 +43,7 @@ export default function FastMultiplicationOverview() {
       accentColor="rose"
       icon={<FastMultiplicationIcon size={64} />}
       pages={FAST_MULTIPLICATION_PAGES}
+      room={<FastMultiplicationRoom />}
     >
       <p className="text-lg text-foreground/80">
         How little work can multiplying take? For numbers, Karatsuba showed in 1960 that the school method is not the end. For matrices, Volker Strassen showed in 1969 that two 2 × 2 matrices can be multiplied with seven products instead of

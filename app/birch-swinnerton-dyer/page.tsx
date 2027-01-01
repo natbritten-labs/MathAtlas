@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { BSD_PAGES, getTotalBsdDemos } from '@/lib/birch-swinnerton-dyer-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { BsdRoom } from '@/components/BSD/Room/BsdRoom';
 import { BsdIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
@@ -49,6 +50,7 @@ export default function BsdOverview() {
       accentColor="amber"
       icon={<BsdIcon size={64} />}
       pages={BSD_PAGES}
+      room={<BsdRoom />}
     >
       <p className="text-lg text-foreground/80">
         An elliptic curve is the set of solutions of an equation like y² = x³ − x + 1, and its rational
