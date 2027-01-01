@@ -7,6 +7,7 @@ import {
 } from '@/lib/p-adic-numbers-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { PAdicNumbersIcon } from '@/components/shared/ModuleIcons';
+import { PAdicNumbersRoom } from '@/components/PAdicNumbers/Room/PAdicNumbersRoom';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
@@ -35,6 +36,7 @@ export default function PAdicNumbersOverview() {
       accentColor="amber"
       icon={<PAdicNumbersIcon size={64} />}
       pages={P_ADIC_NUMBERS_PAGES}
+      room={<PAdicNumbersRoom />}
     >
       <p className="text-lg text-foreground/80">
         {metadata.description}
