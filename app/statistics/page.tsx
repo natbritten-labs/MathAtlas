@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { STATISTICS_PAGES, getTotalStatisticsDemos } from '@/lib/statistics-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { StatisticsRoom } from '@/components/Statistics/Room/StatisticsRoom';
 import { StatisticsIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
@@ -47,6 +48,7 @@ export default function StatisticsOverview() {
       accentColor="teal"
       icon={<StatisticsIcon size={64} />}
       pages={STATISTICS_PAGES}
+      room={<StatisticsRoom />}
     >
       <p className="text-lg text-foreground/80">
         Any set of data could have come out differently: another sample, another day, another
