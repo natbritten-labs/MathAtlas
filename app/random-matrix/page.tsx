@@ -7,6 +7,7 @@ import {
 } from '@/lib/random-matrix-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { RandomMatrixIcon } from '@/components/shared/ModuleIcons';
+import { RandomMatrixRoom } from '@/components/RandomMatrix/Room/RandomMatrixRoom';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
 export const metadata: Metadata = {
@@ -39,6 +40,7 @@ export default function RandomMatrixOverview() {
       accentColor="cyan"
       icon={<RandomMatrixIcon size={64} />}
       pages={RANDOM_MATRIX_PAGES}
+      room={<RandomMatrixRoom />}
     >
       <p className="text-lg text-foreground/80 text-pretty">
         Fill a large matrix with pure noise and its eigenvalues do something
