@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { ModuleLink } from '@/components/shared/ModuleLink';
+import { CombinatoricsRoom } from '@/components/Combinatorics/Room/CombinatoricsRoom';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { CombinatoricsIcon } from '@/components/shared/ModuleIcons';
 import { COMBINATORICS_PAGES } from '@/lib/combinatorics-config';
@@ -52,7 +53,7 @@ export const metadata: Metadata = {
 
 export default function CombinatoricsOverview() {
   return (
-    <ModuleOverviewLayout name="Combinatorics &amp; Counting" route="/combinatorics" accentColor="orange" icon={<CombinatoricsIcon size={64} />} pages={COMBINATORICS_PAGES}>
+    <ModuleOverviewLayout name="Combinatorics &amp; Counting" route="/combinatorics" accentColor="orange" icon={<CombinatoricsIcon size={64} />} pages={COMBINATORICS_PAGES} room={<CombinatoricsRoom />}>
       <p className="text-lg text-foreground/80">
         A deck of cards has more orders than you could deal in the lifetime of the universe, and still we know exactly how many. Combinatorics counts what nobody could list, usually by noticing that two collections which look nothing alike must have the same size. Here
         both sides of such matches are on screen, in <strong>{demoCount(getModule('combinatorics'))} interactive demonstrations</strong>. Edit a path and a triangulated polygon changes with it, shuffle a tiling until its corners freeze, type a juggling pattern

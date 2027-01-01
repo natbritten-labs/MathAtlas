@@ -6,6 +6,7 @@ import {
   getTotalGeometricFlowsDemos,
 } from '@/lib/geometric-flows-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { GeometricFlowsRoom } from '@/components/GeometricFlows/Room/GeometricFlowsRoom';
 import { GeometricFlowsIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
@@ -36,6 +37,7 @@ export default function GeometricFlowsOverview() {
       accentColor="orange"
       icon={<GeometricFlowsIcon size={64} />}
       pages={GEOMETRIC_FLOWS_PAGES}
+      room={<GeometricFlowsRoom />}
     >
       <p className="text-lg text-foreground/80">
         {metadata.description}
