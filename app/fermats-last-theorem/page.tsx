@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { FermatRoom } from '@/components/Fermat/Room/FermatRoom';
 import { FermatIcon } from '@/components/shared/ModuleIcons';
 import { FERMAT_PAGES } from '@/lib/fermats-last-theorem-config';
 import { demoCount, getModule } from '@/lib/modules';
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
 
 export default function FermatOverview() {
   return (
-    <ModuleOverviewLayout name="Fermat’s Last Theorem" route="/fermats-last-theorem" accentColor="emerald" icon={<FermatIcon size={64} />} pages={FERMAT_PAGES}>
+    <ModuleOverviewLayout name="Fermat’s Last Theorem" route="/fermats-last-theorem" accentColor="emerald" icon={<FermatIcon size={64} />} pages={FERMAT_PAGES} room={<FermatRoom />}>
       <p className="text-lg text-foreground/80">
         Nine plus sixteen is twenty-five: two squares can add to a square. Pierre de Fermat wrote in the margin of a book that nothing like it happens for cubes, or for any
         higher power, and that he had a proof the margin was too small to hold. No such proof was ever found among his papers. The first complete one was published in 1995,
