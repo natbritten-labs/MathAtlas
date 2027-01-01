@@ -5,6 +5,7 @@ import {
   getTotalCategoryTheoryDemos,
 } from '@/lib/category-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { CategoryTheoryRoom } from '@/components/CategoryTheory/Room/CategoryTheoryRoom';
 import { CategoryTheoryIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
@@ -35,6 +36,7 @@ export default function CategoryTheoryOverview() {
       accentColor="indigo"
       icon={<CategoryTheoryIcon size={64} />}
       pages={CATEGORY_THEORY_PAGES}
+      room={<CategoryTheoryRoom />}
     >
       <p className="text-lg text-foreground/80">
         {metadata.description}

@@ -5,6 +5,7 @@ import {
   getTotalModelTheoryDemos,
 } from '@/lib/model-theory-config';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { ModelTheoryRoom } from '@/components/ModelTheory/Room/ModelTheoryRoom';
 import { ModelTheoryIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
 
@@ -35,6 +36,7 @@ export default function ModelTheoryOverview() {
       accentColor="emerald"
       icon={<ModelTheoryIcon size={64} />}
       pages={MODEL_THEORY_PAGES}
+      room={<ModelTheoryRoom />}
     >
       <p className="text-lg text-foreground/80">
         {metadata.description}
