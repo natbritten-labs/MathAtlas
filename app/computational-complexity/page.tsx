@@ -3,6 +3,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { COMPLEXITY_PAGES, getTotalComplexityDemos } from '@/lib/computational-complexity-config';
 import { ModuleLink } from '@/components/shared/ModuleLink';
+import { ComplexityRoom } from '@/components/Complexity/Room/ComplexityRoom';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { ComputationalComplexityIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
@@ -42,6 +43,7 @@ export default function ComputationalComplexityOverview() {
       accentColor="fuchsia"
       icon={<ComputationalComplexityIcon size={64} />}
       pages={COMPLEXITY_PAGES}
+      room={<ComplexityRoom />}
     >
       <p className="text-lg text-foreground/80">
         Some problems get solved instantly however big they grow. Others seem to need time that doubles

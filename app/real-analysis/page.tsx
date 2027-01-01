@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { RealAnalysisRoom } from '@/components/RealAnalysis/Room/RealAnalysisRoom';
 import { RealAnalysisIcon } from '@/components/shared/ModuleIcons';
 import { demoCount, getModule } from '@/lib/modules';
 import { REAL_ANALYSIS_PAGES } from '@/lib/real-analysis-config';
@@ -52,6 +53,7 @@ export default function RealAnalysisOverview() {
       accentColor="emerald"
       icon={<RealAnalysisIcon size={64} />}
       pages={REAL_ANALYSIS_PAGES}
+      room={<RealAnalysisRoom />}
     >
       <p className="text-lg text-foreground/80">
         Calculus works. Why? And what happens when a function is strange enough to break its habits? This is a cabinet of such functions, each with the theorem that tames it: a curve that shakes at every scale, a sum that changes when you

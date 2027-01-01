@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { NavierStokesRoom } from '@/components/NavierStokes/Room/NavierStokesRoom';
 import { NavierStokesIcon } from '@/components/shared/ModuleIcons';
 import { NAVIER_STOKES_PAGES } from '@/lib/navier-stokes-config';
 import { demoCount, getModule } from '@/lib/modules';
@@ -58,6 +59,7 @@ export default function NavierStokesOverview() {
       accentColor="violet"
       icon={<NavierStokesIcon size={64} />}
       pages={NAVIER_STOKES_PAGES}
+      room={<NavierStokesRoom />}
     >
       <p className="text-lg text-foreground/80">
         The Navier–Stokes equations describe how water, air and every other everyday fluid moves. Start a fluid moving smoothly in three dimensions: does it stay smooth
