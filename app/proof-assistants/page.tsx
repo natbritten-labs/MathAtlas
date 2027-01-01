@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ProofAssistantsRoom } from '@/components/ProofAssistants/Room/ProofAssistantsRoom';
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { ProofAssistantsIcon } from '@/components/shared/ModuleIcons';
@@ -52,6 +53,7 @@ export default function ProofAssistantsOverview() {
       accentColor="violet"
       icon={<ProofAssistantsIcon size={64} />}
       pages={PROOF_ASSISTANTS_PAGES}
+      room={<ProofAssistantsRoom />}
     >
       <p className="text-lg text-foreground/80">
         “A computer has checked it.” What does that mean, and how far should it convince you? A proof assistant is a program in which a proof is written out so exactly that a small checker can follow every step. Lean, Rocq and Isabelle are the best known. This module has a working checker of its own, small enough to read, and it is plainly not Lean. Across <strong>{demoCount(getModule('proof-assistants'))} interactive demonstrations</strong> you can write proofs and have them checked as you type, prove statements move by move, switch off the checker’s safeguards until 0 equals 1, look over the map of a library with thousands of files, and see what was checked in the giant proofs of 2026, and what was not.
