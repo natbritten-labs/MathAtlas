@@ -6,8 +6,8 @@ The first great result is the Gage-Hamilton theorem from 1986. If you start with
 
 But the truly remarkable result is Grayson's theorem from 1987. Take any simple closed curve — no matter how wild, jagged, or non-convex. Under curve shortening flow, it will eventually become convex, and then shrink to a round point. The proof was a surprise. The original approach via Gage and Hamilton required convexity. Grayson showed that even deeply non-convex curves — stars, spirals, dumbbell shapes — all first untangle themselves, smooth out, become convex, and finally collapse to a point.
 
-Watch this in the interactive demo: start with a star or figure-eight shape. At first the curve develops interesting dynamics as concavities fill in and corners round off. Then suddenly it becomes convex, and from that moment on it shrinks steadily to a perfect circle before vanishing.
+Watch this in the interactive demo: start with a star or a dumbbell. At first the curve develops interesting dynamics as concavities fill in and corners round off. Then suddenly it becomes convex, and from that moment on it shrinks steadily to a perfect circle before vanishing.
 
-The isoperimetric ratio tells the story quantitatively. For an elongated ellipse, L squared over four pi A starts large. For a star, it starts very large. But under the flow, this ratio always decreases, approaching one at the moment of extinction. The circle is the universal attractor.
+The isoperimetric ratio tells the story quantitatively. For an elongated ellipse, L squared over four pi A starts large. For a star, it starts very large. While a curve still has dents, the ratio is free to rise for a while. But once the curve is convex, it can only fall, approaching one at the moment of extinction. The circle is the universal attractor.
 
 Curve shortening flow is the simplest example of a curvature-driven geometric flow, and it sets the stage for everything that follows — mean curvature flow on surfaces, and ultimately Ricci flow on Riemannian manifolds.

@@ -10,7 +10,7 @@ import { CrossSections } from '@/components/Calculus/Integral/Volumes/CrossSecti
 export const metadata: Metadata = {
   title: 'Volumes of Revolution | Integral Calculus | MathAtlas',
   description:
-    'Spin a region about an axis and watch the solid form, then slice it into disks, washers or cylindrical shells that add up to the exact volume. Cross-sections of any shape, Cavalieri’s principle and Archimedes’ hemisphere.',
+    'Spin a region about an axis and watch the solid form, then slice it into disks, washers or cylindrical shells that add up to the exact volume. Cross-sections of any shape, Cavalieri’s principle and the volume of a hemisphere.',
 };
 
 export default function VolumesPage() {
@@ -101,7 +101,7 @@ export default function VolumesPage() {
           description={
             <p>
               Stand squares, triangles or semicircles on a base and add up the slabs. Then shear a stack of coins, and
-              slice Archimedes’ hemisphere and cylinder at any height.
+              slice a hemisphere and a hollowed cylinder at any height.
             </p>
           }
         />
@@ -119,12 +119,18 @@ export default function VolumesPage() {
             calculus language it says nothing more than that the volume depends only on A(x).
           </p>
           <p>
-            Archimedes had used the idea much earlier. A hemisphere of radius R, cut at height z, gives a disc of area
+            The principle gives the volume of a ball. A hemisphere of radius R, cut at height z, gives a disc of area
             π(R² − z²). A cylinder of radius R and height R with a cone removed (its tip at the bottom, its base the
             cylinder’s top) gives a ring between radius z and R, of area πR² − πz², the same. So the hemisphere has the
-            volume of the cylinder minus the cone, πR³ − πR³/3 = (2/3)πR³, and the whole sphere (4/3)πR³. In The Method,
-            a text lost for centuries and rediscovered in a palimpsest in 1906, Archimedes describes finding such
-            results by balancing slices, and he asked for a sphere inside a cylinder to be carved on his tomb.
+            volume of the cylinder minus the cone, πR³ − πR³/3 = (2/3)πR³, and the whole sphere (4/3)πR³. Luca
+            Valerio compared sections in this way in 1604, and Galileo retold the argument in 1638 with a bowl, the part
+            of the cylinder outside the hemisphere.
+          </p>
+          <p>
+            Archimedes had proved the two thirds some eighteen centuries before. In The Method, a text lost for centuries
+            and rediscovered in a palimpsest in 1906, he explains how he found it, by a different comparison: he hangs
+            the slices of a sphere and a cone from one end of a lever, and they balance the slices of a cylinder on the
+            other side. Plutarch writes that he asked for a sphere and cylinder on his tomb.
           </p>
         </DeepDive>
       </section>
@@ -134,7 +140,7 @@ export default function VolumesPage() {
           <li>Volume is the integral of cross-sectional area: V = ∫A(x) dx, a sum of thin slabs.</li>
           <li>Spinning about a horizontal axis gives washers, V = π∫(R² − r²) dx, with radii measured from the axis.</li>
           <li>Shells nest around the axis instead, V = 2π∫(radius)(height) dx; both methods give the same volume.</li>
-          <li>Equal cross-sections at every height mean equal volumes, which is how Archimedes weighed the sphere.</li>
+          <li>Equal cross-sections at every height mean equal volumes, so a hemisphere fills two thirds of its cylinder.</li>
         </ul>
       </SummaryCard>
     </IntegralCalculusPageLayout>

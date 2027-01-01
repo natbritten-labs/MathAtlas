@@ -92,7 +92,7 @@ describe('known cross-sections', () => {
     expect(sectionArea('semicircle', 2)).toBeCloseTo(Math.PI / 2, 12);
   });
 
-  it('confirms Archimedes: hemisphere and cylinder-minus-cone have equal slices', () => {
+  it('confirms that hemisphere and cylinder-minus-cone have equal slices', () => {
     for (const z of [0, 0.2, 0.5, 0.9, 1]) {
       expect(hemisphereSliceArea(1, z)).toBeCloseTo(cylinderMinusConeSliceArea(1, z), 12);
     }

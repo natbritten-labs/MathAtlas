@@ -11,11 +11,11 @@ interface Point {
 type ShapePreset = 'ellipse' | 'star' | 'cardioid' | 'dumbbell' | 'zigzag';
 
 const SHAPE_PRESETS: { key: ShapePreset; label: string; startRatio: string }[] = [
-  { key: 'ellipse', label: 'Ellipse (3:1)', startRatio: '~1.33' },
-  { key: 'star', label: 'Star', startRatio: '~2.5' },
-  { key: 'cardioid', label: 'Cardioid', startRatio: '~1.6' },
-  { key: 'dumbbell', label: 'Dumbbell', startRatio: '~3.0' },
-  { key: 'zigzag', label: 'Zigzag', startRatio: '~4.0' },
+  { key: 'ellipse', label: 'Ellipse (3:1)', startRatio: '~1.5' },
+  { key: 'star', label: 'Star', startRatio: '~4.9' },
+  { key: 'cardioid', label: 'Cardioid', startRatio: '~1.03' },
+  { key: 'dumbbell', label: 'Dumbbell', startRatio: '~2.0' },
+  { key: 'zigzag', label: 'Zigzag', startRatio: '~4.6' },
 ];
 
 function generateShape(preset: ShapePreset, cx: number, cy: number, scale: number): Point[] {
@@ -467,8 +467,8 @@ export function IsoperimetricDemo({ className = '' }: IsoperimetricDemoProps) {
       </div>
 
       <p className="mt-3 text-xs text-center text-muted-foreground">
-        Top: evolving curve under CSF. Bottom: isoperimetric ratio L&sup2;/(4&pi;A) decreasing
-        toward 1 over time.
+        Top: evolving curve under CSF. Bottom: isoperimetric ratio L&sup2;/(4&pi;A),
+        which tends to 1 as the curve becomes round.
       </p>
     </div>
   );

@@ -27,7 +27,7 @@ import { latheAboutZ, ringProfile } from './revolve';
  * the floor; standing on each of its vertical strips is a square, an
  * equilateral triangle or a semicircle, and the slabs add up to ∫A(x) dx.
  * Then two stacks of coins, one straight and one sheared: the same slices at
- * every height, so the same volume. Archimedes’ version: a hemisphere and a
+ * every height, so the same volume. Then the ball: a hemisphere and a
  * cylinder with a cone scooped out have equal slices at every height, so a
  * hemisphere holds two thirds of its cylinder.
  */
@@ -38,7 +38,7 @@ const PICK = 0xfbbf24;
 const FLOOR = 0x6366f1;
 const GHOST = 0x38bdf8;
 
-type Mode = 'sections' | 'coins' | 'archimedes';
+type Mode = 'sections' | 'coins' | 'hemisphere';
 type BaseId = 'disc' | 'triangle' | 'lens';
 type Lean = 'lean' | 'wave';
 
@@ -125,7 +125,7 @@ export function CrossSections() {
   const xs = base.a + (index + 0.5) * dx;
   const ws = width(xs);
 
-  // Archimedes: hemisphere and cylinder minus cone of radius R
+  // Hemisphere and cylinder minus cone of radius R
   const R = 1.5;
   const zLevel = level * R;
   const coinH = R / coins;
@@ -306,7 +306,7 @@ export function CrossSections() {
           options={[
             { value: 'sections', label: 'Known cross-sections' },
             { value: 'coins', label: 'Cavalieri’s coins' },
-            { value: 'archimedes', label: 'Archimedes’ hemisphere' },
+            { value: 'hemisphere', label: 'Hemisphere and ring' },
           ]}
         />
         {mode === 'sections' && (
@@ -380,7 +380,7 @@ export function CrossSections() {
             </div>
           </>
         )}
-        {mode === 'archimedes' && (
+        {mode === 'hemisphere' && (
           <>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <DemoStat value={hemisphereSliceArea(R, zLevel).toFixed(4)} label="hemisphere slice π(R² − z²)" />
@@ -411,7 +411,7 @@ export function CrossSections() {
         <DemoNote>
           Drag to orbit. Slabs and coins take the cross-section at the middle of their thickness and are drawn with small
           gaps so they read as separate pieces; the sums use their full thickness.
-          {mode === 'archimedes' && ' The two coin sums agree exactly for every N, because the slices agree at every height.'}
+          {mode === 'hemisphere' && ' The two coin sums agree exactly for every N, because the slices agree at every height.'}
         </DemoNote>
       </DemoControls>
     </DemoFrame>
