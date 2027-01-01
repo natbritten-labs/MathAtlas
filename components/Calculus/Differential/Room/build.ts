@@ -277,19 +277,7 @@ export function car() {
   body.add(new THREE.CylinderGeometry(0.15, 0.15, 0.03, 20).rotateZ(-Math.PI / 2).translate(0.01, 0, 0), [1, 0.93, 0.78], 2.4);
   body.add(new THREE.BoxGeometry(0.08, 0.46, 0.08).translate(-0.25, 0.20, -0.10), BRASS, 0, STUFF.brass);
   body.add(new THREE.BoxGeometry(0.08, 0.08, 0.40).translate(-0.25, 0.42, -0.30), BRASS, 0, STUFF.brass);
-  const riders = new Heap();
-  for (const [x, z, coat, hair] of [[-1.72, 0.30, [0.06, 0.13, 0.16], [0.03, 0.02, 0.02]], [-1.72, -0.30, [0.32, 0.20, 0.13], [0.12, 0.05, 0.02]], [-3.48, 0.05, [0.16, 0.07, 0.16], [0.02, 0.02, 0.03]]] as [number, number, Colour, Colour][]) {
-    const y = x < -3 ? 0.18 : 0;
-    riders.add(new THREE.CapsuleGeometry(0.155, 0.34, 5, 14).scale(0.85, 1, 1.25).translate(x, 1.16 + y, MIDDLE + z), coat);
-    for (const arm of [-0.20, 0.20]) {
-      const [from, to] = [new THREE.Vector3(x, 1.34 + y, MIDDLE + z + arm), new THREE.Vector3(x < -3 ? -2.70 : -1.36, 1.22, MIDDLE + z + arm * 0.7)];
-      const turn = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), to.clone().sub(from).normalize());
-      riders.add(new THREE.CapsuleGeometry(0.05, from.distanceTo(to), 3, 8).applyQuaternion(turn).translate((from.x + to.x) / 2, (from.y + to.y) / 2, (from.z + to.z) / 2), coat);
-    }
-    riders.add(new THREE.SphereGeometry(0.105, 16, 12).scale(1, 1.18, 0.92).translate(x + 0.02, 1.63 + y, MIDDLE + z), [0.46, 0.27, 0.19]);
-    riders.add(new THREE.SphereGeometry(0.117, 16, 12, 0, Math.PI * 2, 0, 1.75).scale(1, 1.15, 0.95).rotateZ(0.55).translate(x + 0.005, 1.645 + y, MIDDLE + z), hair);
-  }
-  return { body: body.done(), riders: riders.done() };
+  return body.done();
 }
 
 /** A few quiet stalls at the two ends, and the house at the end of the pier */

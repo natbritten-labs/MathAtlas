@@ -65,9 +65,7 @@ export function createRoom(container: HTMLElement, { calm, say }: RoomOptions): 
   const rail = rails(route, long);
   put(new THREE.Mesh(rail.geometry, solid));
   put(new THREE.Mesh(stalls(), solid));
-  const { body, riders } = car();
-  const coach = put(new THREE.Group());
-  for (const m of [new THREE.Mesh(body, solid), new THREE.Mesh(riders, solid)]) { m.frustumCulled = false; coach.add(m); }
+  const coach = put(new THREE.Mesh(car(), solid));
   const timber = sticks(route, long);
   put(new THREE.Mesh(timber.geometry, new THREE.ShaderMaterial({ vertexShader: STICK_VERTEX, fragmentShader: STICK_FRAGMENT, uniforms: shared, side: THREE.DoubleSide })));
   put(new THREE.Mesh(people([
