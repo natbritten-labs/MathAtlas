@@ -5,6 +5,7 @@ import {
   FRONTIER_GEOMETRY_PAGES,
   getTotalFrontierGeometryDemos,
 } from '@/lib/frontier-geometry-config';
+import { FrontierGeometryRoom } from '@/components/FrontierGeometry/Room/FrontierGeometryRoom';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
 import { FrontierGeometryIcon } from '@/components/shared/ModuleIcons';
 import { moduleSearchTitle, moduleShareMetadata } from '@/lib/share/metadata';
@@ -42,6 +43,7 @@ export default function FrontierGeometryOverview() {
       accentColor="orange"
       icon={<FrontierGeometryIcon size={64} />}
       pages={FRONTIER_GEOMETRY_PAGES}
+      room={<FrontierGeometryRoom />}
     >
       <p className="text-lg text-foreground/80">
         Four problems that were open for decades and fell between 2024 and 2026, and one 2026

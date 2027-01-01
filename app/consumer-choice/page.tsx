@@ -1,6 +1,7 @@
 import { ModuleLink } from '@/components/shared/ModuleLink';
 import type { Metadata } from 'next';
 import { ModuleOverviewLayout } from '@/components/shared/ModuleOverviewLayout';
+import { ConsumerChoiceRoom } from '@/components/ConsumerChoice/Room/ConsumerChoiceRoom';
 import { ConsumerChoiceIcon } from '@/components/shared/ModuleIcons';
 import { CONSUMER_CHOICE_PAGES } from '@/lib/consumer-choice-config';
 import { demoCount, getModule } from '@/lib/modules';
@@ -21,6 +22,7 @@ export default function ConsumerChoiceOverview() {
       accentColor="violet"
       icon={<ConsumerChoiceIcon size={64} />}
       pages={CONSUMER_CHOICE_PAGES}
+      room={<ConsumerChoiceRoom />}
     >
       <p className="text-lg text-foreground/80">
         You have a budget and more wants than it can cover. Explore how economists model that choice through{' '}
