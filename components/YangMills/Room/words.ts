@@ -64,7 +64,7 @@ export const SCRAMBLING = 'At every point of the grid the frame is being turned 
 export function scrambledSay(links: number, most: number): string {
   const power = Math.floor(Math.log10(Math.max(most, 1e-17)));
   const few = power <= -12 ? 'a million millionth' : 'a thousand millionth';
-  return `All ${links.toLocaleString('en')} arrows of the field have changed. What you see has not, to within less than ${few}.`;
+  return `All ${links.toLocaleString('en')} arrows of the field have changed. Its energy and twist have not, to within less than ${few}.`;
 }
 export const WORKING = (done: number) => `Working out a new field: ${Math.round(done * 100)}%`;
 export const madeSay = (beta: number, dims: readonly number[]) => `A new field, from a new random start. Its box is ${fm(spacing(beta) * dims[0])} wide.`;
@@ -73,7 +73,7 @@ export const FAILED = 'This browser could not work out a new field. The one in t
 
 /** The card behind the button */
 export const ABOUT: [string, string][] = [
-  ['What you see', 'One field of Yang and Mills’s theory in empty space. It lives on a grid of 12 by 12 by 24 points, with 24 steps of time, after Kenneth Wilson’s method of 1974. It was drawn at random with the weight that the theory gives it, and picked from 32 such fields because the lamp is never empty.'],
+  ['What you see', 'One field of Yang and Mills’s theory in empty space. It lives on a grid of 12 by 12 by 24 points, with 24 steps of time, after Kenneth Wilson’s method of 1974. It was drawn at random with the weight that the theory gives it, and picked from 32 such fields because the lamp is never empty. When you turn the frames, your device works the field out again, and its rounding can lead to another field of the same kind.'],
   ['Time in the lamp', 'The lamp runs through the fourth direction of the grid. This is imaginary time, which physicists use for calculating. It is one sample of a history, and nobody could watch it happen. The slow rise is added for the lamp. The grid closes on itself in every direction, so the lamp never ends.'],
   ['Smoothing', 'The field slides down the slope of its energy, by what is called the gradient flow. Every position of the slider is a stage that was calculated. Energy is counted in units of one instanton, the smoothest lump with one whole twist.'],
   ['Two colours', 'Amber is positive topological charge, here called left, and blue is negative. Which one is called left is a convention. The glow is drawn where the twist is strongest, at about one point in eight. That measure is taken afresh at each stage of smoothing. The lumps are rounded off where they would meet the glass.'],
